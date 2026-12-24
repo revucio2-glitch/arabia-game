@@ -72,15 +72,24 @@ class TestWebEditionPlaywrightE2E(unittest.TestCase):
             self.assertEqual(region_letter_check["unique"], 28)
             self.assertEqual(region_letter_check["dataLen"], 28)
 
-            # 1. Canvas rendert sichtbare 3D-Pixel
-            non_zero = page.evaluate("""() => {
-                const c = document.getElementById('world-canvas');
-                const d = c.getContext('2d').getImageData(0, 0, 64, 64).data;
-                let sum = 0;
-                for (let i = 0; i < d.length; i += 4) sum += d[i] + d[i+1] + d[i+2];
-                return sum;
+            # 1. Fotorealistische 3D-Szene geladen & sichtbare Welt gerendert
+            page.wait_for_function(
+                "() => { const img = SCENE_IMAGES[state.regionId]; return Boolean(img && img.complete && img.naturalWidth >= 1000); }",
+                timeout=8000,
+            )
+            scene_state = page.evaluate("""() => {
+                const img = SCENE_IMAGES[state.regionId];
+                return {
+                    w: img.naturalWidth,
+                    h: img.naturalHeight,
+                    clickables: state.clickableScreenItems.length
+                };
             }""")
-            self.assertGreater(non_zero, 1000, "3D-Canvas scheint leer zu sein.")
+            self.assertGreaterEqual(scene_state["w"], 1000)
+            self.assertGreaterEqual(scene_state["h"], 500)
+            self.assertGreaterEqual(scene_state["clickables"], 3)
+            shot = page.screenshot()
+            self.assertGreater(len(shot), 40_000, "3D-Szene scheint leer zu sein.")
 
             # 2. Bewegung per Tastatur (W)
             z_before = page.evaluate("() => state.player.z")

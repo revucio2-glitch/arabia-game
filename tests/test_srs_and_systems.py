@@ -126,6 +126,7 @@ class TestSRSAndExpandedSystems(unittest.TestCase):
     def test_web_edition_bundle_integrity(self) -> None:
         html = WEB_INDEX_PATH.read_text(encoding="utf-8")
         self.assertNotIn("__ARABIA_BUNDLE_JSON__", html)
+        self.assertNotIn("__ARABIA_SCENES_JSON__", html)
         self.assertIn('closedby="any"', html)
         self.assertIn('lang="ar" dir="rtl"', html)
         self.assertIn("arabia-save-v1", html)
@@ -133,6 +134,10 @@ class TestSRSAndExpandedSystems(unittest.TestCase):
         self.assertIn("openVerbModal", html)
         self.assertIn("openDictationModal", html)
         self.assertIn("importSaveJson", html)
+        for region in ("stadt", "basar", "oase", "wueste", "palast", "zitadelle"):
+            scene_file = PROJECT_ROOT / "web_preview" / "scenes" / f"{region}.jpg"
+            self.assertTrue(scene_file.exists(), f"Fehlende 3D-Szene: {scene_file}")
+            self.assertGreater(scene_file.stat().st_size, 50_000)
 
     def test_arabia_save_backup_round_trip(self) -> None:
         payload = {

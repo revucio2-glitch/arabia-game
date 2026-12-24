@@ -174,19 +174,22 @@
       #minimap-wrap { width: 112px; height: 112px; }
     }
 
-    /* Toast mittig oben mit Luft unter der Regions-Pille */
+    /* Toast mittig oben mit Luft unter der Regions-Pille & den Icons */
     #toast-banner {
       position: fixed;
-      top: max(112px, calc(env(safe-area-inset-top) + 100px));
+      top: max(144px, calc(env(safe-area-inset-top) + 132px));
       left: 50%;
       transform: translateX(-50%);
       z-index: 35;
       padding: 8px 18px;
       font-size: 13px;
       font-weight: 600;
-      max-width: min(90vw, 440px);
+      max-width: min(88vw, 440px);
       text-align: center;
       pointer-events: none;
+    }
+    @media (min-width: 820px) and (orientation: landscape) {
+      #toast-banner { top: 20px; }
     }
 
     /* In-Scene Overlay Container (Aufgaben DIREKT in der 3D-Szene!) */
@@ -551,82 +554,122 @@
 
   <!-- Natives <dialog> nur fuer optionales Buch/Kodex, Weltkarte & Schreibtafel -->
   <dialog id="game-dialog" closedby="any" aria-labelledby="dialog-title">
-    <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-[rgba(229,190,109,0.28)]">
-      <h1 id="dialog-title" class="text-sm sm:text-base font-semibold text-[#f8e4b0]">ARABIA</h1>
+    <div class="dlg-header">
+      <h1 id="dialog-title" style="font-size:15px;font-weight:700;color:#f8e4b0;margin:0;">ARABIA</h1>
       <form method="dialog">
-        <button type="submit" value="close" class="ghost-btn text-xs font-medium">Schliessen</button>
+        <button type="submit" value="close" class="ghost-btn" style="font-size:12px;font-weight:600;">Schliessen</button>
       </form>
     </div>
-    <div id="dialog-body" class="p-4 overflow-y-auto space-y-3 text-sm"></div>
+    <div id="dialog-body"></div>
   </dialog>
 
   <script>
     const DATA = __ARABIA_BUNDLE_JSON__;
+    const SCENE_URLS = __ARABIA_SCENES_JSON__;
+    const SCENE_IMAGES = {};
+    for (const [k, url] of Object.entries(SCENE_URLS)) {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = url;
+      SCENE_IMAGES[k] = img;
+    }
 
     const REGIONS = {
       stadt: {
         id: "stadt", cefr: "A0–A1", name_de: "Stadt der Buchstaben", name_ar: "مَدِينَةُ الحُرُوفِ",
-        desc: "Entdecke goldene Buchstaben-Stelen, sprich mit Meister Karim und oeffne das Tor بَاب.",
-        wallA: "#d9b98c", wallB: "#be9969", groundA: "#c3a47a", groundB: "#947754",
-        canopies: ["#a8402b", "#2a4973", "#c98f32"],
+        desc: "Entdecke goldene Buchstaben ueber der Stele, sprich mit Meister Karim und oeffne das Tor بَاب.",
+        defaultPan: 0.25,
         npcs: ["dlg_karim_intro", "dlg_layla_stand", "dlg_nadia_calligraphy"],
         letterIds: ["alif", "ba", "ta", "dal", "ra", "sin"],
-        gate: { id: "gate_bab", word: "باب", vow: "بَاب", de: "Tor", tiles: ["ب", "ا", "ب", "ت", "د", "س"] }
+        gate: { id: "gate_bab", word: "باب", vow: "بَاب", de: "Tor", tiles: ["ب", "ا", "ب", "ت", "د", "س"] },
+        anchors: {
+          letters: [[0.322, 0.585], [0.48, 0.62], [0.18, 0.58], [0.64, 0.64], [0.42, 0.53], [0.27, 0.68]],
+          npcs: [[0.86, 0.41], [0.24, 0.44], [0.58, 0.44]],
+          gate: [0.365, 0.41],
+          lanterns: [[0.238, 0.22], [0.742, 0.24], [0.51, 0.34]]
+        }
       },
       basar: {
         id: "basar", cefr: "A1–A2", name_de: "Der grosse Basar", name_ar: "السُّوقُ الكَبِيرُ",
         desc: "Farben, Gewuerze und Preisverhandlung auf Arabisch mit Yusuf & Hakim.",
-        wallA: "#ce9c67", wallB: "#ad7847", groundA: "#b7936c", groundB: "#876645",
-        canopies: ["#b53d28", "#d6942a", "#1f5a69"],
+        defaultPan: 0.50,
         npcs: ["dlg_yusuf_bazaar", "dlg_hakim_bargain"],
         letterIds: ["jim", "ha_sharp", "kha", "shin", "sad", "dad"],
-        gate: { id: "gate_kitab", word: "كتاب", vow: "كِتَاب", de: "Buch", tiles: ["ك", "ت", "ا", "ب", "م", "ر"] }
+        gate: { id: "gate_kitab", word: "كتاب", vow: "كِتَاب", de: "Buch", tiles: ["ك", "ت", "ا", "ب", "م", "ر"] },
+        anchors: {
+          letters: [[0.23, 0.62], [0.77, 0.63], [0.35, 0.72], [0.66, 0.72], [0.46, 0.65], [0.55, 0.65]],
+          npcs: [[0.38, 0.50], [0.61, 0.50]],
+          gate: [0.50, 0.41],
+          lanterns: [[0.405, 0.26], [0.59, 0.21], [0.43, 0.40], [0.59, 0.40], [0.82, 0.39]]
+        }
       },
       oase: {
         id: "oase", cefr: "A2", name_de: "Oasental", name_ar: "وَاحَةُ البَيْتِ",
         desc: "Arabische Kueche (6 Rezepte), dein eigenes Oasenhaus & Pferd/Kamel reiten.",
-        wallA: "#cbb58d", wallB: "#ab946c", groundA: "#73995c", groundB: "#4e703b",
-        canopies: ["#2f7045", "#c9943c", "#964628"],
+        defaultPan: 0.46,
         npcs: ["dlg_amina_kitchen", "dlg_zayd_stables"],
         letterIds: ["ta_emph", "za_emph", "ayn", "ghayn", "fa", "qaf"],
-        special: ["cooking", "house", "mount_horse", "mount_camel"]
+        special: ["cooking", "house", "mount_horse", "mount_camel"],
+        anchors: {
+          letters: [[0.53, 0.56], [0.63, 0.61], [0.43, 0.58], [0.36, 0.52], [0.71, 0.54], [0.56, 0.69]],
+          npcs: [[0.46, 0.48], [0.27, 0.42]],
+          special: { sp_cooking: [0.29, 0.72], sp_house: [0.86, 0.47], sp_horse: [0.11, 0.47], sp_camel: [0.21, 0.52] },
+          lanterns: [[0.70, 0.63], [0.80, 0.65], [0.82, 0.46]]
+        }
       },
       wueste: {
         id: "wueste", cefr: "B1", name_de: "Wueste der Geheimnisse", name_ar: "صَحْرَاءُ الأَسْرَارِ",
         desc: "Himmelsrichtungen am Brunnen, Karawanenschatz & Wortwurzeln.",
-        wallA: "#e1bc7b", wallB: "#c59b58", groundA: "#e2bc78", groundB: "#b58b49",
-        canopies: ["#9e5c2b", "#c99840", "#734220"],
+        defaultPan: 0.50,
         npcs: ["dlg_mariam_desert", "dlg_hassan_ruins"],
         letterIds: ["kaf", "lam", "mim", "nun", "waw", "ya"],
         special: ["chest_desert_north"],
-        gate: { id: "gate_waha", word: "واحة", vow: "وَاحَة", de: "Oase", tiles: ["و", "ا", "ح", "ة", "س", "ر"] }
+        gate: { id: "gate_waha", word: "واحة", vow: "وَاحَة", de: "Oase", tiles: ["و", "ا", "ح", "ة", "س", "ر"] },
+        anchors: {
+          letters: [[0.42, 0.68], [0.57, 0.68], [0.20, 0.64], [0.67, 0.58], [0.36, 0.52], [0.61, 0.50]],
+          npcs: [[0.29, 0.48], [0.76, 0.37]],
+          special: { sp_chest: [0.82, 0.72] },
+          gate: [0.49, 0.30],
+          lanterns: [[0.44, 0.39], [0.54, 0.39]]
+        }
       },
       palast: {
         id: "palast", cefr: "B2", name_de: "Palast des Wissens", name_ar: "قَصْرُ المَعْرِفَةِ",
         desc: "Grosse Bibliothek (10 Manuskripte mit Harakat-Leselupe) & Observatorium.",
-        wallA: "#ebe3d3", wallB: "#d2c6b0", groundA: "#d0c6b3", groundB: "#a89d8a",
-        canopies: ["#224870", "#d4a648", "#3a6b8a"],
+        defaultPan: 0.48,
         npcs: ["dlg_farida_library", "dlg_samira_observatory"],
         letterIds: ["tha", "dhal", "zay", "ha_soft"],
         special: ["library"],
-        gate: { id: "gate_marifa", word: "معرفة", vow: "مَعْرِفَة", de: "Erkenntnis", tiles: ["م", "ع", "ر", "ف", "ة", "ك", "س"] }
+        gate: { id: "gate_marifa", word: "معرفة", vow: "مَعْرِفَة", de: "Erkenntnis", tiles: ["م", "ع", "ر", "ف", "ة", "ك", "س"] },
+        anchors: {
+          letters: [[0.24, 0.68], [0.76, 0.68], [0.35, 0.64], [0.61, 0.64]],
+          npcs: [[0.52, 0.56], [0.68, 0.56]],
+          special: { sp_library: [0.43, 0.49] },
+          gate: [0.43, 0.33],
+          lanterns: [[0.07, 0.30], [0.15, 0.40], [0.30, 0.50], [0.76, 0.53], [0.91, 0.46]]
+        }
       },
       zitadelle: {
         id: "zitadelle", cefr: "C1", name_de: "Koenigreich der Meister", name_ar: "مَمْلَكَةُ الأَسَاتِذَةِ",
         desc: "Diplomatie im Rat, Archiv & finale C1-Meisterpruefung bei Al-Hakima.",
-        wallA: "#e6dfcc", wallB: "#294b7d", groundA: "#c8c1b0", groundB: "#9b9382",
-        canopies: ["#1d3d6e", "#d4a442", "#6e2a35"],
+        defaultPan: 0.46,
         npcs: ["dlg_ibrahim_council", "dlg_mansur_archive", "dlg_hakima_final_exam"],
         letterIds: [],
-        special: ["library_c1"]
+        special: ["library_c1"],
+        anchors: {
+          letters: [],
+          npcs: [[0.30, 0.54], [0.63, 0.55], [0.47, 0.46]],
+          special: { sp_library_c1: [0.60, 0.25] },
+          lanterns: [[0.15, 0.14], [0.11, 0.36], [0.16, 0.37], [0.85, 0.17]]
+        }
       }
     };
 
     const DAY_PHASES = [
-      { id: "morning", de: "Morgen", skyTop: "#2c649e", skyMid: "#8bb5d6", skyBot: "#f2d6ab", sunCol: "rgba(255,250,220,0.96)", night: false },
-      { id: "noon", de: "Mittag", skyTop: "#1c5da8", skyMid: "#66a7e0", skyBot: "#ddeaf4", sunCol: "rgba(255,255,238,0.98)", night: false },
-      { id: "golden", de: "Goldene Stunde", skyTop: "#2b3766", skyMid: "#b36146", skyBot: "#f2a65a", sunCol: "rgba(255,206,112,0.96)", night: false },
-      { id: "night", de: "Sternennacht", skyTop: "#080d22", skyMid: "#121f42", skyBot: "#24375c", sunCol: "rgba(222,236,255,0.88)", night: true }
+      { id: "morning", de: "Morgen", night: false, tint: "rgba(255, 224, 155, 0.06)", sunbeams: true, lanternGlow: 0.22 },
+      { id: "noon", de: "Mittag", night: false, tint: "rgba(255, 250, 232, 0.03)", sunbeams: false, lanternGlow: 0.08 },
+      { id: "golden", de: "Goldene Stunde", night: false, tint: "rgba(218, 96, 30, 0.26)", sunbeams: true, lanternGlow: 0.72 },
+      { id: "night", de: "Sternennacht", night: true, tint: "rgba(8, 16, 46, 0.62)", sunbeams: false, lanternGlow: 1.0 }
     ];
 
     const SENTENCE_PUZZLES = [
@@ -664,6 +707,7 @@
       dictationSolved: new Set(),
       dictationStreak: 0,
       player: { x: 0, y: 1.65, z: 10.2, yaw: 0 },
+      cam: { panX: 0.25, panY: 0.5, zoom: 1.06, walkPhase: 0, moving: 0 },
       gateAnims: {},
       keys: new Set(),
       joyVec: { x: 0, y: 0 },
@@ -758,38 +802,54 @@
       } catch (_) {}
     }
 
+    function shortPhrase(arText) {
+      const clean = fmtAr(arText);
+      const first = clean.split(/[!؟.]/)[0].trim();
+      if (first.length >= 4 && first.replace(HARAKAT_RE, "").length <= 26) return first;
+      const words = first.split(/\s+/);
+      let out = words.slice(0, 3);
+      if (words.length > 3 && out[out.length - 1].replace(HARAKAT_RE, "").length <= 3) out.push(words[3]);
+      return out.join(" ");
+    }
+
     function getRegionObjects() {
       const reg = REGIONS[state.regionId];
+      const anc = reg.anchors;
       const objs = [];
-      const steleSlots = [
-        { x: -3.2, z: 5.2 }, { x: 3.3, z: 2.6 },
-        { x: -3.6, z: -3.4 }, { x: 3.6, z: -5.8 },
-        { x: -3.6, z: -11.5 }, { x: 3.6, z: -13.5 }
-      ];
+
+      // Zeige in der Szene immer die naechsten 2 Buchstaben (plus alle bereits entdeckten im Radar), damit die Welt ruhig & cineastisch bleibt
       (reg.letterIds || []).forEach((lid, i) => {
         const L = LETTERS_BY_ID[lid];
         if (!L) return;
-        const pos = steleSlots[i % steleSlots.length];
-        objs.push({ kind: "letter", id: "letter_" + lid, letter: L, x: pos.x, z: pos.z, ar: L.form_isolated, de: L.name_de });
+        const [nx, ny] = anc.letters[i % anc.letters.length];
+        objs.push({ kind: "letter", id: "letter_" + lid, letter: L, nx, ny, letterIdx: i, ar: L.form_isolated, de: L.name_de });
       });
-      const npcSlots = [
-        { x: 2.3, z: 6.4 }, { x: -2.6, z: 0.6 }, { x: 2.4, z: -9.0 }
-      ];
+
       (reg.npcs || []).forEach((did, i) => {
         const D = DLG_BY_ID[did];
         if (!D) return;
-        const pos = npcSlots[i % npcSlots.length];
+        const [nx, ny] = anc.npcs[i % anc.npcs.length];
         const firstNode = D.nodes.find((n) => n.id === D.entry_node_id) || D.nodes[0];
-        objs.push({ kind: "npc", id: "dlg_" + did, dlg: D, greetAr: firstNode?.arabic_vocalized || D.npc_name_ar, greetDe: firstNode?.german_translation || D.npc_name_de, x: pos.x, z: pos.z, ar: D.npc_name_ar, de: D.npc_name_de });
+        objs.push({
+          kind: "npc", id: "dlg_" + did, dlg: D,
+          greetAr: firstNode?.arabic_vocalized || D.npc_name_ar,
+          greetDe: firstNode?.german_translation || D.npc_name_de,
+          nx, ny, ar: D.npc_name_ar, de: D.npc_name_de
+        });
       });
-      if (reg.special?.includes("cooking")) objs.push({ kind: "special", id: "sp_cooking", x: 3.4, z: -2.4, ar: "المَطْبَخُ", de: "Kueche" });
-      if (reg.special?.includes("house")) objs.push({ kind: "special", id: "sp_house", x: -3.5, z: -2.4, ar: "بَيْتُكَ", de: "Oasenhaus" });
-      if (reg.special?.includes("mount_horse")) objs.push({ kind: "special", id: "sp_horse", x: -3.2, z: -10.4, ar: "حِصَانٌ", de: "Pferd" });
-      if (reg.special?.includes("mount_camel")) objs.push({ kind: "special", id: "sp_camel", x: 3.2, z: -10.4, ar: "جَمَلٌ", de: "Kamel" });
-      if (reg.special?.includes("chest_desert_north")) objs.push({ kind: "special", id: "sp_chest", x: 0.0, z: -14.2, ar: "كَنْزٌ", de: "Schatztruhe" });
-      if (reg.special?.includes("library")) objs.push({ kind: "special", id: "sp_library", x: -3.2, z: -9.8, ar: "المَكْتَبَةُ", de: "Bibliothek" });
-      if (reg.special?.includes("library_c1")) objs.push({ kind: "special", id: "sp_library_c1", x: 3.0, z: -9.8, ar: "مِيثَاقٌ", de: "C1-Urkunde" });
-      if (reg.gate) objs.push({ kind: "gate", id: "gate_" + reg.gate.id, gate: reg.gate, x: 0, z: -21.8, ar: reg.gate.vow, de: `Tor: ${reg.gate.de}` });
+
+      const spMap = anc.special || {};
+      if (reg.special?.includes("cooking")) objs.push({ kind: "special", id: "sp_cooking", nx: spMap.sp_cooking[0], ny: spMap.sp_cooking[1], ar: "المَطْبَخُ", de: "Kueche" });
+      if (reg.special?.includes("house")) objs.push({ kind: "special", id: "sp_house", nx: spMap.sp_house[0], ny: spMap.sp_house[1], ar: "بَيْتُكَ", de: "Oasenhaus" });
+      if (reg.special?.includes("mount_horse")) objs.push({ kind: "special", id: "sp_horse", nx: spMap.sp_horse[0], ny: spMap.sp_horse[1], ar: "حِصَانٌ", de: "Pferd" });
+      if (reg.special?.includes("mount_camel")) objs.push({ kind: "special", id: "sp_camel", nx: spMap.sp_camel[0], ny: spMap.sp_camel[1], ar: "جَمَلٌ", de: "Kamel" });
+      if (reg.special?.includes("chest_desert_north")) objs.push({ kind: "special", id: "sp_chest", nx: spMap.sp_chest[0], ny: spMap.sp_chest[1], ar: "كَنْزٌ", de: "Schatztruhe" });
+      if (reg.special?.includes("library")) objs.push({ kind: "special", id: "sp_library", nx: spMap.sp_library[0], ny: spMap.sp_library[1], ar: "المَكْتَبَةُ", de: "Bibliothek" });
+      if (reg.special?.includes("library_c1")) objs.push({ kind: "special", id: "sp_library_c1", nx: spMap.sp_library_c1[0], ny: spMap.sp_library_c1[1], ar: "مِيثَاقٌ", de: "C1-Urkunde" });
+
+      if (reg.gate && anc.gate) {
+        objs.push({ kind: "gate", id: "gate_" + reg.gate.id, gate: reg.gate, nx: anc.gate[0], ny: anc.gate[1], ar: reg.gate.vow, de: `Tor: ${reg.gate.de}` });
+      }
       return objs;
     }
 
@@ -804,12 +864,17 @@
     }
 
     // =========================================================================
-    // 3D VOLLBILD-RENDERER (DESIGN 1 & 4: Torboegen, Baldachine, Laternen, Quest-Diamant)
+    // FOTOREALISTISCHE 3D-PARALLAX-ENGINE + ECHTZEIT-LICHT & PARTIKEL-FX
     // =========================================================================
     const canvas = document.getElementById("world-canvas");
     const ctx = canvas.getContext("2d");
     const miniCanvas = document.getElementById("minimap-canvas");
     const mctx = miniCanvas.getContext("2d");
+
+    const DUST_MOTES = Array.from({ length: 28 }, (_, i) => ({
+      x: (i * 0.37) % 1, y: (i * 0.61) % 1,
+      r: 1.2 + (i % 4) * 0.7, speed: 0.008 + (i % 5) * 0.004, phase: i * 1.3
+    }));
 
     function resizeCanvas() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -821,26 +886,26 @@
     }
     window.addEventListener("resize", resizeCanvas);
 
-    function projectPoint(wx, wy, wz, W, H) {
-      const dx = wx - state.player.x;
-      const dy = wy - state.player.y;
-      const dz = wz - state.player.z;
-      const c = Math.cos(state.player.yaw), s = Math.sin(state.player.yaw);
-      const rx = dx * c + dz * s;
-      const rz = -dx * s + dz * c;
-      const depth = -rz;
-      if (depth < 0.35) return null;
-      const fov = Math.min(W, H) * 0.96;
-      return { sx: W * 0.5 + (rx / depth) * fov, sy: H * 0.51 - (dy / depth) * fov, depth, scale: fov / depth };
-    }
-
-    function addBoxFaces(list, cx, cy, cz, w, h, d, cF, cS, cT, st = "rgba(42,26,12,0.22)") {
-      const hx = w / 2, hy = h / 2, hz = d / 2;
-      list.push({ type: "quad", pts: [[cx-hx,cy-hy,cz+hz],[cx+hx,cy-hy,cz+hz],[cx+hx,cy+hy,cz+hz],[cx-hx,cy+hy,cz+hz]], fill: cF, stroke: st });
-      list.push({ type: "quad", pts: [[cx+hx,cy-hy,cz-hz],[cx-hx,cy-hy,cz-hz],[cx-hx,cy+hy,cz-hz],[cx+hx,cy+hy,cz-hz]], fill: cF, stroke: st });
-      list.push({ type: "quad", pts: [[cx-hx,cy-hy,cz-hz],[cx-hx,cy-hy,cz+hz],[cx-hx,cy+hy,cz+hz],[cx-hx,cy+hy,cz-hz]], fill: cS, stroke: st });
-      list.push({ type: "quad", pts: [[cx+hx,cy-hy,cz+hz],[cx+hx,cy-hy,cz-hz],[cx+hx,cy+hy,cz-hz],[cx+hx,cy+hy,cz+hz]], fill: cS, stroke: st });
-      if (cT) list.push({ type: "quad", pts: [[cx-hx,cy+hy,cz+hz],[cx+hx,cy+hy,cz+hz],[cx+hx,cy+hy,cz-hz],[cx-hx,cy+hy,cz-hz]], fill: cT, stroke: st });
+    function computeSceneTransform(W, H) {
+      const img = SCENE_IMAGES[state.regionId];
+      const imgAspect = (img && img.naturalWidth > 0) ? (img.naturalWidth / img.naturalHeight) : (16 / 9);
+      const vpAspect = W / H;
+      const baseZoom = state.cam.zoom;
+      let drawW, drawH;
+      if (vpAspect < imgAspect) {
+        drawH = H * baseZoom;
+        drawW = drawH * imgAspect;
+      } else {
+        drawW = W * baseZoom;
+        drawH = drawW / imgAspect;
+      }
+      const extraX = Math.max(0, drawW - W);
+      const extraY = Math.max(0, drawH - H);
+      const bobY = Math.sin(state.cam.walkPhase) * 5.5 * state.cam.moving;
+      const bobX = Math.cos(state.cam.walkPhase * 0.5) * 2.5 * state.cam.moving;
+      const offX = -extraX * state.cam.panX + bobX;
+      const offY = -extraY * state.cam.panY + bobY;
+      return { img, drawW, drawH, offX, offY };
     }
 
     function renderMinimap(objs, waypoint) {
@@ -850,51 +915,49 @@
       mctx.beginPath(); mctx.arc(cx, cy, r, 0, Math.PI * 2); mctx.clip();
 
       const bg = mctx.createRadialGradient(cx, cy, 4, cx, cy, r);
-      bg.addColorStop(0, "rgba(38, 42, 54, 0.92)");
-      bg.addColorStop(1, "rgba(14, 17, 25, 0.96)");
+      bg.addColorStop(0, "rgba(44, 38, 30, 0.90)");
+      bg.addColorStop(1, "rgba(14, 16, 22, 0.96)");
       mctx.fillStyle = bg; mctx.fillRect(0, 0, mw, mh);
 
-      // Subtile Radar-Ringe & Gasse
-      mctx.strokeStyle = "rgba(229, 190, 109, 0.22)";
+      // Goldene Radar-Kreise & Kompass-Kreuz (Design 1 & 4)
+      mctx.strokeStyle = "rgba(229, 190, 109, 0.25)";
       mctx.lineWidth = 1;
-      mctx.beginPath(); mctx.arc(cx, cy, r * 0.55, 0, Math.PI * 2); mctx.stroke();
-      mctx.fillStyle = "rgba(186, 152, 104, 0.22)";
-      mctx.fillRect(cx - 14, 4, 28, mh - 8);
+      mctx.beginPath(); mctx.arc(cx, cy, r * 0.52, 0, Math.PI * 2); mctx.stroke();
+      mctx.beginPath(); mctx.moveTo(cx, 6); mctx.lineTo(cx, mh - 6); mctx.moveTo(6, cy); mctx.lineTo(mw - 6, cy); mctx.stroke();
 
-      // Spieler-zentriertes Radar
-      const scale = 3.2;
-      const cosY = Math.cos(-state.player.yaw), sinY = Math.sin(-state.player.yaw);
+      // Objekte relativ zu Kamera-Pan & Zoom
+      const pNormX = state.cam.panX;
+      const pNormY = 0.85 - (state.cam.zoom - 1.0) * 1.1;
       objs.forEach((o) => {
-        const dx = o.x - state.player.x, dz = o.z - state.player.z;
-        const rx = (dx * cosY - dz * sinY) * scale;
-        const ry = (dx * sinY + dz * cosY) * scale;
-        const dist = Math.hypot(rx, ry);
-        const clamped = dist > r - 9 ? (r - 9) / dist : 1;
-        const mx = cx + rx * clamped, my = cy + ry * clamped;
-
+        const rx = (o.nx - pNormX) * (r * 1.55);
+        const ry = (o.ny - pNormY) * (r * 1.45);
+        const d = Math.hypot(rx, ry);
+        const cl = d > r - 11 ? (r - 11) / d : 1;
+        const mx = cx + rx * cl, my = cy + ry * cl;
         if (waypoint && waypoint.id === o.id) {
-          mctx.fillStyle = "#ffe07d";
+          mctx.fillStyle = "#ffe282";
           mctx.beginPath();
           mctx.moveTo(mx, my - 5); mctx.lineTo(mx + 4.5, my); mctx.lineTo(mx, my + 5); mctx.lineTo(mx - 4.5, my);
           mctx.closePath(); mctx.fill();
         } else {
-          mctx.fillStyle = o.kind === "letter" ? (state.discovered.has(o.letter.id) ? "#5ce08d" : "#f5c242")
+          mctx.fillStyle = o.kind === "letter" ? (state.discovered.has(o.letter.id) ? "#64e898" : "#f7c954")
             : o.kind === "npc" ? "#7cd0ff"
-            : o.kind === "gate" ? "#ff8769" : "#dfb0ff";
-          mctx.beginPath(); mctx.arc(mx, my, 3.2, 0, Math.PI * 2); mctx.fill();
+            : o.kind === "gate" ? "#64e8e0" : "#e3b3ff";
+          mctx.beginPath(); mctx.arc(mx, my, 3, 0, Math.PI * 2); mctx.fill();
         }
       });
 
-      // Nord-Marker auf dem Ring
-      const nx = cx + Math.sin(state.player.yaw) * (r - 10);
-      const ny = cy - Math.cos(state.player.yaw) * (r - 10);
+      // Himmelsrichtungen (N/O/S/W) sauber innerhalb des Goldrings
       mctx.fillStyle = "#f2cf7e";
-      mctx.font = "700 10px sans-serif";
+      mctx.font = "700 9px sans-serif";
       mctx.textAlign = "center"; mctx.textBaseline = "middle";
-      mctx.fillText("N", nx, ny);
+      mctx.fillText("N", cx, 14);
+      mctx.fillText("S", cx, mh - 14);
+      mctx.fillText("W", 14, cy);
+      mctx.fillText("O", mw - 14, cy);
 
       // Spieler-Pfeil mittig
-      mctx.fillStyle = "#ffffff";
+      mctx.fillStyle = "#fff9e8";
       mctx.beginPath();
       mctx.moveTo(cx, cy - 6); mctx.lineTo(cx + 4.5, cy + 5); mctx.lineTo(cx, cy + 2.5); mctx.lineTo(cx - 4.5, cy + 5);
       mctx.closePath(); mctx.fill();
@@ -906,270 +969,197 @@
       const t = performance.now() * 0.001;
       const reg = REGIONS[state.regionId];
       const day = DAY_PHASES[state.dayIdx];
+      const { img, drawW, drawH, offX, offY } = computeSceneTransform(W, H);
 
-      // Himmel
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, H * 0.56);
-      skyGrad.addColorStop(0, day.skyTop);
-      skyGrad.addColorStop(0.62, day.skyMid);
-      skyGrad.addColorStop(1, day.skyBot);
-      ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, W, H * 0.55);
+      // 1. Fotorealistische 3D-Szene zeichnen (oder warmer Wuesten-Verlauf waehrend Dekodierung)
+      if (img && img.complete && img.naturalWidth > 0) {
+        ctx.drawImage(img, offX, offY, drawW, drawH);
+      } else {
+        const bg = ctx.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, "#315b8c"); bg.addColorStop(0.5, "#d8b482"); bg.addColorStop(1, "#7d5c3a");
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      }
+
+      // 2. Echtzeit Tageszeiten-Lichtstimmung & Sternenhimmel
+      ctx.fillStyle = day.tint;
+      ctx.fillRect(0, 0, W, H);
+
+      if (day.sunbeams) {
+        ctx.save();
+        const beamGrad = ctx.createLinearGradient(W * 0.15, 0, W * 0.65, H * 0.85);
+        beamGrad.addColorStop(0, day.id === "golden" ? "rgba(255, 196, 102, 0.20)" : "rgba(255, 244, 198, 0.14)");
+        beamGrad.addColorStop(1, "rgba(255, 224, 148, 0)");
+        ctx.fillStyle = beamGrad;
+        ctx.beginPath();
+        ctx.moveTo(W * 0.10, 0); ctx.lineTo(W * 0.36, 0); ctx.lineTo(W * 0.72, H); ctx.lineTo(W * 0.34, H);
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
 
       if (day.night) {
-        ctx.fillStyle = "rgba(255,252,225,0.82)";
-        for (let i = 0; i < 42; i++) {
-          const sx = ((i * 97 + 40 - state.player.yaw * 130) % W + W) % W;
-          const sy = 14 + (i * 41) % Math.max(48, Math.floor(H * 0.36));
-          ctx.fillRect(sx, sy, i % 3 === 0 ? 2.4 : 1.6, i % 3 === 0 ? 2.4 : 1.6);
+        // Funkelnde Sterne im oberen Himmel
+        for (let i = 0; i < 38; i++) {
+          const sx = ((i * 113 + 29 - state.cam.panX * 140) % W + W) % W;
+          const sy = 12 + (i * 37) % Math.max(40, Math.floor(H * 0.28));
+          const tw = 0.4 + 0.6 * Math.abs(Math.sin(t * 2.1 + i));
+          ctx.fillStyle = `rgba(255, 250, 224, ${tw.toFixed(2)})`;
+          ctx.fillRect(sx, sy, i % 3 === 0 ? 2.2 : 1.5, i % 3 === 0 ? 2.2 : 1.5);
         }
       }
 
-      // Sonne / Mond
-      const sunX = W * 0.72 - state.player.yaw * 150;
-      const sunGrad = ctx.createRadialGradient(sunX, H * 0.19, 6, sunX, H * 0.19, 72);
-      sunGrad.addColorStop(0, day.sunCol);
-      sunGrad.addColorStop(1, "rgba(255,214,130,0)");
-      ctx.fillStyle = sunGrad;
-      ctx.beginPath(); ctx.arc(sunX, H * 0.19, 72, 0, Math.PI * 2); ctx.fill();
-
-      // Ferne Palastkuppel & Minarett-Silhouette am Horizont (Design 4 Atmosphaere)
-      const horY = H * 0.52;
-      const palX = W * 0.5 - state.player.yaw * 180;
-      ctx.fillStyle = day.night ? "rgba(24, 34, 62, 0.85)" : "rgba(176, 146, 108, 0.55)";
-      ctx.beginPath();
-      ctx.arc(palX, horY - 12, 34, Math.PI, 0);
-      ctx.fillRect(palX - 48, horY - 16, 96, 22);
-      ctx.fillRect(palX - 66, horY - 52, 10, 56);
-      ctx.fillRect(palX + 56, horY - 46, 10, 50);
-      ctx.fill();
-
-      // Boden mit warmem Sonnen-Verlauf & Pflasterstein-Perspektive
-      const gGrad = ctx.createLinearGradient(0, H * 0.51, 0, H);
-      gGrad.addColorStop(0, reg.groundA);
-      gGrad.addColorStop(1, reg.groundB);
-      ctx.fillStyle = gGrad;
-      ctx.fillRect(0, H * 0.51, W, H * 0.49);
-
-      const drawables = [];
-      // Pflaster-Linien fuer Tiefenwirkung
-      for (let gz = 10; gz >= -22; gz -= 4) {
-        drawables.push({
-          type: "quad",
-          pts: [[-5.6, 0.01, gz], [5.6, 0.01, gz], [5.6, 0.01, gz - 0.14], [-5.6, 0.01, gz - 0.14]],
-          fill: "rgba(58, 38, 18, 0.14)"
+      // 3. Pulsierendes warmes Laternen-Licht direkt an den Messing-Laternen der Szene!
+      if (day.lanternGlow > 0.12) {
+        (reg.anchors.lanterns || []).forEach(([lx, ly], idx) => {
+          const sx = offX + lx * drawW, sy = offY + ly * drawH;
+          if (sx < -80 || sx > W + 80) return;
+          const pulse = 1 + Math.sin(t * 4.5 + idx * 1.9) * 0.09;
+          const rad = Math.min(W, H) * (day.night ? 0.17 : 0.11) * pulse;
+          const g = ctx.createRadialGradient(sx, sy, 2, sx, sy, rad);
+          g.addColorStop(0, `rgba(255, 232, 146, ${(0.90 * day.lanternGlow).toFixed(2)})`);
+          g.addColorStop(0.35, `rgba(255, 178, 68, ${(0.45 * day.lanternGlow).toFixed(2)})`);
+          g.addColorStop(1, "rgba(255, 150, 40, 0)");
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(sx, sy, rad, 0, Math.PI * 2); ctx.fill();
         });
       }
 
-      // Gebaeude-Waende links & rechts
-      [-1, 1].forEach((side) => {
-        addBoxFaces(drawables, side * 8.4, 3.2, 4.5, 3.8, 6.4, 14.0, reg.wallA, reg.wallB, reg.wallA);
-        addBoxFaces(drawables, side * 8.4, 3.8, -9.0, 3.8, 7.6, 13.0, reg.wallB, reg.wallA, reg.wallB);
-        addBoxFaces(drawables, side * 8.4, 3.0, -19.0, 3.8, 6.0, 7.2, reg.wallA, reg.wallB, reg.wallA);
-        // Arabische Laternen (فَانُوسٌ)
-        [6.2, -2.5, -12.0].forEach((lz) => {
-          addBoxFaces(drawables, side * 6.05, 1.6, lz, 0.16, 3.2, 0.16, "#3b2c20", "#291e16", "#4b3828");
-          drawables.push({ type: "lantern", wx: side * 6.05, wy: 3.35, wz: lz, lit: day.night || day.id === "golden", strong: day.night });
-        });
-      });
-
-      // Sandstein-Torbogen & bunte Basar-Stoffdaecher weiter in der Gasse (rahmend, nicht vor der Kamera)
-      [-1.5, -11.5].forEach((az, i) => {
-        addBoxFaces(drawables, -5.8, 2.8, az, 1.0, 5.6, 1.0, reg.wallB, reg.wallA, reg.wallB);
-        addBoxFaces(drawables, 5.8, 2.8, az, 1.0, 5.6, 1.0, reg.wallB, reg.wallA, reg.wallB);
-        addBoxFaces(drawables, 0, 5.6, az, 12.6, 0.9, 1.0, reg.wallA, reg.wallB, reg.wallA);
-        const col = reg.canopies[i % reg.canopies.length];
-        const sway = Math.sin(t * 1.4 + i) * 0.10;
-        drawables.push({
-          type: "quad",
-          pts: [[-6.1, 4.7, az + 1.8], [6.1, 4.7, az + 1.8], [6.1, 4.45 + sway, az + 3.4], [-6.1, 4.45 + sway, az + 3.4]],
-          fill: col, stroke: "rgba(30,18,10,0.22)"
-        });
-      });
-
-      // Zentrales Wahrzeichen pro Region
-      if (state.regionId === "palast") {
-        drawables.push({ type: "quad", pts: [[-1.3, 0.03, 4], [1.3, 0.03, 4], [1.3, 0.03, -17], [-1.3, 0.03, -17]], fill: "#2187a6" });
-      } else if (state.regionId === "zitadelle") {
-        addBoxFaces(drawables, 0, 3.2, -15.5, 1.5, 6.4, 1.5, "#d8b146", "#b89230", "#f2d26d");
-      } else {
-        addBoxFaces(drawables, 0, 0.42, -2.2, 2.2, 0.84, 2.2, "#9d7b52", "#886944", "#b89568");
-        drawables.push({ type: "quad", pts: [[-0.85, 0.86, -1.35], [0.85, 0.86, -1.35], [0.85, 0.86, -3.05], [-0.85, 0.86, -3.05]], fill: "#2a93b0" });
+      // 4. Schwebende goldene Staubpartikel / Gluehwuermchen
+      for (const m of DUST_MOTES) {
+        const px = ((m.x + t * m.speed * 0.35 - state.cam.panX * 0.2) % 1 + 1) % 1 * W;
+        const py = ((m.y - t * m.speed) % 1 + 1) % 1 * H;
+        const alpha = (day.night ? 0.55 : 0.35) * (0.5 + 0.5 * Math.sin(t * 2.5 + m.phase));
+        ctx.fillStyle = `rgba(255, 232, 152, ${alpha.toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(px, py, m.r, 0, Math.PI * 2); ctx.fill();
       }
 
+      // 5. Interaktive In-Scene-Elemente direkt an ihren echten Welt-Ankern zeichnen
       const objs = getRegionObjects();
       const waypoint = getWaypointTarget(objs);
-
-      function shortPhrase(arText) {
-        const clean = fmtAr(arText);
-        const first = clean.split(/[!؟.]/)[0].trim();
-        return first.length >= 4 && first.length <= 28 ? first : clean.split(/\s+/).slice(0, 3).join(" ");
-      }
-
-      objs.forEach((o) => {
-        const isWp = waypoint && waypoint.id === o.id;
-        if (o.kind === "letter") {
-          addBoxFaces(drawables, o.x, 0.65, o.z, 0.88, 1.3, 0.56, "#a68258", "#876742", "#be986c");
-          drawables.push({ type: "stele", id: o.id, letter: o.letter, wx: o.x, wy: 1.95 + Math.sin(t * 2.5 + o.z) * 0.1, wz: o.z, found: state.discovered.has(o.letter.id), isWp });
-        } else if (o.kind === "npc") {
-          drawables.push({ type: "npcBody", wx: o.x, wy: 0.95, wz: o.z });
-          const solved = state.solvedDialogs.has(o.dlg.id);
-          drawables.push({
-            type: "speech", id: o.id, wx: o.x, wy: 2.38 + Math.sin(t * 1.8 + o.z) * 0.04, wz: o.z,
-            ar: shortPhrase(o.greetAr),
-            de: solved ? `✓ ${o.de.split(" (")[0]}` : o.de.split(" (")[0],
-            isWp
-          });
-        } else if (o.kind === "special") {
-          addBoxFaces(drawables, o.x, 0.55, o.z, 1.25, 1.1, 0.95, "#7c4d26", "#5c3618", "#dfb24c");
-          drawables.push({ type: "speech", id: o.id, wx: o.x, wy: 1.98, wz: o.z, ar: fmtAr(o.ar), de: o.de, isWp });
-        } else if (o.kind === "gate") {
-          const gz = o.z;
-          const isOpen = state.openGates.has(o.gate.id);
-          const anim = state.gateAnims[o.gate.id] || (isOpen ? 1 : 0);
-          addBoxFaces(drawables, -4.1, 3.0, gz, 2.6, 6.0, 1.6, reg.wallB, reg.wallA, reg.wallB);
-          addBoxFaces(drawables, 4.1, 3.0, gz, 2.6, 6.0, 1.6, reg.wallB, reg.wallA, reg.wallB);
-          addBoxFaces(drawables, 0, 5.3, gz, 10.8, 1.4, 1.8, "#d4b282", "#bd9868", "#e0c498");
-          const ang = anim * 1.65, lw = 2.75;
-          drawables.push({ type: "quad", pts: [[-2.8,0,gz],[-2.8+Math.cos(ang)*lw,0,gz-Math.sin(ang)*lw],[-2.8+Math.cos(ang)*lw,4.5,gz-Math.sin(ang)*lw],[-2.8,4.5,gz]], fill: "#5a351c", stroke: "#291408" });
-          drawables.push({ type: "quad", pts: [[2.8-Math.cos(ang)*lw,0,gz-Math.sin(ang)*lw],[2.8,0,gz],[2.8,4.5,gz],[2.8-Math.cos(ang)*lw,4.5,gz-Math.sin(ang)*lw]], fill: "#5a351c", stroke: "#291408" });
-          const liveWord = (state.activeSceneTask === "gate" && state.activeGateWord.length) ? state.activeGateWord.join("") : null;
-          drawables.push({
-            type: "gateSeal", id: o.id, wx: 0, wy: 5.15, wz: gz + 1.0,
-            ar: isOpen ? fmtAr(o.gate.vow) : (liveWord || "؟ ؟ ؟"),
-            de: isOpen ? "Tor geoeffnet" : o.gate.de,
-            isOpen, isWp
-          });
-        }
-      });
-
-      const projected = [];
-      for (const item of drawables) {
-        if (item.type === "quad") {
-          const spts = []; let sumD = 0; let ok = true;
-          for (const [x, y, z] of item.pts) {
-            const p = projectPoint(x, y, z, W, H);
-            if (!p) { ok = false; break; }
-            spts.push(p); sumD += p.depth;
-          }
-          if (ok) projected.push({ ...item, spts, depth: sumD / spts.length });
-        } else {
-          const p = projectPoint(item.wx, item.wy, item.wz, W, H);
-          if (p && p.depth < 48) projected.push({ ...item, p, depth: p.depth });
-        }
-      }
-      projected.sort((a, b) => b.depth - a.depth);
       state.clickableScreenItems = [];
 
-      for (const item of projected) {
-        if (item.type === "quad") {
-          ctx.beginPath();
-          ctx.moveTo(item.spts[0].sx, item.spts[0].sy);
-          for (let i = 1; i < item.spts.length; i++) ctx.lineTo(item.spts[i].sx, item.spts[i].sy);
-          ctx.closePath();
-          ctx.fillStyle = item.fill; ctx.fill();
-          if (item.stroke) { ctx.strokeStyle = item.stroke; ctx.lineWidth = 1; ctx.stroke(); }
-        } else if (item.type === "npcBody") {
-          const { sx, sy, scale } = item.p;
-          const h = Math.max(26, Math.min(180, scale * 1.65)), w = h * 0.42;
-          // Schatten
-          ctx.fillStyle = "rgba(20,14,8,0.28)";
-          ctx.beginPath(); ctx.ellipse(sx, sy + h * 0.56, w * 0.65, w * 0.2, 0, 0, Math.PI * 2); ctx.fill();
-          // Gewand (Kaftan) + goldener Guertel
-          ctx.fillStyle = "#3c4b6e";
-          ctx.beginPath();
-          ctx.moveTo(sx - w * 0.34, sy - h * 0.22);
-          ctx.lineTo(sx + w * 0.34, sy - h * 0.22);
-          ctx.lineTo(sx + w * 0.52, sy + h * 0.54);
-          ctx.lineTo(sx - w * 0.52, sy + h * 0.54);
-          ctx.closePath(); ctx.fill();
-          ctx.fillStyle = "#cfa24c";
-          ctx.fillRect(sx - w * 0.36, sy + h * 0.04, w * 0.72, Math.max(3, h * 0.05));
-          // Kopf + weisser/goldener Turban
-          ctx.fillStyle = "#d9a980";
-          ctx.beginPath(); ctx.arc(sx, sy - h * 0.34, w * 0.24, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = "#f2e7cf";
-          ctx.beginPath(); ctx.ellipse(sx, sy - h * 0.43, w * 0.30, w * 0.16, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = "#cfa24c"; ctx.lineWidth = 1.5; ctx.stroke();
-        } else if (item.type === "lantern") {
-          const { sx, sy, scale } = item.p;
-          const r = Math.max(6, Math.min(20, scale * 0.22));
-          if (item.lit) {
-            const pulse = 1 + Math.sin(t * 4.2 + item.wz) * 0.08;
-            const hr = r * (item.strong ? 4.0 : 2.6) * pulse;
-            const halo = ctx.createRadialGradient(sx, sy, 2, sx, sy, hr);
-            halo.addColorStop(0, item.strong ? "rgba(255,222,120,0.92)" : "rgba(255,196,92,0.72)");
-            halo.addColorStop(1, "rgba(255,180,70,0)");
-            ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(sx, sy, hr, 0, Math.PI * 2); ctx.fill();
+      // Buchstaben: immer den aktuellen naechsten unentdeckten Buchstaben gross ueber der Haupt-Stele + bis zu 2 weitere dezent
+      const undiscoveredLetters = objs.filter((o) => o.kind === "letter" && !state.discovered.has(o.letter.id));
+      const activeLetters = new Set(undiscoveredLetters.slice(0, 2).map((o) => o.id));
+      if (!activeLetters.size) {
+        const firstL = objs.find((o) => o.kind === "letter");
+        if (firstL) activeLetters.add(firstL.id);
+      }
+
+      for (const o of objs) {
+        const sx = offX + o.nx * drawW;
+        const sy = offY + o.ny * drawH;
+        if (sx < -60 || sx > W + 60 || sy < -60 || sy > H + 60) continue;
+        const isWp = waypoint && waypoint.id === o.id;
+
+        if (o.kind === "letter") {
+          if (!activeLetters.has(o.id) && !state.discovered.has(o.letter.id)) continue;
+          const found = state.discovered.has(o.letter.id);
+          const bob = Math.sin(t * 2.6 + o.nx * 8) * 6;
+          const r = isWp ? 36 : 24;
+          const gl = ctx.createRadialGradient(sx, sy + bob, 3, sx, sy + bob, r * 1.9);
+          gl.addColorStop(0, found ? "rgba(102, 236, 156, 0.85)" : "rgba(255, 218, 96, 0.95)");
+          gl.addColorStop(0.5, found ? "rgba(62, 198, 120, 0.35)" : "rgba(245, 178, 52, 0.42)");
+          gl.addColorStop(1, "rgba(255, 198, 66, 0)");
+          ctx.fillStyle = gl;
+          ctx.beginPath(); ctx.arc(sx, sy + bob, r * 1.9, 0, Math.PI * 2); ctx.fill();
+
+          // Funkelnde Gold-Partikel um den schwebenden Buchstaben (Design 1!)
+          for (let p = 0; p < 5; p++) {
+            const ang = t * 1.6 + p * 1.25;
+            const px = sx + Math.cos(ang) * r * 0.72;
+            const py = sy + bob - ((t * 18 + p * 11) % 34) + 12;
+            ctx.fillStyle = "rgba(255, 245, 196, 0.85)";
+            ctx.beginPath(); ctx.arc(px, py, 1.8, 0, Math.PI * 2); ctx.fill();
           }
-          ctx.fillStyle = item.lit ? "#fff3c4" : "#b89f74";
-          ctx.fillRect(sx - r * 0.45, sy - r * 0.65, r * 0.9, r * 1.3);
-          ctx.strokeStyle = "#3a2819"; ctx.lineWidth = 1.2;
-          ctx.strokeRect(sx - r * 0.45, sy - r * 0.65, r * 0.9, r * 1.3);
-        } else if (item.type === "stele") {
-          const { sx, sy, scale } = item.p;
-          const r = Math.max(20, Math.min(50, scale * 0.56));
-          const gl = ctx.createRadialGradient(sx, sy, 4, sx, sy, r * 1.55);
-          gl.addColorStop(0, item.found ? "rgba(96,232,148,0.78)" : "rgba(255,212,92,0.92)");
-          gl.addColorStop(1, "rgba(255,206,86,0)");
-          ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(sx, sy, r * 1.55, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = item.found ? "#e8fff0" : "#fff9e0";
-          ctx.font = `700 ${Math.round(r * 1.28)}px "Noto Naskh Arabic", serif`;
+
+          ctx.save();
+          ctx.shadowColor = found ? "rgba(92,235,148,0.9)" : "rgba(255,204,72,0.95)";
+          ctx.shadowBlur = 16;
+          ctx.fillStyle = found ? "#e8fff2" : "#fff7d6";
+          ctx.font = `700 ${Math.round(r * 1.48)}px "Noto Naskh Arabic", serif`;
           ctx.textAlign = "center"; ctx.textBaseline = "middle";
-          ctx.fillText(item.letter.form_isolated, sx, sy);
-          if (item.isWp) drawQuestDiamond(sx, sy - r * 1.35 + Math.sin(t * 3.5) * 4, Math.max(8, r * 0.28));
-          state.clickableScreenItems.push({ id: item.id, x: sx, y: sy, radius: Math.max(32, r * 1.25) });
-        } else if (item.type === "speech") {
-          const { sx, sy, scale } = item.p;
-          const fs = Math.max(12, Math.min(19, Math.round(scale * 0.24)));
-          ctx.font = `700 ${fs}px "Noto Naskh Arabic", serif`;
-          const w1 = ctx.measureText(item.ar).width;
-          ctx.font = `500 ${Math.max(11, fs - 3)}px sans-serif`;
-          const w2 = ctx.measureText(item.de).width;
-          const bw = Math.max(w1, w2) + 22, bh = fs * 2.15 + 12;
-          ctx.fillStyle = "rgba(15, 19, 28, 0.80)";
-          ctx.beginPath(); ctx.roundRect(sx - bw / 2, sy - bh / 2, bw, bh, 12); ctx.fill();
-          ctx.strokeStyle = item.isWp ? "rgba(246, 206, 114, 0.9)" : "rgba(229, 190, 109, 0.45)";
-          ctx.lineWidth = item.isWp ? 1.8 : 1.2; ctx.stroke();
-          ctx.fillStyle = "#fff4d2"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-          ctx.font = `700 ${fs}px "Noto Naskh Arabic", serif`;
-          ctx.fillText(item.ar, sx, sy - bh * 0.16);
-          ctx.fillStyle = "#d8cfb9"; ctx.font = `500 ${Math.max(11, fs - 4)}px sans-serif`;
-          ctx.fillText(item.de, sx, sy + bh * 0.24);
-          if (item.isWp) drawQuestDiamond(sx, sy - bh * 0.72 + Math.sin(t * 3.5) * 4, 9);
-          state.clickableScreenItems.push({ id: item.id, x: sx, y: sy, radius: Math.max(38, bw * 0.48) });
-        } else if (item.type === "gateSeal") {
-          const { sx, sy, scale } = item.p;
-          const r = Math.max(24, Math.min(44, scale * 0.48));
-          const gl = ctx.createRadialGradient(sx, sy, 4, sx, sy, r * 1.8);
-          gl.addColorStop(0, item.isOpen ? "rgba(92,232,154,0.8)" : "rgba(74,230,224,0.75)");
-          gl.addColorStop(1, "rgba(74,230,224,0)");
-          ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(sx, sy, r * 1.8, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = "rgba(16, 22, 34, 0.86)";
-          ctx.beginPath(); ctx.roundRect(sx - r * 1.7, sy - r * 0.9, r * 3.4, r * 1.8, 14); ctx.fill();
-          ctx.strokeStyle = item.isOpen ? "#7ce59f" : "#64e8e0"; ctx.lineWidth = 2; ctx.stroke();
-          ctx.fillStyle = item.isOpen ? "#a8ffd0" : "#e2ffff";
-          ctx.font = `700 ${Math.round(r * 0.85)}px "Noto Naskh Arabic", serif`;
+          ctx.fillText(o.letter.form_isolated, sx, sy + bob);
+          ctx.restore();
+
+          if (isWp) drawQuestDiamond(sx, sy + bob - r * 1.35, 10);
+          state.clickableScreenItems.push({ id: o.id, x: sx, y: sy + bob, radius: Math.max(36, r * 1.4) });
+        } else if (o.kind === "npc") {
+          const solved = state.solvedDialogs.has(o.dlg.id);
+          const arLine = shortPhrase(o.greetAr);
+          const deLine = solved ? `✓ ${o.de.split(" (")[0]}` : o.de.split(" (")[0];
+          drawFloatingBubble(sx, sy + Math.sin(t * 1.8 + o.nx * 5) * 3, arLine, deLine, isWp, "#fff4d2");
+          state.clickableScreenItems.push({ id: o.id, x: sx, y: sy, radius: 52 });
+        } else if (o.kind === "special") {
+          drawFloatingBubble(sx, sy + Math.sin(t * 2.0 + o.nx * 6) * 3, fmtAr(o.ar), o.de, isWp, "#ffe494");
+          state.clickableScreenItems.push({ id: o.id, x: sx, y: sy, radius: 48 });
+        } else if (o.kind === "gate") {
+          const isOpen = state.openGates.has(o.gate.id);
+          const liveWord = (state.activeSceneTask === "gate" && state.activeGateWord.length) ? state.activeGateWord.join("") : null;
+          const arText = isOpen ? fmtAr(o.gate.vow) : (liveWord || "؟ ؟ ؟");
+          const gl = ctx.createRadialGradient(sx, sy, 4, sx, sy, 58);
+          gl.addColorStop(0, isOpen ? "rgba(92,236,154,0.75)" : "rgba(80,236,228,0.82)");
+          gl.addColorStop(1, "rgba(80,236,228,0)");
+          ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(sx, sy, 58, 0, Math.PI * 2); ctx.fill();
+
+          ctx.fillStyle = "rgba(12, 20, 32, 0.84)";
+          ctx.beginPath(); ctx.roundRect(sx - 56, sy - 28, 112, 56, 16); ctx.fill();
+          ctx.strokeStyle = isOpen ? "#7ce59f" : "#64e8e0"; ctx.lineWidth = 2; ctx.stroke();
+          ctx.fillStyle = isOpen ? "#b6ffd8" : "#ddffff";
+          ctx.font = `700 24px "Noto Naskh Arabic", serif`;
           ctx.textAlign = "center"; ctx.textBaseline = "middle";
-          ctx.fillText(item.ar, sx, sy - r * 0.14);
-          ctx.fillStyle = "#f2d692"; ctx.font = `600 ${Math.max(10, Math.round(r * 0.34))}px sans-serif`;
-          ctx.fillText(item.de, sx, sy + r * 0.55);
-          if (!item.isOpen) state.clickableScreenItems.push({ id: item.id, x: sx, y: sy, radius: Math.max(44, r * 1.5) });
+          ctx.fillText(arText, sx, sy - 5);
+          ctx.fillStyle = "#f2d692"; ctx.font = "600 11px sans-serif";
+          ctx.fillText(isOpen ? "Tor offen" : o.gate.de, sx, sy + 17);
+          if (!isOpen) {
+            if (isWp) drawQuestDiamond(sx, sy - 42, 9);
+            state.clickableScreenItems.push({ id: o.id, x: sx, y: sy, radius: 56 });
+          }
         }
       }
+
+      // Sanfte Kino-Vignette an den Raendern fuer Fokus & Lesbarkeit des HUDs
+      const vig = ctx.createRadialGradient(W * 0.5, H * 0.5, Math.min(W, H) * 0.34, W * 0.5, H * 0.5, Math.max(W, H) * 0.78);
+      vig.addColorStop(0, "rgba(0,0,0,0)");
+      vig.addColorStop(1, "rgba(8, 10, 16, 0.42)");
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, W, H);
 
       renderMinimap(objs, waypoint);
     }
 
+    function drawFloatingBubble(sx, sy, arLine, deLine, highlight, arCol) {
+      ctx.save();
+      ctx.font = '700 16px "Noto Naskh Arabic", serif';
+      const w1 = ctx.measureText(arLine).width;
+      ctx.font = "500 11px system-ui, sans-serif";
+      const w2 = ctx.measureText(deLine).width;
+      const bw = Math.max(96, Math.max(w1, w2) + 26), bh = 48;
+      ctx.fillStyle = "rgba(14, 18, 28, 0.78)";
+      ctx.beginPath(); ctx.roundRect(sx - bw / 2, sy - bh / 2, bw, bh, 12); ctx.fill();
+      ctx.strokeStyle = highlight ? "rgba(246, 206, 114, 0.92)" : "rgba(229, 190, 109, 0.48)";
+      ctx.lineWidth = highlight ? 1.8 : 1.2; ctx.stroke();
+      // Kleiner Sprechblasen-Zeiger nach unten (Design 1!)
+      ctx.fillStyle = "rgba(14, 18, 28, 0.78)";
+      ctx.beginPath();
+      ctx.moveTo(sx - 6, sy + bh / 2); ctx.lineTo(sx + 6, sy + bh / 2); ctx.lineTo(sx, sy + bh / 2 + 7);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = arCol; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = '700 16px "Noto Naskh Arabic", serif';
+      ctx.fillText(arLine, sx, sy - 8);
+      ctx.fillStyle = "#ded5c0"; ctx.font = "500 11px system-ui, sans-serif";
+      ctx.fillText(deLine, sx, sy + 12);
+      if (highlight) drawQuestDiamond(sx, sy - bh / 2 - 14, 8);
+      ctx.restore();
+    }
+
     function drawQuestDiamond(x, y, s) {
       ctx.save();
-      const g = ctx.createRadialGradient(x, y, 1, x, y, s * 2.1);
-      g.addColorStop(0, "rgba(255, 222, 120, 0.85)");
+      const g = ctx.createRadialGradient(x, y, 1, x, y, s * 2.2);
+      g.addColorStop(0, "rgba(255, 224, 124, 0.92)");
       g.addColorStop(1, "rgba(255, 210, 90, 0)");
       ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(x, y, s * 2.1, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#ffe58a";
-      ctx.strokeStyle = "#fff8dc";
-      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(x, y, s * 2.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ffe68c"; ctx.strokeStyle = "#fff9e0"; ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(x, y - s); ctx.lineTo(x + s * 0.72, y); ctx.lineTo(x, y + s); ctx.lineTo(x - s * 0.72, y);
       ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -1229,31 +1219,38 @@
       for (const gid of state.openGates) state.gateAnims[gid] = Math.min(1, (state.gateAnims[gid] || 0) + dt * 0.9);
       if (dialog.open || state.activeSceneTask) return;
 
-      const speed = state.mounted ? 11.5 : 5.6;
-      const turn = 2.0;
+      const speedMul = state.mounted ? 1.85 : 1.0;
       let fwd = -state.joyVec.y, side = state.joyVec.x;
       if (state.keys.has("KeyW") || state.keys.has("ArrowUp")) fwd += 1;
       if (state.keys.has("KeyS") || state.keys.has("ArrowDown")) fwd -= 1;
-      if (state.keys.has("KeyA")) side -= 1;
-      if (state.keys.has("KeyD")) side += 1;
-      if (state.keys.has("ArrowLeft") || state.keys.has("KeyQ")) state.player.yaw -= turn * dt;
-      if (state.keys.has("ArrowRight")) state.player.yaw += turn * dt;
+      if (state.keys.has("KeyA") || state.keys.has("ArrowLeft") || state.keys.has("KeyQ")) side -= 1;
+      if (state.keys.has("KeyD") || state.keys.has("ArrowRight")) side += 1;
 
       const mag = Math.hypot(fwd, side);
       if (mag > 1) { fwd /= mag; side /= mag; }
 
-      const fx = Math.sin(state.player.yaw), fz = -Math.cos(state.player.yaw);
-      const rx = Math.cos(state.player.yaw), rz = Math.sin(state.player.yaw);
-      const reg = REGIONS[state.regionId];
-      const gateClosed = reg.gate && !state.openGates.has(reg.gate.id);
+      if (Math.abs(fwd) > 0.04 || Math.abs(side) > 0.04) {
+        state.cam.panX = Math.max(0.0, Math.min(1.0, state.cam.panX + side * 0.42 * speedMul * dt));
+        state.cam.zoom = Math.max(1.04, Math.min(1.42, state.cam.zoom + fwd * 0.24 * speedMul * dt));
+        state.cam.walkPhase += dt * (state.mounted ? 11.0 : 7.5);
+        state.cam.moving = Math.min(1, state.cam.moving + dt * 5);
+        state.player.x = (state.cam.panX - 0.5) * 10.0;
+        state.player.z = Math.max(-20.0, Math.min(12.2, state.player.z - fwd * 5.6 * speedMul * dt));
+      } else {
+        state.cam.moving = Math.max(0, state.cam.moving - dt * 5);
+      }
 
-      state.player.x = Math.max(-5.5, Math.min(5.5, state.player.x + (fx * fwd + rx * side) * speed * dt));
-      state.player.z = Math.max(gateClosed ? -19.8 : -25.5, Math.min(12.2, state.player.z + (fz * fwd + rz * side) * speed * dt));
-
-      let best = null, bestD = 5.4;
-      for (const o of getRegionObjects()) {
+      // Fokussiere das naechste sichtbare Objekt zur Bildschirmmitte (Design 4 Prompt)
+      const W = window.innerWidth, H = window.innerHeight;
+      const { drawW, drawH, offX, offY } = computeSceneTransform(W, H);
+      const objs = getRegionObjects();
+      const wp = getWaypointTarget(objs);
+      let best = wp, bestD = 99999;
+      for (const o of objs) {
         if (o.kind === "gate" && state.openGates.has(o.gate.id)) continue;
-        const d = Math.hypot(o.x - state.player.x, o.z - state.player.z);
+        const sx = offX + o.nx * drawW, sy = offY + o.ny * drawH;
+        if (sx < 24 || sx > W - 24 || sy < 40 || sy > H - 80) continue;
+        const d = Math.hypot(sx - W * 0.5, sy - H * 0.52);
         if (d < bestD) { bestD = d; best = o; }
       }
       state.focusedObj = best;
@@ -1261,7 +1258,7 @@
       const orb = document.getElementById("btn-action-orb");
       if (best) {
         document.getElementById("prompt-ar").textContent = fmtAr(best.ar || "");
-        document.getElementById("prompt-de").textContent = best.de;
+        document.getElementById("prompt-de").textContent = best.de.split(" (")[0];
         pw.classList.remove("hidden");
         orb.classList.add("has-target");
       } else {
@@ -1276,6 +1273,7 @@
       if (dialog.open) dialog.close();
       state.regionId = rid;
       state.player = { x: 0, y: 1.65, z: 10.2, yaw: 0 };
+      state.cam = { panX: REGIONS[rid].defaultPan ?? 0.5, panY: 0.5, zoom: 1.06, walkPhase: 0, moving: 0 };
       showToast(`${REGIONS[rid].name_de} (${REGIONS[rid].name_ar})`);
       updateUI();
     }
@@ -2037,7 +2035,20 @@
 
     let dragging = false, lastX = 0, draggedDist = 0;
     canvas.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; draggedDist = 0; canvas.setPointerCapture(e.pointerId); });
-    canvas.addEventListener("pointermove", (e) => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; draggedDist += Math.abs(dx); state.player.yaw -= dx * 0.0055; });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      lastX = e.clientX;
+      draggedDist += Math.abs(dx);
+      const span = Math.max(360, window.innerWidth * 0.9);
+      state.cam.panX = Math.max(0.0, Math.min(1.0, state.cam.panX - dx / span));
+      state.player.x = (state.cam.panX - 0.5) * 10.0;
+    });
+    canvas.addEventListener("wheel", (e) => {
+      if (dialog.open || state.activeSceneTask) return;
+      e.preventDefault();
+      state.cam.zoom = Math.max(1.04, Math.min(1.42, state.cam.zoom - Math.sign(e.deltaY) * 0.05));
+    }, { passive: false });
     canvas.addEventListener("pointerup", (e) => {
       if (!dragging) return; dragging = false;
       if (draggedDist < 9) {
