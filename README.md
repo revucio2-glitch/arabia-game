@@ -2,6 +2,8 @@
 
 Ein vollständiges **3D Open-World-Sprachlernspiel** (**Deutsch → Modernes Hocharabisch / الفصحى**, CEFR **A0–C1**) für **PC & Android**, **100 % offline** und mit kostenlosen Open-Source-Werkzeugen (**Godot 4** & **Blender**) entwickelt.
 
+**Direkt im Browser ausprobieren (5-Regionen 3D-Web-Edition `v1.2.0`):** https://revucio2-glitch.github.io/arabia-game/
+
 ## Aktueller Projektstand (Release `v1.2.0` – Komplette 5-Regionen-Open-World A0–C1)
 
 - **Nahtlose 3D-Open-World mit allen 5 Regionen + Oasental-Hub, 4-Phasen-Tageszyklus, dynamischen Nacht-Laternen (`فَانُوسٌ`), 2D-Live-Minimap & Schnellreise-Wegsteinen:**
