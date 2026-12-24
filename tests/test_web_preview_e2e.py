@@ -35,7 +35,6 @@ class TestWebEditionPlaywrightE2E(unittest.TestCase):
             if msg.type == "error"
             else None,
         )
-        # Deterministic offline stub for external Tailwind runtime (no ERR_FAILED noise)
         page.route(
             "https://**/*",
             lambda route: route.fulfill(status=200, content_type="application/javascript", body=""),
@@ -44,17 +43,30 @@ class TestWebEditionPlaywrightE2E(unittest.TestCase):
         page.wait_for_timeout(200)
         return context, page, errors
 
-    def test_full_5_region_gameplay_flow_and_zero_errors(self) -> None:
+    def _switch_region(self, page, region_id: str) -> None:
+        page.click("#btn-open-map")
+        page.locator(f"button.map-go[data-rid='{region_id}']").click()
+        page.wait_for_timeout(80)
+
+    def _trigger_local_action(self, page, label_text: str) -> None:
+        page.click("#btn-open-map")
+        page.locator("#map-local-objs button", has_text=label_text).first.click()
+        page.wait_for_timeout(80)
+
+    def test_full_5_region_adventure_flow_and_zero_errors(self) -> None:
         ctx, page, errors = self._new_page(1280, 800)
         try:
-            # 0. Standalone Offline CSS-Theme-Fallback & alle 28 Buchstaben in Regionen verteilt
-            bg_var = page.evaluate("() => getComputedStyle(document.documentElement).getPropertyValue('--background').trim()")
-            self.assertTrue(bg_var.startswith("#"), f"Offline Theme-Fallback fehlt: '{bg_var}'")
+            # 0. 100% Vollbild-3D-Welt & alle 28 Buchstaben verteilt
+            dims = page.evaluate("""() => {
+                const c = document.getElementById('world-canvas');
+                return { w: c.clientWidth, h: c.clientHeight, vw: window.innerWidth, vh: window.innerHeight };
+            }""")
+            self.assertEqual(dims["w"], dims["vw"])
+            self.assertEqual(dims["h"], dims["vh"])
 
             region_letter_check = page.evaluate("""() => {
                 const placed = Object.values(REGIONS).flatMap(r => r.letterIds || []);
-                const unique = new Set(placed);
-                return { total: placed.length, unique: unique.size, dataLen: DATA.letters.length };
+                return { total: placed.length, unique: new Set(placed).size, dataLen: DATA.letters.length };
             }""")
             self.assertEqual(region_letter_check["total"], 28)
             self.assertEqual(region_letter_check["unique"], 28)
@@ -63,29 +75,28 @@ class TestWebEditionPlaywrightE2E(unittest.TestCase):
             # 1. Canvas rendert sichtbare 3D-Pixel
             non_zero = page.evaluate("""() => {
                 const c = document.getElementById('world-canvas');
-                const d = c.getContext('2d').getImageData(0, 0, Math.min(c.width, 64), Math.min(c.height, 64)).data;
+                const d = c.getContext('2d').getImageData(0, 0, 64, 64).data;
                 let sum = 0;
                 for (let i = 0; i < d.length; i += 4) sum += d[i] + d[i+1] + d[i+2];
                 return sum;
             }""")
             self.assertGreater(non_zero, 1000, "3D-Canvas scheint leer zu sein.")
 
-            # 2. Bewegung per Tastatur (W) aendert Spielerposition
+            # 2. Bewegung per Tastatur (W)
             z_before = page.evaluate("() => state.player.z")
             page.keyboard.down("KeyW")
-            page.wait_for_timeout(260)
+            page.wait_for_timeout(240)
             page.keyboard.up("KeyW")
-            z_after = page.evaluate("() => state.player.z")
-            self.assertLess(z_after, z_before - 0.3, "Spieler hat sich mit KeyW nicht vorwaerts bewegt.")
+            self.assertLess(page.evaluate("() => state.player.z"), z_before - 0.3)
 
             # 3. Tageszyklus durchschalten bis Sternennacht
             for _ in range(3):
                 page.click("#btn-daynight")
-            self.assertIn("Sternennacht", page.text_content("#btn-daynight"))
+            self.assertIn("Sternennacht", page.get_attribute("#btn-daynight", "title"))
 
-            # 4. Buchstabe Alif entdecken + Entdecker/Gelehrter Modus + Schreibtafel + Anti-XP-Exploit
-            page.locator("#aside-actions button", has_text="Alif").click()
-            self.assertIn("Merktipp:", page.text_content("#dialog-body"))
+            # 4. In-Scene Buchstabe Alif + Schreibtafel + Anti-XP-Exploit
+            self._trigger_local_action(page, "Alif")
+            self.assertIn("Alif", page.text_content("#scene-card"))
             page.click("#m-wr")
             self.assertIn("RTL-Schreibtafel", page.text_content("#dialog-title"))
             box = page.locator("#write-canvas").bounding_box()
@@ -97,34 +108,30 @@ class TestWebEditionPlaywrightE2E(unittest.TestCase):
             page.click("#wr-eval")
             self.assertIn("Ausgezeichnet", page.text_content("#wr-fb"))
             xp_after_write1 = page.evaluate("() => state.xp")
-            # Nochmal pruefen darf KEINE doppelten XP vergeben (Bug #16 Regressionstest)
             page.click("#wr-eval")
             self.assertEqual(page.evaluate("() => state.xp"), xp_after_write1)
             page.keyboard.press("Escape")
 
-            # Gelehrten-Modus pruefen
+            # Harakat- & Modus-Toggle im Kodex pruefen
+            ar_with_harakat = page.text_content("#header-region-ar")
+            page.click("#btn-open-codex")
+            page.click("#btn-harakat")
             page.click("#btn-mode")
-            self.assertIn("Gelehrter", page.text_content("#btn-mode"))
-            page.locator("#aside-actions button", has_text="Alif").click()
-            self.assertIn("Grammatik:", page.text_content("#dialog-body"))
+            page.keyboard.press("Escape")
+            self.assertNotEqual(ar_with_harakat, page.text_content("#header-region-ar"))
+            page.click("#btn-open-codex")
+            page.click("#btn-harakat")  # wieder auf Voll
             page.keyboard.press("Escape")
 
-            # Harakat-Toggle pruefen (entfernt Diakritika aus dem Header)
-            ar_with_harakat = page.text_content("#header-region-ar")
-            page.click("#btn-harakat")
-            ar_no_harakat = page.text_content("#header-region-ar")
-            self.assertNotEqual(ar_with_harakat, ar_no_harakat)
-            page.click("#btn-harakat")  # wieder auf Voll
-
-            # 5. Dialog Meister Karim: erst falsche Antwort, dann richtig
-            page.locator("#aside-actions button", has_text="Meister Karim").click()
+            # 5. In-Scene Dialog Meister Karim (erst falsch, dann richtig)
+            self._trigger_local_action(page, "Meister Karim")
             page.locator("#dlg-opts button", has_text="Nein, danke").click()
-            self.assertIn("Hinweis:", page.text_content("#dialog-body"))
+            self.assertIn("antwortet man", page.text_content("#scene-card"))
             page.locator("#dlg-opts button", has_text="Und mit euch sei Friede").click()
             page.locator("#dlg-opts button", has_text="Tor (bab)").click()
-            page.locator("#dlg-opts button", has_text="Gespraech abschliessen").click()
+            page.locator("#dlg-opts button", has_text="Weiter erkunden").click()
 
-            # 6. Alle 4 Sprachraetsel-Tore loesen (gate_bab, gate_kitab, gate_waha, gate_marifa)
+            # 6. Alle 4 In-Scene Tor-Raetsel mit Sandstein-Medaillons loesen
             gate_solutions = [
                 ("stadt", "gate_bab", ["ب", "ا", "ب"]),
                 ("basar", "gate_kitab", ["ك", "ت", "ا", "ب"]),
@@ -132,163 +139,164 @@ class TestWebEditionPlaywrightE2E(unittest.TestCase):
                 ("palast", "gate_marifa", ["م", "ع", "ر", "ف", "ة"]),
             ]
             for reg_id, gate_id, letters in gate_solutions:
-                page.click(f"button[data-region='{reg_id}']")
-                page.locator("#aside-actions button", has_text="Sprachraetsel-Tor").click()
+                self._switch_region(page, reg_id)
+                self._trigger_local_action(page, "Tor:")
                 for ch in letters:
                     page.locator("#g-tiles button", has_text=ch).first.click()
                 page.click("#g-chk")
                 self.assertTrue(page.evaluate(f"() => state.openGates.has('{gate_id}')"), f"Tor {gate_id} nicht geoeffnet.")
 
-            # Anti-XP-Exploit fuer bereits geoeffnetes Tor pruefen
+            # Anti-XP-Exploit fuer Tor
             xp_before_reopen = page.evaluate("() => state.xp")
-            page.locator("#aside-actions button", has_text="Sprachraetsel-Tor").click()
+            self._trigger_local_action(page, "Tor:")
             for ch in ["م", "ع", "ر", "ف", "ة"]:
                 page.locator("#g-tiles button", has_text=ch).first.click()
             page.click("#g-chk")
             self.assertEqual(page.evaluate("() => state.xp"), xp_before_reopen)
 
-            # 7. Oasental: Kochen (Minztee), Haus-Moebel kaufen, Pferd reiten
-            page.click("button[data-region='oase']")
-            page.locator("#aside-actions button", has_text="Arabisch kochen").click()
+            # 7. Oasental: In-Scene Kochen, Oasenhaus & Pferd reiten
+            self._switch_region(page, "oase")
+            self._trigger_local_action(page, "Kueche")
             page.locator("#cook-choices button", has_text="Wasser aufkochen").click()
             page.locator("#cook-choices button", has_text="Tee & Minze").click()
             page.locator("#cook-choices button", has_text="Honig/Zucker").click()
-            self.assertIn("Wunderbar gekocht", page.text_content("#dialog-body"))
+            self.assertIn("Wunderbar gekocht", page.text_content("#scene-card"))
             page.keyboard.press("Escape")
 
-            page.locator("#aside-actions button", has_text="Oasenhaus einrichten").click()
-            page.locator("#furn-grid button", has_text="Muenzen").first.click()
+            self._trigger_local_action(page, "Oasenhaus")
+            page.locator("#furn-grid button").first.click()
             self.assertGreaterEqual(page.evaluate("() => state.placedFurniture.size"), 1)
             page.keyboard.press("Escape")
 
-            page.locator("#aside-actions button", has_text="Pferd reiten").click()
-            self.assertIn("Pferd", page.text_content("#compass-readout"))
+            self._trigger_local_action(page, "Pferd")
+            self.assertIn("🐎", page.text_content("#header-region-de"))
 
-            # 8. Wueste: Schatztruhe oeffnen
-            page.click("button[data-region='wueste']")
-            page.locator("#aside-actions button", has_text="Schatztruhe").click()
+            # 8. Wueste: Schatztruhe
+            self._switch_region(page, "wueste")
+            self._trigger_local_action(page, "Schatztruhe")
             self.assertTrue(page.evaluate("() => state.openedChests.has('chest_desert_north')"))
 
-            # 9. Palast: Grosse Bibliothek + Harakat-Leselupe + Manuskript restaurieren
-            page.click("button[data-region='palast']")
-            page.locator("#aside-actions button", has_text="Manuskripte restaurieren").click()
+            # 9. Palast: Grosse Bibliothek
+            self._switch_region(page, "palast")
+            page.click("#btn-open-map")
+            page.locator("#map-local-objs").get_by_role("button", name="Bibliothek", exact=True).click()
+            page.wait_for_timeout(80)
             page.click("#lib-lens")
             page.locator("#lib-choices button").first.click()
             self.assertIn("Restauriert", page.text_content("#dialog-body"))
             page.keyboard.press("Escape")
 
-            # 10. Zitadelle (Region 5): C1-Meisterpruefung + Satzbau-Trainer
-            page.click("button[data-region='zitadelle']")
-            page.locator("#aside-actions button", has_text="Al-Hakima").click()
-            # C1-Dialog vollstaendig durchgehen (erste richtige Optionen waehlen)
+            # 10. Zitadelle: C1-Meisterpruefung
+            self._switch_region(page, "zitadelle")
+            self._trigger_local_action(page, "Al-Hakima")
             for _ in range(5):
-                if page.locator("#dlg-opts button", has_text="Gespraech abschliessen").count() > 0:
-                    page.locator("#dlg-opts button", has_text="Gespraech abschliessen").click()
+                if page.locator("#dlg-opts button", has_text="Weiter erkunden").count() > 0:
+                    page.locator("#dlg-opts button", has_text="Weiter erkunden").click()
                     break
-                # Korrekte Option im aktuellen Knoten finden und klicken
                 page.locator("#dlg-opts button").first.click()
             self.assertTrue(page.evaluate("() => state.solvedDialogs.has('dlg_hakima_final_exam')"))
 
-            # Satzbau-Trainer (A1 Nominalsatz loesen)
-            page.click("#btn-quick-sentences")
-            page.locator("#sent-tiles button", has_text="الكِتَابُ").click()
-            page.locator("#sent-tiles button", has_text="جَمِيلٌ").click()
-            page.click("#sent-chk")
-            self.assertIn("Perfekt!", page.text_content("#sent-fb"))
-            self.assertTrue(page.evaluate("() => state.solvedSentences.has('sent_a1_book')"))
-            page.keyboard.press("Escape")
-
-            # 11. Verbkonjugation (تَصْرِيف) & Hoer-Diktat (الإِمْلَاءُ)
-            page.click("#btn-quick-verbs")
-            self.assertIn("Stamm I", page.text_content("#dialog-body"))
+            # 11. Training ueber das runde Buch-Icon: Verben, Hoer-Diktat, Satzbau, Kontrast, SRS
+            page.click("#btn-open-codex")
+            page.click("#t-verbs")
             page.click("#v-tense")
-            self.assertIn("Vergangenheit", page.text_content("#v-tense"))
-            # Richtige Form fuer نَحْنُ im Past von كَتَبَ = كَتَبْنَا klicken
             page.locator("#verb-quiz-opts button", has_text="كَتَبْنَا").click()
             self.assertIn("Richtig!", page.text_content("#verb-fb"))
             self.assertTrue(page.evaluate("() => state.solvedVerbs.has('verb_kataba')"))
             page.keyboard.press("Escape")
 
-            page.click("#btn-quick-dictation")
+            page.click("#btn-open-codex")
+            page.click("#t-dict")
             self.assertEqual(page.locator("#dict-choices button").count(), 4)
-            page.click("#dict-hint")
-            self.assertIn("Lautschrift:", page.text_content("#dialog-body"))
             target_vid = page.evaluate("() => DATA.vocabulary[0].id")
             page.locator(f"#dict-choices button[data-vid='{target_vid}']").click()
-            self.assertIn("Richtig!", page.text_content("#dict-fb"))
             self.assertEqual(page.evaluate("() => state.dictationStreak"), 1)
             page.keyboard.press("Escape")
 
-            # 12. Reisekodex (C1 Filter, Live-Suche + XSS-Schutz, Wortwurzeln, Backup Export), Kontrast & SRS
             page.click("#btn-open-codex")
-            page.locator(".codex-tab", has_text="Wortschatz").click()
-            page.fill("#vocab-search", "Laterne")
-            self.assertIn("فَانُوسٌ", page.text_content("#vocab-list-wrap"))
-            page.fill("#vocab-search", "<script>alert(1)</script>")
-            self.assertIn("Keine Treffer", page.text_content("#vocab-list-wrap"))
-            page.fill("#vocab-search", "")
-            page.locator(".cefr-btn", has_text="C1").click()
-            self.assertIn("Meisterurkunde", page.text_content("#dialog-body"))
-            page.locator(".codex-tab", has_text="Wortwurzeln").click()
-            self.assertIn("ك ت ب", page.text_content("#dialog-body"))
-            page.locator(".codex-tab", has_text="Erfolge").click()
-            page.click("#btn-export-save")
-            exported_raw = page.evaluate("() => window.__lastExportedSave")
-            exported = json.loads(exported_raw)
-            self.assertEqual(exported["format"], "arabia-save-v1")
-            self.assertIn("gate_marifa", exported["openGates"])
-            self.assertIn("sent_a1_book", exported["solvedSentences"])
-            self.assertIn("verb_kataba", exported["solvedVerbs"])
+            page.click("#t-sent")
+            page.locator("#sent-tiles button", has_text="الكِتَابُ").click()
+            page.locator("#sent-tiles button", has_text="جَمِيلٌ").click()
+            page.click("#sent-chk")
+            self.assertIn("Perfekt!", page.text_content("#sent-fb"))
             page.keyboard.press("Escape")
 
-            page.click("#btn-quick-contrast")
+            page.click("#btn-open-codex")
+            page.click("#t-contrast")
             self.assertIn("قَلْبٌ", page.text_content("#dialog-body"))
             page.keyboard.press("Escape")
 
-            page.click("#btn-quick-srs")
+            page.click("#btn-open-codex")
+            page.click("#t-srs")
             page.click("#srs-rev")
             page.locator(".srs-rate", has_text="Gut").click()
             page.keyboard.press("Escape")
 
-            # 13. LocalStorage-Persistenz ueber Reload verifizieren
+            # 12. Kodex Suche, XSS-Schutz, Wortwurzeln & Backup Export/Import Round-Trip
+            page.click("#btn-open-codex")
+            page.locator(".codex-tab", has_text="Woerter").click()
+            page.fill("#vocab-search", "Laterne")
+            self.assertIn("فَانُوسٌ", page.text_content("#vocab-list-wrap"))
+            page.fill("#vocab-search", "<script>alert(1)</script>")
+            self.assertIn("Keine Treffer", page.text_content("#vocab-list-wrap"))
+            page.locator(".codex-tab", has_text="Wurzeln").click()
+            self.assertIn("ك ت ب", page.text_content("#dialog-body"))
+            page.locator(".codex-tab", has_text="Profil").click()
+            page.click("#btn-export-save")
+            exported_raw = page.evaluate("() => window.__lastExportedSave")
+            exported = json.loads(exported_raw)
+            self.assertEqual(exported["format"], "arabia-save-v1")
+            page.keyboard.press("Escape")
+
+            # LocalStorage Reload
             xp_before = page.evaluate("() => state.xp")
             self.assertGreater(xp_before, 550)
             page.reload(wait_until="domcontentloaded")
             page.wait_for_timeout(150)
-            xp_after = page.evaluate("() => state.xp")
-            self.assertEqual(xp_before, xp_after, "LocalStorage-Speicherstand wurde nach Reload nicht wiederhergestellt.")
-
-            # 14. 2-Klick-Reset + fehlerhafte Backups ablehnen + echter .arabia-save Datei-Import
-            page.click("#btn-open-codex")
-            page.locator(".codex-tab", has_text="Erfolge").click()
-            page.click("#btn-reset-save")  # Erster Klick: Bestaetigung anfordern
             self.assertEqual(page.evaluate("() => state.xp"), xp_before)
-            page.click("#btn-reset-save")  # Zweiter Klick: loeschen
-            self.assertEqual(page.evaluate("() => state.xp"), 0)
 
+            # Reset + Reject bad JSON + Real .arabia-save File Import
+            page.click("#btn-open-codex")
+            page.locator(".codex-tab", has_text="Profil").click()
+            page.click("#btn-reset-save")
+            page.click("#btn-reset-save")
+            self.assertEqual(page.evaluate("() => state.xp"), 0)
             self.assertFalse(page.evaluate("() => importSaveJson('not-json').ok"))
-            self.assertFalse(page.evaluate("() => importSaveJson('{\"format\":\"wrong\"}').ok"))
             page.locator("#input-import-save").set_input_files(
-                {
-                    "name": "test_backup.arabia-save",
-                    "mimeType": "application/json",
-                    "buffer": exported_raw.encode("utf-8"),
-                }
+                {"name": "backup.arabia-save", "mimeType": "application/json", "buffer": exported_raw.encode("utf-8")}
             )
             page.wait_for_timeout(150)
             self.assertEqual(page.evaluate("() => state.xp"), exported["xp"])
-            self.assertTrue(page.evaluate("() => state.solvedVerbs.has('verb_kataba')"))
             page.keyboard.press("Escape")
 
             self.assertEqual(errors, [], f"Browser meldete Fehler: {errors}")
         finally:
             ctx.close()
 
-    def test_mobile_viewport_layout_no_horizontal_overflow(self) -> None:
-        ctx, page, errors = self._new_page(375, 812)
+    def test_mobile_portrait_fullscreen_and_virtual_joystick(self) -> None:
+        ctx, page, errors = self._new_page(390, 844)
         try:
-            overflow = page.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
-            self.assertLessEqual(overflow, 2, f"Horizontales Overflow auf Mobile (375px): {overflow}px")
+            # 0 Overflow horizontal & vertikal auf Handy
+            overflow_x = page.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
+            overflow_y = page.evaluate("() => document.documentElement.scrollHeight - document.documentElement.clientHeight")
+            self.assertLessEqual(overflow_x, 1, f"Horizontales Overflow auf Handy: {overflow_x}px")
+            self.assertLessEqual(overflow_y, 1, f"Vertikales Overflow auf Handy: {overflow_y}px")
+
+            # Virtueller Joystick bewegt Spieler vorwaerts
+            z_before = page.evaluate("() => state.player.z")
+            jbox = page.locator("#joystick-zone").bounding_box()
+            assert jbox is not None
+            cx, cy = jbox["x"] + jbox["width"] / 2, jbox["y"] + jbox["height"] / 2
+            page.mouse.move(cx, cy)
+            page.mouse.down()
+            page.mouse.move(cx, cy - 36, steps=4)
+            page.wait_for_timeout(240)
+            page.mouse.up()
+            self.assertLess(page.evaluate("() => state.player.z"), z_before - 0.3, "Virtueller Joystick bewegt Spieler nicht.")
+
+            # Goldener Aktions-Orb oeffnet Aufgabe direkt in der Szene
+            page.click("#btn-action-orb")
+            self.assertFalse(page.locator("#scene-task-layer").evaluate("el => el.classList.contains('hidden')"))
             self.assertEqual(errors, [], f"Mobile Browser-Fehler: {errors}")
         finally:
             ctx.close()

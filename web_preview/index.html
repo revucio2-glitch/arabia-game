@@ -2,175 +2,559 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ARABIA – Die verlorene Sprache | 5-Regionen 3D-Edition (A0–C1)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ARABIA – Die verlorene Sprache | 3D Open-World Abenteuer</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
+    :root {
+      --hud-glass: rgba(15, 19, 28, 0.72);
+      --hud-glass-strong: rgba(14, 18, 28, 0.88);
+      --hud-gold: #e5be6d;
+      --hud-gold-soft: rgba(229, 190, 109, 0.42);
+      --hud-gold-glow: rgba(246, 206, 114, 0.55);
+      --hud-text: #f9f3e3;
+      --hud-muted: #c9bfa9;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #141924;
+      color: var(--hud-text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      user-select: none;
+    }
+
+    .ar-text {
+      font-family: "Noto Naskh Arabic", "Amiri", "Scheherazade New", "Geeza Pro", "Segoe UI", serif;
+      line-height: 1.5;
+    }
+
+    /* 100% Vollbild 3D-Welt */
+    #game-stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    #world-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+    #world-canvas:active { cursor: grabbing; }
+
+    /* Dunkles Glas + Gold (Design 1 & 4) */
+    .glass-pill {
+      background: var(--hud-glass);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.2px solid var(--hud-gold-soft);
+      border-radius: 9999px;
+      color: var(--hud-text);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 240, 200, 0.14);
+    }
+
+    .stats-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .region-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      max-width: min(62vw, 290px);
+      overflow: hidden;
+    }
+
+    .hud-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--hud-glass);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid var(--hud-gold-soft);
+      color: var(--hud-gold);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 244, 214, 0.16);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .hud-icon-btn:hover, .hud-icon-btn:focus-visible {
+      border-color: var(--hud-gold);
+      background: rgba(28, 34, 48, 0.88);
+      transform: scale(1.05);
+    }
+    .hud-icon-btn:active { transform: scale(0.95); }
+
+    /* HUD Top Layer: Portrait = Design 1, Landscape = Design 4 */
+    #hud-top {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      left: max(12px, env(safe-area-inset-left));
+      right: max(12px, env(safe-area-inset-right));
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 20;
+    }
+    #hud-top > * { pointer-events: auto; }
+
+    #hud-stats-cluster {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      align-items: flex-start;
+    }
+
+    #hud-right-cluster {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    #hud-icon-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Rundes Gold-Radar (Design 1 & 4) */
+    #minimap-wrap {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      border-radius: 9999px;
+      padding: 3px;
+      background: radial-gradient(circle at 30% 25%, rgba(246, 212, 130, 0.62), rgba(140, 102, 42, 0.78));
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.52);
+      cursor: pointer;
+      border: 0;
+    }
+    #minimap-canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      display: block;
+    }
+
+    /* Landscape (Design 4): Minimap links oben, Icons + XP rechts oben */
+    @media (min-width: 820px) and (orientation: landscape) {
+      #hud-top { flex-direction: row-reverse; }
+      #hud-stats-cluster { align-items: flex-end; }
+      #hud-right-cluster { align-items: flex-start; flex-direction: row; gap: 12px; }
+      #minimap-wrap { width: 112px; height: 112px; }
+    }
+
+    /* Toast mittig oben mit Luft unter der Regions-Pille */
+    #toast-banner {
+      position: fixed;
+      top: max(112px, calc(env(safe-area-inset-top) + 100px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 35;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      max-width: min(90vw, 440px);
+      text-align: center;
+      pointer-events: none;
+    }
+
+    /* In-Scene Overlay Container (Aufgaben DIREKT in der 3D-Szene!) */
+    #scene-task-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 14px max(14px, env(safe-area-inset-right)) max(106px, calc(env(safe-area-inset-bottom) + 96px)) max(14px, env(safe-area-inset-left));
+    }
+
+    #scene-card {
+      pointer-events: auto;
+      width: min(94vw, 460px);
+      max-height: 58dvh;
+      overflow-y: auto;
+      border-radius: 20px;
+      background: var(--hud-glass-strong);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--hud-gold-soft);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 240, 200, 0.16);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: cardPop 0.18s ease-out;
+    }
+
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .row-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .row-center { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 7px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+
+    .gate-slot-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 14px;
+      background: rgba(10, 26, 36, 0.85);
+      border: 1.5px solid #64e8e0;
+      box-shadow: 0 0 16px rgba(100, 232, 224, 0.25);
+    }
+
+    .fb-pill {
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(229, 190, 109, 0.18);
+      border: 1px solid rgba(229, 190, 109, 0.55);
+      color: #fae7b5;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    @keyframes cardPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Magische Sandstein-Medaillons fuer Tor-Raetsel in der Szene (Design 2 + 1) */
+    .stone-medallion {
+      width: 56px;
+      height: 56px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 28%, #8f6b41, #593e22 72%, #3a2713);
+      border: 2px solid #f0cb78;
+      box-shadow: 0 0 16px rgba(242, 198, 102, 0.45), inset 0 2px 6px rgba(255, 236, 185, 0.35);
+      color: #fff6dc;
+      font-size: 26px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .stone-medallion:hover, .stone-medallion:active {
+      transform: translateY(-2px) scale(1.06);
+      box-shadow: 0 0 24px rgba(255, 214, 112, 0.78);
+    }
+
+    /* Untere Abenteuer-Steuerung (Design 1 & 4) */
+    #hud-bottom {
+      position: fixed;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      left: max(16px, env(safe-area-inset-left));
+      right: max(16px, env(safe-area-inset-right));
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 22;
+    }
+    #hud-bottom > * { pointer-events: auto; }
+
+    /* Transparenter Virtueller Joystick (Design 1 Mobil) */
+    #joystick-zone {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 245, 220, 0.08), rgba(15, 20, 30, 0.36));
+      border: 1.5px solid rgba(255, 240, 205, 0.28);
+      backdrop-filter: blur(4px);
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.28);
+    }
+    @media (min-width: 960px) and (pointer: fine) {
+      #joystick-zone { opacity: 0; pointer-events: none; }
+    }
+    #joystick-knob {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 30%, rgba(255, 245, 220, 0.65), rgba(215, 180, 110, 0.35));
+      border: 1.5px solid rgba(255, 238, 196, 0.65);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
+      pointer-events: none;
+      transform: translate(0, 0);
+      transition: transform 0.06s linear;
+    }
+
+    /* Schwebende Aktions-Pille: Mobil ueber Joystick/Orb (Design 1), Querformat unten mittig (Design 4) */
+    #center-prompt-wrap {
+      position: fixed;
+      bottom: max(138px, calc(env(safe-area-inset-bottom) + 128px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 23;
+      pointer-events: auto;
+    }
+    @media (min-width: 820px) and (orientation: landscape) {
+      #center-prompt-wrap {
+        bottom: max(26px, calc(env(safe-area-inset-bottom) + 12px));
+      }
+    }
+
+    #btn-world-interact {
+      padding: 10px 20px;
+      border-radius: 9999px;
+      background: var(--hud-glass-strong);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid var(--hud-gold);
+      color: var(--hud-text);
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 0 22px rgba(235, 190, 96, 0.35), 0 8px 24px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+      white-space: nowrap;
+      max-width: min(82vw, 340px);
+    }
+
+    /* Goldener Aktions-Orb rechts unten (Design 1) */
+    #action-cluster {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    #btn-action-orb {
+      width: 68px;
+      height: 68px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 28%, rgba(255, 226, 138, 0.86), rgba(196, 138, 42, 0.78) 68%, rgba(92, 58, 16, 0.88));
+      border: 2.5px solid #ffebb3;
+      box-shadow: 0 0 28px rgba(246, 198, 96, 0.65), 0 8px 22px rgba(0, 0, 0, 0.48), inset 0 2px 6px rgba(255, 252, 232, 0.6);
+      color: #241608;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    #btn-action-orb.has-target { animation: orbPulse 1.8s infinite ease-in-out; }
+    #btn-action-orb:active { transform: scale(0.92); }
+
+    @keyframes orbPulse {
+      0%, 100% { box-shadow: 0 0 22px rgba(246, 198, 96, 0.58), 0 8px 22px rgba(0, 0, 0, 0.48); }
+      50% { box-shadow: 0 0 38px rgba(255, 222, 130, 0.95), 0 8px 24px rgba(0, 0, 0, 0.5); }
+    }
+
+    /* Native <dialog> fuer Reisekodex, Weltkarte & Schreibtafel */
     dialog:modal { overscroll-behavior: contain; }
     dialog::backdrop {
-      background: rgba(10, 14, 22, 0.74);
+      background: rgba(8, 11, 18, 0.76);
+      backdrop-filter: blur(4px);
       overflow: hidden;
       overscroll-behavior: contain;
     }
-    dialog[open] { display: flex; flex-direction: column; }
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+      margin: auto;
+      background: rgba(18, 23, 35, 0.96);
+      color: var(--hud-text);
+      border: 1.5px solid var(--hud-gold-soft);
+      border-radius: 20px;
+      width: min(94vw, 720px);
+      max-height: 86dvh;
+      padding: 0;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.68);
+      overflow: hidden;
+    }
+    .dlg-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(229, 190, 109, 0.28);
+    }
+    #dialog-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+    }
+
     :where(button, a, input, select, [tabindex="0"]):focus-visible {
-      outline: 2px solid var(--primary);
+      outline: 2px solid var(--hud-gold);
       outline-offset: 2px;
     }
-    #world-canvas { touch-action: none; cursor: grab; }
-    #world-canvas:active { cursor: grabbing; }
+
     #write-canvas { touch-action: none; cursor: crosshair; }
-    .ar-text {
-      font-family: "Noto Naskh Arabic", "Amiri", "Scheherazade New", "Geeza Pro", "Segoe UI", serif;
-      line-height: 1.55;
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255, 248, 230, 0.07);
+      border: 1px solid rgba(229, 190, 109, 0.35);
+      color: var(--hud-text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
     }
+    .choice-btn:hover {
+      background: rgba(229, 190, 109, 0.18);
+      border-color: var(--hud-gold);
+    }
+
+    .gold-btn {
+      padding: 9px 15px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #e7be67, #c28d34);
+      color: #1c1306;
+      font-weight: 700;
+      border: 1px solid #fae1a5;
+      cursor: pointer;
+    }
+    .gold-btn:hover { filter: brightness(1.06); }
+
+    .ghost-btn {
+      padding: 8px 13px;
+      border-radius: 12px;
+      background: rgba(255, 248, 230, 0.08);
+      color: var(--hud-text);
+      border: 1px solid rgba(229, 190, 109, 0.32);
+      cursor: pointer;
+    }
+    .ghost-btn:hover { background: rgba(229, 190, 109, 0.18); }
+
+    .hidden { display: none !important; }
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 overflow-x-hidden">
-  <header class="border-b border-[var(--border)] bg-[var(--card)] px-3 sm:px-4 py-2.5">
-    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="min-w-0">
-        <h1 class="text-sm sm:text-base font-semibold tracking-tight flex flex-wrap items-center gap-2">
-          <span>ARABIA – Die verlorene Sprache</span>
-          <span id="header-region-ar" class="ar-text text-sm font-normal text-[var(--muted-foreground)]" lang="ar" dir="rtl">مَدِينَةُ الحُرُوفِ</span>
-        </h1>
-        <p class="text-xs text-[var(--muted-foreground)]">
-          5-Regionen 3D-Edition (A0–C1) · Modernes Hocharabisch (<span lang="ar" dir="rtl">الفصحى</span>) · 100 % Offline
-        </p>
-      </div>
-
-      <nav aria-label="Spielsteuerung und Lernoptionen" class="flex flex-wrap items-center gap-1.5 text-xs">
-        <span id="hud-stats" class="px-2 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] font-mono tabular-nums">
-          XP: 0 · 25 Muenzen · 0/28
-        </span>
-        <button id="btn-daynight" type="button" class="px-2.5 py-1.5 min-h-[32px] rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] font-medium">
-          Zeit: Morgen
-        </button>
-        <button id="btn-mode" type="button" class="px-2.5 py-1.5 min-h-[32px] rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] font-medium">
-          Entdecker
-        </button>
-        <button id="btn-harakat" type="button" class="px-2.5 py-1.5 min-h-[32px] rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] font-medium">
-          Harakat: Voll
-        </button>
-        <button id="btn-open-write" type="button" class="px-2.5 py-1.5 min-h-[32px] rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">
-          Schreiben
-        </button>
-        <button id="btn-open-codex" type="button" class="px-2.5 py-1.5 min-h-[32px] rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">
-          Reisekodex
-        </button>
-      </nav>
-    </div>
-  </header>
-
-  <main class="max-w-6xl mx-auto p-3 sm:p-4 space-y-3">
+<body>
+  <main id="game-stage" aria-label="ARABIA 3D Open-World Abenteuer">
     <div id="live-status" aria-live="polite" class="sr-only"></div>
 
-    <!-- Regions-Schnellreise-Leiste (alle 5 Regionen + Oasental) -->
-    <nav aria-label="Regionen der Open World" class="flex gap-1.5 overflow-x-auto pb-1 text-xs">
-      <button type="button" data-region="stadt" class="region-tab shrink-0 px-3 py-1.5 min-h-[32px] rounded-md border border-[var(--border)] bg-[var(--card)] font-medium">1. Stadt der Buchstaben (A0–A1)</button>
-      <button type="button" data-region="basar" class="region-tab shrink-0 px-3 py-1.5 min-h-[32px] rounded-md border border-[var(--border)] bg-[var(--card)] font-medium">2. Grosser Basar (A1–A2)</button>
-      <button type="button" data-region="oase" class="region-tab shrink-0 px-3 py-1.5 min-h-[32px] rounded-md border border-[var(--border)] bg-[var(--card)] font-medium">Oasental: Haus, Kueche &amp; Reiten</button>
-      <button type="button" data-region="wueste" class="region-tab shrink-0 px-3 py-1.5 min-h-[32px] rounded-md border border-[var(--border)] bg-[var(--card)] font-medium">3. Wueste der Geheimnisse (B1)</button>
-      <button type="button" data-region="palast" class="region-tab shrink-0 px-3 py-1.5 min-h-[32px] rounded-md border border-[var(--border)] bg-[var(--card)] font-medium">4. Palast des Wissens (B2)</button>
-      <button type="button" data-region="zitadelle" class="region-tab shrink-0 px-3 py-1.5 min-h-[32px] rounded-md border border-[var(--border)] bg-[var(--card)] font-medium">5. Koenigreich der Meister (C1)</button>
-    </nav>
+    <!-- 100% Vollbild 3D-Szene -->
+    <canvas
+      id="world-canvas"
+      aria-label="3D-Welt von ARABIA. Ziehe zum Umschauen, nutze Joystick oder WASD zum Laufen und tippe leuchtende Buchstaben, NPCs oder Tore direkt an."
+    ></canvas>
 
-    <!-- Quest & Kompass Statuszeile -->
-    <section class="rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div class="min-w-0">
-        <span class="font-semibold">Mission:</span>
-        <span id="quest-step-text" class="text-[var(--muted-foreground)] ml-1">Erkunde alle 5 Regionen von ARABIA!</span>
+    <!-- Minimales schwebendes Top-HUD (Design 1 Portrait / Design 4 Landscape) -->
+    <header id="hud-top">
+      <div id="hud-stats-cluster">
+        <div class="glass-pill stats-pill">
+          <span title="Muenzen">🪙 <span id="hud-coins">45</span></span>
+          <span title="Erfahrungspunkte" style="color:#f3cf7a">★ <span id="hud-xp">0</span> XP</span>
+          <span title="Entdeckte Buchstaben" style="color:#b8f0cb"><span class="ar-text" lang="ar" dir="rtl">أ</span> <span id="hud-letters">0/28</span></span>
+        </div>
+        <button id="btn-region-pill" type="button" class="glass-pill region-pill" title="Region wechseln (Weltkarte)">
+          <span id="header-region-de" style="color:#f9f3e3">Stadt der Buchstaben</span>
+          <span id="header-region-ar" class="ar-text" style="color:#e5be6d;font-size:14px" lang="ar" dir="rtl">مَدِينَةُ الحُرُوفِ</span>
+        </button>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <span id="compass-readout" class="font-mono text-[var(--muted-foreground)]">Kompass: Norden (شَمَال)</span>
-        <span id="toast-banner" class="hidden px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium"></span>
+
+      <div id="hud-right-cluster">
+        <button id="minimap-wrap" type="button" aria-label="Weltkarte und Regionen oeffnen" title="Weltkarte & Regionen">
+          <canvas id="minimap-canvas" width="112" height="112" aria-hidden="true"></canvas>
+        </button>
+
+        <nav id="hud-icon-row" aria-label="Schnellzugriff">
+          <button id="btn-open-codex" type="button" class="hud-icon-btn" aria-label="Reisekodex und Training" title="Reisekodex, Wortschatz, Verben, Diktat & SRS">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          </button>
+          <button id="btn-open-map" type="button" class="hud-icon-btn" aria-label="Weltkarte und 5 Regionen" title="Weltkarte (5 Regionen + Oasental)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+          </button>
+          <button id="btn-daynight" type="button" class="hud-icon-btn" aria-label="Tageszeit wechseln" title="Tageszeit: Morgen">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
+          </button>
+        </nav>
       </div>
+    </header>
+
+    <!-- Kompakte Toast-Meldung -->
+    <div id="toast-banner" class="glass-pill hidden" role="status"></div>
+
+    <!-- IN-SCENE Aufgaben-Overlay (Dialoge, Buchstaben, Tor-Medaillons, Kochen direkt ueber der 3D-Welt) -->
+    <section id="scene-task-layer" class="hidden" aria-label="Aktive Aufgabe in der Szene">
+      <div id="scene-card"></div>
     </section>
 
-    <!-- 3D Viewport + Minimap + Regions-Aktionen -->
-    <div class="grid grid-cols-1 lg:grid-cols-4 gap-3 items-start">
-      <div class="lg:col-span-3 rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden min-w-0">
-        <div class="relative w-full aspect-[16/10] min-h-[300px]">
-          <canvas
-            id="world-canvas"
-            class="w-full h-full block"
-            aria-label="3D-Ansicht von ARABIA. Steuere mit WASD oder Pfeilen, ziehe zum Umschauen und klicke Objekte an."
-          ></canvas>
+    <!-- Schwebende Aktions-Pille unten mittig (Design 4) -->
+    <div id="center-prompt-wrap" class="hidden">
+      <button id="btn-world-interact" type="button">
+        <span class="px-1.5 py-0.5 rounded bg-[rgba(229,190,109,0.2)] text-[#f5d589] text-xs font-mono">E</span>
+        <span id="prompt-ar" class="ar-text text-base text-[#f6d482]" lang="ar" dir="rtl">اِقْرَأْ</span>
+        <span class="text-[#c9bfa9]">·</span>
+        <span id="prompt-de" class="truncate">Untersuchen</span>
+      </button>
+    </div>
 
-          <!-- Live 2D Radar Minimap -->
-          <canvas
-            id="minimap-canvas"
-            width="116"
-            height="116"
-            aria-hidden="true"
-            class="absolute top-2.5 right-2.5 rounded-lg border border-[var(--border)] shadow-md opacity-90"
-          ></canvas>
-
-          <!-- Proximity Interaction Prompt -->
-          <div id="world-prompt" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 max-w-[92%]">
-            <button
-              id="btn-world-interact"
-              type="button"
-              class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold shadow-lg border border-[var(--border)]"
-            >
-              [E] Interagieren
-            </button>
-          </div>
-        </div>
-
-        <div class="border-t border-[var(--border)] px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div class="text-[var(--muted-foreground)]">
-            <strong class="text-[var(--foreground)]">Steuerung:</strong>
-            <kbd class="px-1.5 py-0.5 rounded border border-[var(--border)]">W A S D</kbd> laufen ·
-            Maus ziehen = umschauen ·
-            <kbd class="px-1.5 py-0.5 rounded border border-[var(--border)]">E</kbd> oder <strong>klicken</strong>
-          </div>
-          <div class="flex items-center gap-1.5" aria-label="Touch-Steuerung">
-            <button data-move="left" type="button" class="touch-btn px-2.5 py-1.5 min-w-[34px] min-h-[32px] rounded border border-[var(--border)] bg-[var(--background)]" aria-label="Links drehen">◀</button>
-            <button data-move="forward" type="button" class="touch-btn px-2.5 py-1.5 min-w-[34px] min-h-[32px] rounded border border-[var(--border)] bg-[var(--background)]" aria-label="Vorwaerts">▲</button>
-            <button data-move="backward" type="button" class="touch-btn px-2.5 py-1.5 min-w-[34px] min-h-[32px] rounded border border-[var(--border)] bg-[var(--background)]" aria-label="Rueckwaerts">▼</button>
-            <button data-move="right" type="button" class="touch-btn px-2.5 py-1.5 min-w-[34px] min-h-[32px] rounded border border-[var(--border)] bg-[var(--background)]" aria-label="Rechts drehen">▶</button>
-          </div>
-        </div>
+    <!-- Untere Steuerung: Transparenter Joystick links + Goldener Hand-Orb rechts (Design 1) -->
+    <div id="hud-bottom">
+      <div id="joystick-zone" role="application" aria-label="Virtueller Bewegungs-Joystick">
+        <div id="joystick-knob"></div>
       </div>
 
-      <!-- Regions-Interaktionen & Schnellzugriff -->
-      <aside class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 space-y-3 text-xs min-w-0">
-        <div>
-          <h2 id="aside-region-title" class="text-sm font-semibold">Stadt der Buchstaben</h2>
-          <p id="aside-region-desc" class="text-[var(--muted-foreground)] mt-0.5"></p>
-        </div>
-
-        <div id="aside-actions" class="space-y-1.5"></div>
-
-        <div class="pt-2 border-t border-[var(--border)] space-y-1.5">
-          <h3 class="font-semibold text-[var(--muted-foreground)] uppercase tracking-wide text-[11px]">Schnell-Training</h3>
-          <div class="grid grid-cols-2 gap-1.5">
-            <button id="btn-quick-cooking" type="button" class="px-2 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] font-medium">Kueche (6)</button>
-            <button id="btn-quick-library" type="button" class="px-2 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] font-medium">Bibliothek (10)</button>
-            <button id="btn-quick-contrast" type="button" class="px-2 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] font-medium">Kontrast-Hoeren</button>
-            <button id="btn-quick-sentences" type="button" class="px-2 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] font-medium">Satzbau (A1–C1)</button>
-            <button id="btn-quick-verbs" type="button" class="px-2 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] font-medium">Verben (تَصْرِيف)</button>
-            <button id="btn-quick-dictation" type="button" class="px-2 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] font-medium">Hoer-Diktat</button>
-            <button id="btn-quick-srs" type="button" class="col-span-2 px-2 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] font-medium">Offline-SRS Wiederholung</button>
-          </div>
-        </div>
-      </aside>
+      <div id="action-cluster">
+        <button id="btn-quick-write" type="button" class="hud-icon-btn" aria-label="RTL-Schreibtafel oeffnen" title="Arabisch schreiben (RTL)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+        </button>
+        <button id="btn-action-orb" type="button" aria-label="Mit naechstem Objekt in der Szene interagieren" title="Interagieren (E)">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+        </button>
+      </div>
     </div>
   </main>
 
-  <dialog
-    id="game-dialog"
-    closedby="any"
-    aria-labelledby="dialog-title"
-    class="w-[min(95vw,760px)] max-h-[88vh] rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] p-0 shadow-2xl overflow-hidden"
-  >
-    <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-[var(--border)]">
-      <h1 id="dialog-title" class="text-base font-semibold">Titel</h1>
+  <!-- Natives <dialog> nur fuer optionales Buch/Kodex, Weltkarte & Schreibtafel -->
+  <dialog id="game-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-[rgba(229,190,109,0.28)]">
+      <h1 id="dialog-title" class="text-sm sm:text-base font-semibold text-[#f8e4b0]">ARABIA</h1>
       <form method="dialog">
-        <button type="submit" value="close" class="px-2.5 py-1 min-h-[32px] rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] text-xs font-medium">
-          Schliessen (Esc)
-        </button>
+        <button type="submit" value="close" class="ghost-btn text-xs font-medium">Schliessen</button>
       </form>
     </div>
     <div id="dialog-body" class="p-4 overflow-y-auto space-y-3 text-sm"></div>
@@ -181,51 +565,57 @@
 
     const REGIONS = {
       stadt: {
-        id: "stadt", name_de: "Stadt der Buchstaben (A0–A1)", name_ar: "مَدِينَةُ الحُرُوفِ",
-        desc: "Entdecke Buchstaben-Stelen, sprich mit Meister Karim & Kalligrafin Nadia und oeffne das Tor بَاب.",
-        wallA: "#d8b88a", wallB: "#c5a171", groundA: "#b89972", groundB: "#8c7051",
+        id: "stadt", cefr: "A0–A1", name_de: "Stadt der Buchstaben", name_ar: "مَدِينَةُ الحُرُوفِ",
+        desc: "Entdecke goldene Buchstaben-Stelen, sprich mit Meister Karim und oeffne das Tor بَاب.",
+        wallA: "#d9b98c", wallB: "#be9969", groundA: "#c3a47a", groundB: "#947754",
+        canopies: ["#a8402b", "#2a4973", "#c98f32"],
         npcs: ["dlg_karim_intro", "dlg_layla_stand", "dlg_nadia_calligraphy"],
         letterIds: ["alif", "ba", "ta", "dal", "ra", "sin"],
-        gate: { id: "gate_bab", word: "باب", vow: "بَاب", de: "Tor / Tuer", tiles: ["ب", "ا", "ب", "ت", "د", "س"] }
+        gate: { id: "gate_bab", word: "باب", vow: "بَاب", de: "Tor", tiles: ["ب", "ا", "ب", "ت", "د", "س"] }
       },
       basar: {
-        id: "basar", name_de: "Der grosse Basar (A1–A2)", name_ar: "السُّوقُ الكَبِيرُ",
-        desc: "Uebe Zahlen, Farben und Preisverhandlung auf Arabisch mit Gewuerzhaendler Yusuf und Teppichhaendler Hakim.",
-        wallA: "#cc9b66", wallB: "#b57e4b", groundA: "#b08e67", groundB: "#846444",
+        id: "basar", cefr: "A1–A2", name_de: "Der grosse Basar", name_ar: "السُّوقُ الكَبِيرُ",
+        desc: "Farben, Gewuerze und Preisverhandlung auf Arabisch mit Yusuf & Hakim.",
+        wallA: "#ce9c67", wallB: "#ad7847", groundA: "#b7936c", groundB: "#876645",
+        canopies: ["#b53d28", "#d6942a", "#1f5a69"],
         npcs: ["dlg_yusuf_bazaar", "dlg_hakim_bargain"],
         letterIds: ["jim", "ha_sharp", "kha", "shin", "sad", "dad"],
         gate: { id: "gate_kitab", word: "كتاب", vow: "كِتَاب", de: "Buch", tiles: ["ك", "ت", "ا", "ب", "م", "ر"] }
       },
       oase: {
-        id: "oase", name_de: "Oasental – Haus, Kueche & Reiten (A2)", name_ar: "وَاحَةُ البَيْتِ",
-        desc: "Richte dein eigenes Oasenhaus ein, koche 6 authentische arabische Rezepte und reite auf Pferd oder Kamel!",
-        wallA: "#c9b38a", wallB: "#ad976e", groundA: "#6a9155", groundB: "#476937",
+        id: "oase", cefr: "A2", name_de: "Oasental", name_ar: "وَاحَةُ البَيْتِ",
+        desc: "Arabische Kueche (6 Rezepte), dein eigenes Oasenhaus & Pferd/Kamel reiten.",
+        wallA: "#cbb58d", wallB: "#ab946c", groundA: "#73995c", groundB: "#4e703b",
+        canopies: ["#2f7045", "#c9943c", "#964628"],
         npcs: ["dlg_amina_kitchen", "dlg_zayd_stables"],
         letterIds: ["ta_emph", "za_emph", "ayn", "ghayn", "fa", "qaf"],
         special: ["cooking", "house", "mount_horse", "mount_camel"]
       },
       wueste: {
-        id: "wueste", name_de: "Wueste der Geheimnisse (B1)", name_ar: "صَحْرَاءُ الأَسْرَارِ",
-        desc: "Folge arabischen Himmelsrichtungen am alten Brunnen, hebe den Karawanenschatz und meistere das Wurzelsystem!",
-        wallA: "#dfb978", wallB: "#c89f5c", groundA: "#dfb874", groundB: "#b58b47",
+        id: "wueste", cefr: "B1", name_de: "Wueste der Geheimnisse", name_ar: "صَحْرَاءُ الأَسْرَارِ",
+        desc: "Himmelsrichtungen am Brunnen, Karawanenschatz & Wortwurzeln.",
+        wallA: "#e1bc7b", wallB: "#c59b58", groundA: "#e2bc78", groundB: "#b58b49",
+        canopies: ["#9e5c2b", "#c99840", "#734220"],
         npcs: ["dlg_mariam_desert", "dlg_hassan_ruins"],
         letterIds: ["kaf", "lam", "mim", "nun", "waw", "ya"],
         special: ["chest_desert_north"],
         gate: { id: "gate_waha", word: "واحة", vow: "وَاحَة", de: "Oase", tiles: ["و", "ا", "ح", "ة", "س", "ر"] }
       },
       palast: {
-        id: "palast", name_de: "Palast des Wissens (B2)", name_ar: "قَصْرُ المَعْرِفَةِ",
-        desc: "Restauriere Manuskripte in der Grossen Bibliothek mit Harakat-Leselupe und meistere Verbstaemme & Partizipien.",
-        wallA: "#e8e0cf", wallB: "#d4c8b2", groundA: "#cdc3b0", groundB: "#a89d8a",
+        id: "palast", cefr: "B2", name_de: "Palast des Wissens", name_ar: "قَصْرُ المَعْرِفَةِ",
+        desc: "Grosse Bibliothek (10 Manuskripte mit Harakat-Leselupe) & Observatorium.",
+        wallA: "#ebe3d3", wallB: "#d2c6b0", groundA: "#d0c6b3", groundB: "#a89d8a",
+        canopies: ["#224870", "#d4a648", "#3a6b8a"],
         npcs: ["dlg_farida_library", "dlg_samira_observatory"],
         letterIds: ["tha", "dhal", "zay", "ha_soft"],
         special: ["library"],
         gate: { id: "gate_marifa", word: "معرفة", vow: "مَعْرِفَة", de: "Erkenntnis", tiles: ["م", "ع", "ر", "ف", "ة", "ك", "س"] }
       },
       zitadelle: {
-        id: "zitadelle", name_de: "Koenigreich der Meister (C1)", name_ar: "مَمْلَكَةُ الأَسَاتِذَةِ",
-        desc: "Vermittle diplomatisch im Rat, meistere Kasusendungen (I'rab) & Passiv und bestehe die finale C1-Meisterpruefung!",
-        wallA: "#e5decb", wallB: "#2b4b7e", groundA: "#c5bead", groundB: "#9b9382",
+        id: "zitadelle", cefr: "C1", name_de: "Koenigreich der Meister", name_ar: "مَمْلَكَةُ الأَسَاتِذَةِ",
+        desc: "Diplomatie im Rat, Archiv & finale C1-Meisterpruefung bei Al-Hakima.",
+        wallA: "#e6dfcc", wallB: "#294b7d", groundA: "#c8c1b0", groundB: "#9b9382",
+        canopies: ["#1d3d6e", "#d4a442", "#6e2a35"],
         npcs: ["dlg_ibrahim_council", "dlg_mansur_archive", "dlg_hakima_final_exam"],
         letterIds: [],
         special: ["library_c1"]
@@ -233,10 +623,18 @@
     };
 
     const DAY_PHASES = [
-      { id: "morning", de: "Morgen", skyTop: "#285a90", skyMid: "#7ea8cc", skyBot: "#ebd0a6", sunCol: "rgba(255,248,214,0.95)", night: false },
-      { id: "noon", de: "Mittag", skyTop: "#1c58a6", skyMid: "#62a1db", skyBot: "#dbe8f2", sunCol: "rgba(255,255,235,0.98)", night: false },
-      { id: "golden", de: "Goldene Stunde", skyTop: "#2c3866", skyMid: "#a85c48", skyBot: "#f0a35c", sunCol: "rgba(255,204,112,0.95)", night: false },
-      { id: "night", de: "Sternennacht", skyTop: "#090f24", skyMid: "#132042", skyBot: "#243558", sunCol: "rgba(220,234,255,0.85)", night: true }
+      { id: "morning", de: "Morgen", skyTop: "#2c649e", skyMid: "#8bb5d6", skyBot: "#f2d6ab", sunCol: "rgba(255,250,220,0.96)", night: false },
+      { id: "noon", de: "Mittag", skyTop: "#1c5da8", skyMid: "#66a7e0", skyBot: "#ddeaf4", sunCol: "rgba(255,255,238,0.98)", night: false },
+      { id: "golden", de: "Goldene Stunde", skyTop: "#2b3766", skyMid: "#b36146", skyBot: "#f2a65a", sunCol: "rgba(255,206,112,0.96)", night: false },
+      { id: "night", de: "Sternennacht", skyTop: "#080d22", skyMid: "#121f42", skyBot: "#24375c", sunCol: "rgba(222,236,255,0.88)", night: true }
+    ];
+
+    const SENTENCE_PUZZLES = [
+      { id: "sent_a1_book", cefr: "A1", de: "Das Buch ist schoen.", expected: ["الكِتَابُ", "جَمِيلٌ"], tiles: ["جَمِيلٌ", "الكِتَابُ", "بَابٌ"], tip_de: "Arabischer Nominalsatz ohne 'ist': Subjekt + Praedikat." },
+      { id: "sent_a2_tea", cefr: "A2", de: "Ich trinke heissen Tee.", expected: ["أَشْرَبُ", "الشَّايَ", "السَّاخِنَ"], tiles: ["السَّاخِنَ", "أَشْرَبُ", "الشَّايَ", "المَاءَ"], tip_de: "Adjektiv hinter dem Substantiv, beide mit 'ال'." },
+      { id: "sent_b1_north", cefr: "B1", de: "Der Reisende geht nach Norden.", expected: ["يَذْهَبُ", "المُسَافِرُ", "إِلَى", "الشَّمَالِ"], tiles: ["الشَّمَالِ", "المُسَافِرُ", "يَذْهَبُ", "إِلَى"], tip_de: "Verbalsatz (VSO): Verb -> Subjekt -> Ort." },
+      { id: "sent_b2_lib", cefr: "B2", de: "Die Bibliothek bewahrt das alte Wissen.", expected: ["تَحْفَظُ", "المَكْتَبَةُ", "المَعْرِفَةَ", "القَدِيمَةَ"], tiles: ["القَدِيمَةَ", "تَحْفَظُ", "المَعْرِفَةَ", "المَكْتَبَةُ"], tip_de: "Objekt im Akkusativ (-a) + feminines Adjektiv." },
+      { id: "sent_c1_diplomacy", cefr: "C1", de: "Der weise Rat sucht den dauerhaften Frieden.", expected: ["يَسْعَى", "المَجْلِسُ", "الحَكِيمُ", "إِلَى", "السَّلَامِ", "الدَّائِمِ"], tiles: ["الدَّائِمِ", "المَجْلِسُ", "يَسْعَى", "السَّلَامِ", "الحَكِيمُ", "إِلَى"], tip_de: "C1-Stil: Verb + Subjekt mit Attribut + Praepositionalobjekt." }
     ];
 
     const SAVE_KEY = "arabia_web_save_v2";
@@ -244,24 +642,6 @@
     const LETTERS_BY_ID = Object.fromEntries(DATA.letters.map((l) => [l.id, l]));
     const DLG_BY_ID = Object.fromEntries(DATA.dialogues.map((d) => [d.id, d]));
     const VOCAB_BY_ID = Object.fromEntries(DATA.vocabulary.map((v) => [v.id, v]));
-
-    // Standalone-Offline-Fallback fuer CSS-Theme-Variablen (wenn ausserhalb eines Hosts geoeffnet)
-    (function ensureThemeVars() {
-      if (getComputedStyle(document.documentElement).getPropertyValue("--background").trim()) return;
-      const dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const vars = dark ? {
-        "--background": "#121622", "--foreground": "#f5efe0", "--card": "#1b2131",
-        "--border": "#303a52", "--primary": "#d99b38", "--primary-foreground": "#15120c",
-        "--secondary": "#2a354d", "--secondary-foreground": "#f5efe0",
-        "--accent": "#263147", "--muted-foreground": "#b3bdd1"
-      } : {
-        "--background": "#f8f4ec", "--foreground": "#1f1a14", "--card": "#fffdf8",
-        "--border": "#ddd1bd", "--primary": "#a35b1c", "--primary-foreground": "#fffdf8",
-        "--secondary": "#ebe1cf", "--secondary-foreground": "#1f1a14",
-        "--accent": "#f1e8d8", "--muted-foreground": "#5c5042"
-      };
-      for (const [k, v] of Object.entries(vars)) document.documentElement.style.setProperty(k, v);
-    })();
 
     const state = {
       regionId: "stadt",
@@ -283,11 +663,13 @@
       solvedVerbs: new Set(),
       dictationSolved: new Set(),
       dictationStreak: 0,
-      player: { x: 0, y: 1.65, z: 10.5, yaw: 0 },
+      player: { x: 0, y: 1.65, z: 10.2, yaw: 0 },
       gateAnims: {},
       keys: new Set(),
-      touchMove: null,
+      joyVec: { x: 0, y: 0 },
       focusedObj: null,
+      activeSceneTask: null,
+      activeGateWord: [],
       clickableScreenItems: []
     };
 
@@ -311,8 +693,7 @@
       if (!s || typeof s !== "object" || s.format !== "arabia-save-v1") {
         return { ok: false, error: "Ungueltiges Speicherformat (erwartet arabia-save-v1)." };
       }
-      const xp = Number(s.xp);
-      const coins = Number(s.coins);
+      const xp = Number(s.xp), coins = Number(s.coins);
       if (!Number.isFinite(xp) || xp < 0 || !Number.isFinite(coins) || coins < 0) {
         return { ok: false, error: "Ungueltige XP- oder Muenzwerte im Backup." };
       }
@@ -328,11 +709,9 @@
 
     function importSaveJson(rawText) {
       try {
-        const parsed = JSON.parse(String(rawText));
-        const res = applySaveObject(parsed);
+        const res = applySaveObject(JSON.parse(String(rawText)));
         if (!res.ok) return res;
-        persistSave();
-        updateUI();
+        persistSave(); updateUI();
         return { ok: true };
       } catch (_) {
         return { ok: false, error: "Datei enthaelt kein gueltiges JSON." };
@@ -342,15 +721,12 @@
     function loadSave() {
       try {
         const raw = localStorage.getItem(SAVE_KEY);
-        if (!raw) return;
-        applySaveObject(JSON.parse(raw));
+        if (raw) applySaveObject(JSON.parse(raw));
       } catch (_) {}
     }
 
     function persistSave() {
-      try {
-        localStorage.setItem(SAVE_KEY, JSON.stringify(buildSavePayload()));
-      } catch (_) {}
+      try { localStorage.setItem(SAVE_KEY, JSON.stringify(buildSavePayload())); } catch (_) {}
     }
 
     const fmtAr = (txt) => state.harakat === "full" ? txt : String(txt).replace(HARAKAT_RE, "");
@@ -361,15 +737,13 @@
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         const now = audioCtx.currentTime;
         freqs.forEach((f, idx) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "sine";
-          osc.frequency.value = f;
-          gain.gain.setValueAtTime(0.001, now + idx * 0.09);
-          gain.gain.exponentialRampToValueAtTime(0.10, now + idx * 0.09 + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.22);
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = "sine"; osc.frequency.value = f;
+          gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.09, now + idx * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.22);
           osc.connect(gain); gain.connect(audioCtx.destination);
-          osc.start(now + idx * 0.09); osc.stop(now + idx * 0.09 + 0.24);
+          osc.start(now + idx * 0.08); osc.stop(now + idx * 0.08 + 0.24);
         });
       } catch (_) {}
     }
@@ -379,8 +753,7 @@
       try {
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text);
-        u.lang = "ar-SA";
-        u.rate = slow ? 0.65 : 0.92;
+        u.lang = "ar-SA"; u.rate = slow ? 0.65 : 0.92;
         window.speechSynthesis.speak(u);
       } catch (_) {}
     }
@@ -389,38 +762,49 @@
       const reg = REGIONS[state.regionId];
       const objs = [];
       const steleSlots = [
-        { x: -4.4, z: 5.5 }, { x: 4.4, z: 3.5 },
-        { x: -4.4, z: -2.5 }, { x: 4.4, z: -4.5 },
-        { x: -4.4, z: -10.5 }, { x: 4.4, z: -12.5 }
+        { x: -3.2, z: 5.2 }, { x: 3.3, z: 2.6 },
+        { x: -3.6, z: -3.4 }, { x: 3.6, z: -5.8 },
+        { x: -3.6, z: -11.5 }, { x: 3.6, z: -13.5 }
       ];
       (reg.letterIds || []).forEach((lid, i) => {
         const L = LETTERS_BY_ID[lid];
         if (!L) return;
         const pos = steleSlots[i % steleSlots.length];
-        objs.push({ kind: "letter", id: "letter_" + lid, letter: L, x: pos.x, z: pos.z, label: `Buchstabe ${L.name_de} (${L.form_isolated})` });
+        objs.push({ kind: "letter", id: "letter_" + lid, letter: L, x: pos.x, z: pos.z, ar: L.form_isolated, de: L.name_de });
       });
       const npcSlots = [
-        { x: -2.0, z: 1.5 }, { x: 2.8, z: 4.0 }, { x: -2.2, z: -7.0 }
+        { x: 2.3, z: 6.4 }, { x: -2.6, z: 0.6 }, { x: 2.4, z: -9.0 }
       ];
       (reg.npcs || []).forEach((did, i) => {
         const D = DLG_BY_ID[did];
         if (!D) return;
         const pos = npcSlots[i % npcSlots.length];
-        objs.push({ kind: "npc", id: "dlg_" + did, dlg: D, x: pos.x, z: pos.z, label: `Mit ${D.npc_name_de} sprechen` });
+        const firstNode = D.nodes.find((n) => n.id === D.entry_node_id) || D.nodes[0];
+        objs.push({ kind: "npc", id: "dlg_" + did, dlg: D, greetAr: firstNode?.arabic_vocalized || D.npc_name_ar, greetDe: firstNode?.german_translation || D.npc_name_de, x: pos.x, z: pos.z, ar: D.npc_name_ar, de: D.npc_name_de });
       });
-      if (reg.special?.includes("cooking")) objs.push({ kind: "special", id: "sp_cooking", x: 3.8, z: -3.0, ar: "المَطْبَخُ", de: "Arabische Kueche", label: "Arabisch kochen (6 Rezepte)" });
-      if (reg.special?.includes("house")) objs.push({ kind: "special", id: "sp_house", x: -3.8, z: -3.0, ar: "بَيْتُكَ", de: "Dein Oasenhaus", label: "Oasenhaus einrichten (6 Moebel)" });
-      if (reg.special?.includes("mount_horse")) objs.push({ kind: "special", id: "sp_horse", x: -3.6, z: -11.0, ar: "حِصَانٌ", de: "Arabisches Pferd", label: "Pferd reiten / absteigen" });
-      if (reg.special?.includes("mount_camel")) objs.push({ kind: "special", id: "sp_camel", x: 3.6, z: -11.0, ar: "جَمَلٌ", de: "Wuestenkamel", label: "Kamel reiten / absteigen" });
-      if (reg.special?.includes("chest_desert_north")) objs.push({ kind: "special", id: "sp_chest", x: 0.0, z: -14.5, ar: "كَنْزٌ", de: "Karawanen-Schatztruhe", label: "Schatztruhe oeffnen" });
-      if (reg.special?.includes("library")) objs.push({ kind: "special", id: "sp_library", x: -3.5, z: -10.5, ar: "المَكْتَبَةُ", de: "Grosse Bibliothek", label: "Manuskripte restaurieren (A1–C1)" });
-      if (reg.special?.includes("library_c1")) objs.push({ kind: "special", id: "sp_library_c1", x: 3.2, z: -10.5, ar: "مِيثَاقُ اللُّغَةِ", de: "C1-Archiv-Urkunde", label: "C1-Urkunde restaurieren" });
-      if (reg.gate) objs.push({ kind: "gate", id: "gate_" + reg.gate.id, gate: reg.gate, x: 0, z: -22.5, label: `Sprachraetsel-Tor: '${reg.gate.de}'` });
+      if (reg.special?.includes("cooking")) objs.push({ kind: "special", id: "sp_cooking", x: 3.4, z: -2.4, ar: "المَطْبَخُ", de: "Kueche" });
+      if (reg.special?.includes("house")) objs.push({ kind: "special", id: "sp_house", x: -3.5, z: -2.4, ar: "بَيْتُكَ", de: "Oasenhaus" });
+      if (reg.special?.includes("mount_horse")) objs.push({ kind: "special", id: "sp_horse", x: -3.2, z: -10.4, ar: "حِصَانٌ", de: "Pferd" });
+      if (reg.special?.includes("mount_camel")) objs.push({ kind: "special", id: "sp_camel", x: 3.2, z: -10.4, ar: "جَمَلٌ", de: "Kamel" });
+      if (reg.special?.includes("chest_desert_north")) objs.push({ kind: "special", id: "sp_chest", x: 0.0, z: -14.2, ar: "كَنْزٌ", de: "Schatztruhe" });
+      if (reg.special?.includes("library")) objs.push({ kind: "special", id: "sp_library", x: -3.2, z: -9.8, ar: "المَكْتَبَةُ", de: "Bibliothek" });
+      if (reg.special?.includes("library_c1")) objs.push({ kind: "special", id: "sp_library_c1", x: 3.0, z: -9.8, ar: "مِيثَاقٌ", de: "C1-Urkunde" });
+      if (reg.gate) objs.push({ kind: "gate", id: "gate_" + reg.gate.id, gate: reg.gate, x: 0, z: -21.8, ar: reg.gate.vow, de: `Tor: ${reg.gate.de}` });
       return objs;
     }
 
+    function getWaypointTarget(objs) {
+      for (const o of objs) {
+        if (o.kind === "letter" && !state.discovered.has(o.letter.id)) return o;
+        if (o.kind === "npc" && !state.solvedDialogs.has(o.dlg.id)) return o;
+        if (o.kind === "gate" && !state.openGates.has(o.gate.id)) return o;
+        if (o.kind === "special" && o.id === "sp_chest" && !state.openedChests.has("chest_desert_north")) return o;
+      }
+      return objs[0] || null;
+    }
+
     // =========================================================================
-    // 3D CANVAS + MINIMAP RENDERER
+    // 3D VOLLBILD-RENDERER (DESIGN 1 & 4: Torboegen, Baldachine, Laternen, Quest-Diamant)
     // =========================================================================
     const canvas = document.getElementById("world-canvas");
     const ctx = canvas.getContext("2d");
@@ -428,34 +812,30 @@
     const mctx = miniCanvas.getContext("2d");
 
     function resizeCanvas() {
-      const rect = canvas.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(320, Math.floor(rect.width * dpr));
-      canvas.height = Math.max(200, Math.floor(rect.height * dpr));
+      const w = Math.max(320, window.innerWidth);
+      const h = Math.max(320, window.innerHeight);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     window.addEventListener("resize", resizeCanvas);
-    window.addEventListener("themechange", () => render3D());
 
-    function worldToCamera(wx, wy, wz) {
+    function projectPoint(wx, wy, wz, W, H) {
       const dx = wx - state.player.x;
       const dy = wy - state.player.y;
       const dz = wz - state.player.z;
-      const c = Math.cos(state.player.yaw);
-      const s = Math.sin(state.player.yaw);
-      return { x: dx * c - dz * s, y: dy, z: -(dx * s + dz * c) };
+      const c = Math.cos(state.player.yaw), s = Math.sin(state.player.yaw);
+      const rx = dx * c + dz * s;
+      const rz = -dx * s + dz * c;
+      const depth = -rz;
+      if (depth < 0.35) return null;
+      const fov = Math.min(W, H) * 0.96;
+      return { sx: W * 0.5 + (rx / depth) * fov, sy: H * 0.51 - (dy / depth) * fov, depth, scale: fov / depth };
     }
 
-    function projectPoint(wx, wy, wz, W, H) {
-      const p = worldToCamera(wx, wy, wz);
-      if (p.z <= 0.25) return null;
-      const fov = W * 0.72;
-      return { sx: W * 0.5 + (p.x / p.z) * fov, sy: H * 0.52 - (p.y / p.z) * fov, depth: p.z, scale: fov / p.z };
-    }
-
-    function addBoxFaces(list, cx, cy, cz, sx, sy, sz, cF, cS, cT) {
-      const hx = sx / 2, hy = sy / 2, hz = sz / 2;
-      const st = "rgba(40,26,12,0.22)";
+    function addBoxFaces(list, cx, cy, cz, w, h, d, cF, cS, cT, st = "rgba(42,26,12,0.22)") {
+      const hx = w / 2, hy = h / 2, hz = d / 2;
       list.push({ type: "quad", pts: [[cx-hx,cy-hy,cz+hz],[cx+hx,cy-hy,cz+hz],[cx+hx,cy+hy,cz+hz],[cx-hx,cy+hy,cz+hz]], fill: cF, stroke: st });
       list.push({ type: "quad", pts: [[cx+hx,cy-hy,cz-hz],[cx-hx,cy-hy,cz-hz],[cx-hx,cy+hy,cz-hz],[cx+hx,cy+hy,cz-hz]], fill: cF, stroke: st });
       list.push({ type: "quad", pts: [[cx-hx,cy-hy,cz-hz],[cx-hx,cy-hy,cz+hz],[cx-hx,cy+hy,cz+hz],[cx-hx,cy+hy,cz-hz]], fill: cS, stroke: st });
@@ -463,102 +843,185 @@
       if (cT) list.push({ type: "quad", pts: [[cx-hx,cy+hy,cz+hz],[cx+hx,cy+hy,cz+hz],[cx+hx,cy+hy,cz-hz],[cx-hx,cy+hy,cz-hz]], fill: cT, stroke: st });
     }
 
-    function renderMinimap(objs) {
-      const mw = miniCanvas.width, mh = miniCanvas.height;
-      mctx.fillStyle = "rgba(18, 24, 36, 0.88)";
-      mctx.fillRect(0, 0, mw, mh);
-      const mapX = (x) => mw * 0.5 + (x / 16) * mw;
-      const mapY = (z) => mh * 0.72 + (z / 38) * mh;
+    function renderMinimap(objs, waypoint) {
+      const mw = miniCanvas.width, mh = miniCanvas.height, cx = mw / 2, cy = mh / 2, r = mw / 2 - 2;
+      mctx.clearRect(0, 0, mw, mh);
+      mctx.save();
+      mctx.beginPath(); mctx.arc(cx, cy, r, 0, Math.PI * 2); mctx.clip();
+
+      const bg = mctx.createRadialGradient(cx, cy, 4, cx, cy, r);
+      bg.addColorStop(0, "rgba(38, 42, 54, 0.92)");
+      bg.addColorStop(1, "rgba(14, 17, 25, 0.96)");
+      mctx.fillStyle = bg; mctx.fillRect(0, 0, mw, mh);
+
+      // Subtile Radar-Ringe & Gasse
+      mctx.strokeStyle = "rgba(229, 190, 109, 0.22)";
+      mctx.lineWidth = 1;
+      mctx.beginPath(); mctx.arc(cx, cy, r * 0.55, 0, Math.PI * 2); mctx.stroke();
+      mctx.fillStyle = "rgba(186, 152, 104, 0.22)";
+      mctx.fillRect(cx - 14, 4, 28, mh - 8);
+
+      // Spieler-zentriertes Radar
+      const scale = 3.2;
+      const cosY = Math.cos(-state.player.yaw), sinY = Math.sin(-state.player.yaw);
       objs.forEach((o) => {
-        mctx.fillStyle = o.kind === "letter" ? (state.discovered.has(o.letter.id) ? "#5ce08d" : "#f5c242")
-          : o.kind === "npc" ? "#6ec3ff"
-          : o.kind === "gate" ? "#ff7d66" : "#d69bff";
-        mctx.beginPath();
-        mctx.arc(mapX(o.x), mapY(o.z), 4, 0, Math.PI * 2);
-        mctx.fill();
+        const dx = o.x - state.player.x, dz = o.z - state.player.z;
+        const rx = (dx * cosY - dz * sinY) * scale;
+        const ry = (dx * sinY + dz * cosY) * scale;
+        const dist = Math.hypot(rx, ry);
+        const clamped = dist > r - 9 ? (r - 9) / dist : 1;
+        const mx = cx + rx * clamped, my = cy + ry * clamped;
+
+        if (waypoint && waypoint.id === o.id) {
+          mctx.fillStyle = "#ffe07d";
+          mctx.beginPath();
+          mctx.moveTo(mx, my - 5); mctx.lineTo(mx + 4.5, my); mctx.lineTo(mx, my + 5); mctx.lineTo(mx - 4.5, my);
+          mctx.closePath(); mctx.fill();
+        } else {
+          mctx.fillStyle = o.kind === "letter" ? (state.discovered.has(o.letter.id) ? "#5ce08d" : "#f5c242")
+            : o.kind === "npc" ? "#7cd0ff"
+            : o.kind === "gate" ? "#ff8769" : "#dfb0ff";
+          mctx.beginPath(); mctx.arc(mx, my, 3.2, 0, Math.PI * 2); mctx.fill();
+        }
       });
-      const px = mapX(state.player.x), py = mapY(state.player.z);
+
+      // Nord-Marker auf dem Ring
+      const nx = cx + Math.sin(state.player.yaw) * (r - 10);
+      const ny = cy - Math.cos(state.player.yaw) * (r - 10);
+      mctx.fillStyle = "#f2cf7e";
+      mctx.font = "700 10px sans-serif";
+      mctx.textAlign = "center"; mctx.textBaseline = "middle";
+      mctx.fillText("N", nx, ny);
+
+      // Spieler-Pfeil mittig
       mctx.fillStyle = "#ffffff";
-      mctx.beginPath(); mctx.arc(px, py, 4.5, 0, Math.PI * 2); mctx.fill();
-      mctx.strokeStyle = "#ffd86b"; mctx.lineWidth = 2;
-      mctx.beginPath(); mctx.moveTo(px, py);
-      mctx.lineTo(px + Math.sin(state.player.yaw) * 11, py - Math.cos(state.player.yaw) * 11);
-      mctx.stroke();
+      mctx.beginPath();
+      mctx.moveTo(cx, cy - 6); mctx.lineTo(cx + 4.5, cy + 5); mctx.lineTo(cx, cy + 2.5); mctx.lineTo(cx - 4.5, cy + 5);
+      mctx.closePath(); mctx.fill();
+      mctx.restore();
     }
 
     function render3D() {
-      const W = canvas.clientWidth || 640;
-      const H = canvas.clientHeight || 400;
+      const W = window.innerWidth, H = window.innerHeight;
       const t = performance.now() * 0.001;
       const reg = REGIONS[state.regionId];
       const day = DAY_PHASES[state.dayIdx];
 
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, H * 0.55);
+      // Himmel
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, H * 0.56);
       skyGrad.addColorStop(0, day.skyTop);
       skyGrad.addColorStop(0.62, day.skyMid);
       skyGrad.addColorStop(1, day.skyBot);
       ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, W, H * 0.54);
+      ctx.fillRect(0, 0, W, H * 0.55);
 
       if (day.night) {
-        ctx.fillStyle = "rgba(255,252,225,0.75)";
-        for (let i = 0; i < 28; i++) {
-          const sx = ((i * 97 + 40 - state.player.yaw * 120) % W + W) % W;
-          const sy = 16 + (i * 37) % Math.max(40, Math.floor(H * 0.36));
-          ctx.fillRect(sx, sy, 2, 2);
+        ctx.fillStyle = "rgba(255,252,225,0.82)";
+        for (let i = 0; i < 42; i++) {
+          const sx = ((i * 97 + 40 - state.player.yaw * 130) % W + W) % W;
+          const sy = 14 + (i * 41) % Math.max(48, Math.floor(H * 0.36));
+          ctx.fillRect(sx, sy, i % 3 === 0 ? 2.4 : 1.6, i % 3 === 0 ? 2.4 : 1.6);
         }
       }
 
-      const sunX = W * 0.78 - state.player.yaw * 140;
-      const sunGrad = ctx.createRadialGradient(sunX, H * 0.21, 5, sunX, H * 0.21, 58);
+      // Sonne / Mond
+      const sunX = W * 0.72 - state.player.yaw * 150;
+      const sunGrad = ctx.createRadialGradient(sunX, H * 0.19, 6, sunX, H * 0.19, 72);
       sunGrad.addColorStop(0, day.sunCol);
       sunGrad.addColorStop(1, "rgba(255,214,130,0)");
       ctx.fillStyle = sunGrad;
-      ctx.beginPath(); ctx.arc(sunX, H * 0.21, 58, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(sunX, H * 0.19, 72, 0, Math.PI * 2); ctx.fill();
 
-      const gGrad = ctx.createLinearGradient(0, H * 0.52, 0, H);
+      // Ferne Palastkuppel & Minarett-Silhouette am Horizont (Design 4 Atmosphaere)
+      const horY = H * 0.52;
+      const palX = W * 0.5 - state.player.yaw * 180;
+      ctx.fillStyle = day.night ? "rgba(24, 34, 62, 0.85)" : "rgba(176, 146, 108, 0.55)";
+      ctx.beginPath();
+      ctx.arc(palX, horY - 12, 34, Math.PI, 0);
+      ctx.fillRect(palX - 48, horY - 16, 96, 22);
+      ctx.fillRect(palX - 66, horY - 52, 10, 56);
+      ctx.fillRect(palX + 56, horY - 46, 10, 50);
+      ctx.fill();
+
+      // Boden mit warmem Sonnen-Verlauf & Pflasterstein-Perspektive
+      const gGrad = ctx.createLinearGradient(0, H * 0.51, 0, H);
       gGrad.addColorStop(0, reg.groundA);
       gGrad.addColorStop(1, reg.groundB);
       ctx.fillStyle = gGrad;
-      ctx.fillRect(0, H * 0.52, W, H * 0.48);
+      ctx.fillRect(0, H * 0.51, W, H * 0.49);
 
       const drawables = [];
+      // Pflaster-Linien fuer Tiefenwirkung
+      for (let gz = 10; gz >= -22; gz -= 4) {
+        drawables.push({
+          type: "quad",
+          pts: [[-5.6, 0.01, gz], [5.6, 0.01, gz], [5.6, 0.01, gz - 0.14], [-5.6, 0.01, gz - 0.14]],
+          fill: "rgba(58, 38, 18, 0.14)"
+        });
+      }
+
+      // Gebaeude-Waende links & rechts
       [-1, 1].forEach((side) => {
-        addBoxFaces(drawables, side * 8.4, 3.0, 4.0, 3.6, 6.0, 14.0, reg.wallA, reg.wallB, reg.wallA);
-        addBoxFaces(drawables, side * 8.4, 3.5, -9.5, 3.6, 7.0, 13.0, reg.wallB, reg.wallA, reg.wallB);
-        addBoxFaces(drawables, side * 8.4, 2.8, -19.5, 3.6, 5.6, 7.0, reg.wallA, reg.wallB, reg.wallA);
-        // Arabische Laternen (فَانُوسٌ) an beiden Seiten der Strasse
-        [6.5, -2.5, -12.0].forEach((lz) => {
-          addBoxFaces(drawables, side * 6.15, 1.55, lz, 0.16, 3.1, 0.16, "#3b2c20", "#291e16", "#4b3828");
-          drawables.push({
-            type: "lantern", wx: side * 6.15, wy: 3.25, wz: lz,
-            lit: day.night || day.id === "golden",
-            strong: day.night
-          });
+        addBoxFaces(drawables, side * 8.4, 3.2, 4.5, 3.8, 6.4, 14.0, reg.wallA, reg.wallB, reg.wallA);
+        addBoxFaces(drawables, side * 8.4, 3.8, -9.0, 3.8, 7.6, 13.0, reg.wallB, reg.wallA, reg.wallB);
+        addBoxFaces(drawables, side * 8.4, 3.0, -19.0, 3.8, 6.0, 7.2, reg.wallA, reg.wallB, reg.wallA);
+        // Arabische Laternen (فَانُوسٌ)
+        [6.2, -2.5, -12.0].forEach((lz) => {
+          addBoxFaces(drawables, side * 6.05, 1.6, lz, 0.16, 3.2, 0.16, "#3b2c20", "#291e16", "#4b3828");
+          drawables.push({ type: "lantern", wx: side * 6.05, wy: 3.35, wz: lz, lit: day.night || day.id === "golden", strong: day.night });
         });
       });
 
-      // Zentrales Wahrzeichen pro Region (Brunnen / Wasserkanal / Obelisk)
+      // Sandstein-Torbogen & bunte Basar-Stoffdaecher weiter in der Gasse (rahmend, nicht vor der Kamera)
+      [-1.5, -11.5].forEach((az, i) => {
+        addBoxFaces(drawables, -5.8, 2.8, az, 1.0, 5.6, 1.0, reg.wallB, reg.wallA, reg.wallB);
+        addBoxFaces(drawables, 5.8, 2.8, az, 1.0, 5.6, 1.0, reg.wallB, reg.wallA, reg.wallB);
+        addBoxFaces(drawables, 0, 5.6, az, 12.6, 0.9, 1.0, reg.wallA, reg.wallB, reg.wallA);
+        const col = reg.canopies[i % reg.canopies.length];
+        const sway = Math.sin(t * 1.4 + i) * 0.10;
+        drawables.push({
+          type: "quad",
+          pts: [[-6.1, 4.7, az + 1.8], [6.1, 4.7, az + 1.8], [6.1, 4.45 + sway, az + 3.4], [-6.1, 4.45 + sway, az + 3.4]],
+          fill: col, stroke: "rgba(30,18,10,0.22)"
+        });
+      });
+
+      // Zentrales Wahrzeichen pro Region
       if (state.regionId === "palast") {
-        drawables.push({ type: "quad", pts: [[-1.4,0.03,5],[1.4,0.03,5],[1.4,0.03,-18],[-1.4,0.03,-18]], fill: "#2187a6" });
+        drawables.push({ type: "quad", pts: [[-1.3, 0.03, 4], [1.3, 0.03, 4], [1.3, 0.03, -17], [-1.3, 0.03, -17]], fill: "#2187a6" });
       } else if (state.regionId === "zitadelle") {
-        addBoxFaces(drawables, 0, 3.2, -16, 1.5, 6.4, 1.5, "#d8b146", "#b89230", "#f2d26d");
+        addBoxFaces(drawables, 0, 3.2, -15.5, 1.5, 6.4, 1.5, "#d8b146", "#b89230", "#f2d26d");
       } else {
-        addBoxFaces(drawables, 0, 0.42, -1.8, 2.4, 0.84, 2.4, "#9d7b52", "#886944", "#b89568");
-        drawables.push({ type: "quad", pts: [[-0.95,0.86,-0.85],[0.95,0.86,-0.85],[0.95,0.86,-2.75],[-0.95,0.86,-2.75]], fill: "#288aa8" });
+        addBoxFaces(drawables, 0, 0.42, -2.2, 2.2, 0.84, 2.2, "#9d7b52", "#886944", "#b89568");
+        drawables.push({ type: "quad", pts: [[-0.85, 0.86, -1.35], [0.85, 0.86, -1.35], [0.85, 0.86, -3.05], [-0.85, 0.86, -3.05]], fill: "#2a93b0" });
       }
 
       const objs = getRegionObjects();
+      const waypoint = getWaypointTarget(objs);
+
+      function shortPhrase(arText) {
+        const clean = fmtAr(arText);
+        const first = clean.split(/[!؟.]/)[0].trim();
+        return first.length >= 4 && first.length <= 28 ? first : clean.split(/\s+/).slice(0, 3).join(" ");
+      }
+
       objs.forEach((o) => {
+        const isWp = waypoint && waypoint.id === o.id;
         if (o.kind === "letter") {
-          addBoxFaces(drawables, o.x, 0.65, o.z, 0.9, 1.3, 0.55, "#9a774f", "#81623f", "#b28d62");
-          drawables.push({ type: "stele", id: o.id, letter: o.letter, wx: o.x, wy: 1.95 + Math.sin(t * 2.4 + o.z) * 0.1, wz: o.z, found: state.discovered.has(o.letter.id) });
+          addBoxFaces(drawables, o.x, 0.65, o.z, 0.88, 1.3, 0.56, "#a68258", "#876742", "#be986c");
+          drawables.push({ type: "stele", id: o.id, letter: o.letter, wx: o.x, wy: 1.95 + Math.sin(t * 2.5 + o.z) * 0.1, wz: o.z, found: state.discovered.has(o.letter.id), isWp });
         } else if (o.kind === "npc") {
-          addBoxFaces(drawables, o.x, 0.78, o.z, 0.7, 1.5, 0.55, "#5a3426", "#45251a", "#d9b48f");
-          drawables.push({ type: "billboard", id: o.id, wx: o.x, wy: 2.25, wz: o.z, ar: fmtAr(o.dlg.npc_name_ar), de: o.dlg.npc_name_de, col: "#fff4d2", clickable: true });
+          drawables.push({ type: "npcBody", wx: o.x, wy: 0.95, wz: o.z });
+          const solved = state.solvedDialogs.has(o.dlg.id);
+          drawables.push({
+            type: "speech", id: o.id, wx: o.x, wy: 2.38 + Math.sin(t * 1.8 + o.z) * 0.04, wz: o.z,
+            ar: shortPhrase(o.greetAr),
+            de: solved ? `✓ ${o.de.split(" (")[0]}` : o.de.split(" (")[0],
+            isWp
+          });
         } else if (o.kind === "special") {
-          addBoxFaces(drawables, o.x, 0.55, o.z, 1.3, 1.1, 1.0, "#754825", "#5a3519", "#d4a843");
-          drawables.push({ type: "billboard", id: o.id, wx: o.x, wy: 2.0, wz: o.z, ar: fmtAr(o.ar), de: o.de, col: "#ffe38c", clickable: true });
+          addBoxFaces(drawables, o.x, 0.55, o.z, 1.25, 1.1, 0.95, "#7c4d26", "#5c3618", "#dfb24c");
+          drawables.push({ type: "speech", id: o.id, wx: o.x, wy: 1.98, wz: o.z, ar: fmtAr(o.ar), de: o.de, isWp });
         } else if (o.kind === "gate") {
           const gz = o.z;
           const isOpen = state.openGates.has(o.gate.id);
@@ -567,9 +1030,15 @@
           addBoxFaces(drawables, 4.1, 3.0, gz, 2.6, 6.0, 1.6, reg.wallB, reg.wallA, reg.wallB);
           addBoxFaces(drawables, 0, 5.3, gz, 10.8, 1.4, 1.8, "#d4b282", "#bd9868", "#e0c498");
           const ang = anim * 1.65, lw = 2.75;
-          drawables.push({ type: "quad", pts: [[-2.8,0,gz],[-2.8+Math.cos(ang)*lw,0,gz-Math.sin(ang)*lw],[-2.8+Math.cos(ang)*lw,4.5,gz-Math.sin(ang)*lw],[-2.8,4.5,gz]], fill: "#5c361d", stroke: "#2c1709" });
-          drawables.push({ type: "quad", pts: [[2.8-Math.cos(ang)*lw,0,gz-Math.sin(ang)*lw],[2.8,0,gz],[2.8,4.5,gz],[2.8-Math.cos(ang)*lw,4.5,gz-Math.sin(ang)*lw]], fill: "#5c361d", stroke: "#2c1709" });
-          drawables.push({ type: "billboard", id: o.id, wx: 0, wy: 5.2, wz: gz + 1.0, ar: isOpen ? fmtAr(o.gate.vow) : "؟ ؟ ؟", de: isOpen ? "Tor geoeffnet!" : `Tor-Raetsel: ${o.gate.de}`, col: isOpen ? "#7ce59f" : "#ffd875", clickable: !isOpen });
+          drawables.push({ type: "quad", pts: [[-2.8,0,gz],[-2.8+Math.cos(ang)*lw,0,gz-Math.sin(ang)*lw],[-2.8+Math.cos(ang)*lw,4.5,gz-Math.sin(ang)*lw],[-2.8,4.5,gz]], fill: "#5a351c", stroke: "#291408" });
+          drawables.push({ type: "quad", pts: [[2.8-Math.cos(ang)*lw,0,gz-Math.sin(ang)*lw],[2.8,0,gz],[2.8,4.5,gz],[2.8-Math.cos(ang)*lw,4.5,gz-Math.sin(ang)*lw]], fill: "#5a351c", stroke: "#291408" });
+          const liveWord = (state.activeSceneTask === "gate" && state.activeGateWord.length) ? state.activeGateWord.join("") : null;
+          drawables.push({
+            type: "gateSeal", id: o.id, wx: 0, wy: 5.15, wz: gz + 1.0,
+            ar: isOpen ? fmtAr(o.gate.vow) : (liveWord || "؟ ؟ ؟"),
+            de: isOpen ? "Tor geoeffnet" : o.gate.de,
+            isOpen, isWp
+          });
         }
       });
 
@@ -585,7 +1054,7 @@
           if (ok) projected.push({ ...item, spts, depth: sumD / spts.length });
         } else {
           const p = projectPoint(item.wx, item.wy, item.wz, W, H);
-          if (p && p.depth < 46) projected.push({ ...item, p, depth: p.depth });
+          if (p && p.depth < 48) projected.push({ ...item, p, depth: p.depth });
         }
       }
       projected.sort((a, b) => b.depth - a.depth);
@@ -599,17 +1068,38 @@
           ctx.closePath();
           ctx.fillStyle = item.fill; ctx.fill();
           if (item.stroke) { ctx.strokeStyle = item.stroke; ctx.lineWidth = 1; ctx.stroke(); }
+        } else if (item.type === "npcBody") {
+          const { sx, sy, scale } = item.p;
+          const h = Math.max(26, Math.min(180, scale * 1.65)), w = h * 0.42;
+          // Schatten
+          ctx.fillStyle = "rgba(20,14,8,0.28)";
+          ctx.beginPath(); ctx.ellipse(sx, sy + h * 0.56, w * 0.65, w * 0.2, 0, 0, Math.PI * 2); ctx.fill();
+          // Gewand (Kaftan) + goldener Guertel
+          ctx.fillStyle = "#3c4b6e";
+          ctx.beginPath();
+          ctx.moveTo(sx - w * 0.34, sy - h * 0.22);
+          ctx.lineTo(sx + w * 0.34, sy - h * 0.22);
+          ctx.lineTo(sx + w * 0.52, sy + h * 0.54);
+          ctx.lineTo(sx - w * 0.52, sy + h * 0.54);
+          ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#cfa24c";
+          ctx.fillRect(sx - w * 0.36, sy + h * 0.04, w * 0.72, Math.max(3, h * 0.05));
+          // Kopf + weisser/goldener Turban
+          ctx.fillStyle = "#d9a980";
+          ctx.beginPath(); ctx.arc(sx, sy - h * 0.34, w * 0.24, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#f2e7cf";
+          ctx.beginPath(); ctx.ellipse(sx, sy - h * 0.43, w * 0.30, w * 0.16, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = "#cfa24c"; ctx.lineWidth = 1.5; ctx.stroke();
         } else if (item.type === "lantern") {
           const { sx, sy, scale } = item.p;
           const r = Math.max(6, Math.min(20, scale * 0.22));
           if (item.lit) {
             const pulse = 1 + Math.sin(t * 4.2 + item.wz) * 0.08;
-            const hr = r * (item.strong ? 3.8 : 2.5) * pulse;
+            const hr = r * (item.strong ? 4.0 : 2.6) * pulse;
             const halo = ctx.createRadialGradient(sx, sy, 2, sx, sy, hr);
-            halo.addColorStop(0, item.strong ? "rgba(255,222,120,0.92)" : "rgba(255,196,92,0.68)");
+            halo.addColorStop(0, item.strong ? "rgba(255,222,120,0.92)" : "rgba(255,196,92,0.72)");
             halo.addColorStop(1, "rgba(255,180,70,0)");
-            ctx.fillStyle = halo;
-            ctx.beginPath(); ctx.arc(sx, sy, hr, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(sx, sy, hr, 0, Math.PI * 2); ctx.fill();
           }
           ctx.fillStyle = item.lit ? "#fff3c4" : "#b89f74";
           ctx.fillRect(sx - r * 0.45, sy - r * 0.65, r * 0.9, r * 1.3);
@@ -617,56 +1107,113 @@
           ctx.strokeRect(sx - r * 0.45, sy - r * 0.65, r * 0.9, r * 1.3);
         } else if (item.type === "stele") {
           const { sx, sy, scale } = item.p;
-          const r = Math.max(18, Math.min(44, scale * 0.52));
-          const gl = ctx.createRadialGradient(sx, sy, 4, sx, sy, r * 1.45);
-          gl.addColorStop(0, item.found ? "rgba(96,224,144,0.75)" : "rgba(255,206,86,0.88)");
+          const r = Math.max(20, Math.min(50, scale * 0.56));
+          const gl = ctx.createRadialGradient(sx, sy, 4, sx, sy, r * 1.55);
+          gl.addColorStop(0, item.found ? "rgba(96,232,148,0.78)" : "rgba(255,212,92,0.92)");
           gl.addColorStop(1, "rgba(255,206,86,0)");
-          ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(sx, sy, r * 1.45, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = item.found ? "#e8fff0" : "#fff8dc";
-          ctx.font = `700 ${Math.round(r * 1.25)}px "Noto Naskh Arabic", serif`;
+          ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(sx, sy, r * 1.55, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = item.found ? "#e8fff0" : "#fff9e0";
+          ctx.font = `700 ${Math.round(r * 1.28)}px "Noto Naskh Arabic", serif`;
           ctx.textAlign = "center"; ctx.textBaseline = "middle";
           ctx.fillText(item.letter.form_isolated, sx, sy);
-          state.clickableScreenItems.push({ id: item.id, x: sx, y: sy, radius: Math.max(28, r * 1.2) });
-        } else if (item.type === "billboard") {
+          if (item.isWp) drawQuestDiamond(sx, sy - r * 1.35 + Math.sin(t * 3.5) * 4, Math.max(8, r * 0.28));
+          state.clickableScreenItems.push({ id: item.id, x: sx, y: sy, radius: Math.max(32, r * 1.25) });
+        } else if (item.type === "speech") {
           const { sx, sy, scale } = item.p;
-          const fs = Math.max(12, Math.min(20, Math.round(scale * 0.25)));
-          ctx.font = `600 ${fs}px "Noto Naskh Arabic", serif`;
+          const fs = Math.max(12, Math.min(19, Math.round(scale * 0.24)));
+          ctx.font = `700 ${fs}px "Noto Naskh Arabic", serif`;
           const w1 = ctx.measureText(item.ar).width;
           ctx.font = `500 ${Math.max(11, fs - 3)}px sans-serif`;
           const w2 = ctx.measureText(item.de).width;
-          const bw = Math.max(w1, w2) + 18, bh = fs * 2.2 + 10;
-          ctx.fillStyle = "rgba(18,24,36,0.80)";
-          ctx.beginPath(); ctx.roundRect(sx - bw / 2, sy - bh / 2, bw, bh, 8); ctx.fill();
-          ctx.strokeStyle = "rgba(240,206,128,0.6)"; ctx.lineWidth = 1.2; ctx.stroke();
-          ctx.fillStyle = item.col; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          const bw = Math.max(w1, w2) + 22, bh = fs * 2.15 + 12;
+          ctx.fillStyle = "rgba(15, 19, 28, 0.80)";
+          ctx.beginPath(); ctx.roundRect(sx - bw / 2, sy - bh / 2, bw, bh, 12); ctx.fill();
+          ctx.strokeStyle = item.isWp ? "rgba(246, 206, 114, 0.9)" : "rgba(229, 190, 109, 0.45)";
+          ctx.lineWidth = item.isWp ? 1.8 : 1.2; ctx.stroke();
+          ctx.fillStyle = "#fff4d2"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
           ctx.font = `700 ${fs}px "Noto Naskh Arabic", serif`;
           ctx.fillText(item.ar, sx, sy - bh * 0.16);
-          ctx.fillStyle = "#e8e3d5"; ctx.font = `500 ${Math.max(11, fs - 4)}px sans-serif`;
+          ctx.fillStyle = "#d8cfb9"; ctx.font = `500 ${Math.max(11, fs - 4)}px sans-serif`;
           ctx.fillText(item.de, sx, sy + bh * 0.24);
-          if (item.clickable) state.clickableScreenItems.push({ id: item.id, x: sx, y: sy, radius: Math.max(34, bw * 0.45) });
+          if (item.isWp) drawQuestDiamond(sx, sy - bh * 0.72 + Math.sin(t * 3.5) * 4, 9);
+          state.clickableScreenItems.push({ id: item.id, x: sx, y: sy, radius: Math.max(38, bw * 0.48) });
+        } else if (item.type === "gateSeal") {
+          const { sx, sy, scale } = item.p;
+          const r = Math.max(24, Math.min(44, scale * 0.48));
+          const gl = ctx.createRadialGradient(sx, sy, 4, sx, sy, r * 1.8);
+          gl.addColorStop(0, item.isOpen ? "rgba(92,232,154,0.8)" : "rgba(74,230,224,0.75)");
+          gl.addColorStop(1, "rgba(74,230,224,0)");
+          ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(sx, sy, r * 1.8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "rgba(16, 22, 34, 0.86)";
+          ctx.beginPath(); ctx.roundRect(sx - r * 1.7, sy - r * 0.9, r * 3.4, r * 1.8, 14); ctx.fill();
+          ctx.strokeStyle = item.isOpen ? "#7ce59f" : "#64e8e0"; ctx.lineWidth = 2; ctx.stroke();
+          ctx.fillStyle = item.isOpen ? "#a8ffd0" : "#e2ffff";
+          ctx.font = `700 ${Math.round(r * 0.85)}px "Noto Naskh Arabic", serif`;
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(item.ar, sx, sy - r * 0.14);
+          ctx.fillStyle = "#f2d692"; ctx.font = `600 ${Math.max(10, Math.round(r * 0.34))}px sans-serif`;
+          ctx.fillText(item.de, sx, sy + r * 0.55);
+          if (!item.isOpen) state.clickableScreenItems.push({ id: item.id, x: sx, y: sy, radius: Math.max(44, r * 1.5) });
         }
       }
-      renderMinimap(objs);
+
+      renderMinimap(objs, waypoint);
+    }
+
+    function drawQuestDiamond(x, y, s) {
+      ctx.save();
+      const g = ctx.createRadialGradient(x, y, 1, x, y, s * 2.1);
+      g.addColorStop(0, "rgba(255, 222, 120, 0.85)");
+      g.addColorStop(1, "rgba(255, 210, 90, 0)");
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(x, y, s * 2.1, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ffe58a";
+      ctx.strokeStyle = "#fff8dc";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(x, y - s); ctx.lineTo(x + s * 0.72, y); ctx.lineTo(x, y + s); ctx.lineTo(x - s * 0.72, y);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.restore();
     }
 
     // =========================================================================
-    // DIALOG, SIMULATION & INTERAKTION
+    // SIMULATION, IN-SCENE OVERLAY & DIALOGS
     // =========================================================================
     const dialog = document.getElementById("game-dialog");
     const dialogTitle = document.getElementById("dialog-title");
     const dialogBody = document.getElementById("dialog-body");
+    const sceneLayer = document.getElementById("scene-task-layer");
+    const sceneCard = document.getElementById("scene-card");
+
     if (!("closedBy" in HTMLDialogElement.prototype)) {
       let pressedOutside = false;
       const isOut = (e) => { const r = dialog.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
       dialog.addEventListener("pointerdown", (e) => { pressedOutside = isOut(e); });
       dialog.addEventListener("pointerup", (e) => { if (pressedOutside && isOut(e)) dialog.close(); });
     }
-    dialog.addEventListener("close", () => { dialog.returnValue = ""; state.keys.clear(); state.touchMove = null; });
-    window.addEventListener("blur", () => { state.keys.clear(); state.touchMove = null; });
+    dialog.addEventListener("close", () => { dialog.returnValue = ""; state.keys.clear(); resetJoystick(); });
+    window.addEventListener("blur", () => { state.keys.clear(); resetJoystick(); });
+
     function openDialogSafe() {
-      state.keys.clear();
-      state.touchMove = null;
+      closeSceneTask();
+      state.keys.clear(); resetJoystick();
       if (!dialog.open) dialog.showModal();
+    }
+
+    function openSceneTask(kind, html) {
+      if (dialog.open) dialog.close();
+      state.keys.clear(); resetJoystick();
+      state.activeSceneTask = kind;
+      sceneCard.innerHTML = html;
+      sceneLayer.classList.remove("hidden");
+      document.getElementById("center-prompt-wrap").classList.add("hidden");
+    }
+
+    function closeSceneTask() {
+      state.activeSceneTask = null;
+      state.activeGateWord = [];
+      sceneLayer.classList.add("hidden");
+      sceneCard.innerHTML = "";
     }
 
     function showToast(msg) {
@@ -675,171 +1222,159 @@
       el.classList.remove("hidden");
       document.getElementById("live-status").textContent = msg;
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.add("hidden"), 4000);
-    }
-
-    function compassLabel() {
-      const fx = Math.sin(state.player.yaw), fz = -Math.cos(state.player.yaw);
-      if (Math.abs(fz) >= Math.abs(fx)) return fz < 0 ? "Norden (شَمَال)" : "Sueden (جَنُوب)";
-      return fx > 0 ? "Osten (شَرْق)" : "Westen (غَرْب)";
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 3400);
     }
 
     function updateSimulation(dt) {
-      for (const gid of state.openGates) {
-        state.gateAnims[gid] = Math.min(1, (state.gateAnims[gid] || 0) + dt * 0.9);
-      }
-      if (dialog.open) return;
+      for (const gid of state.openGates) state.gateAnims[gid] = Math.min(1, (state.gateAnims[gid] || 0) + dt * 0.9);
+      if (dialog.open || state.activeSceneTask) return;
 
-      const speed = state.mounted ? 11.5 : 5.4;
-      const turn = 1.9;
-      let fwd = 0, side = 0;
-      if (state.keys.has("KeyW") || state.keys.has("ArrowUp") || state.touchMove === "forward") fwd += 1;
-      if (state.keys.has("KeyS") || state.keys.has("ArrowDown") || state.touchMove === "backward") fwd -= 1;
+      const speed = state.mounted ? 11.5 : 5.6;
+      const turn = 2.0;
+      let fwd = -state.joyVec.y, side = state.joyVec.x;
+      if (state.keys.has("KeyW") || state.keys.has("ArrowUp")) fwd += 1;
+      if (state.keys.has("KeyS") || state.keys.has("ArrowDown")) fwd -= 1;
       if (state.keys.has("KeyA")) side -= 1;
       if (state.keys.has("KeyD")) side += 1;
-      if (state.keys.has("ArrowLeft") || state.keys.has("KeyQ") || state.touchMove === "left") state.player.yaw -= turn * dt;
-      if (state.keys.has("ArrowRight") || state.touchMove === "right") state.player.yaw += turn * dt;
+      if (state.keys.has("ArrowLeft") || state.keys.has("KeyQ")) state.player.yaw -= turn * dt;
+      if (state.keys.has("ArrowRight")) state.player.yaw += turn * dt;
+
+      const mag = Math.hypot(fwd, side);
+      if (mag > 1) { fwd /= mag; side /= mag; }
 
       const fx = Math.sin(state.player.yaw), fz = -Math.cos(state.player.yaw);
       const rx = Math.cos(state.player.yaw), rz = Math.sin(state.player.yaw);
       const reg = REGIONS[state.regionId];
       const gateClosed = reg.gate && !state.openGates.has(reg.gate.id);
 
-      state.player.x = Math.max(-5.6, Math.min(5.6, state.player.x + (fx * fwd + rx * side) * speed * dt));
-      state.player.z = Math.max(gateClosed ? -20.6 : -26.0, Math.min(12.2, state.player.z + (fz * fwd + rz * side) * speed * dt));
+      state.player.x = Math.max(-5.5, Math.min(5.5, state.player.x + (fx * fwd + rx * side) * speed * dt));
+      state.player.z = Math.max(gateClosed ? -19.8 : -25.5, Math.min(12.2, state.player.z + (fz * fwd + rz * side) * speed * dt));
 
-      document.getElementById("compass-readout").textContent = `Kompass: ${compassLabel()}${state.mounted ? " · Reiten: " + state.mounted : ""}`;
-
-      let best = null, bestD = 4.4;
+      let best = null, bestD = 5.4;
       for (const o of getRegionObjects()) {
         if (o.kind === "gate" && state.openGates.has(o.gate.id)) continue;
         const d = Math.hypot(o.x - state.player.x, o.z - state.player.z);
         if (d < bestD) { bestD = d; best = o; }
       }
       state.focusedObj = best;
-      const pw = document.getElementById("world-prompt");
+      const pw = document.getElementById("center-prompt-wrap");
+      const orb = document.getElementById("btn-action-orb");
       if (best) {
-        document.getElementById("btn-world-interact").textContent = `[E] ${best.label}`;
+        document.getElementById("prompt-ar").textContent = fmtAr(best.ar || "");
+        document.getElementById("prompt-de").textContent = best.de;
         pw.classList.remove("hidden");
+        orb.classList.add("has-target");
       } else {
         pw.classList.add("hidden");
+        orb.classList.remove("has-target");
       }
     }
 
     function switchRegion(rid) {
       if (!REGIONS[rid]) return;
+      closeSceneTask();
+      if (dialog.open) dialog.close();
       state.regionId = rid;
-      state.player = { x: 0, y: 1.65, z: 10.5, yaw: 0 };
-      showToast(`Region: ${REGIONS[rid].name_de}`);
+      state.player = { x: 0, y: 1.65, z: 10.2, yaw: 0 };
+      showToast(`${REGIONS[rid].name_de} (${REGIONS[rid].name_ar})`);
       updateUI();
     }
 
     function triggerAction(id) {
-      if (id.startsWith("letter_")) openLetterModal(id.replace("letter_", ""));
-      else if (id.startsWith("dlg_")) openDialogueModal(id.replace("dlg_", ""), null, "");
-      else if (id.startsWith("gate_")) openGateModal(REGIONS[state.regionId].gate, []);
-      else if (id === "sp_cooking") openCookingModal(DATA.recipes[0].id, 0, "");
-      else if (id === "sp_house") openHouseModal();
+      if (id.startsWith("letter_")) openSceneLetter(id.replace("letter_", ""));
+      else if (id.startsWith("dlg_")) openSceneDialogue(id.replace("dlg_", ""), null, "");
+      else if (id.startsWith("gate_")) openSceneGate(REGIONS[state.regionId].gate, [], "");
+      else if (id === "sp_cooking") openSceneCooking(DATA.recipes[0].id, 0, "");
+      else if (id === "sp_house") openSceneHouse();
       else if (id === "sp_horse" || id === "sp_camel") {
         const name = id === "sp_horse" ? "Pferd (حِصَانٌ)" : "Kamel (جَمَلٌ)";
         state.mounted = state.mounted === name ? null : name;
         playChime([523.25, 659.25]);
-        showToast(state.mounted ? `Aufgestiegen: ${name} (hoehere Geschwindigkeit!)` : "Abgestiegen.");
+        showToast(state.mounted ? `Reiten: ${name}` : "Abgestiegen");
         updateUI();
       } else if (id === "sp_chest") {
         if (!state.openedChests.has("chest_desert_north")) {
           state.openedChests.add("chest_desert_north");
           state.coins += 85; state.xp += 80;
           playChime([392, 493.88, 587.33, 783.99]);
-          showToast("Karawanenschatz gefunden! +85 Muenzen, +80 XP");
+          showToast("Karawanenschatz! +85 Muenzen, +80 XP");
           persistSave(); updateUI();
-        } else showToast("Du hast diesen Schatz bereits geborgen!");
+        } else showToast("Schatz bereits geborgen");
       } else if (id === "sp_library") openLibraryModal(DATA.library_stories[0].id, false, false, "");
       else if (id === "sp_library_c1") openLibraryModal("story_c1_charter_citadel", false, false, "");
     }
 
     function updateUI() {
       const reg = REGIONS[state.regionId];
+      document.getElementById("hud-coins").textContent = String(state.coins);
+      document.getElementById("hud-xp").textContent = String(state.xp);
+      document.getElementById("hud-letters").textContent = `${state.discovered.size}/${DATA.letters.length}`;
+      document.getElementById("header-region-de").textContent = `${reg.name_de}${state.mounted ? " · 🐎" : ""}`;
       document.getElementById("header-region-ar").textContent = fmtAr(reg.name_ar);
-      document.getElementById("hud-stats").textContent = `XP: ${state.xp} · ${state.coins} Muenzen · ${state.discovered.size}/28`;
-      document.getElementById("btn-daynight").textContent = `Zeit: ${DAY_PHASES[state.dayIdx].de}`;
-      document.getElementById("btn-mode").textContent = state.mode === "explorer" ? "Entdecker (Kind)" : "Gelehrter (Erw.)";
-      document.getElementById("btn-harakat").textContent = `Harakat: ${state.harakat === "full" ? "Voll" : "Aus"}`;
-      document.getElementById("quest-step-text").textContent = `${state.discovered.size}/${DATA.letters.length} Buchstaben · ${state.solvedDialogs.size}/${DATA.dialogues.length} Dialoge · ${state.cookedRecipes.size}/${DATA.recipes.length} Rezepte · ${state.restoredStories.size}/${DATA.library_stories.length} Texte`;
-      document.getElementById("compass-readout").textContent = `Kompass: ${compassLabel()}${state.mounted ? " · Reiten: " + state.mounted : ""}`;
-
-      document.querySelectorAll(".region-tab").forEach((b) => {
-        const active = b.dataset.region === state.regionId;
-        b.className = `region-tab shrink-0 px-3 py-1.5 min-h-[32px] rounded-md border font-medium ${active ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]" : "border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)]"}`;
-      });
-
-      document.getElementById("aside-region-title").textContent = reg.name_de;
-      document.getElementById("aside-region-desc").textContent = reg.desc;
-      const wrap = document.getElementById("aside-actions");
-      wrap.innerHTML = "";
-      for (const o of getRegionObjects()) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "w-full text-left px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] flex justify-between items-center gap-2";
-        const badge = o.kind === "letter" ? o.letter.form_isolated : o.kind === "npc" ? fmtAr(o.dlg.npc_name_ar) : o.kind === "gate" ? fmtAr(o.gate.vow) : fmtAr(o.ar || "");
-        const done = (o.kind === "letter" && state.discovered.has(o.letter.id)) || (o.kind === "npc" && state.solvedDialogs.has(o.dlg.id)) || (o.kind === "gate" && state.openGates.has(o.gate.id));
-        btn.innerHTML = `<span class="truncate">${done ? "✓ " : ""}${o.label}</span><span class="ar-text text-sm shrink-0" lang="ar" dir="rtl">${badge}</span>`;
-        btn.addEventListener("click", () => triggerAction(o.id));
-        wrap.appendChild(btn);
-      }
+      document.getElementById("btn-daynight").title = `Tageszeit: ${DAY_PHASES[state.dayIdx].de}`;
     }
 
-    // --- MODALS ---
-    function openLetterModal(lid) {
+    // =========================================================================
+    // IN-SCENE AUFGABEN (KOMPAKT DIREKT UEBER DER 3D-WELT – KEINE TEXTWAND!)
+    // =========================================================================
+    function openSceneLetter(lid) {
       const L = LETTERS_BY_ID[lid]; if (!L) return;
       if (!state.discovered.has(lid)) {
         state.discovered.add(lid); state.xp += 25; playChime([523.25, 659.25, 783.99]);
-        showToast(`Buchstabe ${L.name_de} (${L.form_isolated}) entdeckt! +25 XP`);
+        showToast(`✦ ${L.name_de} (${L.form_isolated}) entdeckt! +25 XP`);
         persistSave(); updateUI();
       }
-      dialogTitle.textContent = `Buchstabe: ${L.name_de} (${L.name_ar})`;
       const forms = [L.form_isolated, L.form_initial, L.form_medial, L.form_final];
-      dialogBody.innerHTML = `
-        <div class="grid grid-cols-4 gap-2 text-center">
+      const tip = state.mode === "explorer" ? L.kid_tip_de : L.adult_note_de;
+      openSceneTask("letter", `
+        <div class="row-between">
+          <div class="row-wrap">
+            <span class="ar-text" style="font-size:32px;font-weight:700;color:#f6d482" lang="ar" dir="rtl">${L.form_isolated}</span>
+            <div>
+              <div style="font-weight:700;font-size:14px">${L.name_de} <span style="color:#e5be6d;font-family:monospace;font-size:12px">[${L.transliteration}]</span></div>
+              <div style="font-size:12px;color:#c9bfa9">${L.example_word_de} · <span class="ar-text" style="font-size:15px;color:#f9f3e3" lang="ar" dir="rtl">${fmtAr(L.example_word_ar)}</span></div>
+            </div>
+          </div>
+          <button id="sc-close" type="button" class="ghost-btn" style="font-size:12px">✕</button>
+        </div>
+        <div class="grid-4" style="text-align:center">
           ${["Isoliert", "Anfang", "Mitte", "Ende"].map((lb, i) => `
-            <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
-              <div class="text-[11px] text-[var(--muted-foreground)]">${lb}</div>
-              <div class="ar-text text-3xl font-bold mt-1" lang="ar" dir="rtl">${forms[i]}</div>
+            <div style="padding:6px;border-radius:12px;background:rgba(255,248,230,0.06);border:1px solid rgba(229,190,109,0.24)">
+              <div style="font-size:10px;color:#c9bfa9">${lb}</div>
+              <div class="ar-text" style="font-size:24px;font-weight:700;color:#fff6dc" lang="ar" dir="rtl">${forms[i]}</div>
             </div>`).join("")}
         </div>
-        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1.5 text-xs sm:text-sm">
-          <p><strong>Aussprache [${L.transliteration}]:</strong> ${L.pronunciation_de}</p>
-          <p><strong>Verbindung nach links:</strong> ${L.connects_left ? "Ja (beidseitig)" : "Nein (trennt nach links)"}</p>
-          <p><strong>${state.mode === "explorer" ? "Merktipp" : "Grammatik"}:</strong> ${state.mode === "explorer" ? L.kid_tip_de : L.adult_note_de}</p>
-          <p><strong>Beispiel:</strong> <span class="ar-text text-lg font-bold mx-1" lang="ar" dir="rtl">${fmtAr(L.example_word_ar)}</span> (${L.example_word_de})</p>
+        <p style="font-size:12px;color:#e8dfca;margin:0">${tip}</p>
+        <div class="row-between">
+          <button id="m-spk" type="button" class="ghost-btn" style="font-size:12px">🔊 Hoeren</button>
+          <button id="m-wr" type="button" class="gold-btn" style="font-size:12px;flex:1">✍️ Nachzeichnen (RTL)</button>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <button id="m-spk" type="button" class="px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-xs">Anhoeren (AR)</button>
-          <button id="m-spk-s" type="button" class="px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-xs">Langsam</button>
-          <button id="m-wr" type="button" autofocus class="px-3.5 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Nachzeichnen (RTL)</button>
-        </div>`;
+      `);
+      document.getElementById("sc-close").addEventListener("click", closeSceneTask);
       document.getElementById("m-spk").addEventListener("click", () => speakArabic(L.example_word_ar, false));
-      document.getElementById("m-spk-s").addEventListener("click", () => speakArabic(L.example_word_ar, true));
       document.getElementById("m-wr").addEventListener("click", () => openWritingModal(lid));
-      openDialogSafe();
     }
 
-    function openDialogueModal(dlgId, nodeId, feedback) {
+    function openSceneDialogue(dlgId, nodeId, feedback) {
       const dlg = DLG_BY_ID[dlgId]; if (!dlg) return;
       const nid = nodeId || dlg.entry_node_id;
       const node = dlg.nodes.find((n) => n.id === nid); if (!node) return;
-      dialogTitle.textContent = `${dlg.npc_name_de} [${dlg.cefr}]`;
-      dialogBody.innerHTML = `
-        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1.5">
-          <div class="flex justify-between items-start gap-2">
-            <p class="ar-text text-xl font-bold" lang="ar" dir="rtl">${fmtAr(node.arabic_vocalized)}</p>
-            <button id="dlg-spk" type="button" class="shrink-0 px-2.5 py-1 rounded border border-[var(--border)] text-xs">Hoeren</button>
+      openSceneTask("dialogue", `
+        <div class="row-between" style="align-items:flex-start">
+          <div>
+            <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#e5be6d;font-weight:700">${dlg.npc_name_de} · ${dlg.cefr}</div>
+            <p class="ar-text" style="font-size:20px;font-weight:700;color:#fff8e4;margin:2px 0" lang="ar" dir="rtl">${fmtAr(node.arabic_vocalized)}</p>
+            <p style="font-size:12px;color:#d6ccb6;margin:0">${node.german_translation}</p>
           </div>
-          <p class="text-xs text-[var(--muted-foreground)]">${node.transliteration}</p>
-          <p class="text-xs"><strong>Deutsch:</strong> ${node.german_translation}</p>
+          <div class="row-wrap" style="flex-shrink:0">
+            <button id="dlg-spk" type="button" class="ghost-btn" style="font-size:12px" aria-label="Vorlesen">🔊</button>
+            <button id="sc-close" type="button" class="ghost-btn" style="font-size:12px" aria-label="Schliessen">✕</button>
+          </div>
         </div>
-        ${feedback ? `<div class="p-2.5 rounded-lg border border-[var(--primary)] bg-[var(--accent)] text-xs"><strong>Hinweis:</strong> ${feedback}</div>` : ""}
-        <div id="dlg-opts" class="space-y-2"></div>`;
+        ${feedback ? `<div class="fb-pill">${feedback}</div>` : ""}
+        <div id="dlg-opts" class="stack-sm"></div>
+      `);
+      document.getElementById("sc-close").addEventListener("click", closeSceneTask);
       document.getElementById("dlg-spk").addEventListener("click", () => speakArabic(node.arabic_vocalized, false));
       const ow = document.getElementById("dlg-opts");
       if (!node.options.length || node.is_end) {
@@ -848,93 +1383,98 @@
           persistSave(); updateUI();
         }
         const b = document.createElement("button");
-        b.type = "button"; b.autofocus = true;
-        b.className = "px-4 py-2 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold";
-        b.textContent = "Gespraech abschliessen";
-        b.addEventListener("click", () => dialog.close());
+        b.type = "button"; b.className = "gold-btn"; b.style.width = "100%"; b.style.fontSize = "13px";
+        b.textContent = "Weiter erkunden (+45 XP)";
+        b.addEventListener("click", closeSceneTask);
         ow.appendChild(b);
       } else {
-        node.options.forEach((opt, idx) => {
+        node.options.forEach((opt) => {
           const b = document.createElement("button");
-          b.type = "button"; if (idx === 0) b.autofocus = true;
-          b.className = "w-full text-left p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] flex flex-wrap justify-between items-center gap-2";
-          b.innerHTML = `<span class="ar-text text-lg font-semibold" lang="ar" dir="rtl">${fmtAr(opt.arabic_vocalized)}</span><span class="text-xs text-[var(--muted-foreground)]">${opt.german_hint}</span>`;
+          b.type = "button"; b.className = "choice-btn";
+          b.innerHTML = `<span class="ar-text" style="font-size:18px;font-weight:700;color:#fff6dc" lang="ar" dir="rtl">${fmtAr(opt.arabic_vocalized)}</span><span style="font-size:12px;color:#d6ccb6">${opt.german_hint}</span>`;
           b.addEventListener("click", () => {
             if (opt.is_correct) {
               playChime([587.33, 880]); state.xp += 20; persistSave(); updateUI();
-              openDialogueModal(dlgId, opt.next_node_id, opt.feedback_de);
+              openSceneDialogue(dlgId, opt.next_node_id, opt.feedback_de);
             } else {
               playChime([440, 392]);
-              openDialogueModal(dlgId, nid, opt.feedback_de);
+              openSceneDialogue(dlgId, nid, opt.feedback_de);
             }
           });
           ow.appendChild(b);
         });
       }
-      openDialogSafe();
     }
 
-    function openGateModal(gate, assembled, fb = "") {
+    function openSceneGate(gate, assembled, fb) {
+      state.activeGateWord = assembled;
       const word = assembled.join("");
-      dialogTitle.textContent = `Sprachraetsel-Tor: Bilde '${gate.de}'`;
-      dialogBody.innerHTML = `
-        <div class="p-3.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-center">
-          <div class="ar-text text-4xl font-bold min-h-[44px]" lang="ar" dir="rtl">${word || "؟ ؟ ؟"}</div>
+      openSceneTask("gate", `
+        <div class="row-between">
+          <div style="font-size:13px;font-weight:700;color:#f3cf7a">✦ Tor-Siegel: Bilde „${gate.de}“</div>
+          <button id="sc-close" type="button" class="ghost-btn" style="font-size:12px">✕</button>
         </div>
-        <div id="g-tiles" class="flex flex-wrap justify-center gap-2"></div>
-        ${fb ? `<div class="p-2.5 rounded-lg border border-[var(--primary)] bg-[var(--accent)] text-xs">${fb}</div>` : ""}
-        <div class="flex flex-wrap justify-end gap-2">
-          <button id="g-clr" type="button" class="px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-xs">Zuruecksetzen</button>
-          <button id="g-chk" type="button" class="px-4 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Tor oeffnen</button>
-        </div>`;
+        <div class="gate-slot-box">
+          <span class="ar-text" style="font-size:30px;font-weight:700;color:#ccffff;letter-spacing:4px" lang="ar" dir="rtl">${word || "؟ ؟ ؟"}</span>
+        </div>
+        <div id="g-tiles" class="row-center"></div>
+        ${fb ? `<div class="fb-pill">${fb}</div>` : ""}
+        <div class="row-between">
+          <button id="g-clr" type="button" class="ghost-btn" style="font-size:12px">Leeren</button>
+          <button id="g-chk" type="button" class="gold-btn" style="font-size:13px;flex:1">Tor oeffnen</button>
+        </div>
+      `);
+      document.getElementById("sc-close").addEventListener("click", closeSceneTask);
       const tw = document.getElementById("g-tiles");
       gate.tiles.forEach((ch) => {
         const b = document.createElement("button");
-        b.type = "button";
-        b.className = "ar-text text-2xl font-bold px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] min-w-[50px]";
+        b.type = "button"; b.className = "stone-medallion ar-text";
         b.setAttribute("lang", "ar"); b.setAttribute("dir", "rtl"); b.textContent = ch;
-        b.addEventListener("click", () => openGateModal(gate, [...assembled, ch], ""));
+        b.addEventListener("click", () => openSceneGate(gate, [...assembled, ch], ""));
         tw.appendChild(b);
       });
-      document.getElementById("g-clr").addEventListener("click", () => openGateModal(gate, [], ""));
+      document.getElementById("g-clr").addEventListener("click", () => openSceneGate(gate, [], ""));
       document.getElementById("g-chk").addEventListener("click", () => {
         if (word === gate.word) {
           const firstTime = !state.openGates.has(gate.id);
           state.openGates.add(gate.id);
           if (firstTime) { state.xp += 80; state.coins += 35; }
           playChime([261.63, 329.63, 392, 523.25]);
-          showToast(firstTime ? `Tor geoeffnet! ${gate.vow} = ${gate.de} (+80 XP)` : `Tor ${gate.vow} erneut bestaetigt.`);
-          persistSave(); updateUI(); dialog.close();
+          showToast(firstTime ? `Tor geoeffnet! ${gate.vow} = ${gate.de} (+80 XP)` : `Tor ${gate.vow} geoeffnet!`);
+          persistSave(); updateUI(); closeSceneTask();
         } else {
           playChime([440, 392]);
-          openGateModal(gate, assembled, `Noch nicht ganz ('${word || "leer"}'). Gesucht: ${gate.vow} (${gate.de}).`);
+          openSceneGate(gate, assembled, `Gesucht: ${gate.vow} (${gate.de})`);
         }
       });
-      openDialogSafe();
     }
 
-    function openCookingModal(recId, stepIdx, fb) {
+    function openSceneCooking(recId, stepIdx, fb) {
       const rec = DATA.recipes.find((r) => r.id === recId) || DATA.recipes[0];
-      dialogTitle.textContent = `Arabische Kueche: ${rec.name_de}`;
       const done = stepIdx >= rec.steps.length;
       const step = done ? null : rec.steps[stepIdx];
-      dialogBody.innerHTML = `
-        <div class="flex flex-wrap gap-1.5">${DATA.recipes.map((r) => `<button data-rid="${r.id}" type="button" class="rec-pick px-2.5 py-1 rounded border text-xs ${r.id === rec.id ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]" : "border-[var(--border)] bg-[var(--background)]"}">${state.cookedRecipes.has(r.id) ? "✓ " : ""}${r.name_de}</button>`).join("")}</div>
-        ${done ? `<div class="p-3 rounded-lg border border-[var(--primary)] bg-[var(--accent)] text-sm font-medium">Wunderbar gekocht! <span class="ar-text font-bold" lang="ar" dir="rtl">${fmtAr(rec.name_ar)}</span> ist fertig! (+${rec.reward_xp} XP)</div>` : `
-          <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1">
-            <div class="text-xs text-[var(--muted-foreground)]">Schritt ${stepIdx + 1}/${rec.steps.length} – Arabische Anweisung:</div>
-            <div class="ar-text text-2xl font-bold" lang="ar" dir="rtl">${fmtAr(step.instruction_ar)}</div>
+      openSceneTask("cooking", `
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div class="font-bold text-sm text-[#f6d482]">🫖 ${rec.name_de} <span class="ar-text text-base ml-1" lang="ar" dir="rtl">${fmtAr(rec.name_ar)}</span></div>
+          <button id="sc-close" type="button" class="ghost-btn text-xs">✕</button>
+        </div>
+        <div class="flex gap-1.5 overflow-x-auto pb-2 mb-2">${DATA.recipes.map((r) => `<button data-rid="${r.id}" type="button" class="rec-pick shrink-0 px-2.5 py-1 rounded-full text-[11px] border ${r.id === rec.id ? "bg-[#e5be6d] text-[#1c1306] border-[#fae1a5] font-bold" : "bg-[rgba(255,248,230,0.06)] border-[rgba(229,190,109,0.28)]"}">${state.cookedRecipes.has(r.id) ? "✓ " : ""}${r.name_de}</button>`).join("")}</div>
+        ${done ? `<div class="p-3 rounded-xl bg-[rgba(92,224,141,0.16)] border border-[#5ce08d] text-xs font-semibold text-center">Wunderbar gekocht! (+${rec.reward_xp} XP)</div>` : `
+          <div class="text-center py-2 mb-2 rounded-xl bg-[rgba(255,248,230,0.06)]">
+            <div class="text-[11px] text-[#c9bfa9]">Schritt ${stepIdx + 1}/${rec.steps.length}</div>
+            <div class="ar-text text-xl font-bold text-[#fff6dc]" lang="ar" dir="rtl">${fmtAr(step.instruction_ar)}</div>
           </div>
-          ${fb ? `<div class="p-2.5 rounded-lg border border-[var(--primary)] bg-[var(--accent)] text-xs">${fb}</div>` : ""}
-          <div id="cook-choices" class="space-y-2"></div>`}`;
-      document.querySelectorAll(".rec-pick").forEach((b) => b.addEventListener("click", () => openCookingModal(b.dataset.rid, 0, "")));
+          ${fb ? `<div class="mb-2 px-3 py-1 rounded-lg bg-[rgba(229,190,109,0.18)] text-xs">${fb}</div>` : ""}
+          <div id="cook-choices" class="space-y-1.5"></div>`}
+      `);
+      document.getElementById("sc-close").addEventListener("click", closeSceneTask);
+      document.querySelectorAll(".rec-pick").forEach((b) => b.addEventListener("click", () => openSceneCooking(b.dataset.rid, 0, "")));
       if (!done) {
         const cw = document.getElementById("cook-choices");
         step.choices.forEach((c) => {
           const b = document.createElement("button");
-          b.type = "button";
-          b.className = "w-full text-left p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] flex justify-between items-center gap-2";
-          b.innerHTML = `<span class="ar-text text-lg font-semibold" lang="ar" dir="rtl">${fmtAr(c.label_ar)}</span><span class="text-xs text-[var(--muted-foreground)]">${c.label_de}</span>`;
+          b.type = "button"; b.className = "choice-btn";
+          b.innerHTML = `<span class="ar-text text-lg font-bold" lang="ar" dir="rtl">${fmtAr(c.label_ar)}</span><span class="text-xs text-[#d6ccb6]">${c.label_de}</span>`;
           b.addEventListener("click", () => {
             if (c.id === step.expected_action) {
               playChime([587.33, 880]);
@@ -942,171 +1482,93 @@
                 state.cookedRecipes.add(rec.id); state.xp += rec.reward_xp; state.coins += 25;
                 persistSave(); updateUI();
               }
-              openCookingModal(rec.id, stepIdx + 1, "Richtig umgesetzt!");
+              openSceneCooking(rec.id, stepIdx + 1, "Richtig!");
             } else {
               playChime([440, 392]);
-              openCookingModal(rec.id, stepIdx, step.wrong_feedback_de);
+              openSceneCooking(rec.id, stepIdx, step.wrong_feedback_de);
             }
           });
           cw.appendChild(b);
         });
       }
-      openDialogSafe();
     }
 
-    function openHouseModal() {
-      dialogTitle.textContent = `Dein eigenes Oasenhaus (Muenzen: ${state.coins})`;
-      dialogBody.innerHTML = `
-        <p class="text-xs text-[var(--muted-foreground)]">Kaufe und platziere Moebel in deinem Haus, um Raum-Vokabeln aktiv zu verknuepfen:</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="furn-grid"></div>`;
+    function openSceneHouse() {
+      openSceneTask("house", `
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div class="font-bold text-sm text-[#f6d482]">🏡 Dein Oasenhaus · 🪙 ${state.coins}</div>
+          <button id="sc-close" type="button" class="ghost-btn text-xs">✕</button>
+        </div>
+        <div id="furn-grid" class="grid grid-cols-2 gap-2"></div>
+      `);
+      document.getElementById("sc-close").addEventListener("click", closeSceneTask);
       const fg = document.getElementById("furn-grid");
       DATA.furniture.forEach((f) => {
         const placed = state.placedFurniture.has(f.id);
-        const card = document.createElement("div");
-        card.className = "p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] flex justify-between items-center gap-2";
-        card.innerHTML = `<div><div class="font-semibold text-xs">${f.name_de} (${f.room})</div><div class="ar-text text-lg font-bold" lang="ar" dir="rtl">${fmtAr(f.name_ar)}</div></div>`;
         const b = document.createElement("button");
         b.type = "button";
-        b.className = `px-2.5 py-1.5 rounded-md text-xs font-medium ${placed ? "border border-[var(--border)] bg-[var(--accent)]" : "bg-[var(--primary)] text-[var(--primary-foreground)]"}`;
-        b.textContent = placed ? "✓ Platziert" : `${f.price_coins} Muenzen`;
+        b.className = `p-2.5 rounded-xl border text-left ${placed ? "bg-[rgba(92,224,141,0.14)] border-[#5ce08d]" : "bg-[rgba(255,248,230,0.06)] border-[rgba(229,190,109,0.3)] hover:border-[#e5be6d]"}`;
+        b.innerHTML = `<div class="ar-text text-lg font-bold text-[#fff6dc]" lang="ar" dir="rtl">${fmtAr(f.name_ar)}</div><div class="text-xs font-medium">${f.name_de}</div><div class="text-[11px] text-[#f3cf7a] mt-0.5">${placed ? "✓ Platziert" : `🪙 ${f.price_coins}`}</div>`;
         b.addEventListener("click", () => {
           if (placed) { speakArabic(f.name_ar); return; }
           if (state.coins >= f.price_coins) {
             state.coins -= f.price_coins; state.placedFurniture.add(f.id); state.xp += 35;
             playChime([987.77, 1318.51]); speakArabic(f.name_ar);
-            showToast(`Platziert: ${f.name_de} (${f.name_ar})`);
-            persistSave(); updateUI(); openHouseModal();
-          } else {
-            playChime([440, 392]);
-            showToast(`Du brauchst ${f.price_coins} Muenzen.`);
-          }
+            persistSave(); updateUI(); openSceneHouse();
+          } else { playChime([440, 392]); showToast(`Braucht ${f.price_coins} Muenzen`); }
         });
-        card.appendChild(b); fg.appendChild(card);
+        fg.appendChild(b);
       });
-      openDialogSafe();
     }
 
-    function openLibraryModal(storyId, lensOn, showDe, fb) {
-      const st = DATA.library_stories.find((s) => s.id === storyId) || DATA.library_stories[0];
-      const defaultUnvow = st.cefr === "B2" || st.cefr === "C1";
-      const vocal = !defaultUnvow || lensOn || state.mode === "explorer";
-      const bodyTxt = vocal ? st.text_ar_vocalized : st.text_ar_unvocalized;
-      dialogTitle.textContent = `Grosse Bibliothek [${st.cefr}]: ${st.title_de}`;
+    // =========================================================================
+    // WELTKARTE & REISEKODEX-DIALOG (SAUBER HINTER DEN RUNDEN ICONS VERSTECKT)
+    // =========================================================================
+    function openWorldMapModal() {
+      dialogTitle.textContent = "Weltkarte – 5 Regionen & Oasental";
       dialogBody.innerHTML = `
-        <div class="flex flex-wrap gap-1.5">${DATA.library_stories.map((s) => `<button data-sid="${s.id}" type="button" class="st-pick px-2 py-1 rounded border text-xs ${s.id === st.id ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]" : "border-[var(--border)] bg-[var(--background)]"}">${state.restoredStories.has(s.id) ? "✓ " : ""}[${s.cefr}] ${s.title_de}</button>`).join("")}</div>
-        <div class="flex flex-wrap gap-2 text-xs">
-          <button id="lib-lens" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)]">Leselupe (Harakat: ${vocal ? "An" : "Aus"})</button>
-          <button id="lib-de" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)]">Uebersetzung ${showDe ? "ausblenden" : "anzeigen"}</button>
-          <button id="lib-spk" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)]">Vorlesen (AR)</button>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${Object.values(REGIONS).map((r) => `
+            <button data-rid="${r.id}" type="button" class="map-go p-3 rounded-2xl border text-left transition ${r.id === state.regionId ? "bg-[rgba(229,190,109,0.2)] border-[#e5be6d]" : "bg-[rgba(255,248,230,0.05)] border-[rgba(229,190,109,0.28)] hover:border-[#e5be6d]"}">
+              <div class="flex justify-between items-center gap-2">
+                <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-[rgba(229,190,109,0.2)] text-[#f5d589]">${r.cefr}</span>
+                <span class="ar-text text-lg font-bold text-[#f6d482]" lang="ar" dir="rtl">${fmtAr(r.name_ar)}</span>
+              </div>
+              <div class="font-bold text-sm mt-1">${r.name_de}</div>
+              <div class="text-xs text-[#c9bfa9] mt-0.5">${r.desc}</div>
+            </button>`).join("")}
         </div>
-        <div class="p-3.5 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2">
-          <p class="ar-text text-xl" lang="ar" dir="rtl">${bodyTxt}</p>
-          ${showDe ? `<p class="text-xs text-[var(--muted-foreground)] border-t border-[var(--border)] pt-2">${st.translation_de}</p>` : ""}
-        </div>
-        <p class="text-xs font-semibold">Restaurations-Aufgabe: ${st.restoration_question_de}</p>
-        ${fb ? `<div class="p-2.5 rounded-lg border border-[var(--primary)] bg-[var(--accent)] text-xs">${fb}</div>` : ""}
-        <div id="lib-choices" class="space-y-2"></div>`;
-      document.querySelectorAll(".st-pick").forEach((b) => b.addEventListener("click", () => openLibraryModal(b.dataset.sid, false, false, "")));
-      document.getElementById("lib-lens").addEventListener("click", () => openLibraryModal(st.id, !lensOn, showDe, fb));
-      document.getElementById("lib-de").addEventListener("click", () => openLibraryModal(st.id, lensOn, !showDe, fb));
-      document.getElementById("lib-spk").addEventListener("click", () => speakArabic(st.text_ar_vocalized, false));
-      const lc = document.getElementById("lib-choices");
-      st.choices.forEach((c) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "w-full text-left p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] flex justify-between items-center gap-2";
-        b.innerHTML = `<span class="ar-text text-lg font-semibold" lang="ar" dir="rtl">${c.ar}</span><span class="text-xs text-[var(--muted-foreground)]">${c.de}</span>`;
-        b.addEventListener("click", () => {
-          if (c.is_correct) {
-            playChime([523.25, 659.25, 783.99, 1046.5]);
-            if (!state.restoredStories.has(st.id)) {
-              state.restoredStories.add(st.id); state.xp += st.reward_xp; state.coins += 30;
-              persistSave(); updateUI();
-            }
-            openLibraryModal(st.id, lensOn, true, "Restauriert! " + c.feedback_de);
-          } else {
-            playChime([440, 392]);
-            openLibraryModal(st.id, lensOn, showDe, "Hinweis: " + c.feedback_de);
-          }
-        });
-        lc.appendChild(b);
-      });
-      openDialogSafe();
-    }
-
-    function openContrastModal() {
-      dialogTitle.textContent = "Kontrast-Hoeren: Arabische Minimalpaare";
-      dialogBody.innerHTML = `<p class="text-xs text-[var(--muted-foreground)]">Unterscheide klangaehnliche Laute wie ق vs. ك oder س vs. ص gezielt im direkten Vergleich:</p>` +
-        DATA.contrast_pairs.map((p) => `
-          <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1.5 text-xs">
-            <div class="font-semibold">[${p.cefr}] ${p.title_de}</div>
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" data-ar="${p.word_a.ar}" class="c-spk p-2 rounded border border-[var(--border)] hover:bg-[var(--accent)] text-center">
-                <div class="ar-text text-2xl font-bold" lang="ar" dir="rtl">${p.word_a.ar}</div>
-                <div>${p.word_a.tr} — ${p.word_a.de}</div>
-              </button>
-              <button type="button" data-ar="${p.word_b.ar}" class="c-spk p-2 rounded border border-[var(--border)] hover:bg-[var(--accent)] text-center">
-                <div class="ar-text text-2xl font-bold" lang="ar" dir="rtl">${p.word_b.ar}</div>
-                <div>${p.word_b.tr} — ${p.word_b.de}</div>
-              </button>
-            </div>
-            <div class="text-[var(--muted-foreground)]">${p.tip_de}</div>
-          </div>`).join("");
-      document.querySelectorAll(".c-spk").forEach((b) => b.addEventListener("click", () => speakArabic(b.dataset.ar, true)));
-      openDialogSafe();
-    }
-
-    function openSRSQuizModal(idx = 0, revealed = false) {
-      const pool = DATA.vocabulary.slice(0, 40);
-      const item = pool[idx % pool.length];
-      dialogTitle.textContent = `Offline-SRS Schnell-Wiederholung (${(idx % pool.length) + 1}/${pool.length})`;
-      dialogBody.innerHTML = `
-        <div class="p-5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-center space-y-2">
-          <div class="text-xs text-[var(--muted-foreground)]">[${item.cefr} · ${item.category}]</div>
-          <div class="ar-text text-4xl font-bold" lang="ar" dir="rtl">${fmtAr(item.arabic_vocalized)}</div>
-          <div class="text-xs text-[var(--muted-foreground)]">${item.transliteration}</div>
-          ${revealed ? `<div class="pt-2 border-t border-[var(--border)] space-y-1">
-            <div class="text-base font-semibold">${item.german}</div>
-            <div class="ar-text text-lg" lang="ar" dir="rtl">${fmtAr(item.example_ar_vocalized)}</div>
-            <div class="text-xs text-[var(--muted-foreground)]">${item.example_de}</div>
-          </div>` : ""}
-        </div>
-        <div class="flex flex-wrap justify-center gap-2">
-          ${!revealed ? `<button id="srs-rev" type="button" autofocus class="px-4 py-2 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Aufloesung zeigen</button>` : `
-            <button data-g="1" type="button" class="srs-rate px-3 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] text-xs">Nochmal</button>
-            <button data-g="2" type="button" class="srs-rate px-3 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] text-xs">Schwer</button>
-            <button data-g="3" type="button" class="srs-rate px-3 py-2 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Gut (+10 XP)</button>
-            <button data-g="4" type="button" class="srs-rate px-3 py-2 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold">Leicht (+15 XP)</button>`}
+        <div class="pt-2 border-t border-[rgba(229,190,109,0.22)]">
+          <div class="text-xs text-[#c9bfa9] mb-2 font-semibold">Orte in dieser Region direkt anspringen:</div>
+          <div id="map-local-objs" class="flex flex-wrap gap-1.5"></div>
         </div>`;
-      if (!revealed) {
-        document.getElementById("srs-rev").addEventListener("click", () => { speakArabic(item.arabic_vocalized); openSRSQuizModal(idx, true); });
-      } else {
-        document.querySelectorAll(".srs-rate").forEach((b) => b.addEventListener("click", () => {
-          const g = Number(b.dataset.g);
-          if (g >= 3) { state.xp += g === 4 ? 15 : 10; playChime([587.33, 880]); persistSave(); updateUI(); }
-          openSRSQuizModal(idx + 1, false);
-        }));
-      }
+      document.querySelectorAll(".map-go").forEach((b) => b.addEventListener("click", () => { switchRegion(b.dataset.rid); }));
+      const lo = document.getElementById("map-local-objs");
+      getRegionObjects().forEach((o) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "ghost-btn text-xs";
+        b.textContent = `${o.de}`;
+        b.addEventListener("click", () => { dialog.close(); triggerAction(o.id); });
+        lo.appendChild(b);
+      });
       openDialogSafe();
     }
 
     function openWritingModal(letterId) {
       const L = LETTERS_BY_ID[letterId] || DATA.letters[1];
-      dialogTitle.textContent = `RTL-Schreibtafel (Alle 28 Buchstaben): ${L.name_de} (${L.form_isolated})`;
+      dialogTitle.textContent = `RTL-Schreibtafel: ${L.name_de} (${L.form_isolated})`;
       dialogBody.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span>Starte am <strong>gruenen Punkt</strong> (rechts -> links).</span>
-          <label class="flex items-center gap-1.5">Buchstabe:
-            <select id="wr-sel" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)]">
-              ${DATA.letters.map((x) => `<option value="${x.id}" ${x.id === L.id ? "selected" : ""}>${x.order_index}. ${x.name_de} (${x.form_isolated})</option>`).join("")}
-            </select>
-          </label>
+          <span class="text-[#d6ccb6]">Starte am <strong>gruenen Punkt</strong> (rechts → links).</span>
+          <select id="wr-sel" class="px-2.5 py-1 rounded-lg bg-[rgba(255,248,230,0.08)] border border-[rgba(229,190,109,0.35)] text-xs">
+            ${DATA.letters.map((x) => `<option value="${x.id}" ${x.id === L.id ? "selected" : ""}>${x.order_index}. ${x.name_de} (${x.form_isolated})</option>`).join("")}
+          </select>
         </div>
-        <canvas id="write-canvas" width="420" height="260" class="w-full max-w-[440px] mx-auto block rounded-lg border-2 border-[var(--border)]"></canvas>
-        <div id="wr-fb" class="text-xs text-center text-[var(--muted-foreground)] min-h-[20px]">Zeichne den Buchstaben nach.</div>
+        <canvas id="write-canvas" width="420" height="240" class="w-full max-w-[440px] mx-auto block rounded-2xl border-2 border-[#e5be6d]"></canvas>
+        <div id="wr-fb" class="text-xs text-center text-[#f3cf7a] min-h-[18px]">Zeichne den Buchstaben nach.</div>
         <div class="flex justify-center gap-2">
-          <button id="wr-clr" type="button" class="px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-xs">Neu zeichnen</button>
-          <button id="wr-eval" type="button" class="px-4 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Pruefen</button>
+          <button id="wr-clr" type="button" class="ghost-btn text-xs">Neu</button>
+          <button id="wr-eval" type="button" class="gold-btn text-xs">Pruefen</button>
         </div>`;
       document.getElementById("wr-sel").addEventListener("change", (e) => openWritingModal(e.target.value));
       const wc = document.getElementById("write-canvas"), wctx = wc.getContext("2d");
@@ -1119,7 +1581,7 @@
         L.stroke_guide.forEach((gs) => {
           wctx.strokeStyle = "rgba(202,148,48,0.55)"; wctx.lineWidth = 11; wctx.lineCap = "round"; wctx.lineJoin = "round";
           wctx.beginPath(); gs.forEach(([x, y], i) => i ? wctx.lineTo(x * W, y * H) : wctx.moveTo(x * W, y * H)); wctx.stroke();
-          wctx.fillStyle = "rgba(42,148,84,0.9)"; wctx.beginPath(); wctx.arc(gs[0][0] * W, gs[0][1] * H, 7, 0, Math.PI * 2); wctx.fill();
+          wctx.fillStyle = "rgba(42,148,84,0.92)"; wctx.beginPath(); wctx.arc(gs[0][0] * W, gs[0][1] * H, 7, 0, Math.PI * 2); wctx.fill();
         });
         wctx.strokeStyle = "#1d273b"; wctx.fillStyle = "#1d273b"; wctx.lineWidth = 9; wctx.lineCap = "round";
         for (const s of [...strokes, ...(cur ? [cur] : [])]) {
@@ -1151,251 +1613,64 @@
           state.written.add(L.id);
           if (firstTime) state.xp += 30;
           playChime([587.33, 880]);
-          fb.textContent = firstTime
-            ? `Ausgezeichnet! ${L.name_de} (${L.form_isolated}) mit ${pct}% Genauigkeit gemeistert (+30 XP).`
-            : `Ausgezeichnet geuebt! ${L.name_de} (${L.form_isolated}) mit ${pct}% Genauigkeit bestaetigt.`;
+          fb.textContent = firstTime ? `Ausgezeichnet! ${pct}% (+30 XP)` : `Ausgezeichnet geuebt! (${pct}%)`;
           persistSave(); updateUI();
         } else {
           playChime([440, 392]);
-          fb.textContent = `Guter Versuch (${pct}%). Folge der goldenen Linie vom gruenen Punkt aus.`;
+          fb.textContent = `Versuch (${pct}%). Folge der goldenen Linie vom gruenen Punkt.`;
         }
       });
       redraw();
       openDialogSafe();
     }
 
-    const SENTENCE_PUZZLES = [
-      {
-        id: "sent_a1_book", cefr: "A1", de: "Das Buch ist schoen.",
-        expected: ["الكِتَابُ", "جَمِيلٌ"],
-        tiles: ["جَمِيلٌ", "الكِتَابُ", "بَابٌ"],
-        tip_de: "Arabischer Nominalsatz ohne 'ist': Subjekt (المُبْتَدَأ) + Praedikat (الخَبَر)."
-      },
-      {
-        id: "sent_a2_tea", cefr: "A2", de: "Ich trinke heissen Tee.",
-        expected: ["أَشْرَبُ", "الشَّايَ", "السَّاخِنَ"],
-        tiles: ["السَّاخِنَ", "أَشْرَبُ", "الشَّايَ", "المَاءَ"],
-        tip_de: "Das Adjektiv steht im Arabischen hinter dem Substantiv und teilt den Artikel 'ال'."
-      },
-      {
-        id: "sent_b1_north", cefr: "B1", de: "Der Reisende geht nach Norden.",
-        expected: ["يَذْهَبُ", "المُسَافِرُ", "إِلَى", "الشَّمَالِ"],
-        tiles: ["الشَّمَالِ", "المُسَافِرُ", "يَذْهَبُ", "إِلَى"],
-        tip_de: "Klassischer Verbalsatz (VSO): Verb -> Subjekt -> Praeposition + Ort."
-      },
-      {
-        id: "sent_b2_lib", cefr: "B2", de: "Die Bibliothek bewahrt das alte Wissen.",
-        expected: ["تَحْفَظُ", "المَكْتَبَةُ", "المَعْرِفَةَ", "القَدِيمَةَ"],
-        tiles: ["القَدِيمَةَ", "تَحْفَظُ", "المَعْرِفَةَ", "المَكْتَبَةُ"],
-        tip_de: "Im Verbalsatz steht das Objekt im Akkusativ (-a) und das feminine Adjektiv kongruiert."
-      },
-      {
-        id: "sent_c1_diplomacy", cefr: "C1", de: "Der weise Rat sucht den dauerhaften Frieden.",
-        expected: ["يَسْعَى", "المَجْلِسُ", "الحَكِيمُ", "إِلَى", "السَّلَامِ", "الدَّائِمِ"],
-        tiles: ["الدَّائِمِ", "المَجْلِسُ", "يَسْعَى", "السَّلَامِ", "الحَكِيمُ", "إِلَى"],
-        tip_de: "C1-Stil: Verb + bestimmtes Subjekt mit Adjektiv + Praeposition + Genitiv-Attribut."
-      }
-    ];
-
-    function openSentenceModal(idx = 0, built = [], fb = "") {
-      const p = SENTENCE_PUZZLES[idx % SENTENCE_PUZZLES.length];
-      dialogTitle.textContent = `Satzbau-Trainer [${p.cefr}]: Arabische Wortstellung (VSO & Nominalsatz)`;
-      const sentenceStr = built.length ? built.join(" ") : "— Klicke die Wortkacheln in der richtigen Reihenfolge an —";
+    function openLibraryModal(storyId, lensOn, showDe, fb) {
+      const st = DATA.library_stories.find((s) => s.id === storyId) || DATA.library_stories[0];
+      const vocal = !(st.cefr === "B2" || st.cefr === "C1") || lensOn || state.mode === "explorer";
+      dialogTitle.textContent = `Bibliothek [${st.cefr}]: ${st.title_de}`;
       dialogBody.innerHTML = `
-        <div class="flex flex-wrap gap-1.5 text-xs">${SENTENCE_PUZZLES.map((x, i) => `<button data-sidx="${i}" type="button" class="s-pick px-2.5 py-1 rounded border ${i === (idx % SENTENCE_PUZZLES.length) ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]" : "border-[var(--border)] bg-[var(--background)]"}">${state.solvedSentences.has(x.id) ? "✓ " : ""}${x.cefr}</button>`).join("")}</div>
-        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2">
-          <div class="text-xs text-[var(--muted-foreground)]">Uebersetze durch Zusammensetzen:</div>
-          <div class="text-sm font-semibold">${p.de}</div>
-          <div id="sent-preview" class="ar-text text-2xl font-bold pt-2 border-t border-[var(--border)] min-h-[42px]" lang="ar" dir="rtl">${built.length ? fmtAr(sentenceStr) : sentenceStr}</div>
+        <div class="flex flex-wrap gap-1.5">${DATA.library_stories.map((s) => `<button data-sid="${s.id}" type="button" class="st-pick px-2.5 py-1 rounded-full text-xs border ${s.id === st.id ? "bg-[#e5be6d] text-[#1c1306] border-[#fae1a5] font-bold" : "bg-[rgba(255,248,230,0.06)] border-[rgba(229,190,109,0.28)]"}">${state.restoredStories.has(s.id) ? "✓ " : ""}[${s.cefr}] ${s.title_de}</button>`).join("")}</div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <button id="lib-lens" type="button" class="ghost-btn text-xs">Leselupe: ${vocal ? "An" : "Aus"}</button>
+          <button id="lib-de" type="button" class="ghost-btn text-xs">${showDe ? "Deutsch aus" : "Deutsch an"}</button>
+          <button id="lib-spk" type="button" class="ghost-btn text-xs">🔊 Vorlesen</button>
         </div>
-        <div id="sent-tiles" class="flex flex-wrap justify-center gap-2"></div>
-        ${fb ? `<div id="sent-fb" class="p-2.5 rounded-lg border border-[var(--primary)] bg-[var(--accent)] text-xs">${fb}</div>` : ""}
-        <div class="flex flex-wrap justify-between gap-2">
-          <button id="sent-spk" type="button" class="px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-xs">Zielsatz anhoeren (AR)</button>
-          <div class="flex gap-2">
-            <button id="sent-clr" type="button" class="px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-xs">Zuruecksetzen</button>
-            <button id="sent-chk" type="button" class="px-4 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Satz pruefen</button>
-          </div>
-        </div>`;
-      document.querySelectorAll(".s-pick").forEach((b) => b.addEventListener("click", () => openSentenceModal(Number(b.dataset.sidx), [], "")));
-      const tw = document.getElementById("sent-tiles");
-      p.tiles.forEach((word) => {
+        <div class="p-3.5 rounded-2xl bg-[rgba(255,248,230,0.06)] border border-[rgba(229,190,109,0.28)] space-y-2">
+          <p class="ar-text text-xl text-[#fff8e4]" lang="ar" dir="rtl">${vocal ? st.text_ar_vocalized : st.text_ar_unvocalized}</p>
+          ${showDe ? `<p class="text-xs text-[#d6ccb6] border-t border-[rgba(229,190,109,0.2)] pt-2">${st.translation_de}</p>` : ""}
+        </div>
+        <p class="text-xs font-semibold text-[#f3cf7a]">${st.restoration_question_de}</p>
+        ${fb ? `<div class="p-2.5 rounded-xl bg-[rgba(229,190,109,0.16)] border border-[#e5be6d] text-xs">${fb}</div>` : ""}
+        <div id="lib-choices" class="space-y-2"></div>`;
+      document.querySelectorAll(".st-pick").forEach((b) => b.addEventListener("click", () => openLibraryModal(b.dataset.sid, false, false, "")));
+      document.getElementById("lib-lens").addEventListener("click", () => openLibraryModal(st.id, !lensOn, showDe, fb));
+      document.getElementById("lib-de").addEventListener("click", () => openLibraryModal(st.id, lensOn, !showDe, fb));
+      document.getElementById("lib-spk").addEventListener("click", () => speakArabic(st.text_ar_vocalized, false));
+      const lc = document.getElementById("lib-choices");
+      st.choices.forEach((c) => {
         const b = document.createElement("button");
-        b.type = "button";
-        b.className = "ar-text text-xl font-bold px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)]";
-        b.setAttribute("lang", "ar"); b.setAttribute("dir", "rtl");
-        b.textContent = fmtAr(word);
-        b.addEventListener("click", () => openSentenceModal(idx, [...built, word], ""));
-        tw.appendChild(b);
-      });
-      document.getElementById("sent-spk").addEventListener("click", () => speakArabic(p.expected.join(" "), true));
-      document.getElementById("sent-clr").addEventListener("click", () => openSentenceModal(idx, [], ""));
-      document.getElementById("sent-chk").addEventListener("click", () => {
-        if (built.join(" ") === p.expected.join(" ")) {
-          const firstTime = !state.solvedSentences.has(p.id);
-          state.solvedSentences.add(p.id);
-          if (firstTime) { state.xp += 35; state.coins += 15; }
-          playChime([523.25, 659.25, 783.99]);
-          persistSave(); updateUI();
-          openSentenceModal(idx, built, `Perfekt! ${p.tip_de}${firstTime ? " (+35 XP)" : ""}`);
-        } else {
-          playChime([440, 392]);
-          openSentenceModal(idx, built, `Noch nicht ganz. Grammatik-Tipp: ${p.tip_de}`);
-        }
-      });
-      openDialogSafe();
-    }
-
-    function openCodexModal(tab = "alphabet", cefrFilter = "ALL", confirmReset = false) {
-      dialogTitle.textContent = `Reisekodex – 28 Buchstaben · ${DATA.vocabulary.length} Vokabeln · ${DATA.word_families.length} Wortfamilien`;
-      const tabs = [
-        ["alphabet", "Alphabet (28)"],
-        ["vocab", `Wortschatz (${DATA.vocabulary.length})`],
-        ["roots", `Wortwurzeln (${DATA.word_families.length})`],
-        ["achievements", "Erfolge & Speicher"]
-      ];
-      let content = "";
-      if (tab === "alphabet") {
-        content = `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${DATA.letters.map((L) => `
-          <button data-wr="${L.id}" type="button" class="codex-wr p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] text-left text-xs">
-            <div class="flex justify-between items-center"><strong>${L.order_index}. ${L.name_de}</strong><span class="ar-text text-xl font-bold" lang="ar" dir="rtl">${L.form_isolated}</span></div>
-            <div class="ar-text text-xs text-[var(--muted-foreground)] mt-0.5" lang="ar" dir="rtl">${L.form_isolated} · ${L.form_initial} · ${L.form_medial} · ${L.form_final}</div>
-          </button>`).join("")}</div>`;
-      } else if (tab === "vocab") {
-        const list = cefrFilter === "ALL" ? DATA.vocabulary : DATA.vocabulary.filter((v) => v.cefr === cefrFilter);
-        content = `
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div class="flex flex-wrap gap-1.5">${["ALL", "A0", "A1", "A2", "B1", "B2", "C1"].map((c) => `<button data-cefr="${c}" type="button" class="cefr-btn px-2.5 py-1 rounded border ${c === cefrFilter ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]" : "border-[var(--border)] bg-[var(--background)]"}">${c}</button>`).join("")}</div>
-            <input id="vocab-search" type="search" placeholder="Suchen (DE / AR)..." aria-label="Wortschatz durchsuchen" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-xs min-w-[170px]" />
-          </div>
-          <div id="vocab-list-wrap" class="space-y-1.5 max-h-[50vh] overflow-y-auto">${list.slice(0, 120).map((v) => `
-            <div class="vocab-row p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] flex flex-wrap justify-between items-center gap-2 text-xs">
-              <div><span class="px-1.5 py-0.5 rounded bg-[var(--accent)] font-mono text-[11px] mr-1">${v.cefr}</span><strong>${v.german}</strong> <span class="text-[var(--muted-foreground)]">(${v.transliteration})</span></div>
-              <div class="ar-text text-lg font-bold" lang="ar" dir="rtl">${fmtAr(v.arabic_vocalized)}</div>
-            </div>`).join("")}</div>`;
-      } else if (tab === "roots") {
-        content = `<div class="space-y-2 max-h-[54vh] overflow-y-auto">${DATA.word_families.map((wf) => `
-          <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs space-y-1">
-            <div class="font-semibold">Wurzel: <span class="ar-text text-base font-bold mx-1" lang="ar" dir="rtl">${wf.root_ar}</span> (${wf.vocab_ids.length} Woerter)</div>
-            <div class="flex flex-wrap gap-1.5">${wf.vocab_ids.map((vid) => { const v = VOCAB_BY_ID[vid]; return v ? `<span class="px-2 py-0.5 rounded bg-[var(--accent)]"><span class="ar-text font-bold" lang="ar" dir="rtl">${fmtAr(v.arabic_vocalized)}</span> (${v.german})</span>` : ""; }).join("")}</div>
-          </div>`).join("")}</div>`;
-      } else {
-        const badges = [
-          ["Erster Buchstabe (أَوَّلُ حَرْفٍ)", state.discovered.size >= 1],
-          ["6 Buchstaben entdeckt", state.discovered.size >= 6],
-          ["Erster Dialog gemeistert", state.solvedDialogs.size >= 1],
-          ["Erstes Sprachraetsel-Tor geoeffnet", state.openGates.size >= 1],
-          ["Oasen-Koch (Rezept zubereitet)", state.cookedRecipes.size >= 1],
-          ["Oasenhaus-Einrichter (2 Moebel)", state.placedFurniture.size >= 2],
-          ["Wuestenschatz gefunden", state.openedChests.size >= 1],
-          ["Bibliotheks-Restaurator (2 Texte)", state.restoredStories.size >= 2],
-          ["Satzbau-Meister (2 Saetze)", state.solvedSentences.size >= 2],
-          ["Verb-Meister (تَصْرِيف)", state.solvedVerbs.size >= 1],
-          ["Hoer-Diktat-Kenner (الإِمْلَاءُ)", state.dictationSolved.size >= 1],
-          ["C1-Meisterpruefung bestanden", state.solvedDialogs.has("dlg_hakima_final_exam")]
-        ];
-        content = `
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">${badges.map(([name, ok]) => `
-            <div class="p-2.5 rounded-lg border ${ok ? "border-[var(--primary)] bg-[var(--accent)]" : "border-[var(--border)] bg-[var(--background)]"}">${ok ? "★ " : "○ "}${name}</div>`).join("")}</div>
-          <div class="pt-3 mt-2 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span id="save-status-note" class="text-[var(--muted-foreground)]">100 % lokaler Offline-Speicherstand (kein Konto, keine Cloud)</span>
-            <div class="flex flex-wrap gap-2">
-              <button id="btn-export-save" type="button" class="px-3 py-1.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">Backup (.arabia-save)</button>
-              <button id="btn-import-save" type="button" class="px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] font-medium">Importieren</button>
-              <input id="input-import-save" type="file" accept=".arabia-save,.json" class="hidden" />
-              <button id="btn-reset-save" type="button" class="px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)]">${confirmReset ? "Wirklich loeschen? (Klick bestaetigt)" : "Speicherstand zuruecksetzen"}</button>
-            </div>
-          </div>`;
-      }
-      dialogBody.innerHTML = `
-        <div class="flex flex-wrap gap-1.5 pb-2 border-b border-[var(--border)] text-xs">
-          ${tabs.map(([id, label]) => `<button data-tab="${id}" type="button" class="codex-tab px-3 py-1.5 rounded-md border ${id === tab ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]" : "border-[var(--border)] bg-[var(--background)]"}">${label}</button>`).join("")}
-        </div>
-        ${content}`;
-      document.querySelectorAll(".codex-tab").forEach((b) => b.addEventListener("click", () => openCodexModal(b.dataset.tab, cefrFilter, false)));
-      document.querySelectorAll(".cefr-btn").forEach((b) => b.addEventListener("click", () => openCodexModal("vocab", b.dataset.cefr, false)));
-      document.querySelectorAll(".codex-wr").forEach((b) => b.addEventListener("click", () => openWritingModal(b.dataset.wr)));
-
-      const vs = document.getElementById("vocab-search");
-      if (vs) {
-        vs.addEventListener("input", () => {
-          const q = vs.value.trim().toLowerCase();
-          const base = cefrFilter === "ALL" ? DATA.vocabulary : DATA.vocabulary.filter((v) => v.cefr === cefrFilter);
-          const filtered = !q ? base : base.filter((v) =>
-            v.german.toLowerCase().includes(q) ||
-            v.transliteration.toLowerCase().includes(q) ||
-            v.arabic_vocalized.includes(q) ||
-            v.arabic_unvocalized.includes(q)
-          );
-          const wrapEl = document.getElementById("vocab-list-wrap");
-          if (filtered.length) {
-            wrapEl.innerHTML = filtered.slice(0, 120).map((v) => `
-              <div class="vocab-row p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] flex flex-wrap justify-between items-center gap-2 text-xs">
-                <div><span class="px-1.5 py-0.5 rounded bg-[var(--accent)] font-mono text-[11px] mr-1">${v.cefr}</span><strong>${v.german}</strong> <span class="text-[var(--muted-foreground)]">(${v.transliteration})</span></div>
-                <div class="ar-text text-lg font-bold" lang="ar" dir="rtl">${fmtAr(v.arabic_vocalized)}</div>
-              </div>`).join("");
+        b.type = "button"; b.className = "choice-btn";
+        b.innerHTML = `<span class="ar-text text-lg font-bold" lang="ar" dir="rtl">${c.ar}</span><span class="text-xs text-[#d6ccb6]">${c.de}</span>`;
+        b.addEventListener("click", () => {
+          if (c.is_correct) {
+            playChime([523.25, 659.25, 783.99, 1046.5]);
+            if (!state.restoredStories.has(st.id)) {
+              state.restoredStories.add(st.id); state.xp += st.reward_xp; state.coins += 30;
+              persistSave(); updateUI();
+            }
+            openLibraryModal(st.id, lensOn, true, "Restauriert! " + c.feedback_de);
           } else {
-            wrapEl.textContent = "";
-            const emptyP = document.createElement("p");
-            emptyP.className = "text-xs text-[var(--muted-foreground)] p-2";
-            emptyP.textContent = `Keine Treffer fuer '${q}'.`;
-            wrapEl.appendChild(emptyP);
+            playChime([440, 392]);
+            openLibraryModal(st.id, lensOn, showDe, "Hinweis: " + c.feedback_de);
           }
         });
-      }
-
-      const expBtn = document.getElementById("btn-export-save");
-      if (expBtn) {
-        expBtn.addEventListener("click", () => {
-          const json = JSON.stringify(buildSavePayload(), null, 2);
-          window.__lastExportedSave = json;
-          try {
-            const blob = new Blob([json], { type: "application/json" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url; a.download = "arabia_backup.arabia-save";
-            document.body.appendChild(a); a.click(); a.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 500);
-          } catch (_) {}
-          showToast("Offline-Backup (.arabia-save) erstellt!");
-        });
-      }
-      const impBtn = document.getElementById("btn-import-save");
-      const impInp = document.getElementById("input-import-save");
-      if (impBtn && impInp) {
-        impBtn.addEventListener("click", () => impInp.click());
-        impInp.addEventListener("change", async () => {
-          const file = impInp.files && impInp.files[0];
-          if (!file) return;
-          const res = importSaveJson(await file.text());
-          if (res.ok) {
-            showToast("Backup erfolgreich importiert!");
-            openCodexModal("achievements", cefrFilter, false);
-          } else {
-            const note = document.getElementById("save-status-note");
-            if (note) note.textContent = "Import-Fehler: " + res.error;
-            showToast("Import fehlgeschlagen: " + res.error);
-          }
-        });
-      }
-      const rstBtn = document.getElementById("btn-reset-save");
-      if (rstBtn) {
-        rstBtn.addEventListener("click", () => {
-          if (!confirmReset) { openCodexModal("achievements", cefrFilter, true); return; }
-          state.xp = 0; state.coins = 45; state.mounted = null; state.dictationStreak = 0;
-          SET_KEYS.forEach((k) => state[k].clear());
-          try { localStorage.removeItem(SAVE_KEY); } catch (_) {}
-          updateUI();
-          showToast("Speicherstand zurueckgesetzt.");
-          openCodexModal("achievements", cefrFilter, false);
-        });
-      }
+        lc.appendChild(b);
+      });
       openDialogSafe();
     }
 
     function openVerbModal(verbIdx = 0, tense = "present", quizPron = "نَحْنُ", fb = "") {
-      const verbs = DATA.verb_conjugations || [];
-      if (!verbs.length) return;
+      const verbs = DATA.verb_conjugations || []; if (!verbs.length) return;
       const vb = verbs[verbIdx % verbs.length];
       const forms = vb[tense] || vb.present;
       const pronouns = ["أَنَا", "أَنْتَ", "أَنْتِ", "هُوَ", "هِيَ", "نَحْنُ"];
@@ -1403,53 +1678,41 @@
       const targetForm = forms[quizPron] || forms["نَحْنُ"];
       const distractors = pronouns.filter((p) => p !== quizPron).map((p) => forms[p]).filter((x, i, a) => x !== targetForm && a.indexOf(x) === i).slice(0, 3);
       const quizOpts = [targetForm, ...distractors].sort();
-
-      dialogTitle.textContent = `Verbkonjugation (تَصْرِيف) [${vb.cefr}]: ${vb.german}`;
+      dialogTitle.textContent = `Verben (تَصْرِيف) [${vb.cefr}]: ${vb.german}`;
       dialogBody.innerHTML = `
-        <div class="flex flex-wrap gap-1.5 text-xs">${verbs.map((x, i) => `<button data-vidx="${i}" type="button" class="v-pick px-2 py-1 rounded border ${i === (verbIdx % verbs.length) ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]" : "border-[var(--border)] bg-[var(--background)]"}">${state.solvedVerbs.has(x.id) ? "✓ " : ""}[${x.cefr}] ${x.german}</button>`).join("")}</div>
-        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] flex flex-wrap justify-between items-center gap-2 text-xs">
-          <div>
-            <div class="font-semibold">${vb.form} · Wurzel: <span class="ar-text text-base font-bold mx-1" lang="ar" dir="rtl">${vb.root_ar}</span></div>
-            <div class="text-[var(--muted-foreground)]">${vb.transliteration} — ${vb.grammar_tip_de}</div>
-          </div>
-          <button id="v-tense" type="button" class="px-3 py-1.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">${tense === "present" ? "Praesens (المُضَارِع)" : "Vergangenheit (المَاضِي)"}</button>
+        <div class="flex flex-wrap gap-1.5 text-xs">${verbs.map((x, i) => `<button data-vidx="${i}" type="button" class="v-pick px-2.5 py-1 rounded-full border ${i === (verbIdx % verbs.length) ? "bg-[#e5be6d] text-[#1c1306] border-[#fae1a5] font-bold" : "bg-[rgba(255,248,230,0.06)] border-[rgba(229,190,109,0.28)]"}">${state.solvedVerbs.has(x.id) ? "✓ " : ""}${x.german}</button>`).join("")}</div>
+        <div class="flex flex-wrap justify-between items-center gap-2 p-2.5 rounded-xl bg-[rgba(255,248,230,0.06)] text-xs">
+          <span><strong>${vb.form}</strong> · Wurzel <span class="ar-text text-base font-bold text-[#f6d482]" lang="ar" dir="rtl">${vb.root_ar}</span></span>
+          <button id="v-tense" type="button" class="gold-btn text-xs">${tense === "present" ? "Praesens (المُضَارِع)" : "Vergangenheit (المَاضِي)"}</button>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
-          ${pronouns.map((pr) => `<button type="button" data-say="${forms[pr]}" class="v-say p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] text-center">
-            <div class="text-[var(--muted-foreground)]"><span class="ar-text font-semibold" lang="ar" dir="rtl">${fmtAr(pr)}</span> (${pronLabels[pr]})</div>
-            <div class="ar-text text-xl font-bold mt-0.5" lang="ar" dir="rtl">${fmtAr(forms[pr])}</div>
-          </button>`).join("")}
+        <div class="grid grid-cols-3 gap-1.5 text-xs">
+          ${pronouns.map((pr) => `<button type="button" data-say="${forms[pr]}" class="v-say p-2 rounded-xl bg-[rgba(255,248,230,0.05)] border border-[rgba(229,190,109,0.24)] text-center"><div class="text-[#c9bfa9] text-[11px]">${pronLabels[pr]}</div><div class="ar-text text-lg font-bold text-[#fff6dc]" lang="ar" dir="rtl">${fmtAr(forms[pr])}</div></button>`).join("")}
         </div>
-        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2 text-xs">
-          <div class="font-semibold">Konjugations-Quiz: Waehle die richtige Form fuer <span class="ar-text text-base font-bold mx-1" lang="ar" dir="rtl">${fmtAr(quizPron)}</span> (${pronLabels[quizPron]} · ${tense === "present" ? "Praesens" : "Vergangenheit"}):</div>
+        <div class="p-3 rounded-xl bg-[rgba(255,248,230,0.06)] space-y-2 text-xs">
+          <div class="font-semibold text-[#f3cf7a]">Quiz fuer <span class="ar-text text-base" lang="ar" dir="rtl">${fmtAr(quizPron)}</span> (${pronLabels[quizPron]}):</div>
           <div id="verb-quiz-opts" class="grid grid-cols-2 gap-2"></div>
-          ${fb ? `<div id="verb-fb" class="p-2 rounded border border-[var(--primary)] bg-[var(--accent)]">${fb}</div>` : ""}
+          ${fb ? `<div id="verb-fb" class="p-2 rounded-lg bg-[rgba(229,190,109,0.16)] border border-[#e5be6d]">${fb}</div>` : ""}
         </div>`;
-
       document.querySelectorAll(".v-pick").forEach((b) => b.addEventListener("click", () => openVerbModal(Number(b.dataset.vidx), tense, "نَحْنُ", "")));
       document.getElementById("v-tense").addEventListener("click", () => openVerbModal(verbIdx, tense === "present" ? "past" : "present", quizPron, ""));
       document.querySelectorAll(".v-say").forEach((b) => b.addEventListener("click", () => speakArabic(b.dataset.say, true)));
-
       const qwrap = document.getElementById("verb-quiz-opts");
       quizOpts.forEach((opt) => {
         const b = document.createElement("button");
-        b.type = "button";
-        b.className = "ar-text text-lg font-bold p-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)]";
-        b.setAttribute("lang", "ar"); b.setAttribute("dir", "rtl");
-        b.textContent = fmtAr(opt);
+        b.type = "button"; b.className = "choice-btn justify-center ar-text text-lg font-bold";
+        b.setAttribute("lang", "ar"); b.setAttribute("dir", "rtl"); b.textContent = fmtAr(opt);
         b.addEventListener("click", () => {
           if (opt === targetForm) {
             const firstTime = !state.solvedVerbs.has(vb.id);
             state.solvedVerbs.add(vb.id);
             if (firstTime) { state.xp += 35; state.coins += 15; }
-            playChime([523.25, 659.25, 783.99]);
-            speakArabic(targetForm, false);
+            playChime([523.25, 659.25, 783.99]); speakArabic(targetForm, false);
             persistSave(); updateUI();
             const nextPron = pronouns[(pronouns.indexOf(quizPron) + 1) % pronouns.length];
-            openVerbModal(verbIdx, tense, nextPron, `Richtig! ${quizPron} -> ${targetForm}${firstTime ? " (+35 XP)" : ""}`);
+            openVerbModal(verbIdx, tense, nextPron, `Richtig! ${quizPron} → ${targetForm}${firstTime ? " (+35 XP)" : ""}`);
           } else {
             playChime([440, 392]);
-            openVerbModal(verbIdx, tense, quizPron, `Noch nicht ganz: '${opt}' gehoert zu einem anderen Pronomen. Schau dir die Tabelle oben an!`);
+            openVerbModal(verbIdx, tense, quizPron, `Noch nicht ganz: schau oben bei ${pronLabels[quizPron]}.`);
           }
         });
         qwrap.appendChild(b);
@@ -1458,62 +1721,46 @@
     }
 
     function openDictationModal(idx = 0, showHint = false, fb = "") {
-      const pool = DATA.vocabulary;
-      const item = pool[idx % pool.length];
+      const pool = DATA.vocabulary, item = pool[idx % pool.length];
       const sameCefr = pool.filter((v) => v.cefr === item.cefr && v.id !== item.id);
       const source = sameCefr.length >= 3 ? sameCefr : pool.filter((v) => v.id !== item.id);
-      const distractors = [];
-      const picked = new Set([item.id]);
+      const distractors = [], picked = new Set([item.id]);
       let step = (idx * 7) % Math.max(1, source.length);
       for (let tries = 0; distractors.length < 3 && tries < source.length * 2; tries++) {
         const cand = source[(step + tries * 3) % source.length];
-        if (cand && !picked.has(cand.id)) {
-          picked.add(cand.id);
-          distractors.push(cand);
-        }
+        if (cand && !picked.has(cand.id)) { picked.add(cand.id); distractors.push(cand); }
       }
       const choices = [item, ...distractors].sort((a, b) => a.id.localeCompare(b.id));
-
-      dialogTitle.textContent = `Hoer-Diktat (الإِمْلَاءُ) · Serie: ${state.dictationStreak}`;
+      dialogTitle.textContent = `Hoer-Diktat (الإِمْلَاءُ) · Serie ${state.dictationStreak}`;
       dialogBody.innerHTML = `
-        <div class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] text-center space-y-2">
-          <div class="text-xs text-[var(--muted-foreground)]">[${item.cefr} · ${item.category}] Hoere das arabische Wort und waehle die richtige Schreibweise:</div>
-          <div class="text-lg font-semibold">Deutsch: ${item.german}</div>
-          ${showHint ? `<div class="text-xs font-mono text-[var(--muted-foreground)]">Lautschrift: ${item.transliteration}</div>` : ""}
-          <div class="flex flex-wrap justify-center gap-2 pt-1">
-            <button id="dict-play" type="button" class="px-3 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Wort anhoeren (AR)</button>
-            <button id="dict-slow" type="button" class="px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-xs">Langsam</button>
-            <button id="dict-hint" type="button" class="px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-xs">Lautschrift-Tipp</button>
+        <div class="p-4 rounded-2xl bg-[rgba(255,248,230,0.06)] text-center space-y-2">
+          <div class="text-lg font-bold text-[#fff6dc]">${item.german}</div>
+          ${showHint ? `<div class="text-xs font-mono text-[#f3cf7a]">${item.transliteration}</div>` : ""}
+          <div class="flex justify-center gap-2">
+            <button id="dict-play" type="button" class="gold-btn text-xs">🔊 Hoeren</button>
+            <button id="dict-hint" type="button" class="ghost-btn text-xs">Lautschrift</button>
           </div>
         </div>
-        ${fb ? `<div id="dict-fb" class="p-2.5 rounded-lg border border-[var(--primary)] bg-[var(--accent)] text-xs">${fb}</div>` : ""}
+        ${fb ? `<div id="dict-fb" class="p-2.5 rounded-xl bg-[rgba(229,190,109,0.16)] border border-[#e5be6d] text-xs">${fb}</div>` : ""}
         <div id="dict-choices" class="grid grid-cols-2 gap-2"></div>`;
-
       document.getElementById("dict-play").addEventListener("click", () => speakArabic(item.arabic_vocalized, false));
-      document.getElementById("dict-slow").addEventListener("click", () => speakArabic(item.arabic_vocalized, true));
       document.getElementById("dict-hint").addEventListener("click", () => openDictationModal(idx, true, fb));
-
       const dc = document.getElementById("dict-choices");
       choices.forEach((ch) => {
         const b = document.createElement("button");
-        b.type = "button";
-        b.dataset.vid = ch.id;
-        b.className = "ar-text text-2xl font-bold p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)]";
-        b.setAttribute("lang", "ar"); b.setAttribute("dir", "rtl");
-        b.textContent = fmtAr(ch.arabic_vocalized);
+        b.type = "button"; b.dataset.vid = ch.id;
+        b.className = "choice-btn justify-center ar-text text-2xl font-bold py-3";
+        b.setAttribute("lang", "ar"); b.setAttribute("dir", "rtl"); b.textContent = fmtAr(ch.arabic_vocalized);
         b.addEventListener("click", () => {
           if (ch.id === item.id) {
             const firstTime = !state.dictationSolved.has(item.id);
-            state.dictationSolved.add(item.id);
-            state.dictationStreak += 1;
+            state.dictationSolved.add(item.id); state.dictationStreak += 1;
             if (firstTime) { state.xp += 25; state.coins += 10; }
-            playChime([587.33, 880]);
-            persistSave(); updateUI();
-            openDictationModal(idx + 1, false, `Richtig! ${item.arabic_vocalized} = ${item.german} (${item.transliteration})${firstTime ? " (+25 XP)" : ""}`);
+            playChime([587.33, 880]); persistSave(); updateUI();
+            openDictationModal(idx + 1, false, `Richtig! ${item.arabic_vocalized} = ${item.german}${firstTime ? " (+25 XP)" : ""}`);
           } else {
-            state.dictationStreak = 0;
-            playChime([440, 392]);
-            openDictationModal(idx, true, `Das war '${ch.german}' (${ch.transliteration}). Hoere genau hin und versuche es noch einmal!`);
+            state.dictationStreak = 0; playChime([440, 392]);
+            openDictationModal(idx, true, `Das war '${ch.german}'. Versuch es nochmal!`);
           }
         });
         dc.appendChild(b);
@@ -1521,43 +1768,313 @@
       openDialogSafe();
     }
 
-    // Input & Button Bindings
+    function openSentenceModal(idx = 0, built = [], fb = "") {
+      const p = SENTENCE_PUZZLES[idx % SENTENCE_PUZZLES.length];
+      dialogTitle.textContent = `Satzbau [${p.cefr}]`;
+      dialogBody.innerHTML = `
+        <div class="flex gap-1.5 flex-wrap text-xs">${SENTENCE_PUZZLES.map((x, i) => `<button data-sidx="${i}" type="button" class="s-pick px-2.5 py-1 rounded-full border ${i === (idx % SENTENCE_PUZZLES.length) ? "bg-[#e5be6d] text-[#1c1306] border-[#fae1a5] font-bold" : "bg-[rgba(255,248,230,0.06)] border-[rgba(229,190,109,0.28)]"}">${state.solvedSentences.has(x.id) ? "✓ " : ""}${x.cefr}</button>`).join("")}</div>
+        <div class="p-3 rounded-2xl bg-[rgba(255,248,230,0.06)] space-y-2 text-center">
+          <div class="text-sm font-semibold">${p.de}</div>
+          <div id="sent-preview" class="ar-text text-2xl font-bold text-[#f6d482] min-h-[36px]" lang="ar" dir="rtl">${built.length ? fmtAr(built.join(" ")) : "…"}</div>
+        </div>
+        <div id="sent-tiles" class="flex flex-wrap justify-center gap-2"></div>
+        ${fb ? `<div id="sent-fb" class="p-2.5 rounded-xl bg-[rgba(229,190,109,0.16)] border border-[#e5be6d] text-xs">${fb}</div>` : ""}
+        <div class="flex justify-between gap-2">
+          <button id="sent-clr" type="button" class="ghost-btn text-xs">Leeren</button>
+          <button id="sent-chk" type="button" class="gold-btn text-xs flex-1">Pruefen</button>
+        </div>`;
+      document.querySelectorAll(".s-pick").forEach((b) => b.addEventListener("click", () => openSentenceModal(Number(b.dataset.sidx), [], "")));
+      const tw = document.getElementById("sent-tiles");
+      p.tiles.forEach((word) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "ghost-btn ar-text text-xl font-bold";
+        b.setAttribute("lang", "ar"); b.setAttribute("dir", "rtl"); b.textContent = fmtAr(word);
+        b.addEventListener("click", () => openSentenceModal(idx, [...built, word], ""));
+        tw.appendChild(b);
+      });
+      document.getElementById("sent-clr").addEventListener("click", () => openSentenceModal(idx, [], ""));
+      document.getElementById("sent-chk").addEventListener("click", () => {
+        if (built.join(" ") === p.expected.join(" ")) {
+          const firstTime = !state.solvedSentences.has(p.id);
+          state.solvedSentences.add(p.id);
+          if (firstTime) { state.xp += 35; state.coins += 15; }
+          playChime([523.25, 659.25, 783.99]); persistSave(); updateUI();
+          openSentenceModal(idx, built, `Perfekt! ${p.tip_de}${firstTime ? " (+35 XP)" : ""}`);
+        } else {
+          playChime([440, 392]);
+          openSentenceModal(idx, built, `Tipp: ${p.tip_de}`);
+        }
+      });
+      openDialogSafe();
+    }
+
+    function openContrastModal() {
+      dialogTitle.textContent = "Kontrast-Hoeren (Minimalpaare)";
+      dialogBody.innerHTML = DATA.contrast_pairs.map((p) => `
+        <div class="p-3 rounded-2xl bg-[rgba(255,248,230,0.06)] border border-[rgba(229,190,109,0.24)] space-y-1.5 text-xs">
+          <div class="font-semibold text-[#f3cf7a]">[${p.cefr}] ${p.title_de}</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-ar="${p.word_a.ar}" class="c-spk p-2 rounded-xl bg-[rgba(255,248,230,0.06)] border border-[rgba(229,190,109,0.28)] text-center">
+              <div class="ar-text text-2xl font-bold" lang="ar" dir="rtl">${p.word_a.ar}</div>
+              <div>${p.word_a.de}</div>
+            </button>
+            <button type="button" data-ar="${p.word_b.ar}" class="c-spk p-2 rounded-xl bg-[rgba(255,248,230,0.06)] border border-[rgba(229,190,109,0.28)] text-center">
+              <div class="ar-text text-2xl font-bold" lang="ar" dir="rtl">${p.word_b.ar}</div>
+              <div>${p.word_b.de}</div>
+            </button>
+          </div>
+        </div>`).join("");
+      document.querySelectorAll(".c-spk").forEach((b) => b.addEventListener("click", () => speakArabic(b.dataset.ar, true)));
+      openDialogSafe();
+    }
+
+    function openSRSQuizModal(idx = 0, revealed = false) {
+      const pool = DATA.vocabulary.slice(0, 40), item = pool[idx % pool.length];
+      dialogTitle.textContent = `Offline-SRS (${(idx % pool.length) + 1}/${pool.length})`;
+      dialogBody.innerHTML = `
+        <div class="p-5 rounded-2xl bg-[rgba(255,248,230,0.06)] text-center space-y-2">
+          <div class="ar-text text-4xl font-bold text-[#f6d482]" lang="ar" dir="rtl">${fmtAr(item.arabic_vocalized)}</div>
+          <div class="text-xs text-[#c9bfa9]">${item.transliteration}</div>
+          ${revealed ? `<div class="pt-2 border-t border-[rgba(229,190,109,0.25)]"><div class="text-base font-bold">${item.german}</div></div>` : ""}
+        </div>
+        <div class="flex flex-wrap justify-center gap-2">
+          ${!revealed ? `<button id="srs-rev" type="button" class="gold-btn text-xs">Aufdecken</button>` : `
+            <button data-g="1" type="button" class="srs-rate ghost-btn text-xs">Nochmal</button>
+            <button data-g="3" type="button" class="srs-rate gold-btn text-xs">Gut (+10 XP)</button>
+            <button data-g="4" type="button" class="srs-rate gold-btn text-xs">Leicht (+15 XP)</button>`}
+        </div>`;
+      if (!revealed) {
+        document.getElementById("srs-rev").addEventListener("click", () => { speakArabic(item.arabic_vocalized); openSRSQuizModal(idx, true); });
+      } else {
+        document.querySelectorAll(".srs-rate").forEach((b) => b.addEventListener("click", () => {
+          const g = Number(b.dataset.g);
+          if (g >= 3) { state.xp += g === 4 ? 15 : 10; playChime([587.33, 880]); persistSave(); updateUI(); }
+          openSRSQuizModal(idx + 1, false);
+        }));
+      }
+      openDialogSafe();
+    }
+
+    function openCodexModal(tab = "train", cefrFilter = "ALL", confirmReset = false) {
+      dialogTitle.textContent = "Reisekodex & Training";
+      const tabs = [
+        ["train", "Training"],
+        ["alphabet", "Alphabet (28)"],
+        ["vocab", `Woerter (${DATA.vocabulary.length})`],
+        ["roots", `Wurzeln (${DATA.word_families.length})`],
+        ["achievements", "Profil & Backup"]
+      ];
+      let content = "";
+      if (tab === "train") {
+        content = `
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+            <button id="t-verbs" type="button" class="p-3 rounded-2xl bg-[rgba(255,248,230,0.06)] border border-[rgba(229,190,109,0.3)] hover:border-[#e5be6d] text-left"><div class="ar-text text-lg text-[#f6d482]" lang="ar" dir="rtl">تَصْرِيف</div><div class="font-bold">Verben (10)</div></button>
+            <button id="t-dict" type="button" class="p-3 rounded-2xl bg-[rgba(255,248,230,0.06)] border border-[rgba(229,190,109,0.3)] hover:border-[#e5be6d] text-left"><div class="ar-text text-lg text-[#f6d482]" lang="ar" dir="rtl">إِمْلَاء</div><div class="font-bold">Hoer-Diktat</div></button>
+            <button id="t-sent" type="button" class="p-3 rounded-2xl bg-[rgba(255,248,230,0.06)] border border-[rgba(229,190,109,0.3)] hover:border-[#e5be6d] text-left"><div class="ar-text text-lg text-[#f6d482]" lang="ar" dir="rtl">جُمْلَة</div><div class="font-bold">Satzbau</div></button>
+            <button id="t-contrast" type="button" class="p-3 rounded-2xl bg-[rgba(255,248,230,0.06)] border border-[rgba(229,190,109,0.3)] hover:border-[#e5be6d] text-left"><div class="ar-text text-lg text-[#f6d482]" lang="ar" dir="rtl">ق / ك</div><div class="font-bold">Kontrast-Hoeren</div></button>
+            <button id="t-lib" type="button" class="p-3 rounded-2xl bg-[rgba(255,248,230,0.06)] border border-[rgba(229,190,109,0.3)] hover:border-[#e5be6d] text-left"><div class="ar-text text-lg text-[#f6d482]" lang="ar" dir="rtl">مَكْتَبَة</div><div class="font-bold">Bibliothek (10)</div></button>
+            <button id="t-srs" type="button" class="p-3 rounded-2xl bg-[rgba(255,248,230,0.06)] border border-[rgba(229,190,109,0.3)] hover:border-[#e5be6d] text-left"><div class="ar-text text-lg text-[#f6d482]" lang="ar" dir="rtl">تَكْرَار</div><div class="font-bold">Offline-SRS</div></button>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2 border-t border-[rgba(229,190,109,0.22)] text-xs">
+            <button id="btn-mode" type="button" class="ghost-btn text-xs">Modus: ${state.mode === "explorer" ? "Entdecker (Kind)" : "Gelehrter (Erw.)"}</button>
+            <button id="btn-harakat" type="button" class="ghost-btn text-xs">Harakat: ${state.harakat === "full" ? "Voll" : "Aus"}</button>
+          </div>`;
+      } else if (tab === "alphabet") {
+        content = `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${DATA.letters.map((L) => `
+          <button data-wr="${L.id}" type="button" class="codex-wr p-2 rounded-xl bg-[rgba(255,248,230,0.06)] border border-[rgba(229,190,109,0.24)] hover:border-[#e5be6d] text-left text-xs">
+            <div class="flex justify-between items-center"><strong>${L.name_de}</strong><span class="ar-text text-xl font-bold text-[#f6d482]" lang="ar" dir="rtl">${L.form_isolated}</span></div>
+            <div class="ar-text text-xs text-[#c9bfa9]" lang="ar" dir="rtl">${L.form_isolated} · ${L.form_initial} · ${L.form_medial} · ${L.form_final}</div>
+          </button>`).join("")}</div>`;
+      } else if (tab === "vocab") {
+        const list = cefrFilter === "ALL" ? DATA.vocabulary : DATA.vocabulary.filter((v) => v.cefr === cefrFilter);
+        content = `
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap gap-1">${["ALL", "A0", "A1", "A2", "B1", "B2", "C1"].map((c) => `<button data-cefr="${c}" type="button" class="cefr-btn px-2 py-1 rounded-full border ${c === cefrFilter ? "bg-[#e5be6d] text-[#1c1306] border-[#fae1a5] font-bold" : "bg-[rgba(255,248,230,0.06)] border-[rgba(229,190,109,0.28)]"}">${c}</button>`).join("")}</div>
+            <input id="vocab-search" type="search" placeholder="Suchen (DE / AR)..." aria-label="Wortschatz durchsuchen" class="px-2.5 py-1 rounded-lg bg-[rgba(255,248,230,0.08)] border border-[rgba(229,190,109,0.3)] text-xs min-w-[160px]" />
+          </div>
+          <div id="vocab-list-wrap" class="space-y-1.5 max-h-[48dvh] overflow-y-auto">${list.slice(0, 120).map((v) => `
+            <div class="p-2 rounded-xl bg-[rgba(255,248,230,0.05)] border border-[rgba(229,190,109,0.2)] flex justify-between items-center gap-2 text-xs">
+              <div><span class="font-mono text-[11px] text-[#f3cf7a] mr-1.5">${v.cefr}</span><strong>${v.german}</strong></div>
+              <div class="ar-text text-lg font-bold" lang="ar" dir="rtl">${fmtAr(v.arabic_vocalized)}</div>
+            </div>`).join("")}</div>`;
+      } else if (tab === "roots") {
+        content = `<div class="space-y-2 max-h-[52dvh] overflow-y-auto">${DATA.word_families.map((wf) => `
+          <div class="p-2.5 rounded-xl bg-[rgba(255,248,230,0.05)] border border-[rgba(229,190,109,0.22)] text-xs space-y-1">
+            <div class="font-semibold text-[#f3cf7a]">Wurzel <span class="ar-text text-base mx-1" lang="ar" dir="rtl">${wf.root_ar}</span></div>
+            <div class="flex flex-wrap gap-1.5">${wf.vocab_ids.map((vid) => { const v = VOCAB_BY_ID[vid]; return v ? `<span class="px-2 py-0.5 rounded-lg bg-[rgba(229,190,109,0.14)]"><span class="ar-text font-bold" lang="ar" dir="rtl">${fmtAr(v.arabic_vocalized)}</span> (${v.german})</span>` : ""; }).join("")}</div>
+          </div>`).join("")}</div>`;
+      } else {
+        const badges = [
+          ["Erster Buchstabe", state.discovered.size >= 1],
+          ["Erster Dialog", state.solvedDialogs.size >= 1],
+          ["Sprachraetsel-Tor", state.openGates.size >= 1],
+          ["Oasen-Koch", state.cookedRecipes.size >= 1],
+          ["Oasenhaus", state.placedFurniture.size >= 1],
+          ["Wuestenschatz", state.openedChests.size >= 1],
+          ["Bibliothek", state.restoredStories.size >= 1],
+          ["Verb-Meister", state.solvedVerbs.size >= 1],
+          ["Hoer-Diktat", state.dictationSolved.size >= 1],
+          ["C1-Meister", state.solvedDialogs.has("dlg_hakima_final_exam")]
+        ];
+        content = `
+          <div class="grid grid-cols-2 gap-1.5 text-xs">${badges.map(([n, ok]) => `<div class="p-2 rounded-xl border ${ok ? "bg-[rgba(229,190,109,0.18)] border-[#e5be6d]" : "bg-[rgba(255,248,230,0.04)] border-[rgba(229,190,109,0.2)]"}">${ok ? "★ " : "○ "}${n}</div>`).join("")}</div>
+          <div class="pt-3 border-t border-[rgba(229,190,109,0.22)] flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span id="save-status-note" class="text-[#c9bfa9]">100 % offline gespeichert</span>
+            <div class="flex flex-wrap gap-2">
+              <button id="btn-export-save" type="button" class="gold-btn text-xs">Backup (.arabia-save)</button>
+              <button id="btn-import-save" type="button" class="ghost-btn text-xs">Importieren</button>
+              <input id="input-import-save" type="file" accept=".arabia-save,.json" class="hidden" />
+              <button id="btn-reset-save" type="button" class="ghost-btn text-xs">${confirmReset ? "Wirklich loeschen?" : "Zuruecksetzen"}</button>
+            </div>
+          </div>`;
+      }
+      dialogBody.innerHTML = `
+        <div class="flex flex-wrap gap-1.5 pb-2 border-b border-[rgba(229,190,109,0.22)] text-xs">
+          ${tabs.map(([id, label]) => `<button data-tab="${id}" type="button" class="codex-tab px-3 py-1.5 rounded-full border ${id === tab ? "bg-[#e5be6d] text-[#1c1306] border-[#fae1a5] font-bold" : "bg-[rgba(255,248,230,0.06)] border-[rgba(229,190,109,0.28)]"}">${label}</button>`).join("")}
+        </div>
+        ${content}`;
+
+      document.querySelectorAll(".codex-tab").forEach((b) => b.addEventListener("click", () => openCodexModal(b.dataset.tab, cefrFilter, false)));
+      document.querySelectorAll(".cefr-btn").forEach((b) => b.addEventListener("click", () => openCodexModal("vocab", b.dataset.cefr, false)));
+      document.querySelectorAll(".codex-wr").forEach((b) => b.addEventListener("click", () => openWritingModal(b.dataset.wr)));
+      document.getElementById("t-verbs")?.addEventListener("click", () => openVerbModal(0, "present", "نَحْنُ", ""));
+      document.getElementById("t-dict")?.addEventListener("click", () => openDictationModal(0, false, ""));
+      document.getElementById("t-sent")?.addEventListener("click", () => openSentenceModal(0, [], ""));
+      document.getElementById("t-contrast")?.addEventListener("click", () => openContrastModal());
+      document.getElementById("t-lib")?.addEventListener("click", () => openLibraryModal(DATA.library_stories[0].id, false, false, ""));
+      document.getElementById("t-srs")?.addEventListener("click", () => openSRSQuizModal(0, false));
+      document.getElementById("btn-mode")?.addEventListener("click", () => { state.mode = state.mode === "explorer" ? "scholar" : "explorer"; persistSave(); updateUI(); openCodexModal("train", cefrFilter, false); });
+      document.getElementById("btn-harakat")?.addEventListener("click", () => { state.harakat = state.harakat === "full" ? "off" : "full"; persistSave(); updateUI(); openCodexModal("train", cefrFilter, false); });
+
+      const vs = document.getElementById("vocab-search");
+      if (vs) {
+        vs.addEventListener("input", () => {
+          const q = vs.value.trim().toLowerCase();
+          const base = cefrFilter === "ALL" ? DATA.vocabulary : DATA.vocabulary.filter((v) => v.cefr === cefrFilter);
+          const filtered = !q ? base : base.filter((v) =>
+            v.german.toLowerCase().includes(q) || v.transliteration.toLowerCase().includes(q) ||
+            v.arabic_vocalized.includes(q) || v.arabic_unvocalized.includes(q)
+          );
+          const wrapEl = document.getElementById("vocab-list-wrap");
+          if (filtered.length) {
+            wrapEl.innerHTML = filtered.slice(0, 120).map((v) => `
+              <div class="p-2 rounded-xl bg-[rgba(255,248,230,0.05)] border border-[rgba(229,190,109,0.2)] flex justify-between items-center gap-2 text-xs">
+                <div><span class="font-mono text-[11px] text-[#f3cf7a] mr-1.5">${v.cefr}</span><strong>${v.german}</strong></div>
+                <div class="ar-text text-lg font-bold" lang="ar" dir="rtl">${fmtAr(v.arabic_vocalized)}</div>
+              </div>`).join("");
+          } else {
+            wrapEl.textContent = "";
+            const p = document.createElement("p");
+            p.className = "text-xs text-[#c9bfa9] p-2";
+            p.textContent = `Keine Treffer fuer '${q}'.`;
+            wrapEl.appendChild(p);
+          }
+        });
+      }
+
+      document.getElementById("btn-export-save")?.addEventListener("click", () => {
+        const json = JSON.stringify(buildSavePayload(), null, 2);
+        window.__lastExportedSave = json;
+        try {
+          const blob = new Blob([json], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url; a.download = "arabia_backup.arabia-save";
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 500);
+        } catch (_) {}
+        showToast("Backup (.arabia-save) erstellt!");
+      });
+      const impInp = document.getElementById("input-import-save");
+      document.getElementById("btn-import-save")?.addEventListener("click", () => impInp?.click());
+      impInp?.addEventListener("change", async () => {
+        const file = impInp.files && impInp.files[0]; if (!file) return;
+        const res = importSaveJson(await file.text());
+        if (res.ok) { showToast("Backup importiert!"); openCodexModal("achievements", cefrFilter, false); }
+        else { const n = document.getElementById("save-status-note"); if (n) n.textContent = "Fehler: " + res.error; }
+      });
+      document.getElementById("btn-reset-save")?.addEventListener("click", () => {
+        if (!confirmReset) { openCodexModal("achievements", cefrFilter, true); return; }
+        state.xp = 0; state.coins = 45; state.mounted = null; state.dictationStreak = 0;
+        SET_KEYS.forEach((k) => state[k].clear());
+        try { localStorage.removeItem(SAVE_KEY); } catch (_) {}
+        updateUI(); showToast("Speicherstand zurueckgesetzt");
+        openCodexModal("achievements", cefrFilter, false);
+      });
+      openDialogSafe();
+    }
+
+    // =========================================================================
+    // VIRTUELLER TOUCH-JOYSTICK (DESIGN 1) & KAMERA / INPUTS
+    // =========================================================================
+    const joyZone = document.getElementById("joystick-zone");
+    const joyKnob = document.getElementById("joystick-knob");
+    let joyPointerId = null;
+
+    function resetJoystick() {
+      joyPointerId = null;
+      state.joyVec = { x: 0, y: 0 };
+      joyKnob.style.transform = "translate(0px, 0px)";
+    }
+
+    function updateJoystick(clientX, clientY) {
+      const r = joyZone.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2, maxR = r.width * 0.34;
+      let dx = clientX - cx, dy = clientY - cy;
+      const d = Math.hypot(dx, dy);
+      if (d > maxR) { dx = (dx / d) * maxR; dy = (dy / d) * maxR; }
+      joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+      state.joyVec = { x: dx / maxR, y: dy / maxR };
+    }
+
+    joyZone.addEventListener("pointerdown", (e) => {
+      joyPointerId = e.pointerId; joyZone.setPointerCapture(e.pointerId);
+      updateJoystick(e.clientX, e.clientY);
+    });
+    joyZone.addEventListener("pointermove", (e) => { if (e.pointerId === joyPointerId) updateJoystick(e.clientX, e.clientY); });
+    joyZone.addEventListener("pointerup", (e) => { if (e.pointerId === joyPointerId) resetJoystick(); });
+    joyZone.addEventListener("pointercancel", resetJoystick);
+
     let dragging = false, lastX = 0, draggedDist = 0;
     canvas.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; draggedDist = 0; canvas.setPointerCapture(e.pointerId); });
     canvas.addEventListener("pointermove", (e) => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; draggedDist += Math.abs(dx); state.player.yaw -= dx * 0.0055; });
     canvas.addEventListener("pointerup", (e) => {
       if (!dragging) return; dragging = false;
-      if (draggedDist < 8) {
+      if (draggedDist < 9) {
         const r = canvas.getBoundingClientRect(), cx = e.clientX - r.left, cy = e.clientY - r.top;
-        for (const hit of state.clickableScreenItems) if (Math.hypot(hit.x - cx, hit.y - cy) <= hit.radius) { triggerAction(hit.id); break; }
+        for (const hit of state.clickableScreenItems) {
+          if (Math.hypot(hit.x - cx, hit.y - cy) <= hit.radius) { triggerAction(hit.id); return; }
+        }
+        if (state.activeSceneTask) closeSceneTask();
       }
     });
+
+    function triggerNearestOrWaypoint() {
+      if (state.focusedObj) { triggerAction(state.focusedObj.id); return; }
+      const wp = getWaypointTarget(getRegionObjects());
+      if (wp) triggerAction(wp.id);
+    }
+
     window.addEventListener("keydown", (e) => {
-      if (dialog.open) return;
+      if (e.code === "Escape" && state.activeSceneTask) { closeSceneTask(); return; }
+      if (dialog.open || state.activeSceneTask) return;
       state.keys.add(e.code);
-      if (e.code === "KeyE" && state.focusedObj) { e.preventDefault(); triggerAction(state.focusedObj.id); }
+      if (e.code === "KeyE") { e.preventDefault(); triggerNearestOrWaypoint(); }
     });
     window.addEventListener("keyup", (e) => state.keys.delete(e.code));
-    document.querySelectorAll(".touch-btn").forEach((b) => {
-      const d = b.dataset.move;
-      b.addEventListener("pointerdown", () => { state.touchMove = d; });
-      b.addEventListener("pointerup", () => { state.touchMove = null; });
-      b.addEventListener("pointerleave", () => { state.touchMove = null; });
+
+    document.getElementById("btn-world-interact").addEventListener("click", triggerNearestOrWaypoint);
+    document.getElementById("btn-action-orb").addEventListener("click", triggerNearestOrWaypoint);
+    document.getElementById("btn-open-codex").addEventListener("click", () => openCodexModal("train", "ALL"));
+    document.getElementById("btn-open-map").addEventListener("click", openWorldMapModal);
+    document.getElementById("minimap-wrap").addEventListener("click", openWorldMapModal);
+    document.getElementById("btn-region-pill").addEventListener("click", openWorldMapModal);
+    document.getElementById("btn-quick-write").addEventListener("click", () => openWritingModal("ba"));
+    document.getElementById("btn-daynight").addEventListener("click", () => {
+      state.dayIdx = (state.dayIdx + 1) % DAY_PHASES.length;
+      showToast(`Tageszeit: ${DAY_PHASES[state.dayIdx].de}`);
+      updateUI();
     });
-    document.getElementById("btn-world-interact").addEventListener("click", () => { if (state.focusedObj) triggerAction(state.focusedObj.id); });
-    document.querySelectorAll(".region-tab").forEach((b) => b.addEventListener("click", () => switchRegion(b.dataset.region)));
-    document.getElementById("btn-daynight").addEventListener("click", () => { state.dayIdx = (state.dayIdx + 1) % DAY_PHASES.length; updateUI(); });
-    document.getElementById("btn-mode").addEventListener("click", () => { state.mode = state.mode === "explorer" ? "scholar" : "explorer"; persistSave(); updateUI(); });
-    document.getElementById("btn-harakat").addEventListener("click", () => { state.harakat = state.harakat === "full" ? "off" : "full"; persistSave(); updateUI(); });
-    document.getElementById("btn-open-write").addEventListener("click", () => openWritingModal("ba"));
-    document.getElementById("btn-open-codex").addEventListener("click", () => openCodexModal("alphabet", "ALL"));
-    document.getElementById("btn-quick-cooking").addEventListener("click", () => openCookingModal(DATA.recipes[0].id, 0, ""));
-    document.getElementById("btn-quick-library").addEventListener("click", () => openLibraryModal(DATA.library_stories[0].id, false, false, ""));
-    document.getElementById("btn-quick-contrast").addEventListener("click", () => openContrastModal());
-    document.getElementById("btn-quick-sentences").addEventListener("click", () => openSentenceModal(0, [], ""));
-    document.getElementById("btn-quick-verbs").addEventListener("click", () => openVerbModal(0, "present", "نَحْنُ", ""));
-    document.getElementById("btn-quick-dictation").addEventListener("click", () => openDictationModal(0, false, ""));
-    document.getElementById("btn-quick-srs").addEventListener("click", () => openSRSQuizModal(0, false));
 
     loadSave();
     resizeCanvas();

@@ -2,11 +2,11 @@
 
 Ein vollständiges **3D Open-World-Sprachlernspiel** (**Deutsch → Modernes Hocharabisch / الفصحى**, CEFR **A0–C1**) für **PC & Android**, **100 % offline** und mit kostenlosen Open-Source-Werkzeugen (**Godot 4** & **Blender**) entwickelt.
 
-**Direkt im Browser ausprobieren (5-Regionen 3D-Web-Edition `v1.2.0`):** https://revucio2-glitch.github.io/arabia-game/
+**Direkt im Browser ausprobieren (5-Regionen 3D-Abenteuer `v1.3.0`):** https://revucio2-glitch.github.io/arabia-game/
 
-## Aktueller Projektstand (Release `v1.2.0` – Komplette 5-Regionen-Open-World A0–C1)
+## Aktueller Projektstand (Release `v1.3.0` – Vollbild-Abenteuer-UI + 5-Regionen-Open-World A0–C1)
 
-- **Nahtlose 3D-Open-World mit allen 5 Regionen + Oasental-Hub, 4-Phasen-Tageszyklus, dynamischen Nacht-Laternen (`فَانُوسٌ`), 2D-Live-Minimap & Schnellreise-Wegsteinen:**
+- **Nahtlose 3D-Open-World mit allen 5 Regionen + Oasental-Hub, 4-Phasen-Tageszyklus, dynamischen Nacht-Laternen (`فَانُوسٌ`), rundem Gold-Radar & Schnellreise-Wegsteinen:**
   1. **Die Stadt der Buchstaben (A0–A1):** 6 begehbare Bezirke mit allen **28 leuchtenden Buchstaben-Steintafeln**, 6 NPCs und den Sprachrätsel-Toren `بَاب` & `كِتَاب`.
   2. **Der große Basar (A1–A2):** Überdachte Marktstände, Farben, Zahlen & Preisverhandlung auf Arabisch.
   3. **Oasental-Hub (A2):** Eigenes 3D-Haus (6 kauf- & platzierbare Möbelstücke mit arabischer Benennung), interaktive arabische Küche (**6 Rezepte**: Minztee, Hummus, Linsensuppe, Falafel, Kabsa, Dattel-Milch) und Reitstall (Pferd `حِصَانٌ` & Kamel `جَمَلٌ`).
@@ -15,7 +15,7 @@ Ein vollständiges **3D Open-World-Sprachlernspiel** (**Deutsch → Modernes Hoc
   6. **Das Königreich der Meister (B2–C1):** Bergzitadelle, Ratsversammlung/Debattenhof, Archiv des I'rab & Passivs sowie die finale **C1-Meisterprüfung** bei Großmeisterin Al-Hakima.
 - **Lerninhalte & Offline-Pipeline:** 28 Buchstaben (4 Formen + RTL-Strichpfade), **402 vokalisierte A0–C1-Vokabeln**, **65 automatische 3-Konsonanten-Wortfamilien** (`الجذر`), **10 Verbkonjugations-Tabellen (Stämme I–X, Präsens & Vergangenheit)**, 16 NPC-Dialoge mit erklärendem Fehler-Feedback, 20 Quests, **6 Kochrezepte**, 6 Möbel, **10 gestufte Bibliotheks-Texte (A1–C1)**, **6 Kontrast-Hörpaare** (`ق/ك`, `س/ص`, …), **Satzbau-Trainer (A1–C1)**, **Hör-Diktat (`الإِمْلَاءُ`)**, **12 Erfolge** und 9 Offline-SFX + **485 Sprecher-Aufnahmeeinträge** (`data/generated/recording_script_ar.csv`).
 - **Blender-4-Asset-Generatoren:** Drei lokale Python-Skripte (`tools/blender_generate_*.py`) für modulare `.glb`-Assets (RTX 3060 / 16 GB RAM & Android-freundlich).
-- **5-Regionen 3D-Web-Edition:** Eigenständige, aus der SQLite/JSON-Pipeline kompilierte 3D-Browser-Edition unter `web_preview/index.html` (mit Live-Minimap, leuchtenden Nacht-Laternen, allen 28 Buchstaben, 402 durchsuchbaren Vokabeln, Verb-Quiz, Hör-Diktat, Satzbau, Kontrast-Hören, Offline-SRS und `.arabia-save`-Export & -Import).
+- **5-Regionen 3D-Web-Edition (Design 1 + 4 Vollbild-Abenteuer):** 100 % Vollbild-3D-Szene (Torbögen, Stoff-Baldachine, leuchtende Laternen, Palast-Silhouette, Quest-Diamant), minimales dunkles Glas-Gold-HUD, rundes Radar, virtueller Touch-Joystick, goldener Aktions-Orb sowie In-Scene-Sprechblasen und Sandstein-Tor-Medaillons unter `web_preview/index.html`.
 
 ## Lokale Einrichtung (kostenlos, ohne Cloud)
 
