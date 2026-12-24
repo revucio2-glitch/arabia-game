@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "language_direction": "de->ar-MSA",
   "letters": [
     {
@@ -7029,6 +7029,1806 @@
       "grammar_note_de": "",
       "audio_id": "voc_exp_khattat",
       "arabic_unvocalized": "خطاط"
+    },
+    {
+      "id": "voc_v12_fanus",
+      "cefr": "A1",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Stadt",
+      "arabic_vocalized": "فَانُوسٌ",
+      "german": "Laterne",
+      "transliteration": "fānūsun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ف ن س",
+      "plural_ar": "فَوَانِيسُ",
+      "example_ar_vocalized": "يُضِيءُ الفَانُوسُ الزُّقَاقَ فِي اللَّيْلِ.",
+      "example_de": "Die Laterne beleuchtet die Gasse in der Nacht.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_fanus",
+      "arabic_unvocalized": "فانوس"
+    },
+    {
+      "id": "voc_v12_qamar_badr",
+      "cefr": "A1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Natur",
+      "arabic_vocalized": "بَدْرٌ",
+      "german": "Vollmond",
+      "transliteration": "badrun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ب د ر",
+      "plural_ar": "بُدُورٌ",
+      "example_ar_vocalized": "البَدْرُ مُنِيرٌ فَوْقَ الصَّحْرَاءِ.",
+      "example_de": "Der Vollmond leuchtet ueber der Wueste.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_qamar_badr",
+      "arabic_unvocalized": "بدر"
+    },
+    {
+      "id": "voc_v12_hilal",
+      "cefr": "A1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Natur",
+      "arabic_vocalized": "هِلَالٌ",
+      "german": "Mondsichel",
+      "transliteration": "hilālun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ه ل ل",
+      "plural_ar": "أَهِلَّةٌ",
+      "example_ar_vocalized": "ظَهَرَ الهِلَالُ فِي السَّمَاءِ.",
+      "example_de": "Die Mondsichel erschien am Himmel.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_hilal",
+      "arabic_unvocalized": "هلال"
+    },
+    {
+      "id": "voc_v12_ghayma",
+      "cefr": "A1",
+      "region_id": "oasental",
+      "category": "Wetter",
+      "arabic_vocalized": "غَيْمَةٌ",
+      "german": "Wolke",
+      "transliteration": "ġaymatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "غ ي م",
+      "plural_ar": "غُيُومٌ",
+      "example_ar_vocalized": "الغَيْمَةُ البَيْضَاءُ تَسِيرُ بِبُطْءٍ.",
+      "example_de": "Die weisse Wolke zieht langsam vorbei.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_ghayma",
+      "arabic_unvocalized": "غيمة"
+    },
+    {
+      "id": "voc_v12_rih",
+      "cefr": "A1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Wetter",
+      "arabic_vocalized": "رِيحٌ",
+      "german": "Wind",
+      "transliteration": "rīḥun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ر و ح",
+      "plural_ar": "رِيَاحٌ",
+      "example_ar_vocalized": "تَهُبُّ الرِّيحُ عَلَى الكُثْبَانِ.",
+      "example_de": "Der Wind weht ueber die Duenen.",
+      "grammar_note_de": "رِيحٌ ist grammatisch feminin.",
+      "audio_id": "voc_v12_rih",
+      "arabic_unvocalized": "ريح"
+    },
+    {
+      "id": "voc_v12_thalj",
+      "cefr": "A1",
+      "region_id": "koenigreich_der_meister",
+      "category": "Wetter",
+      "arabic_vocalized": "ثَلْجٌ",
+      "german": "Schnee / Eis",
+      "transliteration": "ṯalǧun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ث ل ج",
+      "plural_ar": "ثُلُوجٌ",
+      "example_ar_vocalized": "يَغْطِي الثَّلْجُ قِمَّةَ الجَبَلِ.",
+      "example_de": "Schnee bedeckt den Berggipfel.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_thalj",
+      "arabic_unvocalized": "ثلج"
+    },
+    {
+      "id": "voc_v12_qaws",
+      "cefr": "A1",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Architektur",
+      "arabic_vocalized": "قَوْسٌ",
+      "german": "Bogen / Torbogen",
+      "transliteration": "qawsun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ق و س",
+      "plural_ar": "أَقْوَاسٌ",
+      "example_ar_vocalized": "عَبَرْنَا تَحْتَ القَوْسِ الحَجَرِيِّ.",
+      "example_de": "Wir gingen unter dem steinernen Torbogen hindurch.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_qaws",
+      "arabic_unvocalized": "قوس"
+    },
+    {
+      "id": "voc_v12_qubba",
+      "cefr": "A2",
+      "region_id": "palast_des_wissens",
+      "category": "Architektur",
+      "arabic_vocalized": "قُبَّةٌ",
+      "german": "Kuppel",
+      "transliteration": "qubbatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ق ب ب",
+      "plural_ar": "قِبَابٌ",
+      "example_ar_vocalized": "قُبَّةُ القَصْرِ مُزَيَّنَةٌ بِالذَّهَبِ.",
+      "example_de": "Die Kuppel des Palastes ist mit Gold verziert.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_qubba",
+      "arabic_unvocalized": "قبة"
+    },
+    {
+      "id": "voc_v12_manara",
+      "cefr": "A2",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Architektur",
+      "arabic_vocalized": "مَنَارَةٌ",
+      "german": "Minarett / Leuchtturm",
+      "transliteration": "manāratun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ن و ر",
+      "plural_ar": "مَنَارَاتٌ",
+      "example_ar_vocalized": "المَنَارَةُ العَالِيَةُ تَهْدِي المُسَافِرِينَ.",
+      "example_de": "Der hohe Leuchtturm weist den Reisenden den Weg.",
+      "grammar_note_de": "Wortfamilie ن و ر (نُورٌ Licht, مُنِيرٌ leuchtend).",
+      "audio_id": "voc_v12_manara",
+      "arabic_unvocalized": "منارة"
+    },
+    {
+      "id": "voc_v12_nafura",
+      "cefr": "A2",
+      "region_id": "palast_des_wissens",
+      "category": "Architektur",
+      "arabic_vocalized": "نَافُورَةٌ",
+      "german": "Springbrunnen",
+      "transliteration": "nāfūratun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ن ف ر",
+      "plural_ar": "نَافُورَاتٌ",
+      "example_ar_vocalized": "صَوْتُ النَّافُورَةِ فِي الفِنَاءِ هَادِئٌ.",
+      "example_de": "Das Plaetschern des Springbrunnens im Innenhof ist beruhigend.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_nafura",
+      "arabic_unvocalized": "نافورة"
+    },
+    {
+      "id": "voc_v12_fakhkhar",
+      "cefr": "A2",
+      "region_id": "der_grosse_basar",
+      "category": "Handwerk",
+      "arabic_vocalized": "فَخَّارٌ",
+      "german": "Toepferware / Keramik",
+      "transliteration": "faḫḫārun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ف خ ر",
+      "plural_ar": "",
+      "example_ar_vocalized": "يَصْنَعُ الحِرَفِيُّ أَوَانِيَ مِنَ الفَخَّارِ.",
+      "example_de": "Der Handwerker fertigt Gefaesse aus Keramik.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_fakhkhar",
+      "arabic_unvocalized": "فخار"
+    },
+    {
+      "id": "voc_v12_nuhas",
+      "cefr": "A2",
+      "region_id": "der_grosse_basar",
+      "category": "Handwerk",
+      "arabic_vocalized": "نُحَاسٌ",
+      "german": "Kupfer / Messing",
+      "transliteration": "nuḥāsun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ن ح س",
+      "plural_ar": "",
+      "example_ar_vocalized": "هَذَا الإِبْرِيقُ مَصْنُوعٌ مِنَ النُّحَاسِ.",
+      "example_de": "Diese Kanne ist aus Kupfer gefertigt.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_nuhas",
+      "arabic_unvocalized": "نحاس"
+    },
+    {
+      "id": "voc_v12_harir",
+      "cefr": "A2",
+      "region_id": "der_grosse_basar",
+      "category": "Handwerk",
+      "arabic_vocalized": "حَرِيرٌ",
+      "german": "Seide",
+      "transliteration": "ḥarīrun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ح ر ر",
+      "plural_ar": "",
+      "example_ar_vocalized": "الوِشَاحُ مِنَ الحَرِيرِ النَّاعِمِ.",
+      "example_de": "Der Schal besteht aus weicher Seide.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_harir",
+      "arabic_unvocalized": "حرير"
+    },
+    {
+      "id": "voc_v12_suf",
+      "cefr": "A2",
+      "region_id": "der_grosse_basar",
+      "category": "Handwerk",
+      "arabic_vocalized": "صُوفٌ",
+      "german": "Wolle",
+      "transliteration": "ṣūfun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ص و ف",
+      "plural_ar": "أَصْوَافٌ",
+      "example_ar_vocalized": "نَسَجَ الحَائِكُ سَجَّادَةً مِنَ الصُّوفِ.",
+      "example_de": "Der Weber webte einen Teppich aus Wolle.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_suf",
+      "arabic_unvocalized": "صوف"
+    },
+    {
+      "id": "voc_v12_khashab",
+      "cefr": "A1",
+      "region_id": "oasental",
+      "category": "Handwerk",
+      "arabic_vocalized": "خَشَبٌ",
+      "german": "Holz",
+      "transliteration": "ḫašabun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "خ ش ب",
+      "plural_ar": "أَخْشَابٌ",
+      "example_ar_vocalized": "الطَّاوِلَةُ مَصْنُوعَةٌ مِنْ خَشَبِ الأَرْزِ.",
+      "example_de": "Der Tisch ist aus Zedernholz gefertigt.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_khashab",
+      "arabic_unvocalized": "خشب"
+    },
+    {
+      "id": "voc_v12_fidda",
+      "cefr": "A2",
+      "region_id": "der_grosse_basar",
+      "category": "Handwerk",
+      "arabic_vocalized": "فِضَّةٌ",
+      "german": "Silber",
+      "transliteration": "fiḍḍatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ف ض ض",
+      "plural_ar": "",
+      "example_ar_vocalized": "الخَاتَمُ مِنَ الفِضَّةِ الخَالِصَةِ.",
+      "example_de": "Der Ring ist aus reinem Silber.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_fidda",
+      "arabic_unvocalized": "فضة"
+    },
+    {
+      "id": "voc_v12_dhahab",
+      "cefr": "A1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Handwerk",
+      "arabic_vocalized": "ذَهَبٌ",
+      "german": "Gold",
+      "transliteration": "ḏahabun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ذ ه ب",
+      "plural_ar": "",
+      "example_ar_vocalized": "العِلْمُ أَغْلَى مِنَ الذَّهَبِ.",
+      "example_de": "Wissen ist kostbarer als Gold.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_dhahab",
+      "arabic_unvocalized": "ذهب"
+    },
+    {
+      "id": "voc_v12_ud",
+      "cefr": "A2",
+      "region_id": "palast_des_wissens",
+      "category": "Musik",
+      "arabic_vocalized": "عُودٌ",
+      "german": "Oud (arabische Laute)",
+      "transliteration": "ʿūdun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ع و د",
+      "plural_ar": "أَعْوَادٌ",
+      "example_ar_vocalized": "يَعْزِفُ المُوسِيقِيُّ عَلَى العُودِ.",
+      "example_de": "Der Musiker spielt auf der Oud.",
+      "grammar_note_de": "Das deutsche Wort 'Laute' stammt direkt von العُودُ ab!",
+      "audio_id": "voc_v12_ud",
+      "arabic_unvocalized": "عود"
+    },
+    {
+      "id": "voc_v12_nay",
+      "cefr": "A2",
+      "region_id": "oasental",
+      "category": "Musik",
+      "arabic_vocalized": "نَايٌ",
+      "german": "Nay (Rohrfloete)",
+      "transliteration": "nāyun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "",
+      "plural_ar": "نَايَاتٌ",
+      "example_ar_vocalized": "لَحْنُ النَّايِ يَمْلَأُ الوَاحَةَ بِالسَّكِينَةِ.",
+      "example_de": "Die Melodie der Nay fuellt die Oase mit Ruhe.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_nay",
+      "arabic_unvocalized": "ناي"
+    },
+    {
+      "id": "voc_v12_lahn",
+      "cefr": "B1",
+      "region_id": "palast_des_wissens",
+      "category": "Musik",
+      "arabic_vocalized": "لَحْنٌ",
+      "german": "Melodie / Klang",
+      "transliteration": "laḥnun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ل ح ن",
+      "plural_ar": "أَلْحَانٌ",
+      "example_ar_vocalized": "سَمِعْنَا لَحْنًا عَذْبًا فِي الحَفْلِ.",
+      "example_de": "Wir hoerten eine sanfte Melodie auf dem Fest.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_lahn",
+      "arabic_unvocalized": "لحن"
+    },
+    {
+      "id": "voc_v12_ighniya",
+      "cefr": "A2",
+      "region_id": "oasental",
+      "category": "Musik",
+      "arabic_vocalized": "أُغْنِيَةٌ",
+      "german": "Lied",
+      "transliteration": "uġniyatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "غ ن ي",
+      "plural_ar": "أَغَانٍ",
+      "example_ar_vocalized": "تُغَنِّي القَافِلَةُ أُغْنِيَةً قَدِيمَةً.",
+      "example_de": "Die Karawane singt ein altes Lied.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_ighniya",
+      "arabic_unvocalized": "أغنية"
+    },
+    {
+      "id": "voc_v12_sihha",
+      "cefr": "A2",
+      "region_id": "oasental",
+      "category": "Gesundheit",
+      "arabic_vocalized": "صِحَّةٌ",
+      "german": "Gesundheit",
+      "transliteration": "ṣiḥḥatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ص ح ح",
+      "plural_ar": "",
+      "example_ar_vocalized": "الصِّحَّةُ تَاجٌ عَلَى رُؤُوسِ الأَصِحَّاءِ.",
+      "example_de": "Gesundheit ist eine Krone auf den Koepfen der Gesunden.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_sihha",
+      "arabic_unvocalized": "صحة"
+    },
+    {
+      "id": "voc_v12_dawa",
+      "cefr": "A2",
+      "region_id": "der_grosse_basar",
+      "category": "Gesundheit",
+      "arabic_vocalized": "دَوَاءٌ",
+      "german": "Medizin / Heilmittel",
+      "transliteration": "dawāʾun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "د و ي",
+      "plural_ar": "أَدْوِيَةٌ",
+      "example_ar_vocalized": "العَسَلُ وَالأَعْشَابُ دَوَاءٌ طَبِيعِيٌّ.",
+      "example_de": "Honig und Kraeuter sind ein natuerliches Heilmittel.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_dawa",
+      "arabic_unvocalized": "دواء"
+    },
+    {
+      "id": "voc_v12_mustashfa",
+      "cefr": "A2",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Gesundheit",
+      "arabic_vocalized": "مُسْتَشْفًى",
+      "german": "Krankenhaus",
+      "transliteration": "mustašfan",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ش ف ي",
+      "plural_ar": "مُسْتَشْفَيَاتٌ",
+      "example_ar_vocalized": "يَعْمَلُ الطَّبِيبُ فِي المُسْتَشْفَى.",
+      "example_de": "Der Arzt arbeitet im Krankenhaus.",
+      "grammar_note_de": "Ortsnomen aus Stamm X der Wurzel ش ف ي (heilen).",
+      "audio_id": "voc_v12_mustashfa",
+      "arabic_unvocalized": "مستشفى"
+    },
+    {
+      "id": "voc_v12_shifa",
+      "cefr": "B1",
+      "region_id": "oasental",
+      "category": "Gesundheit",
+      "arabic_vocalized": "شِفَاءٌ",
+      "german": "Heilung / Genesung",
+      "transliteration": "šifāʾun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ش ف ي",
+      "plural_ar": "",
+      "example_ar_vocalized": "أَتَمَنَّى لَكَ الشِّفَاءَ العَاجِلَ.",
+      "example_de": "Ich wuensche dir baldige Genesung.",
+      "grammar_note_de": "Wortfamilie ش ف ي (مُسْتَشْفًى Krankenhaus).",
+      "audio_id": "voc_v12_shifa",
+      "arabic_unvocalized": "شفاء"
+    },
+    {
+      "id": "voc_v12_ashab",
+      "cefr": "A2",
+      "region_id": "der_grosse_basar",
+      "category": "Natur",
+      "arabic_vocalized": "أَعْشَابٌ",
+      "german": "Kraeuter",
+      "transliteration": "aʿšābun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ع ش ب",
+      "plural_ar": "أَعْشَابٌ",
+      "example_ar_vocalized": "نَشْرَبُ شَايَ الأَعْشَابِ فِي المَسَاءِ.",
+      "example_de": "Wir trinken am Abend Kraeutertee.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_ashab",
+      "arabic_unvocalized": "أعشاب"
+    },
+    {
+      "id": "voc_v12_zayt",
+      "cefr": "A1",
+      "region_id": "oasental",
+      "category": "Kochen",
+      "arabic_vocalized": "زَيْتٌ",
+      "german": "Oel (z. B. Olivenoel)",
+      "transliteration": "zaytun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ز ي ت",
+      "plural_ar": "زُيُوتٌ",
+      "example_ar_vocalized": "زَيْتُ الزَّيْتُونِ لَذِيذٌ مَعَ الخُبْزِ.",
+      "example_de": "Olivenoel ist koestlich mit Brot.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_zayt",
+      "arabic_unvocalized": "زيت"
+    },
+    {
+      "id": "voc_v12_zaytun",
+      "cefr": "A1",
+      "region_id": "oasental",
+      "category": "Kochen",
+      "arabic_vocalized": "زَيْتُونٌ",
+      "german": "Oliven",
+      "transliteration": "zaytūnun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ز ي ت",
+      "plural_ar": "",
+      "example_ar_vocalized": "تَنْمُو أَشْجَارُ الزَّيْتُونِ فِي الحَدِيقَةِ.",
+      "example_de": "Olivenbaeume wachsen im Garten.",
+      "grammar_note_de": "Wortfamilie ز ي ت (زَيْتٌ Oel, زَيْتُونٌ Oliven).",
+      "audio_id": "voc_v12_zaytun",
+      "arabic_unvocalized": "زيتون"
+    },
+    {
+      "id": "voc_v12_rumman",
+      "cefr": "A2",
+      "region_id": "der_grosse_basar",
+      "category": "Kochen",
+      "arabic_vocalized": "رُمَّانٌ",
+      "german": "Granatapfel",
+      "transliteration": "rummānun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ر م ن",
+      "plural_ar": "",
+      "example_ar_vocalized": "عَصِيرُ الرُّمَّانِ أَحْمَرُ وَمُنْعِشٌ.",
+      "example_de": "Granatapfelsaft ist rot und erfrischend.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_rumman",
+      "arabic_unvocalized": "رمان"
+    },
+    {
+      "id": "voc_v12_inab",
+      "cefr": "A1",
+      "region_id": "der_grosse_basar",
+      "category": "Kochen",
+      "arabic_vocalized": "عِنَبٌ",
+      "german": "Trauben",
+      "transliteration": "ʿinabun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ع ن ب",
+      "plural_ar": "أَعْنَابٌ",
+      "example_ar_vocalized": "اشْتَرَيْتُ عِنَبًا أَخْضَرَ مِنَ السُّوقِ.",
+      "example_de": "Ich kaufte gruene Trauben auf dem Basar.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_inab",
+      "arabic_unvocalized": "عنب"
+    },
+    {
+      "id": "voc_v12_burtuqal",
+      "cefr": "A1",
+      "region_id": "der_grosse_basar",
+      "category": "Kochen",
+      "arabic_vocalized": "بُرْتُقَالٌ",
+      "german": "Orange",
+      "transliteration": "burtuqālun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "",
+      "plural_ar": "",
+      "example_ar_vocalized": "شَرِبْتُ عَصِيرَ البُرْتُقَالِ الطَّازَجِ.",
+      "example_de": "Ich trank frischen Orangensaft.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_burtuqal",
+      "arabic_unvocalized": "برتقال"
+    },
+    {
+      "id": "voc_v12_qahwa",
+      "cefr": "A1",
+      "region_id": "oasental",
+      "category": "Kochen",
+      "arabic_vocalized": "قَهْوَةٌ",
+      "german": "Kaffee",
+      "transliteration": "qahwatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ق ه و",
+      "plural_ar": "",
+      "example_ar_vocalized": "القَهْوَةُ العَرَبِيَّةُ بِالهَالِ عَطِرَةٌ.",
+      "example_de": "Arabischer Kaffee mit Kardamom duftet herrlich.",
+      "grammar_note_de": "Das deutsche Wort 'Kaffee' stammt von قَهْوَةٌ ab.",
+      "audio_id": "voc_v12_qahwa",
+      "arabic_unvocalized": "قهوة"
+    },
+    {
+      "id": "voc_v12_hal",
+      "cefr": "A2",
+      "region_id": "der_grosse_basar",
+      "category": "Kochen",
+      "arabic_vocalized": "هَالٌ",
+      "german": "Kardamom",
+      "transliteration": "hālun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "",
+      "plural_ar": "",
+      "example_ar_vocalized": "أَضِفْ قَلِيلًا مِنَ الهَالِ إِلَى القَهْوَةِ.",
+      "example_de": "Fuege etwas Kardamom zum Kaffee hinzu.",
+      "grammar_note_de": "Minimalpaar zu حَالٌ (Zustand): ه vs. ح.",
+      "audio_id": "voc_v12_hal",
+      "arabic_unvocalized": "هال"
+    },
+    {
+      "id": "voc_v12_zaafaran",
+      "cefr": "A2",
+      "region_id": "der_grosse_basar",
+      "category": "Kochen",
+      "arabic_vocalized": "زَعْفَرَانٌ",
+      "german": "Safran",
+      "transliteration": "zaʿfarānun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "",
+      "plural_ar": "",
+      "example_ar_vocalized": "الزَّعْفَرَانُ يُعْطِي الأَرُزَّ لَوْنًا ذَهَبِيًّا.",
+      "example_de": "Safran verleiht dem Reis eine goldene Farbe.",
+      "grammar_note_de": "Lehnwort im Deutschen direkt aus arab. زَعْفَرَانٌ.",
+      "audio_id": "voc_v12_zaafaran",
+      "arabic_unvocalized": "زعفران"
+    },
+    {
+      "id": "voc_v12_qirfa",
+      "cefr": "A2",
+      "region_id": "der_grosse_basar",
+      "category": "Kochen",
+      "arabic_vocalized": "قِرْفَةٌ",
+      "german": "Zimt",
+      "transliteration": "qirfatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ق ر ف",
+      "plural_ar": "",
+      "example_ar_vocalized": "رَائِحَةُ القِرْفَةِ دَافِئَةٌ وَطَيِّبَةٌ.",
+      "example_de": "Der Duft von Zimt ist warm und angenehm.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_qirfa",
+      "arabic_unvocalized": "قرفة"
+    },
+    {
+      "id": "voc_v12_khabbaz",
+      "cefr": "A2",
+      "region_id": "der_grosse_basar",
+      "category": "Berufe",
+      "arabic_vocalized": "خَبَّازٌ",
+      "german": "Baecker",
+      "transliteration": "ḫabbāzun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "خ ب ز",
+      "plural_ar": "خَبَّازُونَ",
+      "example_ar_vocalized": "يَخْبِزُ الخَبَّازُ خُبْزًا سَاخِنًا كُلَّ صَبَاحٍ.",
+      "example_de": "Der Baecker baeckt jeden Morgen warmes Brot.",
+      "grammar_note_de": "Berufsmuster فَعَّال aus Wurzel خ ب ز (خُبْزٌ Brot).",
+      "audio_id": "voc_v12_khabbaz",
+      "arabic_unvocalized": "خباز"
+    },
+    {
+      "id": "voc_v12_najjar",
+      "cefr": "A2",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Berufe",
+      "arabic_vocalized": "نَجَّارٌ",
+      "german": "Tischler / Schreiner",
+      "transliteration": "naǧǧārun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ن ج ر",
+      "plural_ar": "نَجَّارُونَ",
+      "example_ar_vocalized": "صَنَعَ النَّجَّارُ بَابًا مَنْقُوشًا.",
+      "example_de": "Der Schreiner fertigte eine geschnitzte Tuer.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_najjar",
+      "arabic_unvocalized": "نجار"
+    },
+    {
+      "id": "voc_v12_khattat",
+      "cefr": "B1",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Berufe",
+      "arabic_vocalized": "خَطَّاطٌ",
+      "german": "Kalligraf",
+      "transliteration": "ḫaṭṭāṭun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "خ ط ط",
+      "plural_ar": "خَطَّاطُونَ",
+      "example_ar_vocalized": "الخَطَّاطَةُ نَادِيَةُ تَرْسُمُ الحُرُوفَ بِإِتْقَانٍ.",
+      "example_de": "Kalligrafin Nadia zeichnet die Buchstaben meisterhaft.",
+      "grammar_note_de": "Wortfamilie خ ط ط (خَطٌّ Schrift, خُطَّةٌ Plan).",
+      "audio_id": "voc_v12_khattat",
+      "arabic_unvocalized": "خطاط"
+    },
+    {
+      "id": "voc_v12_falaki",
+      "cefr": "B1",
+      "region_id": "palast_des_wissens",
+      "category": "Berufe",
+      "arabic_vocalized": "فَلَكِيٌّ",
+      "german": "Astronom",
+      "transliteration": "falakiyyun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ف ل ك",
+      "plural_ar": "فَلَكِيُّونَ",
+      "example_ar_vocalized": "يَرْصُدُ الفَلَكِيُّ النُّجُومَ مِنَ المَرْصَدِ.",
+      "example_de": "Der Astronom beobachtet die Sterne vom Observatorium aus.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_falaki",
+      "arabic_unvocalized": "فلكي"
+    },
+    {
+      "id": "voc_v12_muarrikh",
+      "cefr": "B2",
+      "region_id": "palast_des_wissens",
+      "category": "Berufe",
+      "arabic_vocalized": "مُؤَرِّخٌ",
+      "german": "Historiker",
+      "transliteration": "muʾarriḫun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "أ ر خ",
+      "plural_ar": "مُؤَرِّخُونَ",
+      "example_ar_vocalized": "يُوَثِّقُ المُؤَرِّخُ أَحْدَاثَ المَمْلَكَةِ.",
+      "example_de": "Der Historiker dokumentiert die Ereignisse des Koenigreichs.",
+      "grammar_note_de": "Wortfamilie أ ر خ (تَارِيخٌ Geschichte).",
+      "audio_id": "voc_v12_muarrikh",
+      "arabic_unvocalized": "مؤرخ"
+    },
+    {
+      "id": "voc_v12_mutarjim",
+      "cefr": "B1",
+      "region_id": "palast_des_wissens",
+      "category": "Berufe",
+      "arabic_vocalized": "مُتَرْجِمٌ",
+      "german": "Uebersetzer / Dolmetscher",
+      "transliteration": "mutarǧimun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ت ر ج م",
+      "plural_ar": "مُتَرْجِمُونَ",
+      "example_ar_vocalized": "يَنْقُلُ المُتَرْجِمُ المَعْنَى بِدِقَّةٍ.",
+      "example_de": "Der Uebersetzer uebertraegt die Bedeutung praezise.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_mutarjim",
+      "arabic_unvocalized": "مترجم"
+    },
+    {
+      "id": "voc_v12_tarjama",
+      "cefr": "B1",
+      "region_id": "palast_des_wissens",
+      "category": "Bildung",
+      "arabic_vocalized": "تَرْجَمَةٌ",
+      "german": "Uebersetzung",
+      "transliteration": "tarǧamatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ت ر ج م",
+      "plural_ar": "تَرْجَمَاتٌ",
+      "example_ar_vocalized": "تُسَاعِدُ التَّرْجَمَةُ عَلَى التَّفَاهُمِ بَيْنَ الشُّعُوبِ.",
+      "example_de": "Uebersetzung hilft bei der Verstaendigung zwischen Voelkern.",
+      "grammar_note_de": "Wortfamilie ت ر ج م (مُتَرْجِمٌ Uebersetzer).",
+      "audio_id": "voc_v12_tarjama",
+      "arabic_unvocalized": "ترجمة"
+    },
+    {
+      "id": "voc_v12_qamus",
+      "cefr": "B1",
+      "region_id": "palast_des_wissens",
+      "category": "Bildung",
+      "arabic_vocalized": "قَامُوسٌ",
+      "german": "Woerterbuch / Lexikon",
+      "transliteration": "qāmūsun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ق م س",
+      "plural_ar": "قَوَامِيسُ",
+      "example_ar_vocalized": "رِحْلَتُكَ تَبْنِي قَامُوسًا غَنِيًّا فِي ذَاكِرَتِكَ.",
+      "example_de": "Deine Reise baut ein reiches Woerterbuch in deinem Gedaechtnis auf.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_qamus",
+      "arabic_unvocalized": "قاموس"
+    },
+    {
+      "id": "voc_v12_jumla",
+      "cefr": "A2",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Grammatik",
+      "arabic_vocalized": "جُمْلَةٌ",
+      "german": "Satz",
+      "transliteration": "ǧumlatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ج م ل",
+      "plural_ar": "جُمَلٌ",
+      "example_ar_vocalized": "رَتِّبِ الكَلِمَاتِ لِتَكْوِينِ جُمْلَةٍ صَحِيحَةٍ.",
+      "example_de": "Ordne die Woerter, um einen richtigen Satz zu bilden.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_jumla",
+      "arabic_unvocalized": "جملة"
+    },
+    {
+      "id": "voc_v12_fil",
+      "cefr": "B1",
+      "region_id": "palast_des_wissens",
+      "category": "Grammatik",
+      "arabic_vocalized": "فِعْلٌ",
+      "german": "Verb / Tat",
+      "transliteration": "fiʿlun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ف ع ل",
+      "plural_ar": "أَفْعَالٌ",
+      "example_ar_vocalized": "تَبْدَأُ الجُمْلَةُ الفِعْلِيَّةُ بِفِعْلٍ.",
+      "example_de": "Der Verbalsatz beginnt mit einem Verb.",
+      "grammar_note_de": "Grundmuster der arabischen Morphologie: ف-ع-ل.",
+      "audio_id": "voc_v12_fil",
+      "arabic_unvocalized": "فعل"
+    },
+    {
+      "id": "voc_v12_ism",
+      "cefr": "A1",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Grammatik",
+      "arabic_vocalized": "اِسْمٌ",
+      "german": "Name / Substantiv",
+      "transliteration": "ismun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "س م و",
+      "plural_ar": "أَسْمَاءٌ",
+      "example_ar_vocalized": "مَا اسْمُكَ الكَرِيمُ؟",
+      "example_de": "Wie lautet dein Name?",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_ism",
+      "arabic_unvocalized": "اسم"
+    },
+    {
+      "id": "voc_v12_sifa",
+      "cefr": "B1",
+      "region_id": "palast_des_wissens",
+      "category": "Grammatik",
+      "arabic_vocalized": "صِفَةٌ",
+      "german": "Adjektiv / Eigenschaft",
+      "transliteration": "ṣifatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "و ص ف",
+      "plural_ar": "صِفَاتٌ",
+      "example_ar_vocalized": "تَتْبَعُ الصِّفَةُ المَوْصُوفَ فِي التَّعْرِيفِ.",
+      "example_de": "Das Adjektiv folgt dem Substantiv in der Bestimmtheit.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_sifa",
+      "arabic_unvocalized": "صفة"
+    },
+    {
+      "id": "voc_v12_damir",
+      "cefr": "B1",
+      "region_id": "palast_des_wissens",
+      "category": "Grammatik",
+      "arabic_vocalized": "ضَمِيرٌ",
+      "german": "Pronomen / Gewissen",
+      "transliteration": "ḍamīrun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ض م ر",
+      "plural_ar": "ضَمَائِرُ",
+      "example_ar_vocalized": "أَنَا وَأَنْتَ وَنَحْنُ ضَمَائِرُ شَخْصِيَّةٌ.",
+      "example_de": "Ich, du und wir sind Personalpronomen.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_damir",
+      "arabic_unvocalized": "ضمير"
+    },
+    {
+      "id": "voc_v12_tasrif",
+      "cefr": "B2",
+      "region_id": "palast_des_wissens",
+      "category": "Grammatik",
+      "arabic_vocalized": "تَصْرِيفٌ",
+      "german": "Konjugation / Flexion",
+      "transliteration": "taṣrīfun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ص ر ف",
+      "plural_ar": "تَصَارِيفُ",
+      "example_ar_vocalized": "تَصْرِيفُ الأَفْعَالِ يَتَّبِعُ أَوْزَانًا مُنْتَظِمَةً.",
+      "example_de": "Die Verbkonjugation folgt regelmaessigen Mustern.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_tasrif",
+      "arabic_unvocalized": "تصريف"
+    },
+    {
+      "id": "voc_v12_imla",
+      "cefr": "B1",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Bildung",
+      "arabic_vocalized": "إِمْلَاءٌ",
+      "german": "Diktat / Rechtschreibung",
+      "transliteration": "imlāʾun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "م ل و",
+      "plural_ar": "",
+      "example_ar_vocalized": "يُقَوِّي الإِمْلَاءُ مَهَارَةَ السَّمَاعِ وَالكِتَابَةِ.",
+      "example_de": "Das Diktat staerkt Hoerverstaendnis und Schreiben.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_imla",
+      "arabic_unvocalized": "إملاء"
+    },
+    {
+      "id": "voc_v12_qawaid",
+      "cefr": "B1",
+      "region_id": "palast_des_wissens",
+      "category": "Grammatik",
+      "arabic_vocalized": "قَوَاعِدُ",
+      "german": "Grammatik / Regeln",
+      "transliteration": "qawāʿidu",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ق ع د",
+      "plural_ar": "قَوَاعِدُ",
+      "example_ar_vocalized": "قَوَاعِدُ اللُّغَةِ العَرَبِيَّةِ مَنْطِقِيَّةٌ وَدَقِيقَةٌ.",
+      "example_de": "Die Regeln der arabischen Sprache sind logisch und praezise.",
+      "grammar_note_de": "Singular: قَاعِدَةٌ (Regel / Fundament).",
+      "audio_id": "voc_v12_qawaid",
+      "arabic_unvocalized": "قواعد"
+    },
+    {
+      "id": "voc_v12_dhakira",
+      "cefr": "B1",
+      "region_id": "palast_des_wissens",
+      "category": "Bildung",
+      "arabic_vocalized": "ذَاكِرَةٌ",
+      "german": "Gedaechtnis / Erinnerung",
+      "transliteration": "ḏākiratun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ذ ك ر",
+      "plural_ar": "ذَاكِرَاتٌ",
+      "example_ar_vocalized": "التَّكْرَارُ المُتَبَاعِدُ يُثَبِّتُ الكَلِمَاتِ فِي الذَّاكِرَةِ.",
+      "example_de": "Spaced Repetition verankert Woerter im Gedaechtnis.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_dhakira",
+      "arabic_unvocalized": "ذاكرة"
+    },
+    {
+      "id": "voc_v12_tikrar",
+      "cefr": "B1",
+      "region_id": "palast_des_wissens",
+      "category": "Bildung",
+      "arabic_vocalized": "تَكْرَارٌ",
+      "german": "Wiederholung",
+      "transliteration": "takrārun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ك ر ر",
+      "plural_ar": "",
+      "example_ar_vocalized": "التَّكْرَارُ يُعَلِّمُ الإِتْقَانَ.",
+      "example_de": "Wiederholung lehrt Meisterschaft.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_tikrar",
+      "arabic_unvocalized": "تكرار"
+    },
+    {
+      "id": "voc_v12_itqan",
+      "cefr": "B2",
+      "region_id": "koenigreich_der_meister",
+      "category": "Bildung",
+      "arabic_vocalized": "إِتْقَانٌ",
+      "german": "Meisterschaft / Perfektion",
+      "transliteration": "itqānun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ت ق ن",
+      "plural_ar": "",
+      "example_ar_vocalized": "وَصَلْتَ إِلَى دَرَجَةِ الإِتْقَانِ فِي القِرَاءَةِ.",
+      "example_de": "Du hast die Stufe der Meisterschaft im Lesen erreicht.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_itqan",
+      "arabic_unvocalized": "إتقان"
+    },
+    {
+      "id": "voc_v12_madi",
+      "cefr": "B1",
+      "region_id": "palast_des_wissens",
+      "category": "Zeit",
+      "arabic_vocalized": "المَاضِي",
+      "german": "Vergangenheit",
+      "transliteration": "al-māḍī",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "م ض ي",
+      "plural_ar": "",
+      "example_ar_vocalized": "نَتَعَلَّمُ مِنْ تَجَارِبِ المَاضِي.",
+      "example_de": "Wir lernen aus den Erfahrungen der Vergangenheit.",
+      "grammar_note_de": "In der Grammatik auch Bezeichnung fuer das Perfekt (المَاضِي).",
+      "audio_id": "voc_v12_madi",
+      "arabic_unvocalized": "الماضي"
+    },
+    {
+      "id": "voc_v12_hadir",
+      "cefr": "B1",
+      "region_id": "palast_des_wissens",
+      "category": "Zeit",
+      "arabic_vocalized": "الحَاضِرُ",
+      "german": "Gegenwart / anwesend",
+      "transliteration": "al-ḥāḍiru",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ح ض ر",
+      "plural_ar": "",
+      "example_ar_vocalized": "نَعِيشُ فِي الحَاضِرِ وَنَبْنِي المُسْتَقْبَلَ.",
+      "example_de": "Wir leben in der Gegenwart und bauen die Zukunft.",
+      "grammar_note_de": "Wortfamilie ح ض ر (حَضَارَةٌ Zivilisation).",
+      "audio_id": "voc_v12_hadir",
+      "arabic_unvocalized": "الحاضر"
+    },
+    {
+      "id": "voc_v12_mustaqbal",
+      "cefr": "B1",
+      "region_id": "koenigreich_der_meister",
+      "category": "Zeit",
+      "arabic_vocalized": "المُسْتَقْبَلُ",
+      "german": "Zukunft",
+      "transliteration": "al-mustaqbalu",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ق ب ل",
+      "plural_ar": "",
+      "example_ar_vocalized": "المُسْتَقْبَلُ يَبْدَأُ بِخُطْوَةِ اليَوْمِ.",
+      "example_de": "Die Zukunft beginnt mit dem Schritt von heute.",
+      "grammar_note_de": "Passivpartizip Stamm X der Wurzel ق ب ل.",
+      "audio_id": "voc_v12_mustaqbal",
+      "arabic_unvocalized": "المستقبل"
+    },
+    {
+      "id": "voc_v12_lahza",
+      "cefr": "A2",
+      "region_id": "oasental",
+      "category": "Zeit",
+      "arabic_vocalized": "لَحْظَةٌ",
+      "german": "Augenblick / Moment",
+      "transliteration": "laḥẓatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ل ح ظ",
+      "plural_ar": "لَحَظَاتٌ",
+      "example_ar_vocalized": "اِنْتَظِرْ لَحْظَةً مِنْ فَضْلِكَ.",
+      "example_de": "Warte bitte einen Augenblick.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_lahza",
+      "arabic_unvocalized": "لحظة"
+    },
+    {
+      "id": "voc_v12_qarn",
+      "cefr": "B2",
+      "region_id": "palast_des_wissens",
+      "category": "Zeit",
+      "arabic_vocalized": "قَرْنٌ",
+      "german": "Jahrhundert",
+      "transliteration": "qarnun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ق ر ن",
+      "plural_ar": "قُرُونٌ",
+      "example_ar_vocalized": "صَمَدَتِ المَخْطُوطَاتُ عَبْرَ القُرُونِ.",
+      "example_de": "Die Manuskripte ueberdauerten ueber Jahrhunderte.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_qarn",
+      "arabic_unvocalized": "قرن"
+    },
+    {
+      "id": "voc_v12_ghurub",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Natur",
+      "arabic_vocalized": "غُرُوبٌ",
+      "german": "Sonnenuntergang",
+      "transliteration": "ġurūbun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "غ ر ب",
+      "plural_ar": "",
+      "example_ar_vocalized": "مَنْظَرُ الغُرُوبِ فِي الصَّحْرَاءِ سَاحِرٌ.",
+      "example_de": "Der Anblick des Sonnenuntergangs in der Wueste ist zauberhaft.",
+      "grammar_note_de": "Wortfamilie غ ر ب (غَرْبٌ Westen).",
+      "audio_id": "voc_v12_ghurub",
+      "arabic_unvocalized": "غروب"
+    },
+    {
+      "id": "voc_v12_shuruq",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Natur",
+      "arabic_vocalized": "شُرُوقٌ",
+      "german": "Sonnenaufgang",
+      "transliteration": "šurūqun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ش ر ق",
+      "plural_ar": "",
+      "example_ar_vocalized": "تَنْطَلِقُ القَافِلَةُ عِنْدَ الشُّرُوقِ.",
+      "example_de": "Die Karawane bricht bei Sonnenaufgang auf.",
+      "grammar_note_de": "Wortfamilie ش ر ق (شَرْقٌ Osten).",
+      "audio_id": "voc_v12_shuruq",
+      "arabic_unvocalized": "شروق"
+    },
+    {
+      "id": "voc_v12_ufuq",
+      "cefr": "B2",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Natur",
+      "arabic_vocalized": "أُفُقٌ",
+      "german": "Horizont",
+      "transliteration": "ufuqun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "أ ف ق",
+      "plural_ar": "آفَاقٌ",
+      "example_ar_vocalized": "تَفْتَحُ اللُّغَةُ آفَاقًا جَدِيدَةً.",
+      "example_de": "Sprache eroeffnet neue Horizonte.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_ufuq",
+      "arabic_unvocalized": "أفق"
+    },
+    {
+      "id": "voc_v12_sahil",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Natur",
+      "arabic_vocalized": "سَاحِلٌ",
+      "german": "Kueste / Ufer",
+      "transliteration": "sāḥilun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "س ح ل",
+      "plural_ar": "سَوَاحِلُ",
+      "example_ar_vocalized": "تَمْتَدُّ المَدِينَةُ عَلَى طُولِ السَّاحِلِ.",
+      "example_de": "Die Stadt erstreckt sich entlang der Kueste.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_sahil",
+      "arabic_unvocalized": "ساحل"
+    },
+    {
+      "id": "voc_v12_wadi",
+      "cefr": "A2",
+      "region_id": "oasental",
+      "category": "Natur",
+      "arabic_vocalized": "وَادٍ",
+      "german": "Tal / Wadi",
+      "transliteration": "wādin",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "و د ي",
+      "plural_ar": "أَوْدِيَةٌ",
+      "example_ar_vocalized": "يَقَعُ بَيْتُكَ فِي وَادِي الوَاحَةِ.",
+      "example_de": "Dein Haus liegt im Oasental.",
+      "grammar_note_de": "Defektives Nomen (mit Artikel: الوَادِي).",
+      "audio_id": "voc_v12_wadi",
+      "arabic_unvocalized": "واد"
+    },
+    {
+      "id": "voc_v12_ghaba",
+      "cefr": "A2",
+      "region_id": "oasental",
+      "category": "Natur",
+      "arabic_vocalized": "غَابَةٌ",
+      "german": "Wald",
+      "transliteration": "ġābatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "غ ي ب",
+      "plural_ar": "غَابَاتٌ",
+      "example_ar_vocalized": "تَعِيشُ الطُّيُورُ فِي الغَابَةِ الخَضْرَاءِ.",
+      "example_de": "Die Voegel leben im gruenen Wald.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_ghaba",
+      "arabic_unvocalized": "غابة"
+    },
+    {
+      "id": "voc_v12_saqr",
+      "cefr": "A2",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Tiere",
+      "arabic_vocalized": "صَقْرٌ",
+      "german": "Falke",
+      "transliteration": "ṣaqrun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ص ق ر",
+      "plural_ar": "صُقُورٌ",
+      "example_ar_vocalized": "يُحَلِّقُ الصَّقْرُ عَالِيًا فِي السَّمَاءِ.",
+      "example_de": "Der Falke kreist hoch am Himmel.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_saqr",
+      "arabic_unvocalized": "صقر"
+    },
+    {
+      "id": "voc_v12_ghazal",
+      "cefr": "A2",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Tiere",
+      "arabic_vocalized": "غَزَالٌ",
+      "german": "Gazelle",
+      "transliteration": "ġazālun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "غ ز ل",
+      "plural_ar": "غِزْلَانٌ",
+      "example_ar_vocalized": "يَرْكُضُ الغَزَالُ بِرَشَاقَةٍ بَيْنَ الدُّونَاتِ.",
+      "example_de": "Die Gazelle laeuft anmutig zwischen den Duenen.",
+      "grammar_note_de": "Das deutsche Wort 'Gazelle' stammt von غَزَالٌ ab.",
+      "audio_id": "voc_v12_ghazal",
+      "arabic_unvocalized": "غزال"
+    },
+    {
+      "id": "voc_v12_farasha",
+      "cefr": "A1",
+      "region_id": "oasental",
+      "category": "Tiere",
+      "arabic_vocalized": "فَرَاشَةٌ",
+      "german": "Schmetterling",
+      "transliteration": "farāšatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ف ر ش",
+      "plural_ar": "فَرَاشَاتٌ",
+      "example_ar_vocalized": "تَطِيرُ الفَرَاشَةُ حَوْلَ الأَزْهَارِ.",
+      "example_de": "Der Schmetterling fliegt um die Blumen.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_farasha",
+      "arabic_unvocalized": "فراشة"
+    },
+    {
+      "id": "voc_v12_nahla",
+      "cefr": "A1",
+      "region_id": "oasental",
+      "category": "Tiere",
+      "arabic_vocalized": "نَحْلَةٌ",
+      "german": "Biene",
+      "transliteration": "naḥlatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ن ح ل",
+      "plural_ar": "نَحْلٌ",
+      "example_ar_vocalized": "تَصْنَعُ النَّحْلَةُ العَسَلَ الصَّافِيَ.",
+      "example_de": "Die Biene produziert reinen Honig.",
+      "grammar_note_de": "Minimalpaar zu نَخْلَةٌ (Palme): ح vs. خ!",
+      "audio_id": "voc_v12_nahla",
+      "arabic_unvocalized": "نحلة"
+    },
+    {
+      "id": "voc_v12_asad",
+      "cefr": "A1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Tiere",
+      "arabic_vocalized": "أَسَدٌ",
+      "german": "Loewe",
+      "transliteration": "asadun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "أ س د",
+      "plural_ar": "أُسُودٌ",
+      "example_ar_vocalized": "الأَسَدُ رَمْزُ الشَّجَاعَةِ.",
+      "example_de": "Der Loewe ist ein Symbol des Mutes.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_asad",
+      "arabic_unvocalized": "أسد"
+    },
+    {
+      "id": "voc_v12_taawun",
+      "cefr": "B2",
+      "region_id": "koenigreich_der_meister",
+      "category": "Gesellschaft",
+      "arabic_vocalized": "تَعَاوُنٌ",
+      "german": "Zusammenarbeit / Kooperation",
+      "transliteration": "taʿāwunun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ع و ن",
+      "plural_ar": "",
+      "example_ar_vocalized": "التَّعَاوُنُ يَصْنَعُ النَّجَاحَ المُشْتَرَكَ.",
+      "example_de": "Zusammenarbeit schafft gemeinsamen Erfolg.",
+      "grammar_note_de": "Verbalnomen (Masdar) Stamm VI.",
+      "audio_id": "voc_v12_taawun",
+      "arabic_unvocalized": "تعاون"
+    },
+    {
+      "id": "voc_v12_ihtiram",
+      "cefr": "B1",
+      "region_id": "koenigreich_der_meister",
+      "category": "Gesellschaft",
+      "arabic_vocalized": "اِحْتِرَامٌ",
+      "german": "Respekt / Achtung",
+      "transliteration": "iḥtirāmun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ح ر م",
+      "plural_ar": "",
+      "example_ar_vocalized": "يَقُومُ الحِوَارُ عَلَى الِاحْتِرَامِ المُتَبَادَلِ.",
+      "example_de": "Der Dialog beruht auf gegenseitigem Respekt.",
+      "grammar_note_de": "Masdar Stamm VIII.",
+      "audio_id": "voc_v12_ihtiram",
+      "arabic_unvocalized": "احترام"
+    },
+    {
+      "id": "voc_v12_masuliya",
+      "cefr": "B2",
+      "region_id": "koenigreich_der_meister",
+      "category": "Gesellschaft",
+      "arabic_vocalized": "مَسْؤُولِيَّةٌ",
+      "german": "Verantwortung",
+      "transliteration": "masʾūliyyatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "س أ ل",
+      "plural_ar": "مَسْؤُولِيَّاتٌ",
+      "example_ar_vocalized": "الحِفَاظُ عَلَى المَعْرِفَةِ مَسْؤُولِيَّةٌ كَبِيرَةٌ.",
+      "example_de": "Das Bewahren des Wissens ist eine grosse Verantwortung.",
+      "grammar_note_de": "Wortfamilie س أ ل (سَأَلَ fragen, سُؤَالٌ Frage).",
+      "audio_id": "voc_v12_masuliya",
+      "arabic_unvocalized": "مسؤولية"
+    },
+    {
+      "id": "voc_v12_ibda",
+      "cefr": "B2",
+      "region_id": "palast_des_wissens",
+      "category": "Kultur",
+      "arabic_vocalized": "إِبْدَاعٌ",
+      "german": "Kreativitaet / Schoepfungskraft",
+      "transliteration": "ibdāʿun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ب د ع",
+      "plural_ar": "إِبْدَاعَاتٌ",
+      "example_ar_vocalized": "تَجْمَعُ العِمَارَةُ بَيْنَ العِلْمِ وَالإِبْدَاعِ.",
+      "example_de": "Die Architektur vereint Wissenschaft und Kreativitaet.",
+      "grammar_note_de": "Masdar Stamm IV (أَبْدَعَ).",
+      "audio_id": "voc_v12_ibda",
+      "arabic_unvocalized": "إبداع"
+    },
+    {
+      "id": "voc_v12_turath",
+      "cefr": "B2",
+      "region_id": "palast_des_wissens",
+      "category": "Kultur",
+      "arabic_vocalized": "تُرَاثٌ",
+      "german": "Kulturerbe / Ueberlieferung",
+      "transliteration": "turāṯun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "و ر ث",
+      "plural_ar": "",
+      "example_ar_vocalized": "نَحْمِي التُّرَاثَ العَرَبِيَّ وَالإِنْسَانِيَّ.",
+      "example_de": "Wir schuetzen das arabische und menschliche Kulturerbe.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_turath",
+      "arabic_unvocalized": "تراث"
+    },
+    {
+      "id": "voc_v12_hadaf",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Abstrakt",
+      "arabic_vocalized": "هَدَفٌ",
+      "german": "Ziel",
+      "transliteration": "hadafun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ه د ف",
+      "plural_ar": "أَهْدَافٌ",
+      "example_ar_vocalized": "هَدَفُنَا إِتْقَانُ القِرَاءَةِ وَالمُحَادَثَةِ.",
+      "example_de": "Unser Ziel ist das Beherrschen von Lesen und Gespraech.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_hadaf",
+      "arabic_unvocalized": "هدف"
+    },
+    {
+      "id": "voc_v12_natija",
+      "cefr": "B1",
+      "region_id": "palast_des_wissens",
+      "category": "Abstrakt",
+      "arabic_vocalized": "نَتِيجَةٌ",
+      "german": "Ergebnis / Resultat",
+      "transliteration": "natīǧatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ن ت ج",
+      "plural_ar": "نَتَائِجُ",
+      "example_ar_vocalized": "النَّتِيجَةُ ثَمَرَةُ الاجْتِهَادِ.",
+      "example_de": "Das Ergebnis ist die Frucht des Fleisses.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_natija",
+      "arabic_unvocalized": "نتيجة"
+    },
+    {
+      "id": "voc_v12_sabab",
+      "cefr": "B1",
+      "region_id": "palast_des_wissens",
+      "category": "Abstrakt",
+      "arabic_vocalized": "سَبَبٌ",
+      "german": "Grund / Ursache",
+      "transliteration": "sababun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "س ب ب",
+      "plural_ar": "أَسْبَابٌ",
+      "example_ar_vocalized": "مَا سَبَبُ هَذَا التَّغْيِيرِ؟",
+      "example_de": "Was ist der Grund fuer diese Veraenderung?",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_sabab",
+      "arabic_unvocalized": "سبب"
+    },
+    {
+      "id": "voc_v12_hall",
+      "cefr": "B1",
+      "region_id": "koenigreich_der_meister",
+      "category": "Abstrakt",
+      "arabic_vocalized": "حَلٌّ",
+      "german": "Loesung",
+      "transliteration": "ḥallun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ح ل ل",
+      "plural_ar": "حُلُولٌ",
+      "example_ar_vocalized": "وَجَدْنَا حَلًّا عَادِلًا لِلْخِلَافِ.",
+      "example_de": "Wir fanden eine gerechte Loesung fuer den Streit.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_hall",
+      "arabic_unvocalized": "حل"
+    },
+    {
+      "id": "voc_v12_fikra",
+      "cefr": "A2",
+      "region_id": "palast_des_wissens",
+      "category": "Abstrakt",
+      "arabic_vocalized": "فِكْرَةٌ",
+      "german": "Idee / Gedanke",
+      "transliteration": "fikratun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ف ك ر",
+      "plural_ar": "أَفْكَارٌ",
+      "example_ar_vocalized": "هَذِهِ فِكْرَةٌ رَائِعَةٌ!",
+      "example_de": "Das ist eine grossartige Idee!",
+      "grammar_note_de": "Wortfamilie ف ك ر (تَفْكِيرٌ Denken, مُفَكِّرٌ Denker).",
+      "audio_id": "voc_v12_fikra",
+      "arabic_unvocalized": "فكرة"
+    },
+    {
+      "id": "voc_v12_tafkir",
+      "cefr": "B2",
+      "region_id": "palast_des_wissens",
+      "category": "Abstrakt",
+      "arabic_vocalized": "تَفْكِيرٌ",
+      "german": "Denken / Ueberlegung",
+      "transliteration": "tafkīrun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ف ك ر",
+      "plural_ar": "",
+      "example_ar_vocalized": "التَّفْكِيرُ النَّقْدِيُّ يُوَسِّعُ الفَهْمَ.",
+      "example_de": "Kritisches Denken erweitert das Verstaendnis.",
+      "grammar_note_de": "Masdar Stamm II der Wurzel ف ك ر.",
+      "audio_id": "voc_v12_tafkir",
+      "arabic_unvocalized": "تفكير"
+    },
+    {
+      "id": "voc_v12_mufakkir",
+      "cefr": "C1",
+      "region_id": "koenigreich_der_meister",
+      "category": "Bildung",
+      "arabic_vocalized": "مُفَكِّرٌ",
+      "german": "Denker / Philosoph",
+      "transliteration": "mufakkirun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ف ك ر",
+      "plural_ar": "مُفَكِّرُونَ",
+      "example_ar_vocalized": "كُتُبُ المُفَكِّرِينَ مَحْفُوظَةٌ فِي القَصْرِ.",
+      "example_de": "Die Buecher der Denker werden im Palast bewahrt.",
+      "grammar_note_de": "Aktivpartizip Stamm II der Wurzel ف ك ر.",
+      "audio_id": "voc_v12_mufakkir",
+      "arabic_unvocalized": "مفكر"
+    },
+    {
+      "id": "voc_v12_falsafa",
+      "cefr": "C1",
+      "region_id": "koenigreich_der_meister",
+      "category": "Bildung",
+      "arabic_vocalized": "فَلْسَفَةٌ",
+      "german": "Philosophie",
+      "transliteration": "falsafatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "",
+      "plural_ar": "فَلْسَفَاتٌ",
+      "example_ar_vocalized": "تَبْحَثُ الفَلْسَفَةُ عَنْ أَعْمَقِ الحَقَائِقِ.",
+      "example_de": "Die Philosophie sucht nach den tiefsten Wahrheiten.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_falsafa",
+      "arabic_unvocalized": "فلسفة"
+    },
+    {
+      "id": "voc_v12_mantiq",
+      "cefr": "C1",
+      "region_id": "koenigreich_der_meister",
+      "category": "Bildung",
+      "arabic_vocalized": "مَنْطِقٌ",
+      "german": "Logik",
+      "transliteration": "manṭiqun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ن ط ق",
+      "plural_ar": "",
+      "example_ar_vocalized": "المَنْطِقُ وَالبَلَاغَةُ يُكَمِّلَانِ بَعْضَهُمَا.",
+      "example_de": "Logik und Rhetorik ergaenzen einander.",
+      "grammar_note_de": "Wortfamilie ن ط ق (نُطْقٌ Aussprache).",
+      "audio_id": "voc_v12_mantiq",
+      "arabic_unvocalized": "منطق"
+    },
+    {
+      "id": "voc_v12_nutq",
+      "cefr": "B1",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Grammatik",
+      "arabic_vocalized": "نُطْقٌ",
+      "german": "Aussprache / Artikulation",
+      "transliteration": "nuṭqun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ن ط ق",
+      "plural_ar": "",
+      "example_ar_vocalized": "نُطْقُكَ لِحَرْفِ القَافِ وَاضِحٌ جِدًّا.",
+      "example_de": "Deine Aussprache des Buchstabens Qaf ist sehr deutlich.",
+      "grammar_note_de": "Wortfamilie ن ط ق (مَنْطِقٌ Logik).",
+      "audio_id": "voc_v12_nutq",
+      "arabic_unvocalized": "نطق"
+    },
+    {
+      "id": "voc_v12_balagha",
+      "cefr": "C1",
+      "region_id": "koenigreich_der_meister",
+      "category": "Kultur",
+      "arabic_vocalized": "بَلَاغَةٌ",
+      "german": "Rhetorik / Sprachkunst",
+      "transliteration": "balāġatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ب ل غ",
+      "plural_ar": "",
+      "example_ar_vocalized": "تَتَجَلَّى البَلَاغَةُ فِي دِقَّةِ اخْتِيَارِ الكَلِمَاتِ.",
+      "example_de": "Sprachkunst zeigt sich in der praezisen Wortwahl.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_balagha",
+      "arabic_unvocalized": "بلاغة"
+    },
+    {
+      "id": "voc_v12_fasaha",
+      "cefr": "C1",
+      "region_id": "koenigreich_der_meister",
+      "category": "Kultur",
+      "arabic_vocalized": "فَصَاحَةٌ",
+      "german": "Sprachreinheit / Eloquenz",
+      "transliteration": "faṣāḥatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ف ص ح",
+      "plural_ar": "",
+      "example_ar_vocalized": "تُعْرَفُ العَرَبِيَّةُ الفُصْحَى بِفَصَاحَتِهَا.",
+      "example_de": "Das Hocharabische ist fuer seine Eloquenz bekannt.",
+      "grammar_note_de": "Wortfamilie ف ص ح (الفُصْحَى Hocharabisch).",
+      "audio_id": "voc_v12_fasaha",
+      "arabic_unvocalized": "فصاحة"
+    },
+    {
+      "id": "voc_v12_bayna_ma",
+      "cefr": "B2",
+      "region_id": "palast_des_wissens",
+      "category": "Konjunktionen",
+      "arabic_vocalized": "بَيْنَمَا",
+      "german": "waehrend / wohingegen",
+      "transliteration": "baynamā",
+      "part_of_speech": "particle",
+      "gender": "none",
+      "root_ar": "ب ي ن",
+      "plural_ar": "",
+      "example_ar_vocalized": "أَقْرَأُ المَخْطُوطَةَ بَيْنَمَا تَغْرُبُ الشَّمْسُ.",
+      "example_de": "Ich lese das Manuskript, waehrend die Sonne untergeht.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_bayna_ma",
+      "arabic_unvocalized": "بينما"
+    },
+    {
+      "id": "voc_v12_raghma",
+      "cefr": "B2",
+      "region_id": "koenigreich_der_meister",
+      "category": "Konjunktionen",
+      "arabic_vocalized": "رَغْمَ",
+      "german": "trotz",
+      "transliteration": "raġma",
+      "part_of_speech": "particle",
+      "gender": "none",
+      "root_ar": "ر غ م",
+      "plural_ar": "",
+      "example_ar_vocalized": "نَجَحْنَا رَغْمَ الصُّعُوبَاتِ.",
+      "example_de": "Wir hatten Erfolg trotz der Schwierigkeiten.",
+      "grammar_note_de": "Mit Nebensatz: رَغْمَ أَنَّ (obwohl).",
+      "audio_id": "voc_v12_raghma",
+      "arabic_unvocalized": "رغم"
+    },
+    {
+      "id": "voc_v12_min_ajli",
+      "cefr": "B2",
+      "region_id": "koenigreich_der_meister",
+      "category": "Konjunktionen",
+      "arabic_vocalized": "مِنْ أَجْلِ",
+      "german": "fuer / zugunsten von / um ... willen",
+      "transliteration": "min aǧli",
+      "part_of_speech": "particle",
+      "gender": "none",
+      "root_ar": "أ ج ل",
+      "plural_ar": "",
+      "example_ar_vocalized": "نَعْمَلُ مِنْ أَجْلِ السَّلَامِ وَالمَعْرِفَةِ.",
+      "example_de": "Wir arbeiten fuer Frieden und Wissen.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_min_ajli",
+      "arabic_unvocalized": "من أجل"
+    },
+    {
+      "id": "voc_v12_bi_sababi",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Konjunktionen",
+      "arabic_vocalized": "بِسَبَبِ",
+      "german": "wegen / aufgrund von",
+      "transliteration": "bi-sababi",
+      "part_of_speech": "particle",
+      "gender": "none",
+      "root_ar": "س ب ب",
+      "plural_ar": "",
+      "example_ar_vocalized": "تَوَقَّفَتِ القَافِلَةُ بِسَبَبِ العَاصِفَةِ.",
+      "example_de": "Die Karawane hielt wegen des Sturms an.",
+      "grammar_note_de": "Wortfamilie س ب ب (سَبَبٌ Grund).",
+      "audio_id": "voc_v12_bi_sababi",
+      "arabic_unvocalized": "بسبب"
+    },
+    {
+      "id": "voc_v12_idha",
+      "cefr": "B1",
+      "region_id": "palast_des_wissens",
+      "category": "Konjunktionen",
+      "arabic_vocalized": "إِذَا",
+      "german": "wenn / falls",
+      "transliteration": "iḏā",
+      "part_of_speech": "particle",
+      "gender": "none",
+      "root_ar": "",
+      "plural_ar": "",
+      "example_ar_vocalized": "إِذَا دَرَسْتَ كُلَّ يَوْمٍ، تَقَدَّمْتَ بِسُرْعَةٍ.",
+      "example_de": "Wenn du jeden Tag lernst, machst du rasch Fortschritte.",
+      "grammar_note_de": "Leitet reale Bedingungssaetze ein.",
+      "audio_id": "voc_v12_idha",
+      "arabic_unvocalized": "إذا"
+    },
+    {
+      "id": "voc_v12_laalla",
+      "cefr": "C1",
+      "region_id": "koenigreich_der_meister",
+      "category": "Konjunktionen",
+      "arabic_vocalized": "لَعَلَّ",
+      "german": "vielleicht / hoffentlich",
+      "transliteration": "laʿalla",
+      "part_of_speech": "particle",
+      "gender": "none",
+      "root_ar": "",
+      "plural_ar": "",
+      "example_ar_vocalized": "لَعَلَّ الحِوَارَ يُقَرِّبُ القُلُوبَ.",
+      "example_de": "Hoffentlich bringt der Dialog die Herzen einander naeher.",
+      "grammar_note_de": "Gehoert zu إِنَّ und ihren Schwestern (Subjekt im Akkusativ).",
+      "audio_id": "voc_v12_laalla",
+      "arabic_unvocalized": "لعل"
+    },
+    {
+      "id": "voc_v12_muashir",
+      "cefr": "C1",
+      "region_id": "koenigreich_der_meister",
+      "category": "Wissenschaft",
+      "arabic_vocalized": "مُؤَشِّرٌ",
+      "german": "Hinweis / Indikator",
+      "transliteration": "muʾašširun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "أ ش ر",
+      "plural_ar": "مُؤَشِّرَاتٌ",
+      "example_ar_vocalized": "الفَهْمُ السَّرِيعُ مُؤَشِّرٌ عَلَى التَّقَدُّمِ.",
+      "example_de": "Schnelles Verstehen ist ein Indikator fuer Fortschritt.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_muashir",
+      "arabic_unvocalized": "مؤشر"
+    },
+    {
+      "id": "voc_v12_istintaj",
+      "cefr": "C1",
+      "region_id": "koenigreich_der_meister",
+      "category": "Wissenschaft",
+      "arabic_vocalized": "اِسْتِنْتَاجٌ",
+      "german": "Schlussfolgerung / Fazit",
+      "transliteration": "istintāǧun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ن ت ج",
+      "plural_ar": "اِسْتِنْتَاجَاتٌ",
+      "example_ar_vocalized": "بَنَيْنَا هَذَا الِاسْتِنْتَاجَ عَلَى الأَدِلَّةِ.",
+      "example_de": "Wir stuetzten diese Schlussfolgerung auf die Beweise.",
+      "grammar_note_de": "Masdar Stamm X der Wurzel ن ت ج (نَتِيجَةٌ Ergebnis).",
+      "audio_id": "voc_v12_istintaj",
+      "arabic_unvocalized": "استنتاج"
+    },
+    {
+      "id": "voc_v12_dalil",
+      "cefr": "B2",
+      "region_id": "koenigreich_der_meister",
+      "category": "Wissenschaft",
+      "arabic_vocalized": "دَلِيلٌ",
+      "german": "Beweis / Wegweiser / Leitfaden",
+      "transliteration": "dalīlun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "د ل ل",
+      "plural_ar": "أَدِلَّةٌ",
+      "example_ar_vocalized": "الرَّمْزُ المَنْقُوشُ دَلِيلٌ إِلَى الكَنْزِ.",
+      "example_de": "Das eingravierte Symbol ist ein Wegweiser zum Schatz.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_dalil",
+      "arabic_unvocalized": "دليل"
+    },
+    {
+      "id": "voc_v12_tahlil",
+      "cefr": "C1",
+      "region_id": "koenigreich_der_meister",
+      "category": "Wissenschaft",
+      "arabic_vocalized": "تَحْلِيلٌ",
+      "german": "Analyse",
+      "transliteration": "taḥlīlun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ح ل ل",
+      "plural_ar": "تَحْلِيلَاتٌ",
+      "example_ar_vocalized": "قَدَّمَ العَالِمُ تَحْلِيلًا دَقِيقًا لِلنَّصِّ.",
+      "example_de": "Der Gelehrte legte eine praezise Analyse des Textes vor.",
+      "grammar_note_de": "Masdar Stamm II der Wurzel ح ل ل (حَلٌّ Loesung).",
+      "audio_id": "voc_v12_tahlil",
+      "arabic_unvocalized": "تحليل"
+    },
+    {
+      "id": "voc_v12_tawazun",
+      "cefr": "C1",
+      "region_id": "koenigreich_der_meister",
+      "category": "Abstrakt",
+      "arabic_vocalized": "تَوَازُنٌ",
+      "german": "Gleichgewicht / Balance",
+      "transliteration": "tawāzunun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "و ز ن",
+      "plural_ar": "",
+      "example_ar_vocalized": "التَّوَازُنُ بَيْنَ الحِفْظِ وَالفَهْمِ ضَرُورِيٌّ.",
+      "example_de": "Das Gleichgewicht zwischen Auswendiglernen und Verstehen ist notwendig.",
+      "grammar_note_de": "Wortfamilie و ز ن (وَزْنٌ Gewicht / Wortmuster).",
+      "audio_id": "voc_v12_tawazun",
+      "arabic_unvocalized": "توازن"
+    },
+    {
+      "id": "voc_v12_wazn",
+      "cefr": "B2",
+      "region_id": "palast_des_wissens",
+      "category": "Grammatik",
+      "arabic_vocalized": "وَزْنٌ",
+      "german": "Gewicht / arabisches Wortmuster",
+      "transliteration": "waznun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "و ز ن",
+      "plural_ar": "أَوْزَانٌ",
+      "example_ar_vocalized": "كَلِمَةُ مَكْتَبَةٍ عَلَى وَزْنِ مَفْعَلَةٍ.",
+      "example_de": "Das Wort Maktaba folgt dem Muster Maf'ala.",
+      "grammar_note_de": "Wortfamilie و ز ن (تَوَازُنٌ Balance).",
+      "audio_id": "voc_v12_wazn",
+      "arabic_unvocalized": "وزن"
+    },
+    {
+      "id": "voc_v12_salam_daim",
+      "cefr": "C1",
+      "region_id": "koenigreich_der_meister",
+      "category": "Gesellschaft",
+      "arabic_vocalized": "دَائِمٌ",
+      "german": "dauerhaft / bestaendig",
+      "transliteration": "dāʾimun",
+      "part_of_speech": "adjective",
+      "gender": "m",
+      "root_ar": "د و م",
+      "plural_ar": "دَائِمُونَ",
+      "example_ar_vocalized": "يَسْعَى المَجْلِسُ إِلَى السَّلَامِ الدَّائِمِ.",
+      "example_de": "Der Rat strebt nach dauerhaftem Frieden.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v12_salam_daim",
+      "arabic_unvocalized": "دائم"
     }
   ],
   "word_families": [
@@ -7057,6 +8857,24 @@
       ]
     },
     {
+      "root_ar": "ج م ل",
+      "vocab_ids": [
+        "voc_jamal",
+        "voc_jamil",
+        "voc_exp_jumla",
+        "voc_v12_jumla"
+      ]
+    },
+    {
+      "root_ar": "خ ط ط",
+      "vocab_ids": [
+        "voc_b2_makhtuta",
+        "voc_exp_khatt",
+        "voc_exp_khattat",
+        "voc_v12_khattat"
+      ]
+    },
+    {
       "root_ar": "د ر س",
       "vocab_ids": [
         "voc_madrasa",
@@ -7075,6 +8893,23 @@
       ]
     },
     {
+      "root_ar": "ف ك ر",
+      "vocab_ids": [
+        "voc_exp_fikra",
+        "voc_v12_fikra",
+        "voc_v12_tafkir",
+        "voc_v12_mufakkir"
+      ]
+    },
+    {
+      "root_ar": "ت ر ج م",
+      "vocab_ids": [
+        "voc_b2_tarjama",
+        "voc_v12_mutarjim",
+        "voc_v12_tarjama"
+      ]
+    },
+    {
       "root_ar": "ث ل ث",
       "vocab_ids": [
         "voc_thalatha",
@@ -7083,27 +8918,11 @@
       ]
     },
     {
-      "root_ar": "ج م ل",
-      "vocab_ids": [
-        "voc_jamal",
-        "voc_jamil",
-        "voc_exp_jumla"
-      ]
-    },
-    {
       "root_ar": "ح ك م",
       "vocab_ids": [
         "voc_b2_hikma",
         "voc_exp_hakim",
         "voc_exp_hukm"
-      ]
-    },
-    {
-      "root_ar": "خ ط ط",
-      "vocab_ids": [
-        "voc_b2_makhtuta",
-        "voc_exp_khatt",
-        "voc_exp_khattat"
       ]
     },
     {
@@ -7120,6 +8939,22 @@
         "voc_arbaa",
         "voc_exp_arbiah",
         "voc_exp_rabi"
+      ]
+    },
+    {
+      "root_ar": "ز ي ت",
+      "vocab_ids": [
+        "voc_zayt",
+        "voc_v12_zayt",
+        "voc_v12_zaytun"
+      ]
+    },
+    {
+      "root_ar": "س ب ب",
+      "vocab_ids": [
+        "voc_b2_sabab",
+        "voc_v12_sabab",
+        "voc_v12_bi_sababi"
       ]
     },
     {
@@ -7147,6 +8982,14 @@
       ]
     },
     {
+      "root_ar": "ق ب ل",
+      "vocab_ids": [
+        "voc_exp_qabla",
+        "voc_exp_mustaqbal",
+        "voc_v12_mustaqbal"
+      ]
+    },
+    {
       "root_ar": "ق ر أ",
       "vocab_ids": [
         "voc_yaqra",
@@ -7155,10 +8998,68 @@
       ]
     },
     {
+      "root_ar": "ن ت ج",
+      "vocab_ids": [
+        "voc_b2_natija",
+        "voc_v12_natija",
+        "voc_v12_istintaj"
+      ]
+    },
+    {
+      "root_ar": "ن ط ق",
+      "vocab_ids": [
+        "voc_exp_nutq",
+        "voc_v12_mantiq",
+        "voc_v12_nutq"
+      ]
+    },
+    {
       "root_ar": "أ خ و",
       "vocab_ids": [
         "voc_akh",
         "voc_ukht"
+      ]
+    },
+    {
+      "root_ar": "أ ر خ",
+      "vocab_ids": [
+        "voc_b2_tarikh",
+        "voc_v12_muarrikh"
+      ]
+    },
+    {
+      "root_ar": "أ س د",
+      "vocab_ids": [
+        "voc_exp_asad",
+        "voc_v12_asad"
+      ]
+    },
+    {
+      "root_ar": "ب د ع",
+      "vocab_ids": [
+        "voc_exp_ibdaa",
+        "voc_v12_ibda"
+      ]
+    },
+    {
+      "root_ar": "ب ل غ",
+      "vocab_ids": [
+        "voc_c1_balagha",
+        "voc_v12_balagha"
+      ]
+    },
+    {
+      "root_ar": "ب ي ن",
+      "vocab_ids": [
+        "voc_exp_bayna",
+        "voc_v12_bayna_ma"
+      ]
+    },
+    {
+      "root_ar": "ت ق ن",
+      "vocab_ids": [
+        "voc_exp_itqan",
+        "voc_v12_itqan"
       ]
     },
     {
@@ -7176,10 +9077,59 @@
       ]
     },
     {
+      "root_ar": "ح ر ر",
+      "vocab_ids": [
+        "voc_exp_harr",
+        "voc_v12_harir"
+      ]
+    },
+    {
+      "root_ar": "ح ر م",
+      "vocab_ids": [
+        "voc_exp_ihtiram",
+        "voc_v12_ihtiram"
+      ]
+    },
+    {
+      "root_ar": "ح ل ل",
+      "vocab_ids": [
+        "voc_v12_hall",
+        "voc_v12_tahlil"
+      ]
+    },
+    {
+      "root_ar": "خ ب ز",
+      "vocab_ids": [
+        "voc_khubz",
+        "voc_v12_khabbaz"
+      ]
+    },
+    {
       "root_ar": "خ ي ر",
       "vocab_ids": [
         "voc_bikhayr",
         "voc_exp_khiyar"
+      ]
+    },
+    {
+      "root_ar": "د ل ل",
+      "vocab_ids": [
+        "voc_b1_dalil",
+        "voc_v12_dalil"
+      ]
+    },
+    {
+      "root_ar": "ذ ه ب",
+      "vocab_ids": [
+        "voc_exp_dhahab",
+        "voc_v12_dhahab"
+      ]
+    },
+    {
+      "root_ar": "ر و ح",
+      "vocab_ids": [
+        "voc_b1_rih",
+        "voc_v12_rih"
       ]
     },
     {
@@ -7190,10 +9140,24 @@
       ]
     },
     {
+      "root_ar": "س أ ل",
+      "vocab_ids": [
+        "voc_exp_masuliyya",
+        "voc_v12_masuliya"
+      ]
+    },
+    {
       "root_ar": "س ر ر",
       "vocab_ids": [
         "voc_sarir",
         "voc_b1_sirr"
+      ]
+    },
+    {
+      "root_ar": "س م و",
+      "vocab_ids": [
+        "voc_ismi",
+        "voc_v12_ism"
       ]
     },
     {
@@ -7204,10 +9168,31 @@
       ]
     },
     {
+      "root_ar": "ش ر ق",
+      "vocab_ids": [
+        "voc_sharq",
+        "voc_v12_shuruq"
+      ]
+    },
+    {
+      "root_ar": "ش ف ي",
+      "vocab_ids": [
+        "voc_v12_mustashfa",
+        "voc_v12_shifa"
+      ]
+    },
+    {
       "root_ar": "ص ب ح",
       "vocab_ids": [
         "voc_sabah_alkhayr",
         "voc_a2_misbah"
+      ]
+    },
+    {
+      "root_ar": "ص ق ر",
+      "vocab_ids": [
+        "voc_b1_saqr",
+        "voc_v12_saqr"
       ]
     },
     {
@@ -7218,10 +9203,73 @@
       ]
     },
     {
-      "root_ar": "ق ب ل",
+      "root_ar": "ع و ن",
       "vocab_ids": [
-        "voc_exp_qabla",
-        "voc_exp_mustaqbal"
+        "voc_exp_taawun",
+        "voc_v12_taawun"
+      ]
+    },
+    {
+      "root_ar": "غ ر ب",
+      "vocab_ids": [
+        "voc_gharb",
+        "voc_v12_ghurub"
+      ]
+    },
+    {
+      "root_ar": "غ ز ل",
+      "vocab_ids": [
+        "voc_b1_ghazal",
+        "voc_v12_ghazal"
+      ]
+    },
+    {
+      "root_ar": "ف ص ح",
+      "vocab_ids": [
+        "voc_b2_fusha",
+        "voc_v12_fasaha"
+      ]
+    },
+    {
+      "root_ar": "ف ض ض",
+      "vocab_ids": [
+        "voc_exp_fidda",
+        "voc_v12_fidda"
+      ]
+    },
+    {
+      "root_ar": "ف ل ك",
+      "vocab_ids": [
+        "voc_b2_falak",
+        "voc_v12_falaki"
+      ]
+    },
+    {
+      "root_ar": "ق ع د",
+      "vocab_ids": [
+        "voc_b2_qawaid",
+        "voc_v12_qawaid"
+      ]
+    },
+    {
+      "root_ar": "ق م س",
+      "vocab_ids": [
+        "voc_exp_qamus",
+        "voc_v12_qamus"
+      ]
+    },
+    {
+      "root_ar": "م ض ي",
+      "vocab_ids": [
+        "voc_exp_madi",
+        "voc_v12_madi"
+      ]
+    },
+    {
+      "root_ar": "ن و ر",
+      "vocab_ids": [
+        "voc_exp_nur",
+        "voc_v12_manara"
       ]
     },
     {
@@ -7243,6 +9291,27 @@
       "vocab_ids": [
         "voc_wahid",
         "voc_exp_ahad"
+      ]
+    },
+    {
+      "root_ar": "و ر ث",
+      "vocab_ids": [
+        "voc_c1_turath",
+        "voc_v12_turath"
+      ]
+    },
+    {
+      "root_ar": "و ز ن",
+      "vocab_ids": [
+        "voc_v12_tawazun",
+        "voc_v12_wazn"
+      ]
+    },
+    {
+      "root_ar": "و ص ف",
+      "vocab_ids": [
+        "voc_a2_wasfa",
+        "voc_v12_sifa"
       ]
     },
     {
@@ -9258,6 +11327,62 @@
       ],
       "reward_xp": 150,
       "text_ar_unvocalized": "تعد اللغة العربية الفصحى جسرا يربط بين التاريخ والمستقبل. إذا فهم القارئ نظام الجذور الثلاثية، استطاع أن يستخرج معاني كلمات كثيرة من السياق دون توقف."
+    },
+    {
+      "id": "story_b2_cordoba_oud",
+      "cefr": "B2",
+      "region_id": "palast_des_wissens",
+      "title_de": "Die Melodie der Oud im Palastgarten",
+      "title_ar": "لَحْنُ العُودِ فِي حَدِيقَةِ القَصْرِ",
+      "text_ar_vocalized": "عِنْدَ الغُرُوبِ تُضِيءُ الفَوَانِيسُ حَوْلَ النَّافُورَةِ فِي فِنَاءِ القَصْرِ. يَجْلِسُ المُوسِيقِيُّ تَحْتَ القُبَّةِ وَيَعْزِفُ عَلَى العُودِ لَحْنًا يَجْمَعُ بَيْنَ الحِكْمَةِ وَالإِبْدَاعِ. وَمِنْ كَلِمَةِ العُودِ أَخَذَتْ لُغَاتٌ أُورُوبِّيَّةٌ كَثِيرَةٌ اِسْمَ هَذِهِ الآلَةِ.",
+      "translation_de": "Bei Sonnenuntergang leuchten die Laternen rund um den Springbrunnen im Palasthof. Der Musiker sitzt unter der Kuppel und spielt auf der Oud eine Melodie, die Weisheit und Kreativitaet vereint. Und vom arabischen Wort al-'ud uebernahmen viele europaeische Sprachen den Namen dieses Instruments (Laute).",
+      "restoration_question_de": "Welches europaeische Instrumentenwort stammt laut Text von العُودُ ab?",
+      "choices": [
+        {
+          "id": "a",
+          "ar": "آلَةُ العُودِ (Laute)",
+          "de": "Die Laute (von al-'ud)",
+          "is_correct": 1,
+          "feedback_de": "Richtig! Das deutsche Wort 'Laute' (und engl. 'lute') geht direkt auf arabisch العُودُ (al-'ud) zurueck."
+        },
+        {
+          "id": "b",
+          "ar": "النَّافُورَةُ",
+          "de": "Der Springbrunnen",
+          "is_correct": 0,
+          "feedback_de": "النَّافُورَةُ bedeutet Springbrunnen; der Text nennt das Musikinstrument العُودُ (Laute)."
+        }
+      ],
+      "reward_xp": 160,
+      "text_ar_unvocalized": "عند الغروب تضيء الفوانيس حول النافورة في فناء القصر. يجلس الموسيقي تحت القبة ويعزف على العود لحنا يجمع بين الحكمة والإبداع. ومن كلمة العود أخذت لغات أوروبية كثيرة اسم هذه الآلة."
+    },
+    {
+      "id": "story_c1_philosophy_dialogue",
+      "cefr": "C1",
+      "region_id": "koenigreich_der_meister",
+      "title_de": "Philosophie des Dialogs und der Logik",
+      "title_ar": "فَلْسَفَةُ الحِوَارِ وَالمَنْطِقِ",
+      "text_ar_vocalized": "يَرَى المُفَكِّرُونَ أَنَّ المَنْطِقَ وَالبَلَاغَةَ لَا يَتَعَارَضَانِ، بَلْ يُكَمِّلَانِ بَعْضَهُمَا فِي بِنَاءِ الِاسْتِنْتَاجِ السَّلِيمِ. فَاللُّغَةُ العَرَبِيَّةُ الفُصْحَى تَمْنَحُ المُتَحَاوِرِينَ دِقَّةً فِي التَّحْلِيلِ وَفَصَاحَةً فِي التَّعْبِيرِ، مِمَّا يُعَزِّزُ التَّعَاوُنَ وَالِاحْتِرَامَ المُتَبَادَلَ.",
+      "translation_de": "Die Denker sind der Ansicht, dass Logik und Rhetorik einander nicht widersprechen, sondern einander beim Aufbau einer stichhaltigen Schlussfolgerung ergaenzen. Das Moderne Hocharabisch verleiht den Gespraechspartnern Praezision in der Analyse und Eloquenz im Ausdruck, was Zusammenarbeit und gegenseitigen Respekt staerkt.",
+      "restoration_question_de": "In welchem Verhaeltnis stehen Logik (المَنْطِقُ) und Rhetorik (البَلَاغَةُ) laut Text?",
+      "choices": [
+        {
+          "id": "a",
+          "ar": "يُكَمِّلَانِ بَعْضَهُمَا فِي بِنَاءِ الِاسْتِنْتَاجِ السَّلِيمِ",
+          "de": "Sie ergaenzen einander beim Aufbau einer stichhaltigen Schlussfolgerung",
+          "is_correct": 1,
+          "feedback_de": "Meisterhaft (C1)! لَا يَتَعَارَضَانِ، بَلْ يُكَمِّلَانِ بَعْضَهُمَا = sie widersprechen sich nicht, sondern ergaenzen einander."
+        },
+        {
+          "id": "b",
+          "ar": "يَتَعَارَضَانِ دَائِمًا",
+          "de": "Sie widersprechen sich immer",
+          "is_correct": 0,
+          "feedback_de": "Achte auf die Verneinung لَا يَتَعَارَضَانِ (sie widersprechen sich NICHT), gefolgt von بَلْ (sondern)."
+        }
+      ],
+      "reward_xp": 210,
+      "text_ar_unvocalized": "يرى المفكرون أن المنطق والبلاغة لا يتعارضان، بل يكملان بعضهما في بناء الاستنتاج السليم. فاللغة العربية الفصحى تمنح المتحاورين دقة في التحليل وفصاحة في التعبير، مما يعزز التعاون والاحترام المتبادل."
     }
   ],
   "contrast_pairs": [
@@ -9380,6 +11505,268 @@
         "de": "Onkel (muetterlicherseits)"
       },
       "tip_de": "خ (Cha) hat einen Punkt oben und reibt wie das deutsche 'ch' in 'Bach'."
+    }
+  ],
+  "verb_conjugations": [
+    {
+      "id": "verb_kataba",
+      "cefr": "A1",
+      "form": "Stamm I (فَعَلَ)",
+      "root_ar": "ك ت ب",
+      "infinitive_ar": "كَتَبَ / يَكْتُبُ",
+      "transliteration": "kataba / yaktubu",
+      "german": "schreiben",
+      "grammar_tip_de": "Klassisches Stamm-I-Verb aus der Wurzel ك-ت-ب (auch كِتَابٌ Buch, مَكْتَبَةٌ Bibliothek).",
+      "present": {
+        "أَنَا": "أَكْتُبُ",
+        "أَنْتَ": "تَكْتُبُ",
+        "أَنْتِ": "تَكْتُبِينَ",
+        "هُوَ": "يَكْتُبُ",
+        "هِيَ": "تَكْتُبُ",
+        "نَحْنُ": "نَكْتُبُ"
+      },
+      "past": {
+        "أَنَا": "كَتَبْتُ",
+        "أَنْتَ": "كَتَبْتَ",
+        "أَنْتِ": "كَتَبْتِ",
+        "هُوَ": "كَتَبَ",
+        "هِيَ": "كَتَبَتْ",
+        "نَحْنُ": "كَتَبْنَا"
+      }
+    },
+    {
+      "id": "verb_qaraa",
+      "cefr": "A1",
+      "form": "Stamm I (فَعَلَ)",
+      "root_ar": "ق ر أ",
+      "infinitive_ar": "قَرَأَ / يَقْرَأُ",
+      "transliteration": "qaraʾa / yaqraʾu",
+      "german": "lesen",
+      "grammar_tip_de": "Verb mit Hamza als drittem Radikal (أ). Im Praesens tragen die Praefixe أَ/تَ/يَ/نَ ein Fatha.",
+      "present": {
+        "أَنَا": "أَقْرَأُ",
+        "أَنْتَ": "تَقْرَأُ",
+        "أَنْتِ": "تَقْرَئِينَ",
+        "هُوَ": "يَقْرَأُ",
+        "هِيَ": "تَقْرَأُ",
+        "نَحْنُ": "نَقْرَأُ"
+      },
+      "past": {
+        "أَنَا": "قَرَأْتُ",
+        "أَنْتَ": "قَرَأْتَ",
+        "أَنْتِ": "قَرَأْتِ",
+        "هُوَ": "قَرَأَ",
+        "هِيَ": "قَرَأَتْ",
+        "نَحْنُ": "قَرَأْنَا"
+      }
+    },
+    {
+      "id": "verb_dhahaba",
+      "cefr": "A1",
+      "form": "Stamm I (فَعَلَ)",
+      "root_ar": "ذ ه ب",
+      "infinitive_ar": "ذَهَبَ / يَذْهَبُ",
+      "transliteration": "ḏahaba / yaḏhabu",
+      "german": "gehen / sich begeben",
+      "grammar_tip_de": "Wird meist mit der Praeposition إِلَى (zu / nach) verbunden: أَذْهَبُ إِلَى السُّوقِ.",
+      "present": {
+        "أَنَا": "أَذْهَبُ",
+        "أَنْتَ": "تَذْهَبُ",
+        "أَنْتِ": "تَذْهَبِينَ",
+        "هُوَ": "يَذْهَبُ",
+        "هِيَ": "تَذْهَبُ",
+        "نَحْنُ": "نَذْهَبُ"
+      },
+      "past": {
+        "أَنَا": "ذَهَبْتُ",
+        "أَنْتَ": "ذَهَبْتَ",
+        "أَنْتِ": "ذَهَبْتِ",
+        "هُوَ": "ذَهَبَ",
+        "هِيَ": "ذَهَبَتْ",
+        "نَحْنُ": "ذَهَبْنَا"
+      }
+    },
+    {
+      "id": "verb_shariba",
+      "cefr": "A1",
+      "form": "Stamm I (فَعِلَ)",
+      "root_ar": "ش ر ب",
+      "infinitive_ar": "شَرِبَ / يَشْرَبُ",
+      "transliteration": "šariba / yašrabu",
+      "german": "trinken",
+      "grammar_tip_de": "Muster فَعِلَ -> يَفْعَلُ: Kasra in der Vergangenheit (شَرِبَ), Fatha im Praesens (يَشْرَبُ).",
+      "present": {
+        "أَنَا": "أَشْرَبُ",
+        "أَنْتَ": "تَشْرَبُ",
+        "أَنْتِ": "تَشْرَبِينَ",
+        "هُوَ": "يَشْرَبُ",
+        "هِيَ": "تَشْرَبُ",
+        "نَحْنُ": "نَشْرَبُ"
+      },
+      "past": {
+        "أَنَا": "شَرِبْتُ",
+        "أَنْتَ": "شَرِبْتَ",
+        "أَنْتِ": "شَرِبْتِ",
+        "هُوَ": "شَرِبَ",
+        "هِيَ": "شَرِبَتْ",
+        "نَحْنُ": "شَرِبْنَا"
+      }
+    },
+    {
+      "id": "verb_alima",
+      "cefr": "A2",
+      "form": "Stamm I (فَعِلَ)",
+      "root_ar": "ع ل م",
+      "infinitive_ar": "عَلِمَ / يَعْلَمُ",
+      "transliteration": "ʿalima / yaʿlamu",
+      "german": "wissen / erfahren",
+      "grammar_tip_de": "Wurzel ع-ل-م: Grundstamm bedeutet 'wissen', Stamm II عَلَّمَ = 'lehren', Stamm V تَعَلَّمَ = 'lernen'.",
+      "present": {
+        "أَنَا": "أَعْلَمُ",
+        "أَنْتَ": "تَعْلَمُ",
+        "أَنْتِ": "تَعْلَمِينَ",
+        "هُوَ": "يَعْلَمُ",
+        "هِيَ": "تَعْلَمُ",
+        "نَحْنُ": "نَعْلَمُ"
+      },
+      "past": {
+        "أَنَا": "عَلِمْتُ",
+        "أَنْتَ": "عَلِمْتَ",
+        "أَنْتِ": "عَلِمْتِ",
+        "هُوَ": "عَلِمَ",
+        "هِيَ": "عَلِمَتْ",
+        "نَحْنُ": "عَلِمْنَا"
+      }
+    },
+    {
+      "id": "verb_safara",
+      "cefr": "A2",
+      "form": "Stamm III (فَاعَلَ)",
+      "root_ar": "س ف ر",
+      "infinitive_ar": "سَافَرَ / يُسَافِرُ",
+      "transliteration": "sāfara / yusāfiru",
+      "german": "reisen",
+      "grammar_tip_de": "Stamm III (فَاعَلَ) hat im Praesens immer ein Damma auf dem Praefix: يُسَافِرُ / أُسَافِرُ.",
+      "present": {
+        "أَنَا": "أُسَافِرُ",
+        "أَنْتَ": "تُسَافِرُ",
+        "أَنْتِ": "تُسَافِرِينَ",
+        "هُوَ": "يُسَافِرُ",
+        "هِيَ": "تُسَافِرُ",
+        "نَحْنُ": "نُسَافِرُ"
+      },
+      "past": {
+        "أَنَا": "سَافَرْتُ",
+        "أَنْتَ": "سَافَرْتَ",
+        "أَنْتِ": "سَافَرْتِ",
+        "هُوَ": "سَافَرَ",
+        "هِيَ": "سَافَرَتْ",
+        "نَحْنُ": "سَافَرْنَا"
+      }
+    },
+    {
+      "id": "verb_taallama",
+      "cefr": "B1",
+      "form": "Stamm V (تَفَعَّلَ)",
+      "root_ar": "ع ل م",
+      "infinitive_ar": "تَعَلَّمَ / يَتَعَلَّمُ",
+      "transliteration": "taʿallama / yataʿallamu",
+      "german": "lernen / sich aneignen",
+      "grammar_tip_de": "Stamm V (تَفَعَّلَ) ist reflexiv zu Stamm II (عَلَّمَ lehren -> تَعَلَّمَ lernen). Beachte das Shadda auf dem ل.",
+      "present": {
+        "أَنَا": "أَتَعَلَّمُ",
+        "أَنْتَ": "تَتَعَلَّمُ",
+        "أَنْتِ": "تَتَعَلَّمِينَ",
+        "هُوَ": "يَتَعَلَّمُ",
+        "هِيَ": "تَتَعَلَّمُ",
+        "نَحْنُ": "نَتَعَلَّمُ"
+      },
+      "past": {
+        "أَنَا": "تَعَلَّمْتُ",
+        "أَنْتَ": "تَعَلَّمْتَ",
+        "أَنْتِ": "تَعَلَّمْتِ",
+        "هُوَ": "تَعَلَّمَ",
+        "هِيَ": "تَعَلَّمَتْ",
+        "نَحْنُ": "تَعَلَّمْنَا"
+      }
+    },
+    {
+      "id": "verb_iktashafa",
+      "cefr": "B1",
+      "form": "Stamm VIII (اِفْتَعَلَ)",
+      "root_ar": "ك ش ف",
+      "infinitive_ar": "اِكْتَشَفَ / يَكْتَشِفُ",
+      "transliteration": "iktašafa / yaktašifu",
+      "german": "entdecken / aufdecken",
+      "grammar_tip_de": "Stamm VIII fuegt ein ت nach dem 1. Radikal ein (ك-ت-ش-ف). Aktivpartizip: مُكْتَشِفٌ (Entdecker).",
+      "present": {
+        "أَنَا": "أَكْتَشِفُ",
+        "أَنْتَ": "تَكْتَشِفُ",
+        "أَنْتِ": "تَكْتَشِفِينَ",
+        "هُوَ": "يَكْتَشِفُ",
+        "هِيَ": "تَكْتَشِفُ",
+        "نَحْنُ": "نَكْتَشِفُ"
+      },
+      "past": {
+        "أَنَا": "اِكْتَشَفْتُ",
+        "أَنْتَ": "اِكْتَشَفْتَ",
+        "أَنْتِ": "اِكْتَشَفْتِ",
+        "هُوَ": "اِكْتَشَفَ",
+        "هِيَ": "اِكْتَشَفَتْ",
+        "نَحْنُ": "اِكْتَشَفْنَا"
+      }
+    },
+    {
+      "id": "verb_tahawara",
+      "cefr": "B2",
+      "form": "Stamm VI (تَفَاعَلَ)",
+      "root_ar": "ح و ر",
+      "infinitive_ar": "تَحَاوَرَ / يَتَحَاوَرُ",
+      "transliteration": "taḥāwara / yataḥāwaru",
+      "german": "miteinander debattieren / im Dialog stehen",
+      "grammar_tip_de": "Stamm VI (تَفَاعَلَ) drueckt Gegenseitigkeit aus (aus حِوَارٌ = Dialog).",
+      "present": {
+        "أَنَا": "أَتَحَاوَرُ",
+        "أَنْتَ": "تَتَحَاوَرُ",
+        "أَنْتِ": "تَتَحَاوَرِينَ",
+        "هُوَ": "يَتَحَاوَرُ",
+        "هِيَ": "تَتَحَاوَرُ",
+        "نَحْنُ": "نَتَحَاوَرُ"
+      },
+      "past": {
+        "أَنَا": "تَحَاوَرْتُ",
+        "أَنْتَ": "تَحَاوَرْتَ",
+        "أَنْتِ": "تَحَاوَرْتِ",
+        "هُوَ": "تَحَاوَرَ",
+        "هِيَ": "تَحَاوَرَتْ",
+        "نَحْنُ": "تَحَاوَرْنَا"
+      }
+    },
+    {
+      "id": "verb_istaqbala",
+      "cefr": "C1",
+      "form": "Stamm X (اِسْتَفْعَلَ)",
+      "root_ar": "ق ب ل",
+      "infinitive_ar": "اِسْتَقْبَلَ / يَسْتَقْبِلُ",
+      "transliteration": "istaqbala / yastaqbilu",
+      "german": "empfangen / begruessen / entgegenblicken",
+      "grammar_tip_de": "Stamm X (اِسْتَـ) signalisiert 'erbitten / annehmen'. Aus derselben Wurzel ق-ب-ل stammt المُسْتَقْبَلُ (Zukunft).",
+      "present": {
+        "أَنَا": "أَسْتَقْبِلُ",
+        "أَنْتَ": "تَسْتَقْبِلُ",
+        "أَنْتِ": "تَسْتَقْبِلِينَ",
+        "هُوَ": "يَسْتَقْبِلُ",
+        "هِيَ": "تَسْتَقْبِلُ",
+        "نَحْنُ": "نَسْتَقْبِلُ"
+      },
+      "past": {
+        "أَنَا": "اِسْتَقْبَلْتُ",
+        "أَنْتَ": "اِسْتَقْبَلْتَ",
+        "أَنْتِ": "اِسْتَقْبَلْتِ",
+        "هُوَ": "اِسْتَقْبَلَ",
+        "هِيَ": "اِسْتَقْبَلَتْ",
+        "نَحْنُ": "اِسْتَقْبَلْنَا"
+      }
     }
   ]
 }

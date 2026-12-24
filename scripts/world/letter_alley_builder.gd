@@ -8,11 +8,13 @@ const Phase3BuilderScript := preload("res://scripts/world/phase3_regions_builder
 const Phase4BuilderScript := preload("res://scripts/world/phase4_regions_builder.gd")
 const PerfManagerScript := preload("res://scripts/world/world_performance_manager.gd")
 const DayNightScript := preload("res://scripts/world/day_night_cycle.gd")
+const LanternManagerScript := preload("res://scripts/world/lantern_atmosphere_manager.gd")
 
 var player: PlayerController
 var ui_manager: CanvasLayer
 var perf_manager: WorldPerformanceManager
 var day_night: DayNightCycle
+var lantern_manager: LanternAtmosphereManager
 var _sun_light: DirectionalLight3D
 var _world_env_node: WorldEnvironment
 
@@ -66,6 +68,12 @@ func _attach_performance_manager() -> void:
 	day_night.configure(_sun_light, _world_env_node)
 	if ui_manager and ui_manager.has_method("bind_day_night_cycle"):
 		ui_manager.bind_day_night_cycle(day_night)
+
+	lantern_manager = LanternManagerScript.new()
+	lantern_manager.name = "LanternAtmosphereManager"
+	add_child(lantern_manager)
+	lantern_manager.build_lanterns()
+	lantern_manager.bind_day_night(day_night)
 
 
 func _unhandled_input(event: InputEvent) -> void:

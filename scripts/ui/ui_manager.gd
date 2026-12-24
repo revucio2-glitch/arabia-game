@@ -4,6 +4,7 @@ extends CanvasLayer
 ## Sprachraetsel-Tor, Reisekodex (Alphabet, Wortschatz, SRS, Profil/Backup) und RTL-Schreibtafel.
 
 const WritingPadScript := preload("res://scripts/ui/writing_pad.gd")
+const MinimapScript := preload("res://scripts/ui/minimap_hud.gd")
 
 var _player: PlayerController
 var _perf_manager: WorldPerformanceManager
@@ -12,6 +13,7 @@ var _active_modal: Control = null
 
 # HUD-Elemente
 var _hud_root: Control
+var _minimap: MinimapHUD
 var _stats_label: Label
 var _compass_label: Label
 var _compass_timer: float = 0.0
@@ -61,6 +63,8 @@ func bind_player(p: PlayerController) -> void:
 	_player = p
 	if _player:
 		_player.interactable_focus_changed.connect(_on_focus_changed)
+	if _minimap:
+		_minimap.bind_player(_player)
 
 
 func bind_performance_manager(pm: WorldPerformanceManager) -> void:
@@ -226,6 +230,15 @@ func _build_hud() -> void:
 	_toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_toast_label.visible = false
 	root.add_child(_toast_label)
+
+	# Kompakte 2D-Live-Minimap rechts oben (unter dem Kompass)
+	_minimap = MinimapScript.new()
+	_minimap.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_minimap.offset_left = -140
+	_minimap.offset_right = -16
+	_minimap.offset_top = 114
+	_minimap.offset_bottom = 238
+	root.add_child(_minimap)
 
 
 func _build_touch_controls_if_needed() -> void:
@@ -706,6 +719,7 @@ func open_codex() -> void:
 	tabs.add_child(_build_codex_alphabet_tab())
 	tabs.add_child(_build_codex_vocab_tab())
 	tabs.add_child(_build_codex_roots_tab())
+	tabs.add_child(_build_codex_verbs_tab())
 	tabs.add_child(_build_codex_library_tab())
 	tabs.add_child(_build_codex_contrast_tab())
 	tabs.add_child(_build_codex_sentence_tab())
@@ -714,6 +728,78 @@ func open_codex() -> void:
 	tabs.add_child(_build_codex_profile_tab())
 
 	_open_modal(panel)
+
+
+var _verb_idx: int = 0
+var _verb_tense: String = "present"
+
+
+func _build_codex_verbs_tab() -> VBoxContainer:
+	var box := VBoxContainer.new()
+	box.name = "Verben (تَصْرِيف)"
+	box.add_theme_constant_override("separation", 8)
+
+	if ContentDB.verb_conjugations_list.is_empty():
+		var empty_lbl := Label.new()
+		empty_lbl.text = "Keine Verbkonjugationen geladen."
+		box.add_child(empty_lbl)
+		return box
+
+	var vb: Dictionary = ContentDB.verb_conjugations_list[_verb_idx % ContentDB.verb_conjugations_list.size()]
+	var nav_row := HBoxContainer.new()
+	nav_row.add_theme_constant_override("separation", 6)
+	box.add_child(nav_row)
+
+	var btn_prev := Button.new()
+	btn_prev.text = "◀ Vorheriges Verb"
+	btn_prev.pressed.connect(func():
+		_verb_idx = (_verb_idx - 1 + ContentDB.verb_conjugations_list.size()) % ContentDB.verb_conjugations_list.size()
+		open_codex()
+	)
+	nav_row.add_child(btn_prev)
+
+	var btn_next := Button.new()
+	btn_next.text = "Naechstes Verb ▶"
+	btn_next.pressed.connect(func():
+		_verb_idx = (_verb_idx + 1) % ContentDB.verb_conjugations_list.size()
+		open_codex()
+	)
+	nav_row.add_child(btn_next)
+
+	var btn_tense := Button.new()
+	btn_tense.text = "Zeitform: %s" % ("Praesens (المُضَارِع)" if _verb_tense == "present" else "Vergangenheit (المَاضِي)")
+	btn_tense.pressed.connect(func():
+		_verb_tense = "past" if _verb_tense == "present" else "present"
+		open_codex()
+	)
+	nav_row.add_child(btn_tense)
+
+	var hmode := ProfileManager.get_harakat_mode()
+	var title := Label.new()
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	title.text = "[%s | %s | Wurzel: %s]  %s  —  %s (%s)" % [
+		vb["cefr"], vb["form"], vb["root_ar"],
+		ArabicTextHelper.format_arabic(String(vb["infinitive_ar"]), hmode, true),
+		vb["german"], vb["transliteration"],
+	]
+	box.add_child(title)
+
+	var forms: Dictionary = vb.get(_verb_tense, {})
+	for pron in ["أَنَا", "أَنْتَ", "أَنْتِ", "هُوَ", "هِيَ", "نَحْنُ"]:
+		var form_ar := String(forms.get(pron, ""))
+		var row_lbl := Label.new()
+		row_lbl.text = "  %s   ->   %s" % [
+			ArabicTextHelper.format_arabic(pron, hmode, true),
+			ArabicTextHelper.format_arabic(form_ar, hmode, true),
+		]
+		box.add_child(row_lbl)
+
+	var tip := Label.new()
+	tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	tip.text = "Tipp: " + String(vb.get("grammar_tip_de", ""))
+	tip.modulate = Color(1.0, 0.90, 0.55)
+	box.add_child(tip)
+	return box
 
 
 var _sentence_idx: int = 0

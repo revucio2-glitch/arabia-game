@@ -198,9 +198,35 @@ class TestWebEditionPlaywrightE2E(unittest.TestCase):
             self.assertTrue(page.evaluate("() => state.solvedSentences.has('sent_a1_book')"))
             page.keyboard.press("Escape")
 
-            # 11. Reisekodex (C1 Filter, Wortwurzeln, Backup Export), Kontrast-Hoeren & SRS
+            # 11. Verbkonjugation (تَصْرِيف) & Hoer-Diktat (الإِمْلَاءُ)
+            page.click("#btn-quick-verbs")
+            self.assertIn("Stamm I", page.text_content("#dialog-body"))
+            page.click("#v-tense")
+            self.assertIn("Vergangenheit", page.text_content("#v-tense"))
+            # Richtige Form fuer نَحْنُ im Past von كَتَبَ = كَتَبْنَا klicken
+            page.locator("#verb-quiz-opts button", has_text="كَتَبْنَا").click()
+            self.assertIn("Richtig!", page.text_content("#verb-fb"))
+            self.assertTrue(page.evaluate("() => state.solvedVerbs.has('verb_kataba')"))
+            page.keyboard.press("Escape")
+
+            page.click("#btn-quick-dictation")
+            self.assertEqual(page.locator("#dict-choices button").count(), 4)
+            page.click("#dict-hint")
+            self.assertIn("Lautschrift:", page.text_content("#dialog-body"))
+            target_vid = page.evaluate("() => DATA.vocabulary[0].id")
+            page.locator(f"#dict-choices button[data-vid='{target_vid}']").click()
+            self.assertIn("Richtig!", page.text_content("#dict-fb"))
+            self.assertEqual(page.evaluate("() => state.dictationStreak"), 1)
+            page.keyboard.press("Escape")
+
+            # 12. Reisekodex (C1 Filter, Live-Suche + XSS-Schutz, Wortwurzeln, Backup Export), Kontrast & SRS
             page.click("#btn-open-codex")
             page.locator(".codex-tab", has_text="Wortschatz").click()
+            page.fill("#vocab-search", "Laterne")
+            self.assertIn("فَانُوسٌ", page.text_content("#vocab-list-wrap"))
+            page.fill("#vocab-search", "<script>alert(1)</script>")
+            self.assertIn("Keine Treffer", page.text_content("#vocab-list-wrap"))
+            page.fill("#vocab-search", "")
             page.locator(".cefr-btn", has_text="C1").click()
             self.assertIn("Meisterurkunde", page.text_content("#dialog-body"))
             page.locator(".codex-tab", has_text="Wortwurzeln").click()
@@ -212,6 +238,7 @@ class TestWebEditionPlaywrightE2E(unittest.TestCase):
             self.assertEqual(exported["format"], "arabia-save-v1")
             self.assertIn("gate_marifa", exported["openGates"])
             self.assertIn("sent_a1_book", exported["solvedSentences"])
+            self.assertIn("verb_kataba", exported["solvedVerbs"])
             page.keyboard.press("Escape")
 
             page.click("#btn-quick-contrast")
@@ -223,21 +250,34 @@ class TestWebEditionPlaywrightE2E(unittest.TestCase):
             page.locator(".srs-rate", has_text="Gut").click()
             page.keyboard.press("Escape")
 
-            # 12. LocalStorage-Persistenz ueber Reload verifizieren
+            # 13. LocalStorage-Persistenz ueber Reload verifizieren
             xp_before = page.evaluate("() => state.xp")
-            self.assertGreater(xp_before, 500)
+            self.assertGreater(xp_before, 550)
             page.reload(wait_until="domcontentloaded")
             page.wait_for_timeout(150)
             xp_after = page.evaluate("() => state.xp")
             self.assertEqual(xp_before, xp_after, "LocalStorage-Speicherstand wurde nach Reload nicht wiederhergestellt.")
 
-            # 13. 2-Klick-Reset verifizieren
+            # 14. 2-Klick-Reset + fehlerhafte Backups ablehnen + echter .arabia-save Datei-Import
             page.click("#btn-open-codex")
             page.locator(".codex-tab", has_text="Erfolge").click()
             page.click("#btn-reset-save")  # Erster Klick: Bestaetigung anfordern
             self.assertEqual(page.evaluate("() => state.xp"), xp_before)
             page.click("#btn-reset-save")  # Zweiter Klick: loeschen
             self.assertEqual(page.evaluate("() => state.xp"), 0)
+
+            self.assertFalse(page.evaluate("() => importSaveJson('not-json').ok"))
+            self.assertFalse(page.evaluate("() => importSaveJson('{\"format\":\"wrong\"}').ok"))
+            page.locator("#input-import-save").set_input_files(
+                {
+                    "name": "test_backup.arabia-save",
+                    "mimeType": "application/json",
+                    "buffer": exported_raw.encode("utf-8"),
+                }
+            )
+            page.wait_for_timeout(150)
+            self.assertEqual(page.evaluate("() => state.xp"), exported["xp"])
+            self.assertTrue(page.evaluate("() => state.solvedVerbs.has('verb_kataba')"))
             page.keyboard.press("Escape")
 
             self.assertEqual(errors, [], f"Browser meldete Fehler: {errors}")

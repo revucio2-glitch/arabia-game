@@ -118,5 +118,35 @@
       {"id": "b", "ar": "تَرْكُ القِرَاءَةِ", "de": "Aufhoeren zu lesen", "is_correct": 0, "feedback_de": "Der Text betont ausdruecklich das Verstaendnis des Wurzelsystems (فَهِمَ نِظَامَ الجُذُورِ الثُّلَاثِيَّةِ)."}
     ],
     "reward_xp": 150
+  },
+  {
+    "id": "story_b2_cordoba_oud",
+    "cefr": "B2",
+    "region_id": "palast_des_wissens",
+    "title_de": "Die Melodie der Oud im Palastgarten",
+    "title_ar": "لَحْنُ العُودِ فِي حَدِيقَةِ القَصْرِ",
+    "text_ar_vocalized": "عِنْدَ الغُرُوبِ تُضِيءُ الفَوَانِيسُ حَوْلَ النَّافُورَةِ فِي فِنَاءِ القَصْرِ. يَجْلِسُ المُوسِيقِيُّ تَحْتَ القُبَّةِ وَيَعْزِفُ عَلَى العُودِ لَحْنًا يَجْمَعُ بَيْنَ الحِكْمَةِ وَالإِبْدَاعِ. وَمِنْ كَلِمَةِ العُودِ أَخَذَتْ لُغَاتٌ أُورُوبِّيَّةٌ كَثِيرَةٌ اِسْمَ هَذِهِ الآلَةِ.",
+    "translation_de": "Bei Sonnenuntergang leuchten die Laternen rund um den Springbrunnen im Palasthof. Der Musiker sitzt unter der Kuppel und spielt auf der Oud eine Melodie, die Weisheit und Kreativitaet vereint. Und vom arabischen Wort al-'ud uebernahmen viele europaeische Sprachen den Namen dieses Instruments (Laute).",
+    "restoration_question_de": "Welches europaeische Instrumentenwort stammt laut Text von العُودُ ab?",
+    "choices": [
+      {"id": "a", "ar": "آلَةُ العُودِ (Laute)", "de": "Die Laute (von al-'ud)", "is_correct": 1, "feedback_de": "Richtig! Das deutsche Wort 'Laute' (und engl. 'lute') geht direkt auf arabisch العُودُ (al-'ud) zurueck."},
+      {"id": "b", "ar": "النَّافُورَةُ", "de": "Der Springbrunnen", "is_correct": 0, "feedback_de": "النَّافُورَةُ bedeutet Springbrunnen; der Text nennt das Musikinstrument العُودُ (Laute)."}
+    ],
+    "reward_xp": 160
+  },
+  {
+    "id": "story_c1_philosophy_dialogue",
+    "cefr": "C1",
+    "region_id": "koenigreich_der_meister",
+    "title_de": "Philosophie des Dialogs und der Logik",
+    "title_ar": "فَلْسَفَةُ الحِوَارِ وَالمَنْطِقِ",
+    "text_ar_vocalized": "يَرَى المُفَكِّرُونَ أَنَّ المَنْطِقَ وَالبَلَاغَةَ لَا يَتَعَارَضَانِ، بَلْ يُكَمِّلَانِ بَعْضَهُمَا فِي بِنَاءِ الِاسْتِنْتَاجِ السَّلِيمِ. فَاللُّغَةُ العَرَبِيَّةُ الفُصْحَى تَمْنَحُ المُتَحَاوِرِينَ دِقَّةً فِي التَّحْلِيلِ وَفَصَاحَةً فِي التَّعْبِيرِ، مِمَّا يُعَزِّزُ التَّعَاوُنَ وَالِاحْتِرَامَ المُتَبَادَلَ.",
+    "translation_de": "Die Denker sind der Ansicht, dass Logik und Rhetorik einander nicht widersprechen, sondern einander beim Aufbau einer stichhaltigen Schlussfolgerung ergaenzen. Das Moderne Hocharabisch verleiht den Gespraechspartnern Praezision in der Analyse und Eloquenz im Ausdruck, was Zusammenarbeit und gegenseitigen Respekt staerkt.",
+    "restoration_question_de": "In welchem Verhaeltnis stehen Logik (المَنْطِقُ) und Rhetorik (البَلَاغَةُ) laut Text?",
+    "choices": [
+      {"id": "a", "ar": "يُكَمِّلَانِ بَعْضَهُمَا فِي بِنَاءِ الِاسْتِنْتَاجِ السَّلِيمِ", "de": "Sie ergaenzen einander beim Aufbau einer stichhaltigen Schlussfolgerung", "is_correct": 1, "feedback_de": "Meisterhaft (C1)! لَا يَتَعَارَضَانِ، بَلْ يُكَمِّلَانِ بَعْضَهُمَا = sie widersprechen sich nicht, sondern ergaenzen einander."},
+      {"id": "b", "ar": "يَتَعَارَضَانِ دَائِمًا", "de": "Sie widersprechen sich immer", "is_correct": 0, "feedback_de": "Achte auf die Verneinung لَا يَتَعَارَضَانِ (sie widersprechen sich NICHT), gefolgt von بَلْ (sondern)."}
+    ],
+    "reward_xp": 210
   }
 ]

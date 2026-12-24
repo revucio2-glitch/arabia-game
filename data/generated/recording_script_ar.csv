@@ -329,6 +329,106 @@ voc_exp_qasida,vocab_C1,قَصِيدَةٌ,qaṣīdatun,Gedicht / Kasside,assets
 voc_exp_fann,vocab_B2,فَنٌّ,fannun,Kunst,assets/audio/voice/voc_exp_fann.ogg,assets/audio/voice/voc_exp_fann_slow.ogg
 voc_exp_khatt,vocab_B1,خَطٌّ,ḫaṭṭun,Schrift / Kalligrafie / Linie,assets/audio/voice/voc_exp_khatt.ogg,assets/audio/voice/voc_exp_khatt_slow.ogg
 voc_exp_khattat,vocab_B1,خَطَّاطٌ,ḫaṭṭāṭun,Kalligraf (Wurzel خ ط ط),assets/audio/voice/voc_exp_khattat.ogg,assets/audio/voice/voc_exp_khattat_slow.ogg
+voc_v12_fanus,vocab_A1,فَانُوسٌ,fānūsun,Laterne,assets/audio/voice/voc_v12_fanus.ogg,assets/audio/voice/voc_v12_fanus_slow.ogg
+voc_v12_qamar_badr,vocab_A1,بَدْرٌ,badrun,Vollmond,assets/audio/voice/voc_v12_qamar_badr.ogg,assets/audio/voice/voc_v12_qamar_badr_slow.ogg
+voc_v12_hilal,vocab_A1,هِلَالٌ,hilālun,Mondsichel,assets/audio/voice/voc_v12_hilal.ogg,assets/audio/voice/voc_v12_hilal_slow.ogg
+voc_v12_ghayma,vocab_A1,غَيْمَةٌ,ġaymatun,Wolke,assets/audio/voice/voc_v12_ghayma.ogg,assets/audio/voice/voc_v12_ghayma_slow.ogg
+voc_v12_rih,vocab_A1,رِيحٌ,rīḥun,Wind,assets/audio/voice/voc_v12_rih.ogg,assets/audio/voice/voc_v12_rih_slow.ogg
+voc_v12_thalj,vocab_A1,ثَلْجٌ,ṯalǧun,Schnee / Eis,assets/audio/voice/voc_v12_thalj.ogg,assets/audio/voice/voc_v12_thalj_slow.ogg
+voc_v12_qaws,vocab_A1,قَوْسٌ,qawsun,Bogen / Torbogen,assets/audio/voice/voc_v12_qaws.ogg,assets/audio/voice/voc_v12_qaws_slow.ogg
+voc_v12_qubba,vocab_A2,قُبَّةٌ,qubbatun,Kuppel,assets/audio/voice/voc_v12_qubba.ogg,assets/audio/voice/voc_v12_qubba_slow.ogg
+voc_v12_manara,vocab_A2,مَنَارَةٌ,manāratun,Minarett / Leuchtturm,assets/audio/voice/voc_v12_manara.ogg,assets/audio/voice/voc_v12_manara_slow.ogg
+voc_v12_nafura,vocab_A2,نَافُورَةٌ,nāfūratun,Springbrunnen,assets/audio/voice/voc_v12_nafura.ogg,assets/audio/voice/voc_v12_nafura_slow.ogg
+voc_v12_fakhkhar,vocab_A2,فَخَّارٌ,faḫḫārun,Toepferware / Keramik,assets/audio/voice/voc_v12_fakhkhar.ogg,assets/audio/voice/voc_v12_fakhkhar_slow.ogg
+voc_v12_nuhas,vocab_A2,نُحَاسٌ,nuḥāsun,Kupfer / Messing,assets/audio/voice/voc_v12_nuhas.ogg,assets/audio/voice/voc_v12_nuhas_slow.ogg
+voc_v12_harir,vocab_A2,حَرِيرٌ,ḥarīrun,Seide,assets/audio/voice/voc_v12_harir.ogg,assets/audio/voice/voc_v12_harir_slow.ogg
+voc_v12_suf,vocab_A2,صُوفٌ,ṣūfun,Wolle,assets/audio/voice/voc_v12_suf.ogg,assets/audio/voice/voc_v12_suf_slow.ogg
+voc_v12_khashab,vocab_A1,خَشَبٌ,ḫašabun,Holz,assets/audio/voice/voc_v12_khashab.ogg,assets/audio/voice/voc_v12_khashab_slow.ogg
+voc_v12_fidda,vocab_A2,فِضَّةٌ,fiḍḍatun,Silber,assets/audio/voice/voc_v12_fidda.ogg,assets/audio/voice/voc_v12_fidda_slow.ogg
+voc_v12_dhahab,vocab_A1,ذَهَبٌ,ḏahabun,Gold,assets/audio/voice/voc_v12_dhahab.ogg,assets/audio/voice/voc_v12_dhahab_slow.ogg
+voc_v12_ud,vocab_A2,عُودٌ,ʿūdun,Oud (arabische Laute),assets/audio/voice/voc_v12_ud.ogg,assets/audio/voice/voc_v12_ud_slow.ogg
+voc_v12_nay,vocab_A2,نَايٌ,nāyun,Nay (Rohrfloete),assets/audio/voice/voc_v12_nay.ogg,assets/audio/voice/voc_v12_nay_slow.ogg
+voc_v12_lahn,vocab_B1,لَحْنٌ,laḥnun,Melodie / Klang,assets/audio/voice/voc_v12_lahn.ogg,assets/audio/voice/voc_v12_lahn_slow.ogg
+voc_v12_ighniya,vocab_A2,أُغْنِيَةٌ,uġniyatun,Lied,assets/audio/voice/voc_v12_ighniya.ogg,assets/audio/voice/voc_v12_ighniya_slow.ogg
+voc_v12_sihha,vocab_A2,صِحَّةٌ,ṣiḥḥatun,Gesundheit,assets/audio/voice/voc_v12_sihha.ogg,assets/audio/voice/voc_v12_sihha_slow.ogg
+voc_v12_dawa,vocab_A2,دَوَاءٌ,dawāʾun,Medizin / Heilmittel,assets/audio/voice/voc_v12_dawa.ogg,assets/audio/voice/voc_v12_dawa_slow.ogg
+voc_v12_mustashfa,vocab_A2,مُسْتَشْفًى,mustašfan,Krankenhaus,assets/audio/voice/voc_v12_mustashfa.ogg,assets/audio/voice/voc_v12_mustashfa_slow.ogg
+voc_v12_shifa,vocab_B1,شِفَاءٌ,šifāʾun,Heilung / Genesung,assets/audio/voice/voc_v12_shifa.ogg,assets/audio/voice/voc_v12_shifa_slow.ogg
+voc_v12_ashab,vocab_A2,أَعْشَابٌ,aʿšābun,Kraeuter,assets/audio/voice/voc_v12_ashab.ogg,assets/audio/voice/voc_v12_ashab_slow.ogg
+voc_v12_zayt,vocab_A1,زَيْتٌ,zaytun,Oel (z. B. Olivenoel),assets/audio/voice/voc_v12_zayt.ogg,assets/audio/voice/voc_v12_zayt_slow.ogg
+voc_v12_zaytun,vocab_A1,زَيْتُونٌ,zaytūnun,Oliven,assets/audio/voice/voc_v12_zaytun.ogg,assets/audio/voice/voc_v12_zaytun_slow.ogg
+voc_v12_rumman,vocab_A2,رُمَّانٌ,rummānun,Granatapfel,assets/audio/voice/voc_v12_rumman.ogg,assets/audio/voice/voc_v12_rumman_slow.ogg
+voc_v12_inab,vocab_A1,عِنَبٌ,ʿinabun,Trauben,assets/audio/voice/voc_v12_inab.ogg,assets/audio/voice/voc_v12_inab_slow.ogg
+voc_v12_burtuqal,vocab_A1,بُرْتُقَالٌ,burtuqālun,Orange,assets/audio/voice/voc_v12_burtuqal.ogg,assets/audio/voice/voc_v12_burtuqal_slow.ogg
+voc_v12_qahwa,vocab_A1,قَهْوَةٌ,qahwatun,Kaffee,assets/audio/voice/voc_v12_qahwa.ogg,assets/audio/voice/voc_v12_qahwa_slow.ogg
+voc_v12_hal,vocab_A2,هَالٌ,hālun,Kardamom,assets/audio/voice/voc_v12_hal.ogg,assets/audio/voice/voc_v12_hal_slow.ogg
+voc_v12_zaafaran,vocab_A2,زَعْفَرَانٌ,zaʿfarānun,Safran,assets/audio/voice/voc_v12_zaafaran.ogg,assets/audio/voice/voc_v12_zaafaran_slow.ogg
+voc_v12_qirfa,vocab_A2,قِرْفَةٌ,qirfatun,Zimt,assets/audio/voice/voc_v12_qirfa.ogg,assets/audio/voice/voc_v12_qirfa_slow.ogg
+voc_v12_khabbaz,vocab_A2,خَبَّازٌ,ḫabbāzun,Baecker,assets/audio/voice/voc_v12_khabbaz.ogg,assets/audio/voice/voc_v12_khabbaz_slow.ogg
+voc_v12_najjar,vocab_A2,نَجَّارٌ,naǧǧārun,Tischler / Schreiner,assets/audio/voice/voc_v12_najjar.ogg,assets/audio/voice/voc_v12_najjar_slow.ogg
+voc_v12_khattat,vocab_B1,خَطَّاطٌ,ḫaṭṭāṭun,Kalligraf,assets/audio/voice/voc_v12_khattat.ogg,assets/audio/voice/voc_v12_khattat_slow.ogg
+voc_v12_falaki,vocab_B1,فَلَكِيٌّ,falakiyyun,Astronom,assets/audio/voice/voc_v12_falaki.ogg,assets/audio/voice/voc_v12_falaki_slow.ogg
+voc_v12_muarrikh,vocab_B2,مُؤَرِّخٌ,muʾarriḫun,Historiker,assets/audio/voice/voc_v12_muarrikh.ogg,assets/audio/voice/voc_v12_muarrikh_slow.ogg
+voc_v12_mutarjim,vocab_B1,مُتَرْجِمٌ,mutarǧimun,Uebersetzer / Dolmetscher,assets/audio/voice/voc_v12_mutarjim.ogg,assets/audio/voice/voc_v12_mutarjim_slow.ogg
+voc_v12_tarjama,vocab_B1,تَرْجَمَةٌ,tarǧamatun,Uebersetzung,assets/audio/voice/voc_v12_tarjama.ogg,assets/audio/voice/voc_v12_tarjama_slow.ogg
+voc_v12_qamus,vocab_B1,قَامُوسٌ,qāmūsun,Woerterbuch / Lexikon,assets/audio/voice/voc_v12_qamus.ogg,assets/audio/voice/voc_v12_qamus_slow.ogg
+voc_v12_jumla,vocab_A2,جُمْلَةٌ,ǧumlatun,Satz,assets/audio/voice/voc_v12_jumla.ogg,assets/audio/voice/voc_v12_jumla_slow.ogg
+voc_v12_fil,vocab_B1,فِعْلٌ,fiʿlun,Verb / Tat,assets/audio/voice/voc_v12_fil.ogg,assets/audio/voice/voc_v12_fil_slow.ogg
+voc_v12_ism,vocab_A1,اِسْمٌ,ismun,Name / Substantiv,assets/audio/voice/voc_v12_ism.ogg,assets/audio/voice/voc_v12_ism_slow.ogg
+voc_v12_sifa,vocab_B1,صِفَةٌ,ṣifatun,Adjektiv / Eigenschaft,assets/audio/voice/voc_v12_sifa.ogg,assets/audio/voice/voc_v12_sifa_slow.ogg
+voc_v12_damir,vocab_B1,ضَمِيرٌ,ḍamīrun,Pronomen / Gewissen,assets/audio/voice/voc_v12_damir.ogg,assets/audio/voice/voc_v12_damir_slow.ogg
+voc_v12_tasrif,vocab_B2,تَصْرِيفٌ,taṣrīfun,Konjugation / Flexion,assets/audio/voice/voc_v12_tasrif.ogg,assets/audio/voice/voc_v12_tasrif_slow.ogg
+voc_v12_imla,vocab_B1,إِمْلَاءٌ,imlāʾun,Diktat / Rechtschreibung,assets/audio/voice/voc_v12_imla.ogg,assets/audio/voice/voc_v12_imla_slow.ogg
+voc_v12_qawaid,vocab_B1,قَوَاعِدُ,qawāʿidu,Grammatik / Regeln,assets/audio/voice/voc_v12_qawaid.ogg,assets/audio/voice/voc_v12_qawaid_slow.ogg
+voc_v12_dhakira,vocab_B1,ذَاكِرَةٌ,ḏākiratun,Gedaechtnis / Erinnerung,assets/audio/voice/voc_v12_dhakira.ogg,assets/audio/voice/voc_v12_dhakira_slow.ogg
+voc_v12_tikrar,vocab_B1,تَكْرَارٌ,takrārun,Wiederholung,assets/audio/voice/voc_v12_tikrar.ogg,assets/audio/voice/voc_v12_tikrar_slow.ogg
+voc_v12_itqan,vocab_B2,إِتْقَانٌ,itqānun,Meisterschaft / Perfektion,assets/audio/voice/voc_v12_itqan.ogg,assets/audio/voice/voc_v12_itqan_slow.ogg
+voc_v12_madi,vocab_B1,المَاضِي,al-māḍī,Vergangenheit,assets/audio/voice/voc_v12_madi.ogg,assets/audio/voice/voc_v12_madi_slow.ogg
+voc_v12_hadir,vocab_B1,الحَاضِرُ,al-ḥāḍiru,Gegenwart / anwesend,assets/audio/voice/voc_v12_hadir.ogg,assets/audio/voice/voc_v12_hadir_slow.ogg
+voc_v12_mustaqbal,vocab_B1,المُسْتَقْبَلُ,al-mustaqbalu,Zukunft,assets/audio/voice/voc_v12_mustaqbal.ogg,assets/audio/voice/voc_v12_mustaqbal_slow.ogg
+voc_v12_lahza,vocab_A2,لَحْظَةٌ,laḥẓatun,Augenblick / Moment,assets/audio/voice/voc_v12_lahza.ogg,assets/audio/voice/voc_v12_lahza_slow.ogg
+voc_v12_qarn,vocab_B2,قَرْنٌ,qarnun,Jahrhundert,assets/audio/voice/voc_v12_qarn.ogg,assets/audio/voice/voc_v12_qarn_slow.ogg
+voc_v12_ghurub,vocab_B1,غُرُوبٌ,ġurūbun,Sonnenuntergang,assets/audio/voice/voc_v12_ghurub.ogg,assets/audio/voice/voc_v12_ghurub_slow.ogg
+voc_v12_shuruq,vocab_B1,شُرُوقٌ,šurūqun,Sonnenaufgang,assets/audio/voice/voc_v12_shuruq.ogg,assets/audio/voice/voc_v12_shuruq_slow.ogg
+voc_v12_ufuq,vocab_B2,أُفُقٌ,ufuqun,Horizont,assets/audio/voice/voc_v12_ufuq.ogg,assets/audio/voice/voc_v12_ufuq_slow.ogg
+voc_v12_sahil,vocab_B1,سَاحِلٌ,sāḥilun,Kueste / Ufer,assets/audio/voice/voc_v12_sahil.ogg,assets/audio/voice/voc_v12_sahil_slow.ogg
+voc_v12_wadi,vocab_A2,وَادٍ,wādin,Tal / Wadi,assets/audio/voice/voc_v12_wadi.ogg,assets/audio/voice/voc_v12_wadi_slow.ogg
+voc_v12_ghaba,vocab_A2,غَابَةٌ,ġābatun,Wald,assets/audio/voice/voc_v12_ghaba.ogg,assets/audio/voice/voc_v12_ghaba_slow.ogg
+voc_v12_saqr,vocab_A2,صَقْرٌ,ṣaqrun,Falke,assets/audio/voice/voc_v12_saqr.ogg,assets/audio/voice/voc_v12_saqr_slow.ogg
+voc_v12_ghazal,vocab_A2,غَزَالٌ,ġazālun,Gazelle,assets/audio/voice/voc_v12_ghazal.ogg,assets/audio/voice/voc_v12_ghazal_slow.ogg
+voc_v12_farasha,vocab_A1,فَرَاشَةٌ,farāšatun,Schmetterling,assets/audio/voice/voc_v12_farasha.ogg,assets/audio/voice/voc_v12_farasha_slow.ogg
+voc_v12_nahla,vocab_A1,نَحْلَةٌ,naḥlatun,Biene,assets/audio/voice/voc_v12_nahla.ogg,assets/audio/voice/voc_v12_nahla_slow.ogg
+voc_v12_asad,vocab_A1,أَسَدٌ,asadun,Loewe,assets/audio/voice/voc_v12_asad.ogg,assets/audio/voice/voc_v12_asad_slow.ogg
+voc_v12_taawun,vocab_B2,تَعَاوُنٌ,taʿāwunun,Zusammenarbeit / Kooperation,assets/audio/voice/voc_v12_taawun.ogg,assets/audio/voice/voc_v12_taawun_slow.ogg
+voc_v12_ihtiram,vocab_B1,اِحْتِرَامٌ,iḥtirāmun,Respekt / Achtung,assets/audio/voice/voc_v12_ihtiram.ogg,assets/audio/voice/voc_v12_ihtiram_slow.ogg
+voc_v12_masuliya,vocab_B2,مَسْؤُولِيَّةٌ,masʾūliyyatun,Verantwortung,assets/audio/voice/voc_v12_masuliya.ogg,assets/audio/voice/voc_v12_masuliya_slow.ogg
+voc_v12_ibda,vocab_B2,إِبْدَاعٌ,ibdāʿun,Kreativitaet / Schoepfungskraft,assets/audio/voice/voc_v12_ibda.ogg,assets/audio/voice/voc_v12_ibda_slow.ogg
+voc_v12_turath,vocab_B2,تُرَاثٌ,turāṯun,Kulturerbe / Ueberlieferung,assets/audio/voice/voc_v12_turath.ogg,assets/audio/voice/voc_v12_turath_slow.ogg
+voc_v12_hadaf,vocab_B1,هَدَفٌ,hadafun,Ziel,assets/audio/voice/voc_v12_hadaf.ogg,assets/audio/voice/voc_v12_hadaf_slow.ogg
+voc_v12_natija,vocab_B1,نَتِيجَةٌ,natīǧatun,Ergebnis / Resultat,assets/audio/voice/voc_v12_natija.ogg,assets/audio/voice/voc_v12_natija_slow.ogg
+voc_v12_sabab,vocab_B1,سَبَبٌ,sababun,Grund / Ursache,assets/audio/voice/voc_v12_sabab.ogg,assets/audio/voice/voc_v12_sabab_slow.ogg
+voc_v12_hall,vocab_B1,حَلٌّ,ḥallun,Loesung,assets/audio/voice/voc_v12_hall.ogg,assets/audio/voice/voc_v12_hall_slow.ogg
+voc_v12_fikra,vocab_A2,فِكْرَةٌ,fikratun,Idee / Gedanke,assets/audio/voice/voc_v12_fikra.ogg,assets/audio/voice/voc_v12_fikra_slow.ogg
+voc_v12_tafkir,vocab_B2,تَفْكِيرٌ,tafkīrun,Denken / Ueberlegung,assets/audio/voice/voc_v12_tafkir.ogg,assets/audio/voice/voc_v12_tafkir_slow.ogg
+voc_v12_mufakkir,vocab_C1,مُفَكِّرٌ,mufakkirun,Denker / Philosoph,assets/audio/voice/voc_v12_mufakkir.ogg,assets/audio/voice/voc_v12_mufakkir_slow.ogg
+voc_v12_falsafa,vocab_C1,فَلْسَفَةٌ,falsafatun,Philosophie,assets/audio/voice/voc_v12_falsafa.ogg,assets/audio/voice/voc_v12_falsafa_slow.ogg
+voc_v12_mantiq,vocab_C1,مَنْطِقٌ,manṭiqun,Logik,assets/audio/voice/voc_v12_mantiq.ogg,assets/audio/voice/voc_v12_mantiq_slow.ogg
+voc_v12_nutq,vocab_B1,نُطْقٌ,nuṭqun,Aussprache / Artikulation,assets/audio/voice/voc_v12_nutq.ogg,assets/audio/voice/voc_v12_nutq_slow.ogg
+voc_v12_balagha,vocab_C1,بَلَاغَةٌ,balāġatun,Rhetorik / Sprachkunst,assets/audio/voice/voc_v12_balagha.ogg,assets/audio/voice/voc_v12_balagha_slow.ogg
+voc_v12_fasaha,vocab_C1,فَصَاحَةٌ,faṣāḥatun,Sprachreinheit / Eloquenz,assets/audio/voice/voc_v12_fasaha.ogg,assets/audio/voice/voc_v12_fasaha_slow.ogg
+voc_v12_bayna_ma,vocab_B2,بَيْنَمَا,baynamā,waehrend / wohingegen,assets/audio/voice/voc_v12_bayna_ma.ogg,assets/audio/voice/voc_v12_bayna_ma_slow.ogg
+voc_v12_raghma,vocab_B2,رَغْمَ,raġma,trotz,assets/audio/voice/voc_v12_raghma.ogg,assets/audio/voice/voc_v12_raghma_slow.ogg
+voc_v12_min_ajli,vocab_B2,مِنْ أَجْلِ,min aǧli,fuer / zugunsten von / um ... willen,assets/audio/voice/voc_v12_min_ajli.ogg,assets/audio/voice/voc_v12_min_ajli_slow.ogg
+voc_v12_bi_sababi,vocab_B1,بِسَبَبِ,bi-sababi,wegen / aufgrund von,assets/audio/voice/voc_v12_bi_sababi.ogg,assets/audio/voice/voc_v12_bi_sababi_slow.ogg
+voc_v12_idha,vocab_B1,إِذَا,iḏā,wenn / falls,assets/audio/voice/voc_v12_idha.ogg,assets/audio/voice/voc_v12_idha_slow.ogg
+voc_v12_laalla,vocab_C1,لَعَلَّ,laʿalla,vielleicht / hoffentlich,assets/audio/voice/voc_v12_laalla.ogg,assets/audio/voice/voc_v12_laalla_slow.ogg
+voc_v12_muashir,vocab_C1,مُؤَشِّرٌ,muʾašširun,Hinweis / Indikator,assets/audio/voice/voc_v12_muashir.ogg,assets/audio/voice/voc_v12_muashir_slow.ogg
+voc_v12_istintaj,vocab_C1,اِسْتِنْتَاجٌ,istintāǧun,Schlussfolgerung / Fazit,assets/audio/voice/voc_v12_istintaj.ogg,assets/audio/voice/voc_v12_istintaj_slow.ogg
+voc_v12_dalil,vocab_B2,دَلِيلٌ,dalīlun,Beweis / Wegweiser / Leitfaden,assets/audio/voice/voc_v12_dalil.ogg,assets/audio/voice/voc_v12_dalil_slow.ogg
+voc_v12_tahlil,vocab_C1,تَحْلِيلٌ,taḥlīlun,Analyse,assets/audio/voice/voc_v12_tahlil.ogg,assets/audio/voice/voc_v12_tahlil_slow.ogg
+voc_v12_tawazun,vocab_C1,تَوَازُنٌ,tawāzunun,Gleichgewicht / Balance,assets/audio/voice/voc_v12_tawazun.ogg,assets/audio/voice/voc_v12_tawazun_slow.ogg
+voc_v12_wazn,vocab_B2,وَزْنٌ,waznun,Gewicht / arabisches Wortmuster,assets/audio/voice/voc_v12_wazn.ogg,assets/audio/voice/voc_v12_wazn_slow.ogg
+voc_v12_salam_daim,vocab_C1,دَائِمٌ,dāʾimun,dauerhaft / bestaendig,assets/audio/voice/voc_v12_salam_daim.ogg,assets/audio/voice/voc_v12_salam_daim_slow.ogg
 dlg_karim_1,dialogue_dlg_karim_intro,السَّلَامُ عَلَيْكُمْ! مَرْحَبًا بِكَ فِي مَدِينَةِ الحُرُوفِ.,as-salāmu ʿalaykum! marḥaban bika fī madīnati l-ḥurūf.,Friede sei mit euch! Willkommen in der Stadt der Buchstaben.,assets/audio/voice/dlg_karim_1.ogg,assets/audio/voice/dlg_karim_1_slow.ogg
 dlg_karim_2,dialogue_dlg_karim_intro,انْظُرْ إِلَى البَابِ الكَبِيرِ. حُرُوفُهُ مَفْقُودَةٌ! هَلْ تَعْرِفُ كَلِمَةَ 'Tor' بِالعَرَبِيَّةِ؟,unẓur ilā l-bābi l-kabīr. ḥurūfuhu mafqūda! hal taʿrifu kalimata 'Tor' bi-l-ʿarabiyya?,Schau auf das grosse Tor. Seine Buchstaben sind verschwunden! Kennst du das Wort fuer 'Tor' auf Arabisch?,assets/audio/voice/dlg_karim_2.ogg,assets/audio/voice/dlg_karim_2_slow.ogg
 dlg_karim_3,dialogue_dlg_karim_intro,مُمْتَازٌ! ابْحَثْ عَنِ الحُرُوفِ فِي أَحْيَاءِ المَدِينَةِ ثُمَّ افْتَحِ البَابَ.,mumtāzun! ibḥaṯ ʿani l-ḥurūfi fī aḥyāʾi l-madīnati ṯumma ftaḥi l-bāb.,Ausgezeichnet! Suche die Buchstaben in den Vierteln der Stadt und oeffne dann das Tor.,assets/audio/voice/dlg_karim_3.ogg,assets/audio/voice/dlg_karim_3_slow.ogg
@@ -382,3 +482,5 @@ story_c1_charter_citadel,library_C1,كُتِبَ هَذَا المِيثَاقُ
 story_a1_bazaar_colors,library_A1,فِي السُّوقِ الكَبِيرِ أَلْوَانٌ كَثِيرَةٌ. التُّفَّاحُ أَحْمَرُ وَالتَّمْرُ حُلْوٌ. الحَلِيبُ أَبْيَضُ وَالقَمِيصُ أَزْرَقُ. التَّاجِرُ يُوسُفُ يَبْتَسِمُ وَيَقُولُ: مَرْحَبًا، مَاذَا تُرِيدُ؟,,Farben auf dem Grossen Basar (A1),assets/audio/voice/story_a1_bazaar_colors.ogg,assets/audio/voice/story_a1_bazaar_colors_slow.ogg
 story_b1_oasis_rider,library_B1,رَكِبَ المُسَافِرُ الحِصَانَ السَّرِيعَ صَبَاحَ الخَمِيسِ. قَبْلَ السَّفَرِ شَرِبَ حَلِيبًا بِالتَّمْرِ تَحْتَ النَّخْلَةِ. بَعْدَ سَاعَةٍ وَصَلَ إِلَى رِمَالِ الصَّحْرَاءِ وَرَأَى صَقْرًا يَطِيرُ فَوْقَ الجَبَلِ.,,Der Ritt zwischen Oase und Duenen (B1),assets/audio/voice/story_b1_oasis_rider.ogg,assets/audio/voice/story_b1_oasis_rider_slow.ogg
 story_b2_roots_bridge,library_B2,تُعَدُّ اللُّغَةُ العَرَبِيَّةُ الفُصْحَى جِسْرًا يَرْبِطُ بَيْنَ التَّارِيخِ وَالمُسْتَقْبَلِ. إِذَا فَهِمَ القَارِئُ نِظَامَ الجُذُورِ الثُّلَاثِيَّةِ، اِسْتَطَاعَ أَنْ يَسْتَخْرِجَ مَعَانِيَ كَلِمَاتٍ كَثِيرَةٍ مِنَ السِّيَاقِ دُونَ تَوَقُّفٍ.,,Die Sprache als Bruecke der Kulturen (B2),assets/audio/voice/story_b2_roots_bridge.ogg,assets/audio/voice/story_b2_roots_bridge_slow.ogg
+story_b2_cordoba_oud,library_B2,عِنْدَ الغُرُوبِ تُضِيءُ الفَوَانِيسُ حَوْلَ النَّافُورَةِ فِي فِنَاءِ القَصْرِ. يَجْلِسُ المُوسِيقِيُّ تَحْتَ القُبَّةِ وَيَعْزِفُ عَلَى العُودِ لَحْنًا يَجْمَعُ بَيْنَ الحِكْمَةِ وَالإِبْدَاعِ. وَمِنْ كَلِمَةِ العُودِ أَخَذَتْ لُغَاتٌ أُورُوبِّيَّةٌ كَثِيرَةٌ اِسْمَ هَذِهِ الآلَةِ.,,Die Melodie der Oud im Palastgarten (B2),assets/audio/voice/story_b2_cordoba_oud.ogg,assets/audio/voice/story_b2_cordoba_oud_slow.ogg
+story_c1_philosophy_dialogue,library_C1,يَرَى المُفَكِّرُونَ أَنَّ المَنْطِقَ وَالبَلَاغَةَ لَا يَتَعَارَضَانِ، بَلْ يُكَمِّلَانِ بَعْضَهُمَا فِي بِنَاءِ الِاسْتِنْتَاجِ السَّلِيمِ. فَاللُّغَةُ العَرَبِيَّةُ الفُصْحَى تَمْنَحُ المُتَحَاوِرِينَ دِقَّةً فِي التَّحْلِيلِ وَفَصَاحَةً فِي التَّعْبِيرِ، مِمَّا يُعَزِّزُ التَّعَاوُنَ وَالِاحْتِرَامَ المُتَبَادَلَ.,,Philosophie des Dialogs und der Logik (C1),assets/audio/voice/story_c1_philosophy_dialogue.ogg,assets/audio/voice/story_c1_philosophy_dialogue_slow.ogg

@@ -24,6 +24,8 @@ var furniture_by_id: Dictionary = {}
 var stories_list: Array = []
 var stories_by_id: Dictionary = {}
 var contrast_pairs_list: Array = []
+var verb_conjugations_list: Array = []
+var verbs_by_id: Dictionary = {}
 
 var is_loaded: bool = false
 
@@ -83,6 +85,11 @@ func load_bundle() -> bool:
 
 	contrast_pairs_list = parsed.get("contrast_pairs", [])
 
+	verb_conjugations_list = parsed.get("verb_conjugations", [])
+	verbs_by_id.clear()
+	for vb in verb_conjugations_list:
+		verbs_by_id[vb["id"]] = vb
+
 	is_loaded = true
 	return true
 
@@ -129,3 +136,7 @@ func get_furniture(furn_id: String) -> Dictionary:
 
 func get_story(story_id: String) -> Dictionary:
 	return stories_by_id.get(story_id, {})
+
+
+func get_verb(verb_id: String) -> Dictionary:
+	return verbs_by_id.get(verb_id, {})

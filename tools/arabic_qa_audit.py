@@ -80,6 +80,22 @@ def run_audit(project_root: Path) -> tuple[list[str], list[str], dict]:
         if HARAKAT_RE.search(st.get("text_ar_unvocalized", "")):
             errors.append(f"Bibliotheks-Text {st['id']}: unvokalisierte Fassung enthaelt noch Harakat.")
 
+    # 5. Verbkonjugationen pruefen
+    for vb in bundle.get("verb_conjugations", []):
+        for tense in ("present", "past"):
+            for pron, form_ar in vb.get(tense, {}).items():
+                if not HARAKAT_RE.search(form_ar):
+                    errors.append(f"Verb {vb['id']} ({tense}/{pron}): fehlende Harakat in '{form_ar}'.")
+                if BAD_BIDI_RE.search(form_ar):
+                    errors.append(f"Verb {vb['id']} ({tense}/{pron}): Bidi-Steuerzeichen gefunden.")
+
+    # 6. Kontrastpaare pruefen
+    for cp in bundle.get("contrast_pairs", []):
+        for side in ("word_a", "word_b"):
+            w = cp.get(side, {}).get("ar", "")
+            if not HARAKAT_RE.search(w):
+                errors.append(f"Kontrastpaar {cp['id']} ({side}): fehlende Harakat.")
+
     summary = {
         "letters": len(bundle.get("letters", [])),
         "vocabulary": len(bundle.get("vocabulary", [])),
@@ -89,13 +105,15 @@ def run_audit(project_root: Path) -> tuple[list[str], list[str], dict]:
         "recipes": len(bundle.get("recipes", [])),
         "furniture": len(bundle.get("furniture", [])),
         "library_stories": len(bundle.get("library_stories", [])),
+        "verb_conjugations": len(bundle.get("verb_conjugations", [])),
+        "contrast_pairs": len(bundle.get("contrast_pairs", [])),
         "audio_entries": len(recorded_ids),
         "cefr_counts": dict(sorted(cefr_counts.items())),
         "region_counts": dict(sorted(region_counts.items())),
     }
 
     report_lines = [
-        "# ARABIA – Sprachwissenschaftlicher & Technischer QA-Bericht (Phase 5)",
+        "# ARABIA – Sprachwissenschaftlicher & Technischer QA-Bericht (Release v1.2.0)",
         "",
         f"**Status:** {'BESTANDEN (0 kritische Fehler)' if not errors else f'FEHLGESCHLAGEN ({len(errors)} Fehler)'}",
         "",
@@ -111,6 +129,8 @@ def run_audit(project_root: Path) -> tuple[list[str], list[str], dict]:
         f"| Interaktive arabische Kochrezepte | {summary['recipes']} |",
         f"| Platzierbare Oasenhaus-Moebel | {summary['furniture']} |",
         f"| Gestufte Bibliotheks-Texte (A1–C1) | {summary['library_stories']} |",
+        f"| Verbkonjugations-Tabellen (Staemme I–X, Praesens & Vergangenheit) | {summary['verb_conjugations']} |",
+        f"| Kontrast-Hoerpaare (Minimalpaare) | {summary['contrast_pairs']} |",
         f"| Audio-Aufnahmeskript-Eintraege | {summary['audio_entries']} |",
         "",
         "## CEFR-Verteilung im Wortschatz",

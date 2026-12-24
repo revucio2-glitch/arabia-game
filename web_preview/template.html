@@ -147,9 +147,11 @@
           <h3 class="font-semibold text-[var(--muted-foreground)] uppercase tracking-wide text-[11px]">Schnell-Training</h3>
           <div class="grid grid-cols-2 gap-1.5">
             <button id="btn-quick-cooking" type="button" class="px-2 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] font-medium">Kueche (6)</button>
-            <button id="btn-quick-library" type="button" class="px-2 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] font-medium">Bibliothek (8)</button>
+            <button id="btn-quick-library" type="button" class="px-2 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] font-medium">Bibliothek (10)</button>
             <button id="btn-quick-contrast" type="button" class="px-2 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] font-medium">Kontrast-Hoeren</button>
             <button id="btn-quick-sentences" type="button" class="px-2 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] font-medium">Satzbau (A1–C1)</button>
+            <button id="btn-quick-verbs" type="button" class="px-2 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] font-medium">Verben (تَصْرِيف)</button>
+            <button id="btn-quick-dictation" type="button" class="px-2 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] font-medium">Hoer-Diktat</button>
             <button id="btn-quick-srs" type="button" class="col-span-2 px-2 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] font-medium">Offline-SRS Wiederholung</button>
           </div>
         </div>
@@ -278,6 +280,9 @@
       openedChests: new Set(),
       restoredStories: new Set(),
       solvedSentences: new Set(),
+      solvedVerbs: new Set(),
+      dictationSolved: new Set(),
+      dictationStreak: 0,
       player: { x: 0, y: 1.65, z: 10.5, yaw: 0 },
       gateAnims: {},
       keys: new Set(),
@@ -288,7 +293,8 @@
 
     const SET_KEYS = [
       "discovered", "written", "solvedDialogs", "openGates",
-      "cookedRecipes", "placedFurniture", "openedChests", "restoredStories", "solvedSentences"
+      "cookedRecipes", "placedFurniture", "openedChests", "restoredStories",
+      "solvedSentences", "solvedVerbs", "dictationSolved"
     ];
 
     function buildSavePayload() {
@@ -301,18 +307,43 @@
       return out;
     }
 
+    function applySaveObject(s) {
+      if (!s || typeof s !== "object" || s.format !== "arabia-save-v1") {
+        return { ok: false, error: "Ungueltiges Speicherformat (erwartet arabia-save-v1)." };
+      }
+      const xp = Number(s.xp);
+      const coins = Number(s.coins);
+      if (!Number.isFinite(xp) || xp < 0 || !Number.isFinite(coins) || coins < 0) {
+        return { ok: false, error: "Ungueltige XP- oder Muenzwerte im Backup." };
+      }
+      state.xp = Math.floor(xp);
+      state.coins = Math.floor(coins);
+      state.mode = s.mode === "scholar" ? "scholar" : "explorer";
+      state.harakat = s.harakat === "off" ? "off" : "full";
+      SET_KEYS.forEach((k) => {
+        state[k] = new Set(Array.isArray(s[k]) ? s[k].filter((x) => typeof x === "string") : []);
+      });
+      return { ok: true };
+    }
+
+    function importSaveJson(rawText) {
+      try {
+        const parsed = JSON.parse(String(rawText));
+        const res = applySaveObject(parsed);
+        if (!res.ok) return res;
+        persistSave();
+        updateUI();
+        return { ok: true };
+      } catch (_) {
+        return { ok: false, error: "Datei enthaelt kein gueltiges JSON." };
+      }
+    }
+
     function loadSave() {
       try {
         const raw = localStorage.getItem(SAVE_KEY);
         if (!raw) return;
-        const s = JSON.parse(raw);
-        state.xp = Number(s.xp || 0);
-        state.coins = Number(s.coins ?? 45);
-        state.mode = s.mode === "scholar" ? "scholar" : "explorer";
-        state.harakat = s.harakat === "off" ? "off" : "full";
-        SET_KEYS.forEach((k) => {
-          if (Array.isArray(s[k])) state[k] = new Set(s[k]);
-        });
+        applySaveObject(JSON.parse(raw));
       } catch (_) {}
     }
 
@@ -496,6 +527,15 @@
         addBoxFaces(drawables, side * 8.4, 3.0, 4.0, 3.6, 6.0, 14.0, reg.wallA, reg.wallB, reg.wallA);
         addBoxFaces(drawables, side * 8.4, 3.5, -9.5, 3.6, 7.0, 13.0, reg.wallB, reg.wallA, reg.wallB);
         addBoxFaces(drawables, side * 8.4, 2.8, -19.5, 3.6, 5.6, 7.0, reg.wallA, reg.wallB, reg.wallA);
+        // Arabische Laternen (فَانُوسٌ) an beiden Seiten der Strasse
+        [6.5, -2.5, -12.0].forEach((lz) => {
+          addBoxFaces(drawables, side * 6.15, 1.55, lz, 0.16, 3.1, 0.16, "#3b2c20", "#291e16", "#4b3828");
+          drawables.push({
+            type: "lantern", wx: side * 6.15, wy: 3.25, wz: lz,
+            lit: day.night || day.id === "golden",
+            strong: day.night
+          });
+        });
       });
 
       // Zentrales Wahrzeichen pro Region (Brunnen / Wasserkanal / Obelisk)
@@ -559,6 +599,22 @@
           ctx.closePath();
           ctx.fillStyle = item.fill; ctx.fill();
           if (item.stroke) { ctx.strokeStyle = item.stroke; ctx.lineWidth = 1; ctx.stroke(); }
+        } else if (item.type === "lantern") {
+          const { sx, sy, scale } = item.p;
+          const r = Math.max(6, Math.min(20, scale * 0.22));
+          if (item.lit) {
+            const pulse = 1 + Math.sin(t * 4.2 + item.wz) * 0.08;
+            const hr = r * (item.strong ? 3.8 : 2.5) * pulse;
+            const halo = ctx.createRadialGradient(sx, sy, 2, sx, sy, hr);
+            halo.addColorStop(0, item.strong ? "rgba(255,222,120,0.92)" : "rgba(255,196,92,0.68)");
+            halo.addColorStop(1, "rgba(255,180,70,0)");
+            ctx.fillStyle = halo;
+            ctx.beginPath(); ctx.arc(sx, sy, hr, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.fillStyle = item.lit ? "#fff3c4" : "#b89f74";
+          ctx.fillRect(sx - r * 0.45, sy - r * 0.65, r * 0.9, r * 1.3);
+          ctx.strokeStyle = "#3a2819"; ctx.lineWidth = 1.2;
+          ctx.strokeRect(sx - r * 0.45, sy - r * 0.65, r * 0.9, r * 1.3);
         } else if (item.type === "stele") {
           const { sx, sy, scale } = item.p;
           const r = Math.max(18, Math.min(44, scale * 0.52));
@@ -709,7 +765,7 @@
       document.getElementById("btn-daynight").textContent = `Zeit: ${DAY_PHASES[state.dayIdx].de}`;
       document.getElementById("btn-mode").textContent = state.mode === "explorer" ? "Entdecker (Kind)" : "Gelehrter (Erw.)";
       document.getElementById("btn-harakat").textContent = `Harakat: ${state.harakat === "full" ? "Voll" : "Aus"}`;
-      document.getElementById("quest-step-text").textContent = `${state.discovered.size}/28 Buchstaben · ${state.solvedDialogs.size}/16 Dialoge · ${state.cookedRecipes.size}/6 Rezepte · ${state.restoredStories.size}/8 Texte`;
+      document.getElementById("quest-step-text").textContent = `${state.discovered.size}/${DATA.letters.length} Buchstaben · ${state.solvedDialogs.size}/${DATA.dialogues.length} Dialoge · ${state.cookedRecipes.size}/${DATA.recipes.length} Rezepte · ${state.restoredStories.size}/${DATA.library_stories.length} Texte`;
       document.getElementById("compass-readout").textContent = `Kompass: ${compassLabel()}${state.mounted ? " · Reiten: " + state.mounted : ""}`;
 
       document.querySelectorAll(".region-tab").forEach((b) => {
@@ -1208,14 +1264,17 @@
       } else if (tab === "vocab") {
         const list = cefrFilter === "ALL" ? DATA.vocabulary : DATA.vocabulary.filter((v) => v.cefr === cefrFilter);
         content = `
-          <div class="flex flex-wrap gap-1.5 text-xs">${["ALL", "A0", "A1", "A2", "B1", "B2", "C1"].map((c) => `<button data-cefr="${c}" type="button" class="cefr-btn px-2.5 py-1 rounded border ${c === cefrFilter ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]" : "border-[var(--border)] bg-[var(--background)]"}">${c}</button>`).join("")}</div>
-          <div class="space-y-1.5 max-h-[50vh] overflow-y-auto">${list.slice(0, 80).map((v) => `
-            <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] flex flex-wrap justify-between items-center gap-2 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap gap-1.5">${["ALL", "A0", "A1", "A2", "B1", "B2", "C1"].map((c) => `<button data-cefr="${c}" type="button" class="cefr-btn px-2.5 py-1 rounded border ${c === cefrFilter ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]" : "border-[var(--border)] bg-[var(--background)]"}">${c}</button>`).join("")}</div>
+            <input id="vocab-search" type="search" placeholder="Suchen (DE / AR)..." aria-label="Wortschatz durchsuchen" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-xs min-w-[170px]" />
+          </div>
+          <div id="vocab-list-wrap" class="space-y-1.5 max-h-[50vh] overflow-y-auto">${list.slice(0, 120).map((v) => `
+            <div class="vocab-row p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] flex flex-wrap justify-between items-center gap-2 text-xs">
               <div><span class="px-1.5 py-0.5 rounded bg-[var(--accent)] font-mono text-[11px] mr-1">${v.cefr}</span><strong>${v.german}</strong> <span class="text-[var(--muted-foreground)]">(${v.transliteration})</span></div>
               <div class="ar-text text-lg font-bold" lang="ar" dir="rtl">${fmtAr(v.arabic_vocalized)}</div>
             </div>`).join("")}</div>`;
       } else if (tab === "roots") {
-        content = `<div class="space-y-2">${DATA.word_families.map((wf) => `
+        content = `<div class="space-y-2 max-h-[54vh] overflow-y-auto">${DATA.word_families.map((wf) => `
           <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs space-y-1">
             <div class="font-semibold">Wurzel: <span class="ar-text text-base font-bold mx-1" lang="ar" dir="rtl">${wf.root_ar}</span> (${wf.vocab_ids.length} Woerter)</div>
             <div class="flex flex-wrap gap-1.5">${wf.vocab_ids.map((vid) => { const v = VOCAB_BY_ID[vid]; return v ? `<span class="px-2 py-0.5 rounded bg-[var(--accent)]"><span class="ar-text font-bold" lang="ar" dir="rtl">${fmtAr(v.arabic_vocalized)}</span> (${v.german})</span>` : ""; }).join("")}</div>
@@ -1231,15 +1290,19 @@
           ["Wuestenschatz gefunden", state.openedChests.size >= 1],
           ["Bibliotheks-Restaurator (2 Texte)", state.restoredStories.size >= 2],
           ["Satzbau-Meister (2 Saetze)", state.solvedSentences.size >= 2],
+          ["Verb-Meister (تَصْرِيف)", state.solvedVerbs.size >= 1],
+          ["Hoer-Diktat-Kenner (الإِمْلَاءُ)", state.dictationSolved.size >= 1],
           ["C1-Meisterpruefung bestanden", state.solvedDialogs.has("dlg_hakima_final_exam")]
         ];
         content = `
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">${badges.map(([name, ok]) => `
             <div class="p-2.5 rounded-lg border ${ok ? "border-[var(--primary)] bg-[var(--accent)]" : "border-[var(--border)] bg-[var(--background)]"}">${ok ? "★ " : "○ "}${name}</div>`).join("")}</div>
           <div class="pt-3 mt-2 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="text-[var(--muted-foreground)]">100 % lokaler Offline-Speicherstand (kein Konto, keine Cloud)</span>
+            <span id="save-status-note" class="text-[var(--muted-foreground)]">100 % lokaler Offline-Speicherstand (kein Konto, keine Cloud)</span>
             <div class="flex flex-wrap gap-2">
               <button id="btn-export-save" type="button" class="px-3 py-1.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">Backup (.arabia-save)</button>
+              <button id="btn-import-save" type="button" class="px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] font-medium">Importieren</button>
+              <input id="input-import-save" type="file" accept=".arabia-save,.json" class="hidden" />
               <button id="btn-reset-save" type="button" class="px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)]">${confirmReset ? "Wirklich loeschen? (Klick bestaetigt)" : "Speicherstand zuruecksetzen"}</button>
             </div>
           </div>`;
@@ -1252,6 +1315,35 @@
       document.querySelectorAll(".codex-tab").forEach((b) => b.addEventListener("click", () => openCodexModal(b.dataset.tab, cefrFilter, false)));
       document.querySelectorAll(".cefr-btn").forEach((b) => b.addEventListener("click", () => openCodexModal("vocab", b.dataset.cefr, false)));
       document.querySelectorAll(".codex-wr").forEach((b) => b.addEventListener("click", () => openWritingModal(b.dataset.wr)));
+
+      const vs = document.getElementById("vocab-search");
+      if (vs) {
+        vs.addEventListener("input", () => {
+          const q = vs.value.trim().toLowerCase();
+          const base = cefrFilter === "ALL" ? DATA.vocabulary : DATA.vocabulary.filter((v) => v.cefr === cefrFilter);
+          const filtered = !q ? base : base.filter((v) =>
+            v.german.toLowerCase().includes(q) ||
+            v.transliteration.toLowerCase().includes(q) ||
+            v.arabic_vocalized.includes(q) ||
+            v.arabic_unvocalized.includes(q)
+          );
+          const wrapEl = document.getElementById("vocab-list-wrap");
+          if (filtered.length) {
+            wrapEl.innerHTML = filtered.slice(0, 120).map((v) => `
+              <div class="vocab-row p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] flex flex-wrap justify-between items-center gap-2 text-xs">
+                <div><span class="px-1.5 py-0.5 rounded bg-[var(--accent)] font-mono text-[11px] mr-1">${v.cefr}</span><strong>${v.german}</strong> <span class="text-[var(--muted-foreground)]">(${v.transliteration})</span></div>
+                <div class="ar-text text-lg font-bold" lang="ar" dir="rtl">${fmtAr(v.arabic_vocalized)}</div>
+              </div>`).join("");
+          } else {
+            wrapEl.textContent = "";
+            const emptyP = document.createElement("p");
+            emptyP.className = "text-xs text-[var(--muted-foreground)] p-2";
+            emptyP.textContent = `Keine Treffer fuer '${q}'.`;
+            wrapEl.appendChild(emptyP);
+          }
+        });
+      }
+
       const expBtn = document.getElementById("btn-export-save");
       if (expBtn) {
         expBtn.addEventListener("click", () => {
@@ -1268,11 +1360,29 @@
           showToast("Offline-Backup (.arabia-save) erstellt!");
         });
       }
+      const impBtn = document.getElementById("btn-import-save");
+      const impInp = document.getElementById("input-import-save");
+      if (impBtn && impInp) {
+        impBtn.addEventListener("click", () => impInp.click());
+        impInp.addEventListener("change", async () => {
+          const file = impInp.files && impInp.files[0];
+          if (!file) return;
+          const res = importSaveJson(await file.text());
+          if (res.ok) {
+            showToast("Backup erfolgreich importiert!");
+            openCodexModal("achievements", cefrFilter, false);
+          } else {
+            const note = document.getElementById("save-status-note");
+            if (note) note.textContent = "Import-Fehler: " + res.error;
+            showToast("Import fehlgeschlagen: " + res.error);
+          }
+        });
+      }
       const rstBtn = document.getElementById("btn-reset-save");
       if (rstBtn) {
         rstBtn.addEventListener("click", () => {
           if (!confirmReset) { openCodexModal("achievements", cefrFilter, true); return; }
-          state.xp = 0; state.coins = 45; state.mounted = null;
+          state.xp = 0; state.coins = 45; state.mounted = null; state.dictationStreak = 0;
           SET_KEYS.forEach((k) => state[k].clear());
           try { localStorage.removeItem(SAVE_KEY); } catch (_) {}
           updateUI();
@@ -1280,6 +1390,134 @@
           openCodexModal("achievements", cefrFilter, false);
         });
       }
+      openDialogSafe();
+    }
+
+    function openVerbModal(verbIdx = 0, tense = "present", quizPron = "نَحْنُ", fb = "") {
+      const verbs = DATA.verb_conjugations || [];
+      if (!verbs.length) return;
+      const vb = verbs[verbIdx % verbs.length];
+      const forms = vb[tense] || vb.present;
+      const pronouns = ["أَنَا", "أَنْتَ", "أَنْتِ", "هُوَ", "هِيَ", "نَحْنُ"];
+      const pronLabels = { "أَنَا": "ich", "أَنْتَ": "du (m)", "أَنْتِ": "du (f)", "هُوَ": "er", "هِيَ": "sie", "نَحْنُ": "wir" };
+      const targetForm = forms[quizPron] || forms["نَحْنُ"];
+      const distractors = pronouns.filter((p) => p !== quizPron).map((p) => forms[p]).filter((x, i, a) => x !== targetForm && a.indexOf(x) === i).slice(0, 3);
+      const quizOpts = [targetForm, ...distractors].sort();
+
+      dialogTitle.textContent = `Verbkonjugation (تَصْرِيف) [${vb.cefr}]: ${vb.german}`;
+      dialogBody.innerHTML = `
+        <div class="flex flex-wrap gap-1.5 text-xs">${verbs.map((x, i) => `<button data-vidx="${i}" type="button" class="v-pick px-2 py-1 rounded border ${i === (verbIdx % verbs.length) ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]" : "border-[var(--border)] bg-[var(--background)]"}">${state.solvedVerbs.has(x.id) ? "✓ " : ""}[${x.cefr}] ${x.german}</button>`).join("")}</div>
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] flex flex-wrap justify-between items-center gap-2 text-xs">
+          <div>
+            <div class="font-semibold">${vb.form} · Wurzel: <span class="ar-text text-base font-bold mx-1" lang="ar" dir="rtl">${vb.root_ar}</span></div>
+            <div class="text-[var(--muted-foreground)]">${vb.transliteration} — ${vb.grammar_tip_de}</div>
+          </div>
+          <button id="v-tense" type="button" class="px-3 py-1.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">${tense === "present" ? "Praesens (المُضَارِع)" : "Vergangenheit (المَاضِي)"}</button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+          ${pronouns.map((pr) => `<button type="button" data-say="${forms[pr]}" class="v-say p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] text-center">
+            <div class="text-[var(--muted-foreground)]"><span class="ar-text font-semibold" lang="ar" dir="rtl">${fmtAr(pr)}</span> (${pronLabels[pr]})</div>
+            <div class="ar-text text-xl font-bold mt-0.5" lang="ar" dir="rtl">${fmtAr(forms[pr])}</div>
+          </button>`).join("")}
+        </div>
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2 text-xs">
+          <div class="font-semibold">Konjugations-Quiz: Waehle die richtige Form fuer <span class="ar-text text-base font-bold mx-1" lang="ar" dir="rtl">${fmtAr(quizPron)}</span> (${pronLabels[quizPron]} · ${tense === "present" ? "Praesens" : "Vergangenheit"}):</div>
+          <div id="verb-quiz-opts" class="grid grid-cols-2 gap-2"></div>
+          ${fb ? `<div id="verb-fb" class="p-2 rounded border border-[var(--primary)] bg-[var(--accent)]">${fb}</div>` : ""}
+        </div>`;
+
+      document.querySelectorAll(".v-pick").forEach((b) => b.addEventListener("click", () => openVerbModal(Number(b.dataset.vidx), tense, "نَحْنُ", "")));
+      document.getElementById("v-tense").addEventListener("click", () => openVerbModal(verbIdx, tense === "present" ? "past" : "present", quizPron, ""));
+      document.querySelectorAll(".v-say").forEach((b) => b.addEventListener("click", () => speakArabic(b.dataset.say, true)));
+
+      const qwrap = document.getElementById("verb-quiz-opts");
+      quizOpts.forEach((opt) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "ar-text text-lg font-bold p-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)]";
+        b.setAttribute("lang", "ar"); b.setAttribute("dir", "rtl");
+        b.textContent = fmtAr(opt);
+        b.addEventListener("click", () => {
+          if (opt === targetForm) {
+            const firstTime = !state.solvedVerbs.has(vb.id);
+            state.solvedVerbs.add(vb.id);
+            if (firstTime) { state.xp += 35; state.coins += 15; }
+            playChime([523.25, 659.25, 783.99]);
+            speakArabic(targetForm, false);
+            persistSave(); updateUI();
+            const nextPron = pronouns[(pronouns.indexOf(quizPron) + 1) % pronouns.length];
+            openVerbModal(verbIdx, tense, nextPron, `Richtig! ${quizPron} -> ${targetForm}${firstTime ? " (+35 XP)" : ""}`);
+          } else {
+            playChime([440, 392]);
+            openVerbModal(verbIdx, tense, quizPron, `Noch nicht ganz: '${opt}' gehoert zu einem anderen Pronomen. Schau dir die Tabelle oben an!`);
+          }
+        });
+        qwrap.appendChild(b);
+      });
+      openDialogSafe();
+    }
+
+    function openDictationModal(idx = 0, showHint = false, fb = "") {
+      const pool = DATA.vocabulary;
+      const item = pool[idx % pool.length];
+      const sameCefr = pool.filter((v) => v.cefr === item.cefr && v.id !== item.id);
+      const source = sameCefr.length >= 3 ? sameCefr : pool.filter((v) => v.id !== item.id);
+      const distractors = [];
+      const picked = new Set([item.id]);
+      let step = (idx * 7) % Math.max(1, source.length);
+      for (let tries = 0; distractors.length < 3 && tries < source.length * 2; tries++) {
+        const cand = source[(step + tries * 3) % source.length];
+        if (cand && !picked.has(cand.id)) {
+          picked.add(cand.id);
+          distractors.push(cand);
+        }
+      }
+      const choices = [item, ...distractors].sort((a, b) => a.id.localeCompare(b.id));
+
+      dialogTitle.textContent = `Hoer-Diktat (الإِمْلَاءُ) · Serie: ${state.dictationStreak}`;
+      dialogBody.innerHTML = `
+        <div class="p-4 rounded-lg border border-[var(--border)] bg-[var(--background)] text-center space-y-2">
+          <div class="text-xs text-[var(--muted-foreground)]">[${item.cefr} · ${item.category}] Hoere das arabische Wort und waehle die richtige Schreibweise:</div>
+          <div class="text-lg font-semibold">Deutsch: ${item.german}</div>
+          ${showHint ? `<div class="text-xs font-mono text-[var(--muted-foreground)]">Lautschrift: ${item.transliteration}</div>` : ""}
+          <div class="flex flex-wrap justify-center gap-2 pt-1">
+            <button id="dict-play" type="button" class="px-3 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Wort anhoeren (AR)</button>
+            <button id="dict-slow" type="button" class="px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-xs">Langsam</button>
+            <button id="dict-hint" type="button" class="px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-xs">Lautschrift-Tipp</button>
+          </div>
+        </div>
+        ${fb ? `<div id="dict-fb" class="p-2.5 rounded-lg border border-[var(--primary)] bg-[var(--accent)] text-xs">${fb}</div>` : ""}
+        <div id="dict-choices" class="grid grid-cols-2 gap-2"></div>`;
+
+      document.getElementById("dict-play").addEventListener("click", () => speakArabic(item.arabic_vocalized, false));
+      document.getElementById("dict-slow").addEventListener("click", () => speakArabic(item.arabic_vocalized, true));
+      document.getElementById("dict-hint").addEventListener("click", () => openDictationModal(idx, true, fb));
+
+      const dc = document.getElementById("dict-choices");
+      choices.forEach((ch) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.dataset.vid = ch.id;
+        b.className = "ar-text text-2xl font-bold p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)]";
+        b.setAttribute("lang", "ar"); b.setAttribute("dir", "rtl");
+        b.textContent = fmtAr(ch.arabic_vocalized);
+        b.addEventListener("click", () => {
+          if (ch.id === item.id) {
+            const firstTime = !state.dictationSolved.has(item.id);
+            state.dictationSolved.add(item.id);
+            state.dictationStreak += 1;
+            if (firstTime) { state.xp += 25; state.coins += 10; }
+            playChime([587.33, 880]);
+            persistSave(); updateUI();
+            openDictationModal(idx + 1, false, `Richtig! ${item.arabic_vocalized} = ${item.german} (${item.transliteration})${firstTime ? " (+25 XP)" : ""}`);
+          } else {
+            state.dictationStreak = 0;
+            playChime([440, 392]);
+            openDictationModal(idx, true, `Das war '${ch.german}' (${ch.transliteration}). Hoere genau hin und versuche es noch einmal!`);
+          }
+        });
+        dc.appendChild(b);
+      });
       openDialogSafe();
     }
 
@@ -1317,6 +1555,8 @@
     document.getElementById("btn-quick-library").addEventListener("click", () => openLibraryModal(DATA.library_stories[0].id, false, false, ""));
     document.getElementById("btn-quick-contrast").addEventListener("click", () => openContrastModal());
     document.getElementById("btn-quick-sentences").addEventListener("click", () => openSentenceModal(0, [], ""));
+    document.getElementById("btn-quick-verbs").addEventListener("click", () => openVerbModal(0, "present", "نَحْنُ", ""));
+    document.getElementById("btn-quick-dictation").addEventListener("click", () => openDictationModal(0, false, ""));
     document.getElementById("btn-quick-srs").addEventListener("click", () => openSRSQuizModal(0, false));
 
     loadSave();

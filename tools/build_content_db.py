@@ -137,6 +137,20 @@ def validate_library_stories(stories: list[dict[str, Any]]) -> None:
             raise ValueError(f"Story {sid} benoetigt mindestens eine korrekte Antwort.")
 
 
+def validate_verb_conjugations(verbs: list[dict[str, Any]]) -> None:
+    seen: set[str] = set()
+    required_pronouns = {"أَنَا", "أَنْتَ", "أَنْتِ", "هُوَ", "هِيَ", "نَحْنُ"}
+    for vb in verbs:
+        vid = vb["id"]
+        if vid in seen:
+            raise ValueError(f"Doppelte Verb-ID: {vid}")
+        seen.add(vid)
+        for tense in ("present", "past"):
+            forms = vb.get(tense, {})
+            if not required_pronouns.issubset(forms.keys()):
+                raise ValueError(f"Verb {vid} ({tense}) fehlen Pronomen: {required_pronouns - set(forms.keys())}")
+
+
 def build(project_root: Path) -> dict[str, int]:
     source_dir = project_root / "data" / "source"
     generated_dir = project_root / "data" / "generated"
@@ -172,12 +186,17 @@ def build(project_root: Path) -> dict[str, int]:
     for cf in sorted(source_dir.glob("contrast_pairs_*.json")):
         contrast_pairs.extend(json.loads(cf.read_text(encoding="utf-8")))
 
+    verb_conjugations: list[dict[str, Any]] = []
+    for vbf in sorted(source_dir.glob("verb_conjugations_*.json")):
+        verb_conjugations.extend(json.loads(vbf.read_text(encoding="utf-8")))
+
     validate_letters(letters)
     validate_vocabulary(vocab)
     vocab_ids = {v["id"] for v in vocab}
     validate_dialogues_and_quests(dialogues, quests, vocab_ids)
     validate_recipes_and_furniture(recipes, furniture, vocab_ids)
     validate_library_stories(stories)
+    validate_verb_conjugations(verb_conjugations)
 
     # Wortfamilien nach 3-Konsonanten-Wurzel (الجذر) fuer den B1-Kodex gruppieren
     roots_map: dict[str, list[str]] = defaultdict(list)
@@ -367,12 +386,28 @@ def build(project_root: Path) -> dict[str, int]:
                 ),
             )
 
+        for vb in verb_conjugations:
+            conn.execute(
+                """
+                INSERT INTO verb_conjugations (
+                    id, cefr, form, root_ar, infinitive_ar, transliteration,
+                    german, grammar_tip_de, present_json, past_json
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    vb["id"], vb["cefr"], vb["form"], vb["root_ar"], vb["infinitive_ar"],
+                    vb["transliteration"], vb["german"], vb["grammar_tip_de"],
+                    json.dumps(vb["present"], ensure_ascii=False),
+                    json.dumps(vb["past"], ensure_ascii=False),
+                ),
+            )
+
         conn.commit()
     finally:
         conn.close()
 
     bundle = {
-        "schema_version": 3,
+        "schema_version": 4,
         "language_direction": "de->ar-MSA",
         "letters": letters,
         "vocabulary": vocab,
@@ -383,6 +418,7 @@ def build(project_root: Path) -> dict[str, int]:
         "furniture": furniture,
         "library_stories": stories,
         "contrast_pairs": contrast_pairs,
+        "verb_conjugations": verb_conjugations,
     }
     bundle_path = generated_dir / "content_bundle.json"
     bundle_path.write_text(json.dumps(bundle, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -397,6 +433,7 @@ def build(project_root: Path) -> dict[str, int]:
         "furniture": len(furniture),
         "library_stories": len(stories),
         "contrast_pairs": len(contrast_pairs),
+        "verb_conjugations": len(verb_conjugations),
     }
 
 
@@ -407,5 +444,5 @@ if __name__ == "__main__":
         f"Build erfolgreich: {stats['letters']} Buchstaben, {stats['vocabulary']} Vokabeln "
         f"({stats['word_families']} Wortfamilien), {stats['dialogues']} Dialoge, "
         f"{stats['quests']} Quests, {stats['recipes']} Rezepte, {stats['furniture']} Moebel, "
-        f"{stats['library_stories']} Bibliotheks-Texte -> SQLite & JSON."
+        f"{stats['library_stories']} Bibliotheks-Texte, {stats['verb_conjugations']} Verben -> SQLite & JSON."
     )

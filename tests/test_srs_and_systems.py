@@ -97,17 +97,27 @@ class TestSRSAndExpandedSystems(unittest.TestCase):
         card = simulate_srs_review(card, 3, now)
         self.assertGreater(card["stability"], prev_stab)
 
-    def test_expanded_v1_1_content_thresholds(self) -> None:
+    def test_expanded_v1_2_content_thresholds(self) -> None:
+        import sqlite3
+
         bundle = json.loads(BUNDLE_PATH.read_text(encoding="utf-8"))
         self.assertEqual(len(bundle["letters"]), 28)
-        self.assertGreaterEqual(len(bundle["vocabulary"]), 300)
-        self.assertGreaterEqual(len(bundle["word_families"]), 25)
+        self.assertGreaterEqual(len(bundle["vocabulary"]), 400)
+        self.assertGreaterEqual(len(bundle["word_families"]), 60)
         self.assertEqual(len(bundle["dialogues"]), 16)
         self.assertEqual(len(bundle["quests"]), 20)
         self.assertEqual(len(bundle["recipes"]), 6)
         self.assertEqual(len(bundle["furniture"]), 6)
-        self.assertEqual(len(bundle["library_stories"]), 8)
+        self.assertEqual(len(bundle["library_stories"]), 10)
         self.assertEqual(len(bundle["contrast_pairs"]), 6)
+        self.assertEqual(len(bundle["verb_conjugations"]), 10)
+
+        conn = sqlite3.connect(PROJECT_ROOT / "data" / "arabia_content.db")
+        try:
+            verb_count = conn.execute("SELECT COUNT(*) FROM verb_conjugations").fetchone()[0]
+            self.assertEqual(verb_count, 10)
+        finally:
+            conn.close()
 
     def test_gdscript_bug_hunter_reports_zero_issues(self) -> None:
         issues = gdscript_bug_hunter.scan_gdscript(PROJECT_ROOT)
@@ -120,6 +130,9 @@ class TestSRSAndExpandedSystems(unittest.TestCase):
         self.assertIn('lang="ar" dir="rtl"', html)
         self.assertIn("arabia-save-v1", html)
         self.assertIn("SENTENCE_PUZZLES", html)
+        self.assertIn("openVerbModal", html)
+        self.assertIn("openDictationModal", html)
+        self.assertIn("importSaveJson", html)
 
     def test_arabia_save_backup_round_trip(self) -> None:
         payload = {

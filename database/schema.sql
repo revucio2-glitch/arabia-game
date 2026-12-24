@@ -185,6 +185,20 @@ CREATE TABLE IF NOT EXISTS library_stories (
     reward_xp INTEGER NOT NULL DEFAULT 100
 );
 
+-- 8. Verbkonjugationen (A1-C1, Staemme I-X, Praesens & Vergangenheit)
+CREATE TABLE IF NOT EXISTS verb_conjugations (
+    id TEXT PRIMARY KEY,
+    cefr TEXT NOT NULL CHECK (cefr IN ('A0', 'A1', 'A2', 'B1', 'B2', 'C1')),
+    form TEXT NOT NULL,
+    root_ar TEXT NOT NULL,
+    infinitive_ar TEXT NOT NULL,
+    transliteration TEXT NOT NULL,
+    german TEXT NOT NULL,
+    grammar_tip_de TEXT NOT NULL,
+    present_json TEXT NOT NULL,
+    past_json TEXT NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_vocab_cefr_region ON vocabulary(cefr, region_id);
 CREATE INDEX IF NOT EXISTS idx_vocab_root ON vocabulary(root_ar);
 CREATE INDEX IF NOT EXISTS idx_letters_group ON letters(group_id, order_index);
