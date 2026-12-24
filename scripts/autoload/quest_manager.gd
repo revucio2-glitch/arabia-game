@@ -52,6 +52,7 @@ func record_event(objective_type: String, target_id: String, amount: int = 1) ->
 				or (req_target == "any_alley_letter" and objective_type == "collect_letter")
 				or (req_target == "any_furniture" and objective_type == "place_furniture")
 				or (req_target == "any_mount" and objective_type == "mount_animal")
+				or (req_target == "any_story" and objective_type == "restore_story")
 			)
 			if req_type == objective_type and target_matches:
 				var current := int(steps_prog.get(step_id, 0))
@@ -68,6 +69,8 @@ func record_event(objective_type: String, target_id: String, amount: int = 1) ->
 				var rcoins := int(q.get("reward_coins", 20))
 				ProfileManager.add_xp(rxp)
 				ProfileManager.add_coins(rcoins)
+				if qid == "q_20_final_master_exam":
+					AudioManager.play_sfx("master_fanfare")
 				quest_completed.emit(qid, String(q["title_de"]), rxp, rcoins)
 				notification_requested.emit(
 					"Mission abgeschlossen: %s (+%d XP, +%d Muenzen)" % [q["title_de"], rxp, rcoins],

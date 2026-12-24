@@ -22,18 +22,27 @@ class TestArabiaContentAndProject(unittest.TestCase):
         cls.db_path = PROJECT_ROOT / "data" / "arabia_content.db"
         cls.bundle_path = PROJECT_ROOT / "data" / "generated" / "content_bundle.json"
 
-    def test_phase3_build_outputs_and_scale(self) -> None:
+    def test_phase4_full_a0_to_c1_scale(self) -> None:
         self.assertTrue(self.db_path.is_file(), "SQLite-Datenbank fehlt.")
         self.assertTrue(self.bundle_path.is_file(), "Godot-JSON-Bundle fehlt.")
         self.assertEqual(self.stats["letters"], 28)
-        self.assertGreaterEqual(self.stats["vocabulary"], 160)
-        self.assertGreaterEqual(self.stats["word_families"], 12)
-        self.assertGreaterEqual(self.stats["dialogues"], 11)
-        self.assertGreaterEqual(self.stats["quests"], 14)
+        self.assertGreaterEqual(self.stats["vocabulary"], 200)
+        self.assertGreaterEqual(self.stats["word_families"], 14)
+        self.assertGreaterEqual(self.stats["dialogues"], 16)
+        self.assertGreaterEqual(self.stats["quests"], 20)
         self.assertGreaterEqual(self.stats["recipes"], 3)
         self.assertGreaterEqual(self.stats["furniture"], 6)
+        self.assertGreaterEqual(self.stats["library_stories"], 5)
 
-    def test_sqlite_alphabet_and_phase3_tables(self) -> None:
+    def test_all_six_cefr_levels_covered(self) -> None:
+        bundle = json.loads(self.bundle_path.read_text(encoding="utf-8"))
+        cefr_present = {v["cefr"] for v in bundle["vocabulary"]}
+        self.assertEqual(cefr_present, {"A0", "A1", "A2", "B1", "B2", "C1"})
+
+        story_cefr = {st["cefr"] for st in bundle["library_stories"]}
+        self.assertEqual(story_cefr, {"A1", "A2", "B1", "B2", "C1"})
+
+    def test_sqlite_alphabet_and_all_tables(self) -> None:
         conn = sqlite3.connect(self.db_path)
         try:
             rows = conn.execute(
@@ -44,10 +53,9 @@ class TestArabiaContentAndProject(unittest.TestCase):
             non_connectors = {r[0] for r in rows if r[2] == 0}
             self.assertEqual(non_connectors, {"alif", "dal", "dhal", "ra", "zay", "waw"})
 
-            recipe_count = conn.execute("SELECT COUNT(*) FROM recipes").fetchone()[0]
-            furn_count = conn.execute("SELECT COUNT(*) FROM furniture").fetchone()[0]
-            self.assertGreaterEqual(recipe_count, 3)
-            self.assertGreaterEqual(furn_count, 6)
+            self.assertGreaterEqual(conn.execute("SELECT COUNT(*) FROM recipes").fetchone()[0], 3)
+            self.assertGreaterEqual(conn.execute("SELECT COUNT(*) FROM furniture").fetchone()[0], 6)
+            self.assertGreaterEqual(conn.execute("SELECT COUNT(*) FROM library_stories").fetchone()[0], 5)
         finally:
             conn.close()
 
@@ -55,7 +63,7 @@ class TestArabiaContentAndProject(unittest.TestCase):
         bundle = json.loads(self.bundle_path.read_text(encoding="utf-8"))
         roots = {wf["root_ar"]: wf["vocab_ids"] for wf in bundle["word_families"]}
         self.assertIn("ك ت ب", roots)
-        self.assertGreaterEqual(len(roots["ك ت ب"]), 4)
+        self.assertGreaterEqual(len(roots["ك ت ب"]), 6)
 
     def test_all_28_letters_placed_in_3d_city(self) -> None:
         bundle = json.loads(self.bundle_path.read_text(encoding="utf-8"))
@@ -68,11 +76,11 @@ class TestArabiaContentAndProject(unittest.TestCase):
             )
 
     def test_audio_pipeline_outputs(self) -> None:
-        self.assertEqual(len(self.sfx_files), 7)
+        self.assertEqual(len(self.sfx_files), 9)
         for p in self.sfx_files:
             self.assertTrue(p.is_file() and p.stat().st_size > 1000)
         self.assertTrue(self.recording_csv.is_file())
-        self.assertGreaterEqual(self.recording_rows, 210)
+        self.assertGreaterEqual(self.recording_rows, 270)
         with self.recording_csv.open("r", encoding="utf-8") as f:
             rows = list(csv.DictReader(f))
         self.assertEqual(len(rows), self.recording_rows)

@@ -5,6 +5,7 @@ extends Node3D
 
 const UIManagerScript := preload("res://scripts/ui/ui_manager.gd")
 const Phase3BuilderScript := preload("res://scripts/world/phase3_regions_builder.gd")
+const Phase4BuilderScript := preload("res://scripts/world/phase4_regions_builder.gd")
 
 var player: PlayerController
 var ui_manager: CanvasLayer
@@ -24,7 +25,7 @@ func _ready() -> void:
 	_init_pbr_materials()
 	_build_environment_and_sun()
 	_build_city_architecture()
-	_attach_phase3_open_world()
+	_attach_open_world_regions()
 	_spawn_player()
 	_spawn_all_28_letter_tablets()
 	_spawn_all_npcs()
@@ -32,11 +33,16 @@ func _ready() -> void:
 	_attach_ui_manager()
 
 
-func _attach_phase3_open_world() -> void:
+func _attach_open_world_regions() -> void:
 	var p3: Phase3RegionsBuilder = Phase3BuilderScript.new()
 	p3.name = "Phase3OpenWorld"
 	add_child(p3)
 	p3.build_all_phase3_regions()
+
+	var p4: Phase4RegionsBuilder = Phase4BuilderScript.new()
+	p4.name = "Phase4OpenWorld"
+	add_child(p4)
+	p4.build_all_phase4_regions()
 
 
 func _unhandled_input(event: InputEvent) -> void:

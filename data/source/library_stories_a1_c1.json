@@ -1,0 +1,77 @@
+[
+  {
+    "id": "story_a1_city_morning",
+    "cefr": "A1",
+    "region_id": "palast_des_wissens",
+    "title_de": "Ein Morgen in der Stadt der Buchstaben",
+    "title_ar": "صَبَاحٌ فِي مَدِينَةِ الحُرُوفِ",
+    "text_ar_vocalized": "الشَّمْسُ سَاطِعَةٌ فِي مَدِينَةِ الحُرُوفِ. كَرِيم أُسْتَاذٌ طَيِّبٌ. هُوَ يَكْتُبُ حُرُوفًا جَمِيلَةً بِالقَلَمِ. البَابُ الكَبِيرُ مَفْتُوحٌ اليَوْمَ، وَالسُّوقُ قَرِيبٌ مِنَ السَّاحَةِ.",
+    "translation_de": "Die Sonne scheint hell in der Stadt der Buchstaben. Karim ist ein guetiger Lehrer. Er schreibt schoene Buchstaben mit dem Stift. Das grosse Tor ist heute offen, und der Basar ist nahe beim Platz.",
+    "restoration_question_de": "Welches Wort passt in die beschädigte Zeile: 'كَرِيم يَكْتُبُ حُرُوفًا بِـ ___' (Karim schreibt Buchstaben mit dem ...)?",
+    "choices": [
+      {"id": "a", "ar": "القَلَمِ", "de": "dem Stift", "is_correct": 1, "feedback_de": "Richtig! بِالقَلَمِ = mit dem Stift (Praeposition بِـ verlangt den Genitiv -i)."},
+      {"id": "b", "ar": "البَحْرِ", "de": "dem Meer", "is_correct": 0, "feedback_de": "البَحْرُ ist das Meer. Im Text schreibt Karim mit dem Stift (القَلَمِ)."}
+    ],
+    "reward_xp": 70
+  },
+  {
+    "id": "story_a2_oasis_tea",
+    "cefr": "A2",
+    "region_id": "palast_des_wissens",
+    "title_de": "Gastfreundschaft im Oasental",
+    "title_ar": "الضِّيَافَةُ فِي الوَاحَةِ",
+    "text_ar_vocalized": "فِي الوَاحَةِ بَيْتٌ جَمِيلٌ وَحَدِيقَةٌ خَضْرَاءُ. طَبَخَتْ أَمِينَةُ شُورْبَةَ العَدَسِ وَأَعَدَّتْ شَايًا بِالنَّعْنَاعِ وَالعَسَلِ. جَلَسَ الأَصْدِقَاءُ عَلَى السَّجَّادَةِ الحَمْرَاءِ وَشَكَرُوهَا كَثِيرًا.",
+    "translation_de": "In der Oase gibt es ein schoenes Haus und einen gruenen Garten. Amina kochte Linsensuppe und bereitete Tee mit Minze und Honig zu. Die Freunde sassen auf dem roten Teppich und dankten ihr sehr.",
+    "restoration_question_de": "Worauf sassen die Freunde im Oasenhaus?",
+    "choices": [
+      {"id": "a", "ar": "عَلَى السَّجَّادَةِ الحَمْرَاءِ", "de": "Auf dem roten Teppich", "is_correct": 1, "feedback_de": "Genau! Beachte die weibliche Farbform الحَمْرَاءِ passend zum femininen Nomen السَّجَّادَةِ."},
+      {"id": "b", "ar": "فِي المِينَاءِ", "de": "Im Hafen", "is_correct": 0, "feedback_de": "Im Text heisst es: جَلَسَ الأَصْدِقَاءُ عَلَى السَّجَّادَةِ الحَمْرَاءِ (auf dem roten Teppich)."}
+    ],
+    "reward_xp": 85
+  },
+  {
+    "id": "story_b1_caravan_compass",
+    "cefr": "B1",
+    "region_id": "palast_des_wissens",
+    "title_de": "Das Tagebuch der Karawane",
+    "title_ar": "يَوْمِيَّاتُ القَافِلَةِ",
+    "text_ar_vocalized": "سَافَرَتِ القَافِلَةُ أَمْسِ عَبْرَ الصَّحْرَاءِ الوَاسِعَةِ. لَمْ يَضِعِ المُسَافِرُونَ لِأَنَّهُمْ حَمَلُوا خَرِيطَةً وَبُوصَلَةً. عِنْدَ البِئْرِ القَدِيمَةِ اتَّجَهُوا شَمَالًا حَتَّى وَصَلُوا إِلَى آثَارِ النُّجُومِ.",
+    "translation_de": "Die Karawane reiste gestern durch die weite Wueste. Die Reisenden verirrten sich nicht, weil sie eine Karte und einen Kompass trugen. Am alten Brunnen gingen sie nach Norden, bis sie die Sternenruinen erreichten.",
+    "restoration_question_de": "Warum verirrten sich die Reisenden nicht (لَمْ يَضِعِ المُسَافِرُونَ)?",
+    "choices": [
+      {"id": "a", "ar": "لِأَنَّهُمْ حَمَلُوا خَرِيطَةً وَبُوصَلَةً", "de": "Weil sie eine Karte und einen Kompass trugen", "is_correct": 1, "feedback_de": "Hervorragend gelesen! لِأَنَّهُمْ = weil sie, خَرِيطَةٌ = Karte, بُوصَلَةٌ = Kompass."},
+      {"id": "b", "ar": "لِأَنَّهُمْ بَقُوا فِي السُّوقِ", "de": "Weil sie auf dem Basar blieben", "is_correct": 0, "feedback_de": "Die Karawane reiste durch die Wueste und nutzte Karte & Kompass (خَرِيطَةً وَبُوصَلَةً)."}
+    ],
+    "reward_xp": 110
+  },
+  {
+    "id": "story_b2_observatory",
+    "cefr": "B2",
+    "region_id": "palast_des_wissens",
+    "title_de": "Das Observatorium des Palastes",
+    "title_ar": "مَرْصَدُ قَصْرِ المَعْرِفَةِ",
+    "text_ar_vocalized": "اِزْدَهَرَ عِلْمُ الفَلَكِ وَالهَنْدَسَةِ فِي قَصْرِ المَعْرِفَةِ. المَخْطُوطَاتُ الَّتِي اِكْتَشَفَهَا العُلَمَاءُ تَشْرَحُ كَيْفَ يَسْتَخْرِجُ البَاحِثُونَ الجُذُورَ اللُّغَوِيَّةَ وَكَيْفَ تَسَاهَمَتِ التَّرْجَمَةُ فِي تَوَاصُلِ الثَّقَافَاتِ.",
+    "translation_de": "Astronomie und Geometrie bluehten im Palast des Wissens auf. Die Manuskripte, die die Gelehrten entdeckten, erklaeren, wie Forscher Sprachwurzeln ableiten und wie die Uebersetzung zur Verbindung der Kulturen beitrug.",
+    "restoration_question_de": "Welches Relativpronomen steht richtig nach dem unbelebten Plural المَخْطُوطَاتُ (die Manuskripte)?",
+    "choices": [
+      {"id": "a", "ar": "الَّتِي", "de": "الَّتِي (Feminin Singular fuer unbelebte Plurale)", "is_correct": 1, "feedback_de": "Exzellent (B2)! Im Hocharabischen werden unbelebte Plurale grammatikalisch wie Feminin Singular behandelt -> الَّتِي."},
+      {"id": "b", "ar": "الَّذِينَ", "de": "الَّذِينَ (Maskulin Plural fuer Personen)", "is_correct": 0, "feedback_de": "الَّذِينَ nutzt man nur fuer maennliche/gemischte Personengruppen. Fuer unbelebte Dinge im Plural (المَخْطُوطَاتُ) steht immer الَّتِي!"}
+    ],
+    "reward_xp": 140
+  },
+  {
+    "id": "story_c1_charter_citadel",
+    "cefr": "C1",
+    "region_id": "koenigreich_der_meister",
+    "title_de": "Die Urkunde der wiederhergestellten Sprache",
+    "title_ar": "مِيثَاقُ اللُّغَةِ المُسْتَعَادَةِ",
+    "text_ar_vocalized": "كُتِبَ هَذَا المِيثَاقُ فِي قَلْعَةِ الأَسَاتِذَةِ لِيُحْفَظَ التُّرَاثُ لِلْأَجْيَالِ القَادِمَةِ. إِذَا اِجْتَمَعَ الحِوَارُ وَالحِكْمَةُ، تَوَصَّلَ المَجْلِسُ إِلَى اِتِّفَاقٍ عَادِلٍ. وَلَوْ أُهْمِلَتِ اللُّغَةُ، لَضَاعَتْ ذَاكِرَةُ المَمْلَكَةِ، لَكِنْ مَنْ جَدَّ وَجَدَ.",
+    "translation_de": "Diese Urkunde wurde in der Zitadelle der Meister geschrieben, damit das Kulturerbe fuer kommende Generationen bewahrt wird. Wenn Dialog und Weisheit zusammenkommen, gelangt der Rat zu einer fairen Einigung. Waere die Sprache vernachlaessigt worden, waere das Gedaechtnis des Koenigreichs verloren gegangen – doch wer sich anstrengt, gelangt ans Ziel.",
+    "restoration_question_de": "Welche beiden Verben im Text stehen im inneren Passiv (المَبْنِيُّ لِلْمَجْهُول)?",
+    "choices": [
+      {"id": "a", "ar": "كُتِبَ وَ يُحْفَظُ", "de": "كُتِبَ (wurde geschrieben) & يُحْفَظُ (wird bewahrt)", "is_correct": 1, "feedback_de": "Meisterhaft (C1)! Du hast sowohl das Vergangenheits-Passiv (u–i–a: كُتِبَ) als auch das Praesens-Passiv (u–a: يُحْفَظُ) sicher erkannt."},
+      {"id": "b", "ar": "اِجْتَمَعَ وَ تَوَصَّلَ", "de": "اِجْتَمَعَ & تَوَصَّلَ", "is_correct": 0, "feedback_de": "اِجْتَمَعَ (Stamm VIII) und تَوَصَّلَ (Stamm V) stehen im Aktiv. Die Passivformen sind كُتِبَ (wurde geschrieben) und يُحْفَظُ (wird bewahrt)."}
+    ],
+    "reward_xp": 200
+  }
+]

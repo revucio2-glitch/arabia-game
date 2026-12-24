@@ -63,6 +63,8 @@ def generate_default_sfx(project_root: Path) -> list[Path]:
         "cook_done.wav": [(440.00, 0.10, 0.32), (554.37, 0.12, 0.35), (659.25, 0.20, 0.40)],
         "coin_buy.wav": [(987.77, 0.08, 0.30), (1318.51, 0.18, 0.34)],
         "treasure_open.wav": [(392.00, 0.12, 0.35), (493.88, 0.12, 0.38), (587.33, 0.14, 0.40), (783.99, 0.34, 0.44)],
+        "manuscript_restored.wav": [(523.25, 0.10, 0.32), (659.25, 0.10, 0.34), (783.99, 0.12, 0.36), (1046.50, 0.28, 0.40)],
+        "master_fanfare.wav": [(261.63, 0.14, 0.34), (329.63, 0.14, 0.36), (392.00, 0.14, 0.38), (523.25, 0.18, 0.42), (659.25, 0.18, 0.42), (783.99, 0.40, 0.46)],
     }
 
     for filename, notes in sfx_specs.items():
@@ -132,6 +134,15 @@ def export_recording_script(project_root: Path) -> tuple[Path, int]:
                 "",
                 f"{rec['name_de']}: {step['instruction_de']}",
             )
+
+    for st in bundle.get("library_stories", []):
+        add_row(
+            st["id"],
+            f"library_{st['cefr']}",
+            st["text_ar_vocalized"],
+            "",
+            f"{st['title_de']} ({st['cefr']})",
+        )
 
     csv_path = project_root / "data" / "generated" / "recording_script_ar.csv"
     with csv_path.open("w", encoding="utf-8", newline="") as f:

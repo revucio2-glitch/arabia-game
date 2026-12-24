@@ -57,6 +57,8 @@ func create_profile(display_name: String, mode: String = "explorer") -> Dictiona
 		"cooked_recipes": [],
 		"placed_furniture": [],
 		"opened_chests": [],
+		"restored_stories": [],
+		"unlocked_waystones": ["ws_city_of_letters"],
 		"created_at": now_iso,
 		"updated_at": now_iso,
 	}
@@ -213,6 +215,35 @@ func mark_chest_opened(chest_id: String, reward_coins: int) -> bool:
 	p["opened_chests"] = chests
 	p["coins"] = int(p.get("coins", 0)) + reward_coins
 	add_xp(80, "reading")
+	_save_profiles()
+	progress_updated.emit()
+	return true
+
+
+func is_story_restored(story_id: String) -> bool:
+	return story_id in get_active_profile().get("restored_stories", [])
+
+
+func mark_story_restored(story_id: String, reward_xp: int) -> bool:
+	if is_story_restored(story_id):
+		return false
+	var p := get_active_profile()
+	var stories: Array = p.get("restored_stories", [])
+	stories.append(story_id)
+	p["restored_stories"] = stories
+	add_xp(reward_xp, "reading")
+	_save_profiles()
+	progress_updated.emit()
+	return true
+
+
+func unlock_waystone(stone_id: String) -> bool:
+	var p := get_active_profile()
+	var stones: Array = p.get("unlocked_waystones", [])
+	if stone_id in stones:
+		return false
+	stones.append(stone_id)
+	p["unlocked_waystones"] = stones
 	_save_profiles()
 	progress_updated.emit()
 	return true

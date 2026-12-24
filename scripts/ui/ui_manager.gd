@@ -119,6 +119,11 @@ func _build_hud() -> void:
 	btn_write.pressed.connect(func(): open_writing_pad(_writing_letter_id))
 	hbox.add_child(btn_write)
 
+	var btn_map := Button.new()
+	btn_map.text = "Weltkarte"
+	btn_map.pressed.connect(open_fast_travel_modal)
+	hbox.add_child(btn_map)
+
 	var btn_codex := Button.new()
 	btn_codex.text = "Reisekodex [C]"
 	btn_codex.pressed.connect(toggle_codex)
@@ -634,6 +639,7 @@ func open_codex() -> void:
 	tabs.add_child(_build_codex_alphabet_tab())
 	tabs.add_child(_build_codex_vocab_tab())
 	tabs.add_child(_build_codex_roots_tab())
+	tabs.add_child(_build_codex_library_tab())
 	tabs.add_child(_build_codex_srs_tab())
 	tabs.add_child(_build_codex_profile_tab())
 
@@ -729,6 +735,31 @@ func _build_codex_roots_tab() -> ScrollContainer:
 	return scroll
 
 
+func _build_codex_library_tab() -> ScrollContainer:
+	var scroll := ScrollContainer.new()
+	scroll.name = "Bibliothek (A1–C1)"
+	var list := VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", 8)
+	scroll.add_child(list)
+
+	for st in ContentDB.stories_list:
+		var row := HBoxContainer.new()
+		var sid := String(st["id"])
+		var mark := "✓" if ProfileManager.is_story_restored(sid) else "•"
+		var lbl := Label.new()
+		lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		lbl.text = "%s [%s] %s (%s)" % [mark, st["cefr"], st["title_de"], st["title_ar"]]
+		row.add_child(lbl)
+
+		var btn := Button.new()
+		btn.text = "Oeffnen"
+		btn.pressed.connect(func(): open_library_story_modal(sid))
+		row.add_child(btn)
+		list.add_child(row)
+	return scroll
+
+
 func _build_codex_srs_tab() -> VBoxContainer:
 	var box := VBoxContainer.new()
 	box.name = "Wiederholung (SRS)"
@@ -774,7 +805,7 @@ func _build_codex_profile_tab() -> VBoxContainer:
 	var skills: Dictionary = p.get("skills", {})
 
 	var info := Label.new()
-	info.text = "Lokales Offline-Profil: %s\nFaehigkeiten: Lesen %d | Schreiben %d | Hoeren %d | Sprechen %d | Wortschatz %d | Grammatik %d\nGekochte Rezepte: %d | Moebel im Oasenhaus: %d" % [
+	info.text = "Lokales Offline-Profil: %s\nFaehigkeiten: Lesen %d | Schreiben %d | Hoeren %d | Sprechen %d | Wortschatz %d | Grammatik %d\nGekochte Rezepte: %d | Moebel im Oasenhaus: %d | Restaurierte Texte: %d" % [
 		p.get("display_name", ""),
 		int(skills.get("reading", 0)),
 		int(skills.get("writing", 0)),
@@ -784,6 +815,7 @@ func _build_codex_profile_tab() -> VBoxContainer:
 		int(skills.get("grammar", 0)),
 		(p.get("cooked_recipes", []) as Array).size(),
 		(p.get("placed_furniture", []) as Array).size(),
+		(p.get("restored_stories", []) as Array).size(),
 	]
 	box.add_child(info)
 
@@ -814,7 +846,6 @@ func open_cooking_modal(recipe_id: String = "rec_mint_tea", step_index: int = 0,
 	vb.add_theme_constant_override("separation", 10)
 	panel.add_child(vb)
 
-	# Rezept-Auswahlleiste oben
 	var picker := HBoxContainer.new()
 	picker.add_theme_constant_override("separation", 6)
 	vb.add_child(picker)
@@ -880,6 +911,138 @@ func open_cooking_modal(recipe_id: String = "rec_mint_tea", step_index: int = 0,
 					open_cooking_modal(recipe_id, step_index, String(step.get("wrong_feedback_de", "Versuche es noch einmal.")))
 			)
 			vb.add_child(cb)
+
+	var btn_close := Button.new()
+	btn_close.text = "Schliessen"
+	btn_close.pressed.connect(_close_active_modal)
+	vb.add_child(btn_close)
+
+	_open_modal(panel)
+
+
+# =============================================================================
+# 7. GROSSE BIBLIOTHEK: MANUSKRIPT-RESTAURATION & LESELUPE (A1-C1)
+# =============================================================================
+func open_library_story_modal(story_id: String, lens_harakat: bool = false, show_de: bool = false, feedback_msg: String = "") -> void:
+	var st := ContentDB.get_story(story_id)
+	if st.is_empty():
+		return
+
+	var cefr := String(st.get("cefr", "A1"))
+	var default_unvocalized := cefr in ["B2", "C1"]
+	var use_vocalized := (not default_unvocalized) or lens_harakat or ProfileManager.is_explorer_mode()
+	var body_ar := String(st["text_ar_vocalized"]) if use_vocalized else String(st.get("text_ar_unvocalized", st["text_ar_vocalized"]))
+
+	var panel := _create_centered_panel(820, 560)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 10)
+	panel.add_child(vb)
+
+	var title := Label.new()
+	title.text = "[%s] %s  —  %s" % [cefr, st["title_de"], st["title_ar"]]
+	vb.add_child(title)
+
+	var toolbar := HBoxContainer.new()
+	toolbar.add_theme_constant_override("separation", 8)
+	vb.add_child(toolbar)
+
+	var btn_lens := Button.new()
+	btn_lens.text = "Leselupe (Harakat: %s)" % ("An" if use_vocalized else "Aus")
+	btn_lens.pressed.connect(func(): open_library_story_modal(story_id, not lens_harakat, show_de, feedback_msg))
+	toolbar.add_child(btn_lens)
+
+	var btn_trans := Button.new()
+	btn_trans.text = "Deutsche Uebersetzung %s" % ("ausblenden" if show_de else "anzeigen")
+	btn_trans.pressed.connect(func(): open_library_story_modal(story_id, lens_harakat, not show_de, feedback_msg))
+	toolbar.add_child(btn_trans)
+
+	var text_lbl := Label.new()
+	text_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	text_lbl.text = body_ar
+	vb.add_child(text_lbl)
+
+	if show_de:
+		var de_lbl := Label.new()
+		de_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		de_lbl.text = "Uebersetzung: " + String(st["translation_de"])
+		de_lbl.modulate = Color(0.85, 0.90, 0.96)
+		vb.add_child(de_lbl)
+
+	var q_lbl := Label.new()
+	q_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	q_lbl.text = "Restaurations-Aufgabe: " + String(st["restoration_question_de"])
+	vb.add_child(q_lbl)
+
+	if feedback_msg != "":
+		var fb := Label.new()
+		fb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		fb.text = feedback_msg
+		fb.modulate = Color(1.0, 0.90, 0.55)
+		vb.add_child(fb)
+
+	for ch in st.get("choices", []):
+		var cb := Button.new()
+		cb.text = "%s  —  (%s)" % [ch["ar"], ch["de"]]
+		cb.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		cb.pressed.connect(func():
+			if int(ch.get("is_correct", 0)) == 1:
+				AudioManager.play_sfx("manuscript_restored")
+				var first_time := ProfileManager.mark_story_restored(story_id, int(st.get("reward_xp", 100)))
+				if first_time:
+					QuestManager.record_event("restore_story", story_id, 1)
+				open_library_story_modal(story_id, lens_harakat, true, "Restauriert! " + String(ch["feedback_de"]))
+			else:
+				AudioManager.play_sfx("hint")
+				open_library_story_modal(story_id, lens_harakat, show_de, "Hinweis: " + String(ch["feedback_de"]))
+		)
+		vb.add_child(cb)
+
+	var btn_close := Button.new()
+	btn_close.text = "Schliessen"
+	btn_close.pressed.connect(_close_active_modal)
+	vb.add_child(btn_close)
+
+	_open_modal(panel)
+
+
+# =============================================================================
+# 8. SCHNELLREISE-WELTKARTE (ALLE 5 REGIONEN + OASENTAL)
+# =============================================================================
+func open_fast_travel_modal() -> void:
+	var destinations := [
+		{"id": "ws_city_of_letters", "de": "Region 1: Stadt der Buchstaben (A0–A1)", "ar": "مَدِينَةُ الحُرُوفِ", "pos": Vector3(0, 0.4, 22.0)},
+		{"id": "ws_great_bazaar", "de": "Region 2: Der grosse Basar (A1–A2)", "ar": "السُّوقُ الكَبِيرُ", "pos": Vector3(0, 0.4, -56.0)},
+		{"id": "ws_oasis_valley", "de": "Hub: Oasental – Haus, Kueche & Reiten (A2)", "ar": "وَاحَةُ البَيْتِ", "pos": Vector3(-56, 0.4, -52.0)},
+		{"id": "ws_desert_secrets", "de": "Region 3: Wueste der Geheimnisse (A2–B1)", "ar": "صَحْرَاءُ الأَسْرَارِ", "pos": Vector3(0, 0.4, -96.0)},
+		{"id": "ws_palace_knowledge", "de": "Region 4: Palast des Wissens & Bibliothek (B1–B2)", "ar": "قَصْرُ المَعْرِفَةِ", "pos": Vector3(0, 0.4, -184.0)},
+		{"id": "ws_kingdom_masters", "de": "Region 5: Koenigreich der Meister / Zitadelle (B2–C1)", "ar": "مَمْلَكَةُ الأَسَاتِذَةِ", "pos": Vector3(0, 0.4, -264.0)},
+	]
+
+	var panel := _create_centered_panel(680, 440)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 8)
+	panel.add_child(vb)
+
+	var title := Label.new()
+	title.text = "Weltkarte & Schnellreise – ARABIA (Alle 5 Regionen)"
+	vb.add_child(title)
+
+	for dest in destinations:
+		var btn := Button.new()
+		var ar := ArabicTextHelper.format_arabic(String(dest["ar"]), ProfileManager.get_harakat_mode(), true)
+		btn.text = "%s  —  %s" % [dest["de"], ar]
+		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		var target_pos: Vector3 = dest["pos"]
+		var dest_name: String = dest["de"]
+		btn.pressed.connect(func():
+			if _player:
+				_player.global_position = target_pos
+				_player.velocity = Vector3.ZERO
+			AudioManager.play_sfx("letter_found")
+			show_toast("Angekommen: %s" % dest_name)
+			_close_active_modal()
+		)
+		vb.add_child(btn)
 
 	var btn_close := Button.new()
 	btn_close.text = "Schliessen"

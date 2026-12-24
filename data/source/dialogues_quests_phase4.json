@@ -1,0 +1,394 @@
+{
+  "dialogues": [
+    {
+      "id": "dlg_farida_library",
+      "npc_id": "npc_farida",
+      "npc_name_de": "Oberbibliothekarin Farida (Palast)",
+      "npc_name_ar": "أَمِينَةُ المَكْتَبَةِ فَرِيدَة",
+      "region_id": "palast_des_wissens",
+      "cefr": "B2",
+      "title_de": "Verbstaemme & die Grosse Bibliothek",
+      "entry_node_id": "farida_1",
+      "nodes": [
+        {
+          "id": "farida_1",
+          "speaker": "npc",
+          "arabic_vocalized": "مَرْحَبًا بِكَ فِي قَصْرِ المَعْرِفَةِ! مِنَ الجَذْرِ (ع ل م): عَلَّمَ تَعْنِي 'lehren' (Stamm II). مَاذَا تَعْنِي تَعَلَّمَ (Stamm V)؟",
+          "german_translation": "Willkommen im Palast des Wissens! Aus der Wurzel (ع ل م) bedeutet عَلَّمَ 'lehren' (Stamm II). Was bedeutet تَعَلَّمَ (Stamm V)?",
+          "transliteration": "marḥaban bika fī qaṣri l-maʿrifa! mina l-ǧaḏri (ʿ-l-m): ʿallama taʿnī 'lehren'. māḏā taʿnī taʿallama?",
+          "audio_id": "dlg_farida_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "farida_1_opt_a",
+              "arabic_vocalized": "تَعَلَّمَ تَعْنِي 'lernen' (sich selbst lehren).",
+              "german_hint": "lernen (reflexiv zu Stamm II).",
+              "transliteration": "taʿallama taʿnī 'lernen'.",
+              "is_correct": 1,
+              "feedback_de": "Genau! Stamm V (تَفَعَّلَ) ist oft das reflexive Gegenstueck zu Stamm II (فَعَّلَ): عَلَّمَ (lehren) -> تَعَلَّمَ (lernen).",
+              "next_node_id": "farida_2",
+              "reward_vocab_id": "voc_b2_taallama"
+            },
+            {
+              "id": "farida_1_opt_b",
+              "arabic_vocalized": "تَعَلَّمَ تَعْنِي 'vergessen'.",
+              "german_hint": "vergessen.",
+              "transliteration": "taʿallama taʿnī 'vergessen'.",
+              "is_correct": 0,
+              "feedback_de": "Die Wurzel (ع ل م) gehoert immer zum Bedeutungsfeld Wissen/Lernen. Stamm V تَعَلَّمَ bedeutet 'lernen'!",
+              "next_node_id": "farida_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "farida_2",
+          "speaker": "npc",
+          "arabic_vocalized": "رَائِعٌ! تَفَقَّدْ طَاوِلَاتِ المَخْطُوطَاتِ فِي القَاعَةِ وَرَمِّمِ النُّصُوصَ المَفْقُودَةَ.",
+          "german_translation": "Grossartig! Pruefe die Manuskript-Lesepulte in der Halle und restauriere die fehlenden Texte.",
+          "transliteration": "rāʾiʿun! tafaqqad ṭāwilāti l-maḫṭūṭāti fī l-qāʿati wa-rammimi n-nuṣūṣa l-mafqūda.",
+          "audio_id": "dlg_farida_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_samira_observatory",
+      "npc_id": "npc_samira",
+      "npc_name_de": "Astronomin Dr. Samira (Observatorium)",
+      "npc_name_ar": "العَالِمَةُ سَمِيرَة",
+      "region_id": "palast_des_wissens",
+      "cefr": "B2",
+      "title_de": "Aktiv- und Passivpartizipien im Observatorium",
+      "entry_node_id": "samira_1",
+      "nodes": [
+        {
+          "id": "samira_1",
+          "speaker": "npc",
+          "arabic_vocalized": "فِي المَرْصَدِ نُمَيِّزُ بَيْنَ اِسْمِ الفَاعِلِ وَاِسْمِ المَفْعُولِ: كَاتِبٌ هُوَ الشَّخْصُ الَّذِي يَكْتُبُ. فَمَاذَا يَعْنِي مَكْتُوبٌ؟",
+          "german_translation": "Im Observatorium unterscheiden wir Aktiv- und Passivpartizip: كَاتِبٌ ist die Person, die schreibt. Was bedeutet مَكْتُوبٌ?",
+          "transliteration": "fī l-marṣadi numayyizu bayna ismi l-fāʿili wa-smi l-mafʿūl: kātibun huwa š-šaḫṣu llaḏī yaktubu. fa-māḏā yaʿnī maktūbun?",
+          "audio_id": "dlg_samira_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "samira_1_opt_a",
+              "arabic_vocalized": "مَكْتُوبٌ يَعْنِي 'geschrieben' (اِسْمُ المَفْعُول).",
+              "german_hint": "geschrieben (Passivpartizip Muster مَفْعُول).",
+              "transliteration": "maktūbun yaʿnī 'geschrieben'.",
+              "is_correct": 1,
+              "feedback_de": "Perfekt! Das Muster فَاعِل (كَاتِب = Schreibender) steht dem Muster مَفْعُول (مَكْتُوب = Geschriebenes) gegenueber.",
+              "next_node_id": "samira_2",
+              "reward_vocab_id": "voc_b2_maktub"
+            },
+            {
+              "id": "samira_1_opt_b",
+              "arabic_vocalized": "مَكْتُوبٌ يَعْنِي 'Bibliothek'.",
+              "german_hint": "Bibliothek.",
+              "transliteration": "maktūbun yaʿnī 'Bibliothek'.",
+              "is_correct": 0,
+              "feedback_de": "Bibliothek heisst مَكْتَبَةٌ. Das Muster مَفْعُول (مَكْتُوبٌ) bildet immer das Passivpartizip -> 'geschrieben'!",
+              "next_node_id": "samira_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "samira_2",
+          "speaker": "npc",
+          "arabic_vocalized": "مُمْتَازٌ! عِنْدَ بَابِ القَلْعَةِ شَمَالًا سَتَحْتَاجُ كَلِمَةَ 'مَعْرِفَة' (Erkenntnis).",
+          "german_translation": "Ausgezeichnet! Am Zitadellen-Tor im Norden wirst du das Wort 'مَعْرِفَة' (Erkenntnis) brauchen.",
+          "transliteration": "mumtāzun! ʿinda bābi l-qalʿati šamālan sa-taḥtāǧu kalimata 'maʿrifa'.",
+          "audio_id": "dlg_samira_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_ibrahim_council",
+      "npc_id": "npc_ibrahim",
+      "npc_name_de": "Ratsherr Ibrahim (Debattenhof)",
+      "npc_name_ar": "المُسْتَشَارُ إِبْرَاهِيم",
+      "region_id": "koenigreich_der_meister",
+      "cefr": "C1",
+      "title_de": "Diplomatie & Bedingungssaetze im Rat",
+      "entry_node_id": "ibrahim_1",
+      "nodes": [
+        {
+          "id": "ibrahim_1",
+          "speaker": "npc",
+          "arabic_vocalized": "أَهْلًا بِكَ فِي مَجْلِسِ القَلْعَةِ! نَخْتَلِفُ فِي الرَّأْيِ حَوْلَ تَرْمِيمِ الأَرْشِيفِ. أَيُّ جُمْلَةِ شَرْطٍ تُعَبِّرُ عَنْ حَلٍّ دِبْلُومَاسِيٍّ وَاقِعِيٍّ؟",
+          "german_translation": "Willkommen im Rat der Zitadelle! Wir sind uneins ueber die Archiv-Restaurierung. Welcher Bedingungssatz drueckt eine reale diplomatische Loesung aus?",
+          "transliteration": "ahlan bika fī maǧlisi l-qalʿa! naḫtalifu fī r-raʾyi ḥawla tarmīmi l-aršīf. ayyu ǧumlati šarṭin tuʿabbiru ʿan ḥallin diblūmāsiyyin wāqiʿī?",
+          "audio_id": "dlg_ibrahim_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "ibrahim_1_opt_a",
+              "arabic_vocalized": "إِذَا تَعَاوَنَ العُلَمَاءُ وَالتُّجَّارُ، تَوَصَّلْنَا إِلَى اِتِّفَاقٍ عَادِلٍ.",
+              "german_hint": "Wenn Gelehrte und Haendler zusammenarbeiten, gelangen wir zu einer fairen Einigung (إِذَا = real).",
+              "transliteration": "iḏā taʿāwana l-ʿulamāʾu wa-t-tuǧǧāru, tawaṣṣalnā ilā ttifāqin ʿādil.",
+              "is_correct": 1,
+              "feedback_de": "Brillant (C1)! إِذَا leitet reale Bedingungen ein (gefolgt von Verb im Perfekt), und تَعَاوَنَ (Stamm VI) drueckt Zusammenarbeit aus.",
+              "next_node_id": "ibrahim_2",
+              "reward_vocab_id": "voc_c1_ittifaq"
+            },
+            {
+              "id": "ibrahim_1_opt_b",
+              "arabic_vocalized": "لَوْ أُغْلِقَتِ المَكْتَبَةُ، لَمْ نَتَحَدَّثْ أَبَدًا.",
+              "german_hint": "Waere die Bibliothek geschlossen worden, sprachen wir nie (irreal & destruktiv).",
+              "transliteration": "law uġliqati l-maktabatu, lam nataḥaddaṯ abadan.",
+              "is_correct": 0,
+              "feedback_de": "لَوْ drueckt irreale Bedingungen aus ('waere ... gewesen'). Fuer eine reale, konstruktive Einigung im Rat passt إِذَا + اِتِّفَاقٌ عَادِلٌ!",
+              "next_node_id": "ibrahim_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "ibrahim_2",
+          "speaker": "npc",
+          "arabic_vocalized": "حُجَّةٌ مُقْنِعَةٌ! تَوَصَّلَ المَجْلِسُ إِلَى اِتِّفَاقٍ بِفَضْلِ حِوَارِكَ.",
+          "german_translation": "Ein ueberzeugendes Argument! Der Rat kam dank deines Dialogs zu einer Einigung.",
+          "transliteration": "ḥuǧǧatun muqniʿatun! tawaṣṣala l-maǧlisu ilā ttifāqin bi-faḍli ḥiwārika.",
+          "audio_id": "dlg_ibrahim_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_mansur_archive",
+      "npc_id": "npc_mansur",
+      "npc_name_de": "Chronist Mansur (Archiv der Gelehrten)",
+      "npc_name_ar": "المُؤَرِّخُ مَنْصُور",
+      "region_id": "koenigreich_der_meister",
+      "cefr": "C1",
+      "title_de": "Kasusendungen (I'rab) & Passiv im Archiv",
+      "entry_node_id": "mansur_1",
+      "nodes": [
+        {
+          "id": "mansur_1",
+          "speaker": "npc",
+          "arabic_vocalized": "فِي الجُمْلَةِ: 'قَرَأَ الطَّالِبُ الكِتَابَ' – مَا هِيَ حَرَكَةُ الإِعْرَابِ عَلَى الكَلِمَةِ 'الكِتَابَ' وَلِمَاذَا؟",
+          "german_translation": "Im Satz 'قَرَأَ الطَّالِبُ الكِتَابَ' (Der Schueler las das Buch) – welche Kasusendung traegt 'الكِتَابَ' und warum?",
+          "transliteration": "fī l-ǧumlati: 'qaraʾa ṭ-ṭālibu l-kitāba' – mā hiya ḥarakatu l-iʿrābi ʿalā l-kalimati 'al-kitāba' wa-limāḏā?",
+          "audio_id": "dlg_mansur_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "mansur_1_opt_a",
+              "arabic_vocalized": "الفَتْحَةُ (النَّصْبُ / Akkusativ), لِأَنَّهُ مَفْعُولٌ بِهِ (direktes Objekt).",
+              "german_hint": "Fatha (-a / Akkusativ), weil es das direkte Objekt ist.",
+              "transliteration": "al-fatḥatu (an-naṣbu), li-annahu mafʿūlun bihi.",
+              "is_correct": 1,
+              "feedback_de": "Hervorragende C1-Grammatik! Subjekt الطَّالِبُ steht im Nominativ (-u), direktes Objekt الكِتَابَ im Akkusativ (-a).",
+              "next_node_id": "mansur_2",
+              "reward_vocab_id": "voc_c1_irab"
+            },
+            {
+              "id": "mansur_1_opt_b",
+              "arabic_vocalized": "الضَّمَّةُ (الرَّفْعُ / Nominativ), لِأَنَّهُ الفَاعِلُ.",
+              "german_hint": "Damma (-u / Nominativ), weil es das Subjekt ist.",
+              "transliteration": "aḍ-ḍammatu (ar-rafʿu), li-annahu l-fāʿilu.",
+              "is_correct": 0,
+              "feedback_de": "Das Subjekt (wer liest?) ist الطَّالِبُ (Nominativ -u). الكِتَابَ ist das direkte Objekt (wen/was?) und steht deshalb im Akkusativ mit Fatha (-a)!",
+              "next_node_id": "mansur_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "mansur_2",
+          "speaker": "npc",
+          "arabic_vocalized": "أَحْسَنْتَ! اِقْرَأْ مِيثَاقَ اللُّغَةِ عَلَى طَاوِلَةِ الأَرْشِيفِ، ثُمَّ تَقَدَّمْ إِلَى الحَكِيمَةِ الكُبْرَى.",
+          "german_translation": "Ausgezeichnet! Lies die Urkunde der Sprache am Archiv-Pult und tritt dann vor die Grossmeisterin.",
+          "transliteration": "aḥsanta! iqraʾ mīṯāqa l-luġati ʿalā ṭāwilati l-aršīf, ṯumma taqaddam ilā l-ḥakīmati l-kubrā.",
+          "audio_id": "dlg_mansur_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_hakima_final_exam",
+      "npc_id": "npc_hakima",
+      "npc_name_de": "Grossmeisterin Al-Hakima (C1 Abschlusspruefung)",
+      "npc_name_ar": "الحَكِيمَةُ الكُبْرَى",
+      "region_id": "koenigreich_der_meister",
+      "cefr": "C1",
+      "title_de": "Finale Meisterpruefung des Koenigreichs (C1)",
+      "entry_node_id": "hakima_1",
+      "nodes": [
+        {
+          "id": "hakima_1",
+          "speaker": "npc",
+          "arabic_vocalized": "مَرْحَبًا بِكَ يَا بَاحِثَ اللُّغَةِ! لِتَحْقِيقِ الإِتْقَانِ الكَامِلِ، أَجِبْ: مَا مَعْنَى المَثَلِ العَرَبِيِّ الشَّهِيرِ 'مَنْ جَدَّ وَجَدَ'؟",
+          "german_translation": "Willkommen, Sprachsucher! Fuer die vollstaendige Meisterschaft antworte: Was bedeutet das beruehmte arabische Sprichwort 'مَنْ جَدَّ وَجَدَ'?",
+          "transliteration": "marḥaban bika yā bāḥiṯa l-luġa! li-taḥqīqi l-itqāni l-kāmil, aǧib: mā maʿnā l-maṯali l-ʿarabiyyi š-šahīr 'man ǧadda waǧada'?",
+          "audio_id": "dlg_hakima_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "hakima_1_opt_a",
+              "arabic_vocalized": "يَعْنِي: مَنْ يَجْتَهِدُ وَيُثَابِرُ يَصِلُ إِلَى هَدَفِهِ وَيَنْجَحُ.",
+              "german_hint": "Wer sich anstrengt und beharrlich bleibt, erreicht sein Ziel und hat Erfolg.",
+              "transliteration": "yaʿnī: man yaǧtahidu wa-yuṯābiru yaṣilu ilā hadafihi wa-yanǧaḥu.",
+              "is_correct": 1,
+              "feedback_de": "Teil 1 bestanden! Du hast das Sprichwort sowohl inhaltlich als auch sprachlich souveraen erklaert.",
+              "next_node_id": "hakima_2",
+              "reward_vocab_id": "voc_c1_man_jadda"
+            },
+            {
+              "id": "hakima_1_opt_b",
+              "arabic_vocalized": "يَعْنِي: السَّفَرُ فِي اللَّيْلِ صَعْبٌ.",
+              "german_hint": "Reisen bei Nacht ist schwierig.",
+              "transliteration": "yaʿnī: as-safaru fī l-layli ṣaʿbun.",
+              "is_correct": 0,
+              "feedback_de": "جَدَّ bedeutet 'sich anstrengen', وَجَدَ bedeutet 'finden'. Zusammen: 'Wer sich mueht, der findet (Erfolg)!'",
+              "next_node_id": "hakima_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "hakima_2",
+          "speaker": "npc",
+          "arabic_vocalized": "السُّؤَالُ الأَخِيرُ: حَوِّلِ الجُمْلَةَ 'حَفِظَ العُلَمَاءُ اللُّغَةَ' (Die Gelehrten bewahrten die Sprache) إِلَى المَبْنِيِّ لِلْمَجْهُولِ (Passiv)!",
+          "german_translation": "Die letzte Frage: Verwandle den Satz 'حَفِظَ العُلَمَاءُ اللُّغَةَ' ins Passiv (Die Sprache wurde bewahrt)!",
+          "transliteration": "as-suʾālu l-aḫīr: ḥawwili l-ǧumlata 'ḥafiẓa l-ʿulamāʾu l-luġata' ilā l-mabniyyi li-l-maǧhūl!",
+          "audio_id": "dlg_hakima_2",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "hakima_2_opt_a",
+              "arabic_vocalized": "حُفِظَتِ اللُّغَةُ.",
+              "german_hint": "Die Sprache wurde bewahrt (Passiv u–i–a + feminine Endung تْ).",
+              "transliteration": "ḥufiẓati l-luġatu.",
+              "is_correct": 1,
+              "feedback_de": "VOLLKOMMENE MEISTERSCHAFT (C1)! حَفِظَ -> حُفِظَتْ (Passiv + Feminin fuer اللُّغَةُ) und اللُّغَةُ wird zum neuen Subjekt im Nominativ (-u)!",
+              "next_node_id": "hakima_3",
+              "reward_vocab_id": "voc_c1_shahada"
+            },
+            {
+              "id": "hakima_2_opt_b",
+              "arabic_vocalized": "حَفِظَ اللُّغَةَ.",
+              "german_hint": "Er bewahrte die Sprache (Aktiv).",
+              "transliteration": "ḥafiẓa l-luġata.",
+              "is_correct": 0,
+              "feedback_de": "Im Passiv aendert sich die Vokalmelodie zu u–i (حُفِظَ) und weil اللُّغَةُ feminin ist, erhaelt das Verb ein تْ -> حُفِظَتِ اللُّغَةُ!",
+              "next_node_id": "hakima_2",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "hakima_3",
+          "speaker": "npc",
+          "arabic_vocalized": "مَبْرُوكٌ! أَعَدْتَ النُّورَ وَاللُّغَةَ العَرَبِيَّةَ إِلَى المَمْلَكَةِ كُلِّهَا. تَسْتَحِقُّ شَهَادَةَ الإِتْقَانِ!",
+          "german_translation": "Herzlichen Glueckwunsch! Du hast das Licht und die arabische Sprache dem gesamten Koenigreich zurueckgegeben. Du verdienst die Meisterurkunde!",
+          "transliteration": "mabrūkun! aʿadta n-nūra wa-l-luġata l-ʿarabiyyata ilā l-mamlakati kullihā. tastaḥiqqu šahādata l-itqān!",
+          "audio_id": "dlg_hakima_3",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "quests": [
+    {
+      "id": "q_15_palace_library",
+      "region_id": "palast_des_wissens",
+      "cefr": "B2",
+      "quest_type": "main",
+      "title_de": "Die Grosse Bibliothek des Palastes",
+      "title_ar": "المَكْتَبَةُ الكُبْرَى فِي القَصْرِ",
+      "description_kid_de": "Sprich mit Oberbibliothekarin Farida und restauriere mindestens 2 alte Geschichten an den Lesepulten!",
+      "description_adult_de": "Meistere die abgeleiteten Verbstaemme II/V bei Farida und restauriere 2 Manuskripte in der Grossen Bibliothek.",
+      "reward_xp": 260,
+      "reward_coins": 90,
+      "steps": [
+        {"id":"q_15_step_1","step_order":1,"objective_type":"talk_npc","target_id":"dlg_farida_library","required_count":1,"description_de":"Sprich mit Oberbibliothekarin Farida im Palast des Wissens."},
+        {"id":"q_15_step_2","step_order":2,"objective_type":"restore_story","target_id":"any_story","required_count":2,"description_de":"Restauriere 2 arabische Manuskripte an den Bibliotheks-Lesepulten."}
+      ]
+    },
+    {
+      "id": "q_16_observatory_participles",
+      "region_id": "palast_des_wissens",
+      "cefr": "B2",
+      "quest_type": "region",
+      "title_de": "Das Observatorium der Partizipien",
+      "title_ar": "مَرْصَدُ المَعْرِفَةِ",
+      "description_kid_de": "Besuche Astronomin Dr. Samira in der Sternwarte und entschluessele den Unterschied zwischen كَاتِبٌ und مَكْتُوبٌ.",
+      "description_adult_de": "Lerne Aktiv- und Passivpartizipien (فَاعِل / مَفْعُول) im Observatorium des Palastes.",
+      "reward_xp": 220,
+      "reward_coins": 75,
+      "steps": [
+        {"id":"q_16_step_1","step_order":1,"objective_type":"talk_npc","target_id":"dlg_samira_observatory","required_count":1,"description_de":"Beantworte Astronomin Samiras Frage zu Partizipien."}
+      ]
+    },
+    {
+      "id": "q_17_gate_marifa",
+      "region_id": "palast_des_wissens",
+      "cefr": "B2",
+      "quest_type": "main",
+      "title_de": "Aufstieg zur Zitadelle der Meister",
+      "title_ar": "الصُّعُودُ إِلَى قَلْعَةِ الأَسَاتِذَةِ",
+      "description_kid_de": "Oeffne das grosse Tor zur Bergzitadelle, indem du das Wort مَعْرِفَة (Erkenntnis) bildest!",
+      "description_adult_de": "Loese das B2-Inschriften-Tor مَعْرِفَة (Wurzel ع ر ف) zum Koenigreich der Meister.",
+      "reward_xp": 260,
+      "reward_coins": 90,
+      "steps": [
+        {"id":"q_17_step_1","step_order":1,"objective_type":"open_gate","target_id":"gate_marifa","required_count":1,"description_de":"Bilde das Wort مَعْرِفَة (Erkenntnis) am Zitadellen-Tor."}
+      ]
+    },
+    {
+      "id": "q_18_citadel_diplomacy",
+      "region_id": "koenigreich_der_meister",
+      "cefr": "C1",
+      "quest_type": "region",
+      "title_de": "Diplomatie im Rat der Meister",
+      "title_ar": "الدِّبْلُومَاسِيَّةُ فِي مَجْلِسِ الأَسَاتِذَةِ",
+      "description_kid_de": "Hilf Ratsherr Ibrahim im Debattenhof mit einem klugen Satz eine Einigung zu finden.",
+      "description_adult_de": "Wende reale vs. irreale Bedingungssaetze (إِذَا / لَوْ) im diplomatischen Ratsgespraech an.",
+      "reward_xp": 280,
+      "reward_coins": 100,
+      "steps": [
+        {"id":"q_18_step_1","step_order":1,"objective_type":"talk_npc","target_id":"dlg_ibrahim_council","required_count":1,"description_de":"Vermittle im Rat der Meister bei Ratsherr Ibrahim."}
+      ]
+    },
+    {
+      "id": "q_19_archive_irab",
+      "region_id": "koenigreich_der_meister",
+      "cefr": "C1",
+      "quest_type": "region",
+      "title_de": "Das Archiv des I'rab",
+      "title_ar": "أَرْشِيفُ الإِعْرَابِ",
+      "description_kid_de": "Besuche Chronist Mansur im Archiv und restauriere die grosse Urkunde des Koenigreichs!",
+      "description_adult_de": "Meistere Kasusendungen (الإِعْرَاب) und Passivformen an der C1-Urkunde im Archiv der Gelehrten.",
+      "reward_xp": 300,
+      "reward_coins": 110,
+      "steps": [
+        {"id":"q_19_step_1","step_order":1,"objective_type":"talk_npc","target_id":"dlg_mansur_archive","required_count":1,"description_de":"Loese Chronist Mansurs Kasus-Aufgabe."},
+        {"id":"q_19_step_2","step_order":2,"objective_type":"restore_story","target_id":"story_c1_charter_citadel","required_count":1,"description_de":"Restauriere die C1-Urkunde 'مِيثَاقُ اللُّغَةِ المُسْتَعَادَةِ' im Archiv."}
+      ]
+    },
+    {
+      "id": "q_20_final_master_exam",
+      "region_id": "koenigreich_der_meister",
+      "cefr": "C1",
+      "quest_type": "exam",
+      "title_de": "Finale Meisterpruefung: Die wiederhergestellte Sprache",
+      "title_ar": "اِخْتِبَارُ الإِتْقَانِ النِّهَائِيُّ",
+      "description_kid_de": "Tritt vor Grossmeisterin Al-Hakima und gib dem gesamten Koenigreich seine Sprache zurueck!",
+      "description_adult_de": "Finale C1-Abschlusspruefung (Sprichwoerter, Passiv-Transformation & Kasus) bei Grossmeisterin Al-Hakima.",
+      "reward_xp": 600,
+      "reward_coins": 300,
+      "steps": [
+        {"id":"q_20_step_1","step_order":1,"objective_type":"talk_npc","target_id":"dlg_hakima_final_exam","required_count":1,"description_de":"Bestehe die finale C1-Meisterpruefung bei Grossmeisterin Al-Hakima."}
+      ]
+    }
+  ]
+}

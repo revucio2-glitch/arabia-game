@@ -170,6 +170,21 @@ CREATE TABLE IF NOT EXISTS furniture (
     color_hex TEXT NOT NULL
 );
 
+-- 7. Grosse Bibliothek: Gestufte arabische Lesetexte & Manuskript-Restauration (A1-C1)
+CREATE TABLE IF NOT EXISTS library_stories (
+    id TEXT PRIMARY KEY,
+    cefr TEXT NOT NULL CHECK (cefr IN ('A0', 'A1', 'A2', 'B1', 'B2', 'C1')),
+    region_id TEXT NOT NULL,
+    title_de TEXT NOT NULL,
+    title_ar TEXT NOT NULL,
+    text_ar_vocalized TEXT NOT NULL,
+    text_ar_unvocalized TEXT NOT NULL,
+    translation_de TEXT NOT NULL,
+    restoration_question_de TEXT NOT NULL,
+    choices_json TEXT NOT NULL,
+    reward_xp INTEGER NOT NULL DEFAULT 100
+);
+
 CREATE INDEX IF NOT EXISTS idx_vocab_cefr_region ON vocabulary(cefr, region_id);
 CREATE INDEX IF NOT EXISTS idx_vocab_root ON vocabulary(root_ar);
 CREATE INDEX IF NOT EXISTS idx_letters_group ON letters(group_id, order_index);

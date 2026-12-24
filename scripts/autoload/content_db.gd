@@ -21,6 +21,9 @@ var recipes_by_id: Dictionary = {}
 var furniture_list: Array = []
 var furniture_by_id: Dictionary = {}
 
+var stories_list: Array = []
+var stories_by_id: Dictionary = {}
+
 var is_loaded: bool = false
 
 
@@ -72,6 +75,11 @@ func load_bundle() -> bool:
 	for f in furniture_list:
 		furniture_by_id[f["id"]] = f
 
+	stories_list = parsed.get("library_stories", [])
+	stories_by_id.clear()
+	for st in stories_list:
+		stories_by_id[st["id"]] = st
+
 	is_loaded = true
 	return true
 
@@ -114,3 +122,7 @@ func get_recipe(recipe_id: String) -> Dictionary:
 
 func get_furniture(furn_id: String) -> Dictionary:
 	return furniture_by_id.get(furn_id, {})
+
+
+func get_story(story_id: String) -> Dictionary:
+	return stories_by_id.get(story_id, {})

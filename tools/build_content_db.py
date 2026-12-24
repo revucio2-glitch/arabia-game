@@ -124,6 +124,19 @@ def validate_recipes_and_furniture(
             raise ValueError(f"Moebelstueck {f['id']}: unbekannte vocab_id {vid}.")
 
 
+def validate_library_stories(stories: list[dict[str, Any]]) -> None:
+    seen: set[str] = set()
+    for st in stories:
+        sid = st["id"]
+        if sid in seen:
+            raise ValueError(f"Doppelte Story-ID: {sid}")
+        seen.add(sid)
+        st["text_ar_unvocalized"] = strip_harakat(st["text_ar_vocalized"])
+        choices = st.get("choices", [])
+        if not any(int(c.get("is_correct", 0)) == 1 for c in choices):
+            raise ValueError(f"Story {sid} benoetigt mindestens eine korrekte Antwort.")
+
+
 def build(project_root: Path) -> dict[str, int]:
     source_dir = project_root / "data" / "source"
     generated_dir = project_root / "data" / "generated"
@@ -151,11 +164,16 @@ def build(project_root: Path) -> dict[str, int]:
         recipes = rf_data.get("recipes", [])
         furniture = rf_data.get("furniture", [])
 
+    stories: list[dict[str, Any]] = []
+    for sf in sorted(source_dir.glob("library_stories_*.json")):
+        stories.extend(json.loads(sf.read_text(encoding="utf-8")))
+
     validate_letters(letters)
     validate_vocabulary(vocab)
     vocab_ids = {v["id"] for v in vocab}
     validate_dialogues_and_quests(dialogues, quests, vocab_ids)
     validate_recipes_and_furniture(recipes, furniture, vocab_ids)
+    validate_library_stories(stories)
 
     # Wortfamilien nach 3-Konsonanten-Wurzel (الجذر) fuer den B1-Kodex gruppieren
     roots_map: dict[str, list[str]] = defaultdict(list)
@@ -328,12 +346,29 @@ def build(project_root: Path) -> dict[str, int]:
                 ),
             )
 
+        for st in stories:
+            conn.execute(
+                """
+                INSERT INTO library_stories (
+                    id, cefr, region_id, title_de, title_ar, text_ar_vocalized,
+                    text_ar_unvocalized, translation_de, restoration_question_de,
+                    choices_json, reward_xp
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    st["id"], st["cefr"], st["region_id"], st["title_de"], st["title_ar"],
+                    st["text_ar_vocalized"], st["text_ar_unvocalized"], st["translation_de"],
+                    st["restoration_question_de"], json.dumps(st["choices"], ensure_ascii=False),
+                    int(st.get("reward_xp", 100)),
+                ),
+            )
+
         conn.commit()
     finally:
         conn.close()
 
     bundle = {
-        "schema_version": 2,
+        "schema_version": 3,
         "language_direction": "de->ar-MSA",
         "letters": letters,
         "vocabulary": vocab,
@@ -342,6 +377,7 @@ def build(project_root: Path) -> dict[str, int]:
         "quests": quests,
         "recipes": recipes,
         "furniture": furniture,
+        "library_stories": stories,
     }
     bundle_path = generated_dir / "content_bundle.json"
     bundle_path.write_text(json.dumps(bundle, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -354,6 +390,7 @@ def build(project_root: Path) -> dict[str, int]:
         "quests": len(quests),
         "recipes": len(recipes),
         "furniture": len(furniture),
+        "library_stories": len(stories),
     }
 
 
@@ -363,5 +400,6 @@ if __name__ == "__main__":
     print(
         f"Build erfolgreich: {stats['letters']} Buchstaben, {stats['vocabulary']} Vokabeln "
         f"({stats['word_families']} Wortfamilien), {stats['dialogues']} Dialoge, "
-        f"{stats['quests']} Quests, {stats['recipes']} Rezepte, {stats['furniture']} Moebel -> SQLite & JSON."
+        f"{stats['quests']} Quests, {stats['recipes']} Rezepte, {stats['furniture']} Moebel, "
+        f"{stats['library_stories']} Bibliotheks-Texte -> SQLite & JSON."
     )
