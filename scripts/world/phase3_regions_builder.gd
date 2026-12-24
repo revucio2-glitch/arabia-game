@@ -307,11 +307,13 @@ func _spawn_waha_gate(parent: Node3D, pos: Vector3) -> void:
 	gate.gate_id = "gate_waha"
 	gate.target_word_vocalized = "وَاحَة"
 	gate.target_word_german = "Oase"
-	gate.available_tiles = ["و", "ا", "ح", "ة", "س", "ر"] as Array[String]
+	gate.available_tiles = PackedStringArray(["و", "ا", "ح", "ة", "س", "ر"])
 	gate.hint_kid_de = "Tipp: 'waa-ha' besteht aus و + ا + ح + ة!"
 	gate.hint_adult_de = "Wortbildung: و (Waw) + ا (langes a) + ح (scharfes Ha) + ة (Ta marbuta) = وَاحَة."
 	parent.add_child(gate)
 
+	_add_box(gate, "WahaWallWest", Vector3(-31.0, 3.2, 0), Vector3(52.0, 6.4, 2.0), _mat_sandstone_dark)
+	_add_box(gate, "WahaWallEast", Vector3(31.0, 3.2, 0), Vector3(52.0, 6.4, 2.0), _mat_sandstone_dark)
 	_add_box(gate, "PillarL", Vector3(-4.0, 3.2, 0), Vector3(2.4, 6.4, 1.8), _mat_sandstone_dark)
 	_add_box(gate, "PillarR", Vector3(4.0, 3.2, 0), Vector3(2.4, 6.4, 1.8), _mat_sandstone_dark)
 	_add_box(gate, "Arch", Vector3(0, 5.6, 0), Vector3(10.6, 1.4, 2.0), _mat_sandstone)

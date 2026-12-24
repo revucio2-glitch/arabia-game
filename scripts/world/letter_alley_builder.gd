@@ -7,10 +7,12 @@ const UIManagerScript := preload("res://scripts/ui/ui_manager.gd")
 const Phase3BuilderScript := preload("res://scripts/world/phase3_regions_builder.gd")
 const Phase4BuilderScript := preload("res://scripts/world/phase4_regions_builder.gd")
 const PerfManagerScript := preload("res://scripts/world/world_performance_manager.gd")
+const DayNightScript := preload("res://scripts/world/day_night_cycle.gd")
 
 var player: PlayerController
 var ui_manager: CanvasLayer
 var perf_manager: WorldPerformanceManager
+var day_night: DayNightCycle
 var _sun_light: DirectionalLight3D
 var _world_env_node: WorldEnvironment
 
@@ -57,6 +59,13 @@ func _attach_performance_manager() -> void:
 	perf_manager.configure(player, _sun_light, _world_env_node, self)
 	if ui_manager and ui_manager.has_method("bind_performance_manager"):
 		ui_manager.bind_performance_manager(perf_manager)
+
+	day_night = DayNightScript.new()
+	day_night.name = "DayNightCycle"
+	add_child(day_night)
+	day_night.configure(_sun_light, _world_env_node)
+	if ui_manager and ui_manager.has_method("bind_day_night_cycle"):
+		ui_manager.bind_day_night_cycle(day_night)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -225,7 +234,6 @@ func _spawn_player() -> void:
 	player = PlayerController.new()
 	player.name = "Player"
 	player.position = Vector3(0, 0.2, 22.0)
-	add_child(player)
 
 	var col := CollisionShape3D.new()
 	var cap := CapsuleShape3D.new()
@@ -280,6 +288,9 @@ func _spawn_player() -> void:
 	sphere_col.shape = sphere_shape
 	interact_area.add_child(sphere_col)
 	player.add_child(interact_area)
+
+	# Erst jetzt zur Szene hinzufuegen, damit @onready in PlayerController._ready() alle Kinder findet!
+	add_child(player)
 
 
 func _spawn_all_28_letter_tablets() -> void:
@@ -421,7 +432,7 @@ func _spawn_word_puzzle_gates() -> void:
 		"gate_bab",
 		"بَاب",
 		"Tor / Tuer",
-		["ب", "ا", "ب", "ت", "د", "س"] as Array[String],
+		PackedStringArray(["ب", "ا", "ب", "ت", "د", "س"]),
 		"Tipp: Hoer auf den Klang 'baab' – es beginnt und endet mit ب!",
 		"Wortbildung: ب (Ba) + ا (langes a) + ب (Ba). Alif verbindet nach links nicht."
 	)
@@ -433,7 +444,7 @@ func _spawn_word_puzzle_gates() -> void:
 		"gate_kitab",
 		"كِتَاب",
 		"Buch",
-		["ك", "ت", "ا", "ب", "م", "ر"] as Array[String],
+		PackedStringArray(["ك", "ت", "ا", "ب", "م", "ر"]),
 		"Tipp: 'ki-taab' beginnt mit ك (Kaf) und endet wie بَاب mit ا + ب!",
 		"Wurzel ك ت ب (Schreiben): كـ + ـتـ + ـا + ب = كِتَاب."
 	)
@@ -445,7 +456,7 @@ func _build_single_gate(
 	gid: String,
 	word_vow: String,
 	word_de: String,
-	tiles: Array[String],
+	tiles: PackedStringArray,
 	hint_kid: String,
 	hint_adult: String
 ) -> void:

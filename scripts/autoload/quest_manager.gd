@@ -7,6 +7,7 @@ signal notification_requested(message_de: String, arabic_subtitle: String)
 
 
 func _ready() -> void:
+	ProfileManager.profile_changed.connect(func(_p): _ensure_starter_quests_active())
 	call_deferred("_ensure_starter_quests_active")
 
 

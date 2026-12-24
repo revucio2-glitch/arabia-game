@@ -73,5 +73,50 @@
       {"id": "b", "ar": "اِجْتَمَعَ وَ تَوَصَّلَ", "de": "اِجْتَمَعَ & تَوَصَّلَ", "is_correct": 0, "feedback_de": "اِجْتَمَعَ (Stamm VIII) und تَوَصَّلَ (Stamm V) stehen im Aktiv. Die Passivformen sind كُتِبَ (wurde geschrieben) und يُحْفَظُ (wird bewahrt)."}
     ],
     "reward_xp": 200
+  },
+  {
+    "id": "story_a1_bazaar_colors",
+    "cefr": "A1",
+    "region_id": "der_grosse_basar",
+    "title_de": "Farben auf dem Grossen Basar",
+    "title_ar": "الأَلْوَانُ فِي السُّوقِ الكَبِيرِ",
+    "text_ar_vocalized": "فِي السُّوقِ الكَبِيرِ أَلْوَانٌ كَثِيرَةٌ. التُّفَّاحُ أَحْمَرُ وَالتَّمْرُ حُلْوٌ. الحَلِيبُ أَبْيَضُ وَالقَمِيصُ أَزْرَقُ. التَّاجِرُ يُوسُفُ يَبْتَسِمُ وَيَقُولُ: مَرْحَبًا، مَاذَا تُرِيدُ؟",
+    "translation_de": "Auf dem Grossen Basar gibt es viele Farben. Die Aepfel sind rot und die Datteln sind suess. Die Milch ist weiss und das Hemd ist blau. Haendler Yusuf laechelt und sagt: Hallo, was moechtest du?",
+    "restoration_question_de": "Welche Farbe hat das Hemd (القَمِيصُ) im Text?",
+    "choices": [
+      {"id": "a", "ar": "أَزْرَقُ", "de": "blau", "is_correct": 1, "feedback_de": "Richtig! القَمِيصُ أَزْرَقُ = das Hemd ist blau."},
+      {"id": "b", "ar": "أَخْضَرُ", "de": "gruen", "is_correct": 0, "feedback_de": "Im Text heisst es: القَمِيصُ أَزْرَقُ (blau)."}
+    ],
+    "reward_xp": 75
+  },
+  {
+    "id": "story_b1_oasis_rider",
+    "cefr": "B1",
+    "region_id": "oasental",
+    "title_de": "Der Ritt zwischen Oase und Duenen",
+    "title_ar": "الرِّحْلَةُ بَيْنَ الوَاحَةِ وَالكُثْبَانِ",
+    "text_ar_vocalized": "رَكِبَ المُسَافِرُ الحِصَانَ السَّرِيعَ صَبَاحَ الخَمِيسِ. قَبْلَ السَّفَرِ شَرِبَ حَلِيبًا بِالتَّمْرِ تَحْتَ النَّخْلَةِ. بَعْدَ سَاعَةٍ وَصَلَ إِلَى رِمَالِ الصَّحْرَاءِ وَرَأَى صَقْرًا يَطِيرُ فَوْقَ الجَبَلِ.",
+    "translation_de": "Der Reisende ritt am Donnerstagmorgen das schnelle Pferd. Vor der Reise trank er Dattelmilch unter der Palme. Nach einer Stunde erreichte er den Wuestensand und sah einen Falken ueber dem Berg fliegen.",
+    "restoration_question_de": "Was tat der Reisende VOR der Reise (قَبْلَ السَّفَرِ)?",
+    "choices": [
+      {"id": "a", "ar": "شَرِبَ حَلِيبًا بِالتَّمْرِ تَحْتَ النَّخْلَةِ", "de": "Er trank Dattelmilch unter der Palme", "is_correct": 1, "feedback_de": "Genau gelesen! قَبْلَ = vor, شَرِبَ = er trank, تَحْتَ النَّخْلَةِ = unter der Palme."},
+      {"id": "b", "ar": "ذَهَبَ إِلَى المِينَاءِ", "de": "Er ging zum Hafen", "is_correct": 0, "feedback_de": "Im Text steht: قَبْلَ السَّفَرِ شَرِبَ حَلِيبًا بِالتَّمْرِ تَحْتَ النَّخْلَةِ."}
+    ],
+    "reward_xp": 115
+  },
+  {
+    "id": "story_b2_roots_bridge",
+    "cefr": "B2",
+    "region_id": "palast_des_wissens",
+    "title_de": "Die Sprache als Bruecke der Kulturen",
+    "title_ar": "اللُّغَةُ جِسْرُ الثَّقَافَاتِ",
+    "text_ar_vocalized": "تُعَدُّ اللُّغَةُ العَرَبِيَّةُ الفُصْحَى جِسْرًا يَرْبِطُ بَيْنَ التَّارِيخِ وَالمُسْتَقْبَلِ. إِذَا فَهِمَ القَارِئُ نِظَامَ الجُذُورِ الثُّلَاثِيَّةِ، اِسْتَطَاعَ أَنْ يَسْتَخْرِجَ مَعَانِيَ كَلِمَاتٍ كَثِيرَةٍ مِنَ السِّيَاقِ دُونَ تَوَقُّفٍ.",
+    "translation_de": "Das Moderne Hocharabisch gilt als eine Bruecke, die Geschichte und Zukunft verbindet. Wenn der Leser das System der dreikonsonantigen Wurzeln versteht, kann er die Bedeutungen vieler Woerter fluessig aus dem Kontext ableiten.",
+    "restoration_question_de": "Was ermoeglicht es dem Leser laut Text, viele neue Woerter aus dem Kontext abzuleiten?",
+    "choices": [
+      {"id": "a", "ar": "فَهْمُ نِظَامِ الجُذُورِ الثُّلَاثِيَّةِ", "de": "Das Verstaendnis des 3-Konsonanten-Wurzelsystems", "is_correct": 1, "feedback_de": "Stark (B2)! Wer das Wurzelsystem (الجُذُور الثُّلَاثِيَّة) beherrscht, erschliesst Woerter direkt aus dem Kontext (السِّيَاق)."},
+      {"id": "b", "ar": "تَرْكُ القِرَاءَةِ", "de": "Aufhoeren zu lesen", "is_correct": 0, "feedback_de": "Der Text betont ausdruecklich das Verstaendnis des Wurzelsystems (فَهِمَ نِظَامَ الجُذُورِ الثُّلَاثِيَّةِ)."}
+    ],
+    "reward_xp": 150
   }
 ]

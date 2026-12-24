@@ -7,6 +7,7 @@ const WritingPadScript := preload("res://scripts/ui/writing_pad.gd")
 
 var _player: PlayerController
 var _perf_manager: WorldPerformanceManager
+var _day_night: DayNightCycle
 var _active_modal: Control = null
 
 # HUD-Elemente
@@ -70,6 +71,14 @@ func bind_performance_manager(pm: WorldPerformanceManager) -> void:
 		)
 
 
+func bind_day_night_cycle(dn: DayNightCycle) -> void:
+	_day_night = dn
+	if _day_night:
+		_day_night.phase_changed.connect(func(de_name, ar_name):
+			show_toast("Tageszeit: %s (%s)" % [de_name, ar_name])
+		)
+
+
 func has_open_modal() -> bool:
 	return _active_modal != null
 
@@ -121,16 +130,22 @@ func _build_hud() -> void:
 	add_child(_hud_root)
 	var root := _hud_root
 
-	# Obere Leiste (Profil, XP, Muenzen, Modus, Harakat, Kodex, Schreiben)
+	# Obere Leiste (Anchor-basiert fuer PC & beliebige Android-Aufloesungen)
 	var top_bar := PanelContainer.new()
-	top_bar.position = Vector2(16, 14)
-	top_bar.size = Vector2(1248, 52)
+	top_bar.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	top_bar.offset_left = 12
+	top_bar.offset_right = -12
+	top_bar.offset_top = 12
+	top_bar.offset_bottom = 64
 	root.add_child(top_bar)
 
-	# Kompass- & Regions-Anzeige rechts oben
+	# Kompass- & Regions-Anzeige rechts oben (Anchor-basiert)
 	var compass_panel := PanelContainer.new()
-	compass_panel.position = Vector2(760, 78)
-	compass_panel.custom_minimum_size = Vector2(504, 40)
+	compass_panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	compass_panel.offset_left = -460
+	compass_panel.offset_right = -12
+	compass_panel.offset_top = 74
+	compass_panel.offset_bottom = 116
 	root.add_child(compass_panel)
 	_compass_label = Label.new()
 	_compass_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -228,11 +243,14 @@ func _build_touch_controls_if_needed() -> void:
 	_make_touch_dir_btn(touch_layer, "◀", pad_origin + Vector2(0, 56), Vector2(-1, 0))
 	_make_touch_dir_btn(touch_layer, "▶", pad_origin + Vector2(112, 56), Vector2(1, 0))
 
-	# Aktions-Buttons rechts unten
+	# Aktions-Buttons rechts unten (Anchor-basiert fuer beliebige Android-Geraete)
 	var btn_interact := Button.new()
 	btn_interact.text = "Aktion"
-	btn_interact.position = Vector2(1060, 540)
-	btn_interact.size = Vector2(96, 64)
+	btn_interact.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	btn_interact.offset_left = -224
+	btn_interact.offset_right = -124
+	btn_interact.offset_top = -96
+	btn_interact.offset_bottom = -28
 	btn_interact.pressed.connect(func():
 		if _player:
 			_player.trigger_interact(self)
@@ -241,8 +259,11 @@ func _build_touch_controls_if_needed() -> void:
 
 	var btn_jump := Button.new()
 	btn_jump.text = "Sprung"
-	btn_jump.position = Vector2(1166, 540)
-	btn_jump.size = Vector2(96, 64)
+	btn_jump.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	btn_jump.offset_left = -114
+	btn_jump.offset_right = -16
+	btn_jump.offset_top = -96
+	btn_jump.offset_bottom = -28
 	btn_jump.pressed.connect(func():
 		if _player:
 			_player.trigger_jump()
@@ -253,8 +274,11 @@ func _build_touch_controls_if_needed() -> void:
 func _make_touch_dir_btn(parent: Control, caption: String, pos: Vector2, dir: Vector2) -> void:
 	var btn := Button.new()
 	btn.text = caption
-	btn.position = pos
-	btn.size = Vector2(52, 52)
+	btn.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	btn.offset_left = pos.x
+	btn.offset_right = pos.x + 56
+	btn.offset_top = pos.y - 700
+	btn.offset_bottom = pos.y - 644
 	btn.button_down.connect(func():
 		if _player:
 			_player.set_touch_move_vector(dir)
@@ -287,6 +311,7 @@ func _close_active_modal() -> void:
 	if _active_modal and is_instance_valid(_active_modal):
 		_active_modal.queue_free()
 	_active_modal = null
+	_codex_panel = null
 	_modal_backdrop.visible = false
 	if _player:
 		_player.set_input_locked(false)
@@ -682,10 +707,181 @@ func open_codex() -> void:
 	tabs.add_child(_build_codex_vocab_tab())
 	tabs.add_child(_build_codex_roots_tab())
 	tabs.add_child(_build_codex_library_tab())
+	tabs.add_child(_build_codex_contrast_tab())
+	tabs.add_child(_build_codex_sentence_tab())
+	tabs.add_child(_build_codex_achievements_tab())
 	tabs.add_child(_build_codex_srs_tab())
 	tabs.add_child(_build_codex_profile_tab())
 
 	_open_modal(panel)
+
+
+var _sentence_idx: int = 0
+var _sentence_built: PackedStringArray = PackedStringArray()
+var _sentence_feedback: String = ""
+
+const SENTENCE_PUZZLES := [
+	{
+		"cefr": "A1",
+		"de": "Das Buch ist schoen.",
+		"expected": ["الكِتَابُ", "جَمِيلٌ"],
+		"tiles": ["جَمِيلٌ", "الكِتَابُ", "بَابٌ"],
+		"tip_de": "Arabischer Nominalsatz ohne 'ist': Subjekt (المُبْتَدَأ) + Praedikat (الخَبَر).",
+	},
+	{
+		"cefr": "A2",
+		"de": "Ich trinke heissen Tee.",
+		"expected": ["أَشْرَبُ", "الشَّايَ", "السَّاخِنَ"],
+		"tiles": ["السَّاخِنَ", "أَشْرَبُ", "الشَّايَ", "المَاءَ"],
+		"tip_de": "Das Adjektiv steht im Arabischen hinter dem Substantiv und teilt den Artikel 'ال'.",
+	},
+	{
+		"cefr": "B1",
+		"de": "Der Reisende geht nach Norden.",
+		"expected": ["يَذْهَبُ", "المُسَافِرُ", "إِلَى", "الشَّمَالِ"],
+		"tiles": ["الشَّمَالِ", "المُسَافِرُ", "يَذْهَبُ", "إِلَى"],
+		"tip_de": "Klassischer Verbalsatz (VSO): Verb -> Subjekt -> Praeposition + Ort.",
+	},
+	{
+		"cefr": "B2",
+		"de": "Die Bibliothek bewahrt das alte Wissen.",
+		"expected": ["تَحْفَظُ", "المَكْتَبَةُ", "المَعْرِفَةَ", "القَدِيمَةَ"],
+		"tiles": ["القَدِيمَةَ", "تَحْفَظُ", "المَعْرِفَةَ", "المَكْتَبَةُ"],
+		"tip_de": "Im Verbalsatz steht das Objekt im Akkusativ (-a) und das feminine Adjektiv kongruiert.",
+	},
+]
+
+
+func _build_codex_sentence_tab() -> VBoxContainer:
+	var box := VBoxContainer.new()
+	box.name = "Satzbau"
+	box.add_theme_constant_override("separation", 8)
+
+	var puzzle: Dictionary = SENTENCE_PUZZLES[_sentence_idx % SENTENCE_PUZZLES.size()]
+	var header := Label.new()
+	header.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	header.text = "[%s] Bilde den arabischen Satz: \"%s\"" % [puzzle["cefr"], puzzle["de"]]
+	box.add_child(header)
+
+	var preview := Label.new()
+	preview.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var hmode := ProfileManager.get_harakat_mode()
+	var built_str := " ".join(_sentence_built) if _sentence_built.size() > 0 else "— (Woerter anklicken) —"
+	preview.text = "Dein Satz:  " + ArabicTextHelper.format_arabic(built_str, hmode, true)
+	box.add_child(preview)
+
+	var tile_row := HBoxContainer.new()
+	tile_row.add_theme_constant_override("separation", 6)
+	box.add_child(tile_row)
+	for tile in puzzle["tiles"]:
+		var tb := Button.new()
+		tb.text = ArabicTextHelper.format_arabic(String(tile), hmode, true)
+		var word_val := String(tile)
+		tb.pressed.connect(func():
+			_sentence_built.append(word_val)
+			_sentence_feedback = ""
+			open_codex()
+		)
+		tile_row.add_child(tb)
+
+	if _sentence_feedback != "":
+		var fb := Label.new()
+		fb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		fb.text = _sentence_feedback
+		fb.modulate = Color(1.0, 0.90, 0.55)
+		box.add_child(fb)
+
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 8)
+	box.add_child(actions)
+
+	var btn_clr := Button.new()
+	btn_clr.text = "Zuruecksetzen"
+	btn_clr.pressed.connect(func():
+		_sentence_built = PackedStringArray()
+		_sentence_feedback = ""
+		open_codex()
+	)
+	actions.add_child(btn_clr)
+
+	var btn_chk := Button.new()
+	btn_chk.text = "Satz pruefen"
+	btn_chk.pressed.connect(func():
+		var expected_arr: Array = puzzle["expected"]
+		var expected_str := " ".join(PackedStringArray(expected_arr))
+		var user_str := " ".join(_sentence_built)
+		if user_str == expected_str:
+			AudioManager.play_sfx("gate_open")
+			ProfileManager.add_xp(35, "grammar")
+			_sentence_feedback = "Perfekt! %s  (+35 XP)" % puzzle["tip_de"]
+		else:
+			AudioManager.play_sfx("hint")
+			_sentence_feedback = "Noch nicht ganz. Tipp: %s" % puzzle["tip_de"]
+		open_codex()
+	)
+	actions.add_child(btn_chk)
+
+	var btn_next := Button.new()
+	btn_next.text = "Naechster Satz"
+	btn_next.pressed.connect(func():
+		_sentence_idx = (_sentence_idx + 1) % SENTENCE_PUZZLES.size()
+		_sentence_built = PackedStringArray()
+		_sentence_feedback = ""
+		open_codex()
+	)
+	actions.add_child(btn_next)
+	return box
+
+
+func _build_codex_contrast_tab() -> ScrollContainer:
+	var scroll := ScrollContainer.new()
+	scroll.name = "Kontrast-Hoeren"
+	var list := VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", 10)
+	scroll.add_child(list)
+
+	var intro := Label.new()
+	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	intro.text = "Typische arabische Lautpaare gezielt unterscheiden (z. B. ق vs. ك oder س vs. ص):"
+	list.add_child(intro)
+
+	for pair in ContentDB.contrast_pairs_list:
+		var wa: Dictionary = pair["word_a"]
+		var wb: Dictionary = pair["word_b"]
+		var lbl := Label.new()
+		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		lbl.text = "[%s] %s\n  %s (%s = %s)   vs.   %s (%s = %s)\n  Tipp: %s" % [
+			pair["cefr"], pair["title_de"],
+			wa["ar"], wa["tr"], wa["de"],
+			wb["ar"], wb["tr"], wb["de"],
+			pair["tip_de"],
+		]
+		list.add_child(lbl)
+	return scroll
+
+
+func _build_codex_achievements_tab() -> ScrollContainer:
+	var scroll := ScrollContainer.new()
+	scroll.name = "Erfolge"
+	var list := VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", 6)
+	scroll.add_child(list)
+
+	var unlocked := AchievementManager.get_unlocked_ids()
+	for ach in AchievementManager.ACHIEVEMENTS:
+		var is_done := String(ach["id"]) in unlocked
+		var lbl := Label.new()
+		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		lbl.text = "%s %s (%s) — %s" % [
+			"★" if is_done else "○",
+			ach["title_de"],
+			ach["title_ar"],
+			ach["desc"],
+		]
+		list.add_child(lbl)
+	return scroll
 
 
 func _build_codex_alphabet_tab() -> ScrollContainer:

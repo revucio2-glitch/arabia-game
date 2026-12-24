@@ -23,6 +23,7 @@ var furniture_by_id: Dictionary = {}
 
 var stories_list: Array = []
 var stories_by_id: Dictionary = {}
+var contrast_pairs_list: Array = []
 
 var is_loaded: bool = false
 
@@ -79,6 +80,8 @@ func load_bundle() -> bool:
 	stories_by_id.clear()
 	for st in stories_list:
 		stories_by_id[st["id"]] = st
+
+	contrast_pairs_list = parsed.get("contrast_pairs", [])
 
 	is_loaded = true
 	return true

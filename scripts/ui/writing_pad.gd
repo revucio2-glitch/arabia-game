@@ -46,15 +46,21 @@ func _gui_input(event: InputEvent) -> void:
 		_extend_stroke(event.position)
 
 
+func _clamp_to_pad(pos: Vector2) -> Vector2:
+	return Vector2(clampf(pos.x, 0.0, maxf(size.x, 1.0)), clampf(pos.y, 0.0, maxf(size.y, 1.0)))
+
+
 func _start_stroke(pos: Vector2) -> void:
+	var cpos := _clamp_to_pad(pos)
 	_is_drawing = true
-	_current_stroke = PackedVector2Array([pos])
+	_current_stroke = PackedVector2Array([cpos])
 	queue_redraw()
 
 
 func _extend_stroke(pos: Vector2) -> void:
-	if _current_stroke.is_empty() or _current_stroke[_current_stroke.size() - 1].distance_to(pos) > 4.0:
-		_current_stroke.append(pos)
+	var cpos := _clamp_to_pad(pos)
+	if _current_stroke.is_empty() or _current_stroke[_current_stroke.size() - 1].distance_to(cpos) > 4.0:
+		_current_stroke.append(cpos)
 		queue_redraw()
 
 

@@ -168,6 +168,10 @@ def build(project_root: Path) -> dict[str, int]:
     for sf in sorted(source_dir.glob("library_stories_*.json")):
         stories.extend(json.loads(sf.read_text(encoding="utf-8")))
 
+    contrast_pairs: list[dict[str, Any]] = []
+    for cf in sorted(source_dir.glob("contrast_pairs_*.json")):
+        contrast_pairs.extend(json.loads(cf.read_text(encoding="utf-8")))
+
     validate_letters(letters)
     validate_vocabulary(vocab)
     vocab_ids = {v["id"] for v in vocab}
@@ -378,6 +382,7 @@ def build(project_root: Path) -> dict[str, int]:
         "recipes": recipes,
         "furniture": furniture,
         "library_stories": stories,
+        "contrast_pairs": contrast_pairs,
     }
     bundle_path = generated_dir / "content_bundle.json"
     bundle_path.write_text(json.dumps(bundle, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -391,6 +396,7 @@ def build(project_root: Path) -> dict[str, int]:
         "recipes": len(recipes),
         "furniture": len(furniture),
         "library_stories": len(stories),
+        "contrast_pairs": len(contrast_pairs),
     }
 
 

@@ -209,11 +209,13 @@ func _spawn_marifa_gate(parent: Node3D, pos: Vector3) -> void:
 	gate.gate_id = "gate_marifa"
 	gate.target_word_vocalized = "مَعْرِفَة"
 	gate.target_word_german = "Erkenntnis / Wissen"
-	gate.available_tiles = ["م", "ع", "ر", "ف", "ة", "س", "ك"] as Array[String]
+	gate.available_tiles = PackedStringArray(["م", "ع", "ر", "ف", "ة", "س", "ك"])
 	gate.hint_kid_de = "Tipp: 'maʿ-ri-fa' besteht aus م + ع + ر + ف + ة!"
 	gate.hint_adult_de = "Wurzel ع ر ف (kennen/wissen) mit Praefix مَـ und ة: مَعْرِفَة."
 	parent.add_child(gate)
 
+	_add_box(gate, "MarifaWallWest", Vector3(-28.0, 3.4, 0), Vector3(46.0, 6.8, 2.0), _mat_marble)
+	_add_box(gate, "MarifaWallEast", Vector3(28.0, 3.4, 0), Vector3(46.0, 6.8, 2.0), _mat_marble)
 	_add_box(gate, "PillarL", Vector3(-4.2, 3.4, 0), Vector3(2.6, 6.8, 2.0), _mat_marble)
 	_add_box(gate, "PillarR", Vector3(4.2, 3.4, 0), Vector3(2.6, 6.8, 2.0), _mat_marble)
 	_add_box(gate, "Arch", Vector3(0, 6.0, 0), Vector3(11.0, 1.5, 2.2), _mat_gold)

@@ -6,7 +6,7 @@ extends Interactable
 @export var gate_id: String = "gate_bab"
 @export var target_word_vocalized: String = "بَاب"
 @export var target_word_german: String = "Tor / Tuer"
-@export var available_tiles: Array[String] = ["ب", "ا", "ب", "ت", "د", "س"]
+@export var available_tiles: PackedStringArray = PackedStringArray(["ب", "ا", "ب", "ت", "د", "س"])
 @export var hint_kid_de: String = "Tipp: Hoer auf den Klang 'baab' – es beginnt und endet mit dem Boot-Buchstaben ب!"
 @export var hint_adult_de: String = "Wortbildung: ب (Ba) + ا (langes a) + ب (Ba). Beachte, dass Alif nach links nicht verbindet."
 

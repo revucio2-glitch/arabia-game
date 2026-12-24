@@ -262,6 +262,17 @@ func unlock_waystone(stone_id: String) -> bool:
 	return true
 
 
+func save_achievement(ach_id: String) -> bool:
+	var p := get_active_profile()
+	var achs: Array = p.get("achievements", [])
+	if ach_id in achs:
+		return false
+	achs.append(ach_id)
+	p["achievements"] = achs
+	_save_profiles()
+	return true
+
+
 func add_xp(amount: int, skill_key: String = "") -> void:
 	var p := get_active_profile()
 	if p.is_empty():

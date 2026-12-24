@@ -1,0 +1,56 @@
+[
+  {
+    "id": "pair_qaf_kaf",
+    "cefr": "A1",
+    "letters": ["ق", "ك"],
+    "title_de": "Tiefes Qaf (ق) vs. normales Kaf (ك)",
+    "word_a": {"ar": "قَلْبٌ", "tr": "qalbun", "de": "Herz"},
+    "word_b": {"ar": "كَلْبٌ", "tr": "kalbun", "de": "Hund"},
+    "tip_de": "ق (Qaf) entsteht ganz hinten am Zaepfchen; ك (Kaf) wie das deutsche 'k'."
+  },
+  {
+    "id": "pair_sin_sad",
+    "cefr": "A1",
+    "letters": ["س", "ص"],
+    "title_de": "Helles Sin (س) vs. emphatisches Sad (ص)",
+    "word_a": {"ar": "سَيْفٌ", "tr": "sayfun", "de": "Schwert"},
+    "word_b": {"ar": "صَيْفٌ", "tr": "ṣayfun", "de": "Sommer"},
+    "tip_de": "Bei ص (Sad) klingt das 's' dunkler und voller, fast als wuerde man ein leichtes 'o' mitformen."
+  },
+  {
+    "id": "pair_ta_ta_emph",
+    "cefr": "A1",
+    "letters": ["ت", "ط"],
+    "title_de": "Helles Ta (ت) vs. emphatisches Ta (ط)",
+    "word_a": {"ar": "تِينٌ", "tr": "tīnun", "de": "Feigen"},
+    "word_b": {"ar": "طِينٌ", "tr": "ṭīnun", "de": "Lehm / Ton"},
+    "tip_de": "ت wird hell an den oberen Zaehnen gesprochen, ط tief und kraftvoll."
+  },
+  {
+    "id": "pair_ha_sharp_soft",
+    "cefr": "A1",
+    "letters": ["ح", "ه"],
+    "title_de": "Scharfes Ha (ح) vs. weiches Ha (ه)",
+    "word_a": {"ar": "حَلٌّ", "tr": "ḥallun", "de": "Loesung"},
+    "word_b": {"ar": "هَلْ", "tr": "hal", "de": "Fragepartikel (Ob...?)"},
+    "tip_de": "ح (scharf) klingt wie warmes Anhauchen einer kalten Glasscheibe; ه wie deutsches 'h' in 'Haus'."
+  },
+  {
+    "id": "pair_dal_dad",
+    "cefr": "A2",
+    "letters": ["د", "ض"],
+    "title_de": "Weiches Dal (د) vs. emphatisches Dad (ض)",
+    "word_a": {"ar": "دَرْبٌ", "tr": "darbun", "de": "Pfad / Weg"},
+    "word_b": {"ar": "ضَرْبٌ", "tr": "ḍarbun", "de": "Multiplikation / Schlag"},
+    "tip_de": "ض (Dad) wird mit erhobenem hinteren Zungenruecken dunkel ausgesprochen."
+  },
+  {
+    "id": "pair_ha_kha",
+    "cefr": "A1",
+    "letters": ["ح", "خ"],
+    "title_de": "Gehauchtes Ha (ح) vs. raues Cha (خ)",
+    "word_a": {"ar": "حَالٌ", "tr": "ḥālun", "de": "Zustand / Befinden"},
+    "word_b": {"ar": "خَالٌ", "tr": "ḫālun", "de": "Onkel (muetterlicherseits)"},
+    "tip_de": "خ (Cha) hat einen Punkt oben und reibt wie das deutsche 'ch' in 'Bach'."
+  }
+]

@@ -229,6 +229,106 @@ voc_c1_mathal,vocab_C1,مَثَلٌ,maṯalun,Sprichwort / Gleichnis,assets/audi
 voc_c1_man_jadda,vocab_C1,مَنْ جَدَّ وَجَدَ,man ǧadda waǧada,"Wer sich mueht, der findet (Sprichwort)",assets/audio/voice/voc_c1_man_jadda.ogg,assets/audio/voice/voc_c1_man_jadda_slow.ogg
 voc_c1_turath,vocab_C1,تُرَاثٌ,turāṯun,Kulturerbe / Ueberlieferung,assets/audio/voice/voc_c1_turath.ogg,assets/audio/voice/voc_c1_turath_slow.ogg
 voc_c1_shahada,vocab_C1,شَهَادَةُ الإِتْقَانِ,šahādatu l-itqān,Meisterurkunde / Zertifikat der Meisterschaft,assets/audio/voice/voc_c1_shahada.ogg,assets/audio/voice/voc_c1_shahada_slow.ogg
+voc_exp_ras,vocab_A1,رَأْسٌ,raʾsun,Kopf,assets/audio/voice/voc_exp_ras.ogg,assets/audio/voice/voc_exp_ras_slow.ogg
+voc_exp_ayn,vocab_A1,عَيْنٌ,ʿaynun,Auge / Wasserquelle,assets/audio/voice/voc_exp_ayn.ogg,assets/audio/voice/voc_exp_ayn_slow.ogg
+voc_exp_yad,vocab_A1,يَدٌ,yadun,Hand,assets/audio/voice/voc_exp_yad.ogg,assets/audio/voice/voc_exp_yad_slow.ogg
+voc_exp_qalb,vocab_A1,قَلْبٌ,qalbun,Herz,assets/audio/voice/voc_exp_qalb.ogg,assets/audio/voice/voc_exp_qalb_slow.ogg
+voc_exp_sawt,vocab_A1,صَوْتٌ,ṣawtun,Stimme / Klang / Laut,assets/audio/voice/voc_exp_sawt.ogg,assets/audio/voice/voc_exp_sawt_slow.ogg
+voc_exp_qamis,vocab_A1,قَمِيصٌ,qamīṣun,Hemd,assets/audio/voice/voc_exp_qamis.ogg,assets/audio/voice/voc_exp_qamis_slow.ogg
+voc_exp_hidha,vocab_A1,حِذَاءٌ,ḥiḏāʾun,Schuh / Schuhe,assets/audio/voice/voc_exp_hidha.ogg,assets/audio/voice/voc_exp_hidha_slow.ogg
+voc_exp_thawb,vocab_A1,ثَوْبٌ,ṯawbun,Gewand / Kleid,assets/audio/voice/voc_exp_thawb.ogg,assets/audio/voice/voc_exp_thawb_slow.ogg
+voc_exp_ahad,vocab_A1,الأَحَدُ,al-aḥadu,Sonntag,assets/audio/voice/voc_exp_ahad.ogg,assets/audio/voice/voc_exp_ahad_slow.ogg
+voc_exp_ithnayn,vocab_A1,الإِثْنَيْنِ,al-iṯnayni,Montag,assets/audio/voice/voc_exp_ithnayn.ogg,assets/audio/voice/voc_exp_ithnayn_slow.ogg
+voc_exp_thulatha,vocab_A1,الثُّلَاثَاءُ,aṯ-ṯulāṯāʾu,Dienstag,assets/audio/voice/voc_exp_thulatha.ogg,assets/audio/voice/voc_exp_thulatha_slow.ogg
+voc_exp_arbiah,vocab_A1,الأَرْبِعَاءُ,al-arbiʿāʾu,Mittwoch,assets/audio/voice/voc_exp_arbiah.ogg,assets/audio/voice/voc_exp_arbiah_slow.ogg
+voc_exp_khamis,vocab_A1,الخَمِيسُ,al-ḫamīsu,Donnerstag,assets/audio/voice/voc_exp_khamis.ogg,assets/audio/voice/voc_exp_khamis_slow.ogg
+voc_exp_jumaa,vocab_A1,الجُمُعَةُ,al-ǧumuʿatu,Freitag,assets/audio/voice/voc_exp_jumaa.ogg,assets/audio/voice/voc_exp_jumaa_slow.ogg
+voc_exp_sabt,vocab_A1,السَّبْتُ,as-sabtu,Samstag,assets/audio/voice/voc_exp_sabt.ogg,assets/audio/voice/voc_exp_sabt_slow.ogg
+voc_exp_rabi,vocab_A2,الرَّبِيعُ,ar-rabīʿu,Fruehling,assets/audio/voice/voc_exp_rabi.ogg,assets/audio/voice/voc_exp_rabi_slow.ogg
+voc_exp_sayf,vocab_A2,الصَّيْفُ,aṣ-ṣayfu,Sommer,assets/audio/voice/voc_exp_sayf.ogg,assets/audio/voice/voc_exp_sayf_slow.ogg
+voc_exp_kharif,vocab_A2,الخَرِيفُ,al-ḫarīfu,Herbst,assets/audio/voice/voc_exp_kharif.ogg,assets/audio/voice/voc_exp_kharif_slow.ogg
+voc_exp_shita,vocab_A2,الشِّتَاءُ,aš-šitāʾu,Winter,assets/audio/voice/voc_exp_shita.ogg,assets/audio/voice/voc_exp_shita_slow.ogg
+voc_exp_matar,vocab_A2,مَطَرٌ,maṭarun,Regen,assets/audio/voice/voc_exp_matar.ogg,assets/audio/voice/voc_exp_matar_slow.ogg
+voc_exp_harr,vocab_A2,حَارٌّ,ḥārrun,heiss,assets/audio/voice/voc_exp_harr.ogg,assets/audio/voice/voc_exp_harr_slow.ogg
+voc_exp_barid,vocab_A2,بَارِدٌ,bāridun,kalt / kuehl,assets/audio/voice/voc_exp_barid.ogg,assets/audio/voice/voc_exp_barid_slow.ogg
+voc_exp_said,vocab_A2,سَعِيدٌ,saʿīdun,gluecklich / froh,assets/audio/voice/voc_exp_said.ogg,assets/audio/voice/voc_exp_said_slow.ogg
+voc_exp_hazin,vocab_A2,حَزِينٌ,ḥazīnun,traurig,assets/audio/voice/voc_exp_hazin.ogg,assets/audio/voice/voc_exp_hazin_slow.ogg
+voc_exp_shujaa,vocab_A2,شُجَاعٌ,šuǧāʿun,mutig,assets/audio/voice/voc_exp_shujaa.ogg,assets/audio/voice/voc_exp_shujaa_slow.ogg
+voc_exp_sabur,vocab_A2,صَبُورٌ,ṣabūrun,geduldig,assets/audio/voice/voc_exp_sabur.ogg,assets/audio/voice/voc_exp_sabur_slow.ogg
+voc_exp_tabib,vocab_A2,طَبِيبٌ,ṭabībun,Arzt,assets/audio/voice/voc_exp_tabib.ogg,assets/audio/voice/voc_exp_tabib_slow.ogg
+voc_exp_muhandis,vocab_A2,مُهَنْدِسٌ,muhandisun,Ingenieur / Baumeister,assets/audio/voice/voc_exp_muhandis.ogg,assets/audio/voice/voc_exp_muhandis_slow.ogg
+voc_exp_tajir,vocab_A2,تَاجِرٌ,tāǧirun,Haendler / Kaufmann,assets/audio/voice/voc_exp_tajir.ogg,assets/audio/voice/voc_exp_tajir_slow.ogg
+voc_exp_tabbakh,vocab_A2,طَبَّاخٌ,ṭabbāḫun,Koch,assets/audio/voice/voc_exp_tabbakh.ogg,assets/audio/voice/voc_exp_tabbakh_slow.ogg
+voc_exp_safina,vocab_A2,سَفِينَةٌ,safīnatun,Schiff,assets/audio/voice/voc_exp_safina.ogg,assets/audio/voice/voc_exp_safina_slow.ogg
+voc_exp_rihla,vocab_A2,رِحْلَةٌ,riḥlatun,Reise / Ausflug / Abenteuer,assets/audio/voice/voc_exp_rihla.ogg,assets/audio/voice/voc_exp_rihla_slow.ogg
+voc_exp_safar,vocab_A2,سَفَرٌ,safarun,Reisen / Fahrt,assets/audio/voice/voc_exp_safar.ogg,assets/audio/voice/voc_exp_safar_slow.ogg
+voc_exp_jisr,vocab_A2,جِسْرٌ,ǧisrun,Bruecke,assets/audio/voice/voc_exp_jisr.ogg,assets/audio/voice/voc_exp_jisr_slow.ogg
+voc_exp_fawqa,vocab_A2,فَوْقَ,fawqa,ueber / auf,assets/audio/voice/voc_exp_fawqa.ogg,assets/audio/voice/voc_exp_fawqa_slow.ogg
+voc_exp_tahta,vocab_A2,تَحْتَ,taḥta,unter,assets/audio/voice/voc_exp_tahta.ogg,assets/audio/voice/voc_exp_tahta_slow.ogg
+voc_exp_bayna,vocab_A2,بَيْنَ,bayna,zwischen,assets/audio/voice/voc_exp_bayna.ogg,assets/audio/voice/voc_exp_bayna_slow.ogg
+voc_exp_qabla,vocab_A2,قَبْلَ,qabla,vor (zeitlich),assets/audio/voice/voc_exp_qabla.ogg,assets/audio/voice/voc_exp_qabla_slow.ogg
+voc_exp_bada,vocab_A2,بَعْدَ,baʿda,nach (zeitlich),assets/audio/voice/voc_exp_bada.ogg,assets/audio/voice/voc_exp_bada_slow.ogg
+voc_exp_li_anna,vocab_B1,لِأَنَّ,li-anna,weil / denn,assets/audio/voice/voc_exp_li_anna.ogg,assets/audio/voice/voc_exp_li_anna_slow.ogg
+voc_exp_lakin,vocab_B1,لَكِنْ,lākin,aber / jedoch,assets/audio/voice/voc_exp_lakin.ogg,assets/audio/voice/voc_exp_lakin_slow.ogg
+voc_exp_thumma,vocab_B1,ثُمَّ,ṯumma,dann / danach,assets/audio/voice/voc_exp_thumma.ogg,assets/audio/voice/voc_exp_thumma_slow.ogg
+voc_exp_aydan,vocab_B1,أَيْضًا,ayḍan,auch / ebenfalls,assets/audio/voice/voc_exp_aydan.ogg,assets/audio/voice/voc_exp_aydan_slow.ogg
+voc_exp_salata,vocab_A2,سَلَطَةٌ,salaṭatun,Salat,assets/audio/voice/voc_exp_salata.ogg,assets/audio/voice/voc_exp_salata_slow.ogg
+voc_exp_khiyar,vocab_A2,خِيَارٌ,ḫiyārun,Gurke,assets/audio/voice/voc_exp_khiyar.ogg,assets/audio/voice/voc_exp_khiyar_slow.ogg
+voc_exp_tawabil,vocab_A2,تَوَابِلُ,tawābilu,Gewuerze,assets/audio/voice/voc_exp_tawabil.ogg,assets/audio/voice/voc_exp_tawabil_slow.ogg
+voc_exp_nakhla,vocab_A2,نَخْلَةٌ,naḫlatun,Dattelpalme,assets/audio/voice/voc_exp_nakhla.ogg,assets/audio/voice/voc_exp_nakhla_slow.ogg
+voc_exp_zill,vocab_A2,ظِلٌّ,ẓillun,Schatten,assets/audio/voice/voc_exp_zill.ogg,assets/audio/voice/voc_exp_zill_slow.ogg
+voc_exp_nur,vocab_A1,نُورٌ,nūrun,Licht / Schein,assets/audio/voice/voc_exp_nur.ogg,assets/audio/voice/voc_exp_nur_slow.ogg
+voc_exp_asad,vocab_A1,أَسَدٌ,asadun,Loewe,assets/audio/voice/voc_exp_asad.ogg,assets/audio/voice/voc_exp_asad_slow.ogg
+voc_exp_tair,vocab_A1,طَائِرٌ,ṭāʾirun,Vogel,assets/audio/voice/voc_exp_tair.ogg,assets/audio/voice/voc_exp_tair_slow.ogg
+voc_exp_samak,vocab_A1,سَمَكٌ,samakun,Fisch,assets/audio/voice/voc_exp_samak.ogg,assets/audio/voice/voc_exp_samak_slow.ogg
+voc_exp_dhahab,vocab_A2,ذَهَبٌ,ḏahabun,Gold,assets/audio/voice/voc_exp_dhahab.ogg,assets/audio/voice/voc_exp_dhahab_slow.ogg
+voc_exp_fidda,vocab_A2,فِضَّةٌ,fiḍḍatun,Silber,assets/audio/voice/voc_exp_fidda.ogg,assets/audio/voice/voc_exp_fidda_slow.ogg
+voc_exp_hadiyya,vocab_A2,هَدِيَّةٌ,hadiyyatun,Geschenk,assets/audio/voice/voc_exp_hadiyya.ogg,assets/audio/voice/voc_exp_hadiyya_slow.ogg
+voc_exp_dirasa,vocab_B1,دِرَاسَةٌ,dirāsatun,Studium / Lernen (Wurzel د ر س),assets/audio/voice/voc_exp_dirasa.ogg,assets/audio/voice/voc_exp_dirasa_slow.ogg
+voc_exp_mudarris,vocab_B1,مُدَرِّسٌ,mudarrisun,Lehrkraft / Dozent (Wurzel د ر س),assets/audio/voice/voc_exp_mudarris.ogg,assets/audio/voice/voc_exp_mudarris_slow.ogg
+voc_exp_dars,vocab_A1,دَرْسٌ,darsun,Lektion / Unterricht,assets/audio/voice/voc_exp_dars.ogg,assets/audio/voice/voc_exp_dars_slow.ogg
+voc_exp_sahl,vocab_A1,سَهْلٌ,sahlun,leicht / einfach,assets/audio/voice/voc_exp_sahl.ogg,assets/audio/voice/voc_exp_sahl_slow.ogg
+voc_exp_sab,vocab_A2,صَعْبٌ,ṣaʿbun,schwierig,assets/audio/voice/voc_exp_sab.ogg,assets/audio/voice/voc_exp_sab_slow.ogg
+voc_exp_tadrib,vocab_B1,تَدْرِيبٌ,tadrībun,Uebung / Training,assets/audio/voice/voc_exp_tadrib.ogg,assets/audio/voice/voc_exp_tadrib_slow.ogg
+voc_exp_mufradat,vocab_B1,مُفْرَدَاتٌ,mufradātun,Vokabeln / Wortschatz,assets/audio/voice/voc_exp_mufradat.ogg,assets/audio/voice/voc_exp_mufradat_slow.ogg
+voc_exp_jumla,vocab_B1,جُمْلَةٌ,ǧumlatun,Satz,assets/audio/voice/voc_exp_jumla.ogg,assets/audio/voice/voc_exp_jumla_slow.ogg
+voc_exp_qiraa,vocab_B1,قِرَاءَةٌ,qirāʾatun,Lesen (Verbalnomen von ق ر أ),assets/audio/voice/voc_exp_qiraa.ogg,assets/audio/voice/voc_exp_qiraa_slow.ogg
+voc_exp_kitaba,vocab_B1,كِتَابَةٌ,kitābatun,Schreiben (Verbalnomen von ك ت ب),assets/audio/voice/voc_exp_kitaba.ogg,assets/audio/voice/voc_exp_kitaba_slow.ogg
+voc_exp_istima,vocab_B1,اِسْتِمَاعٌ,istimāʿun,Hoerverstehen / Zuhoeren,assets/audio/voice/voc_exp_istima.ogg,assets/audio/voice/voc_exp_istima_slow.ogg
+voc_exp_nutq,vocab_B1,نُطْقٌ,nuṭqun,Aussprache,assets/audio/voice/voc_exp_nutq.ogg,assets/audio/voice/voc_exp_nutq_slow.ogg
+voc_exp_qamus,vocab_B2,قَامُوسٌ,qāmūsun,Woerterbuch / Lexikon,assets/audio/voice/voc_exp_qamus.ogg,assets/audio/voice/voc_exp_qamus_slow.ogg
+voc_exp_bahth,vocab_B2,بَحْثٌ,baḥṯun,Forschung / Suche,assets/audio/voice/voc_exp_bahth.ogg,assets/audio/voice/voc_exp_bahth_slow.ogg
+voc_exp_tajriba,vocab_B2,تَجْرِبَةٌ,taǧribatun,Erfahrung / Experiment,assets/audio/voice/voc_exp_tajriba.ogg,assets/audio/voice/voc_exp_tajriba_slow.ogg
+voc_exp_fikra,vocab_B2,فِكْرَةٌ,fikratun,Idee / Gedanke,assets/audio/voice/voc_exp_fikra.ogg,assets/audio/voice/voc_exp_fikra_slow.ogg
+voc_exp_taawun,vocab_B2,تَعَاوُنٌ,taʿāwunun,Zusammenarbeit / Kooperation,assets/audio/voice/voc_exp_taawun.ogg,assets/audio/voice/voc_exp_taawun_slow.ogg
+voc_exp_mustaqbal,vocab_B2,مُسْتَقْبَلٌ,mustaqbalun,Zukunft,assets/audio/voice/voc_exp_mustaqbal.ogg,assets/audio/voice/voc_exp_mustaqbal_slow.ogg
+voc_exp_madi,vocab_B2,المَاضِي,al-māḍī,die Vergangenheit (auch Tempus),assets/audio/voice/voc_exp_madi.ogg,assets/audio/voice/voc_exp_madi_slow.ogg
+voc_exp_mudari,vocab_B2,المُضَارِعُ,al-muḍāriʿu,das Praesens / Imperfekt,assets/audio/voice/voc_exp_mudari.ogg,assets/audio/voice/voc_exp_mudari_slow.ogg
+voc_exp_amr,vocab_B2,الأَمْرُ,al-amru,der Imperativ / Angelegenheit,assets/audio/voice/voc_exp_amr.ogg,assets/audio/voice/voc_exp_amr_slow.ogg
+voc_exp_najah,vocab_B1,نَجَاحٌ,naǧāḥun,Erfolg,assets/audio/voice/voc_exp_najah.ogg,assets/audio/voice/voc_exp_najah_slow.ogg
+voc_exp_ijtihad,vocab_C1,اِجْتِهَادٌ,iǧtihādun,Fleiss / Beharrlichkeit / Anstrengung,assets/audio/voice/voc_exp_ijtihad.ogg,assets/audio/voice/voc_exp_ijtihad_slow.ogg
+voc_exp_adala,vocab_C1,عَدَالَةٌ,ʿadālatun,Gerechtigkeit,assets/audio/voice/voc_exp_adala.ogg,assets/audio/voice/voc_exp_adala_slow.ogg
+voc_exp_ihtiram,vocab_C1,اِحْتِرَامٌ,iḥtirāmun,Respekt / Achtung,assets/audio/voice/voc_exp_ihtiram.ogg,assets/audio/voice/voc_exp_ihtiram_slow.ogg
+voc_exp_masuliyya,vocab_C1,مَسْؤُولِيَّةٌ,masʾūliyyatun,Verantwortung,assets/audio/voice/voc_exp_masuliyya.ogg,assets/audio/voice/voc_exp_masuliyya_slow.ogg
+voc_exp_ibdaa,vocab_C1,إِبْدَاعٌ,ibdāʿun,Kreativitaet / Schoepfungskraft,assets/audio/voice/voc_exp_ibdaa.ogg,assets/audio/voice/voc_exp_ibdaa_slow.ogg
+voc_exp_itqan,vocab_C1,إِتْقَانٌ,itqānun,Meisterschaft / Perfektion / Sorgfalt,assets/audio/voice/voc_exp_itqan.ogg,assets/audio/voice/voc_exp_itqan_slow.ogg
+voc_exp_mumarasa,vocab_C1,مُمَارَسَةٌ,mumārasatun,Praxis / aktive Anwendung,assets/audio/voice/voc_exp_mumarasa.ogg,assets/audio/voice/voc_exp_mumarasa_slow.ogg
+voc_exp_tawasul,vocab_B2,تَوَاصُلٌ,tawāṣulun,Kommunikation / Verbindung,assets/audio/voice/voc_exp_tawasul.ogg,assets/audio/voice/voc_exp_tawasul_slow.ogg
+voc_exp_thiqa,vocab_C1,ثِقَةٌ,ṯiqatun,Vertrauen / Zuversicht,assets/audio/voice/voc_exp_thiqa.ogg,assets/audio/voice/voc_exp_thiqa_slow.ogg
+voc_exp_salam_peace,vocab_A1,سَلَامٌ,salāmun,Frieden (Wurzel س ل م),assets/audio/voice/voc_exp_salam_peace.ogg,assets/audio/voice/voc_exp_salam_peace_slow.ogg
+voc_exp_alim,vocab_B2,عَالِمٌ,ʿālimun,Gelehrter / Wissenschaftler (Wurzel ع ل م),assets/audio/voice/voc_exp_alim.ogg,assets/audio/voice/voc_exp_alim_slow.ogg
+voc_exp_maluma,vocab_B2,مَعْلُومَةٌ,maʿlūmatun,Information (Wurzel ع ل م),assets/audio/voice/voc_exp_maluma.ogg,assets/audio/voice/voc_exp_maluma_slow.ogg
+voc_exp_hakim,vocab_B2,حَكِيمٌ,ḥakīmun,Weiser / klug (Wurzel ح ك م),assets/audio/voice/voc_exp_hakim.ogg,assets/audio/voice/voc_exp_hakim_slow.ogg
+voc_exp_hukm,vocab_C1,حُكْمٌ,ḥukmun,Urteil / Herrschaft / Entscheidung,assets/audio/voice/voc_exp_hukm.ogg,assets/audio/voice/voc_exp_hukm_slow.ogg
+voc_exp_maftuh,vocab_A2,مَفْتُوحٌ,maftūḥun,geoeffnet / offen (Wurzel ف ت ح),assets/audio/voice/voc_exp_maftuh.ogg,assets/audio/voice/voc_exp_maftuh_slow.ogg
+voc_exp_fataha,vocab_B1,فَتَحَ,fataḥa,er oeffnete (Wurzel ف ت ح),assets/audio/voice/voc_exp_fataha.ogg,assets/audio/voice/voc_exp_fataha_slow.ogg
+voc_exp_qari,vocab_B2,قَارِئٌ,qāriʾun,Leser (Wurzel ق ر أ),assets/audio/voice/voc_exp_qari.ogg,assets/audio/voice/voc_exp_qari_slow.ogg
+voc_exp_siyaq,vocab_C1,سِيَاقٌ,siyāqun,Kontext / Zusammenhang,assets/audio/voice/voc_exp_siyaq.ogg,assets/audio/voice/voc_exp_siyaq_slow.ogg
+voc_exp_shair,vocab_B2,شَاعِرٌ,šāʿirun,Dichter,assets/audio/voice/voc_exp_shair.ogg,assets/audio/voice/voc_exp_shair_slow.ogg
+voc_exp_qasida,vocab_C1,قَصِيدَةٌ,qaṣīdatun,Gedicht / Kasside,assets/audio/voice/voc_exp_qasida.ogg,assets/audio/voice/voc_exp_qasida_slow.ogg
+voc_exp_fann,vocab_B2,فَنٌّ,fannun,Kunst,assets/audio/voice/voc_exp_fann.ogg,assets/audio/voice/voc_exp_fann_slow.ogg
+voc_exp_khatt,vocab_B1,خَطٌّ,ḫaṭṭun,Schrift / Kalligrafie / Linie,assets/audio/voice/voc_exp_khatt.ogg,assets/audio/voice/voc_exp_khatt_slow.ogg
+voc_exp_khattat,vocab_B1,خَطَّاطٌ,ḫaṭṭāṭun,Kalligraf (Wurzel خ ط ط),assets/audio/voice/voc_exp_khattat.ogg,assets/audio/voice/voc_exp_khattat_slow.ogg
 dlg_karim_1,dialogue_dlg_karim_intro,السَّلَامُ عَلَيْكُمْ! مَرْحَبًا بِكَ فِي مَدِينَةِ الحُرُوفِ.,as-salāmu ʿalaykum! marḥaban bika fī madīnati l-ḥurūf.,Friede sei mit euch! Willkommen in der Stadt der Buchstaben.,assets/audio/voice/dlg_karim_1.ogg,assets/audio/voice/dlg_karim_1_slow.ogg
 dlg_karim_2,dialogue_dlg_karim_intro,انْظُرْ إِلَى البَابِ الكَبِيرِ. حُرُوفُهُ مَفْقُودَةٌ! هَلْ تَعْرِفُ كَلِمَةَ 'Tor' بِالعَرَبِيَّةِ؟,unẓur ilā l-bābi l-kabīr. ḥurūfuhu mafqūda! hal taʿrifu kalimata 'Tor' bi-l-ʿarabiyya?,Schau auf das grosse Tor. Seine Buchstaben sind verschwunden! Kennst du das Wort fuer 'Tor' auf Arabisch?,assets/audio/voice/dlg_karim_2.ogg,assets/audio/voice/dlg_karim_2_slow.ogg
 dlg_karim_3,dialogue_dlg_karim_intro,مُمْتَازٌ! ابْحَثْ عَنِ الحُرُوفِ فِي أَحْيَاءِ المَدِينَةِ ثُمَّ افْتَحِ البَابَ.,mumtāzun! ibḥaṯ ʿani l-ḥurūfi fī aḥyāʾi l-madīnati ṯumma ftaḥi l-bāb.,Ausgezeichnet! Suche die Buchstaben in den Vierteln der Stadt und oeffne dann das Tor.,assets/audio/voice/dlg_karim_3.ogg,assets/audio/voice/dlg_karim_3_slow.ogg
@@ -270,8 +370,15 @@ rec_hummus_s1,recipe_A2,اِخْلِطِ الحِمَّصَ مَعَ عَصِي�
 rec_hummus_s2,recipe_A2,أَضِفْ زَيْتَ الزَّيْتُونِ وَقَلِيلًا مِنَ المِلْحِ,,Hummus mit Olivenoel: Fuege Olivenoel und etwas Salz hinzu,assets/audio/voice/rec_hummus_s2.ogg,assets/audio/voice/rec_hummus_s2_slow.ogg
 rec_lentil_soup_s1,recipe_B1,قَطِّعِ الطَّمَاطِمَ إِلَى قِطَعٍ صَغِيرَةٍ,,Wuerzige Linsensuppe: Schneide die Tomaten in kleine Stuecke,assets/audio/voice/rec_lentil_soup_s1.ogg,assets/audio/voice/rec_lentil_soup_s1_slow.ogg
 rec_lentil_soup_s2,recipe_B1,اُطْبُخِ العَدَسَ فِي المَاءِ عِشْرِينَ دَقِيقَةً,,Wuerzige Linsensuppe: Koche die Linsen zwanzig Minuten lang im Wasser,assets/audio/voice/rec_lentil_soup_s2.ogg,assets/audio/voice/rec_lentil_soup_s2_slow.ogg
+rec_flatbread_honey_s1,recipe_A1,أَضِفِ العَسَلَ عَلَى الخُبْزِ الطَّازَجِ,,Warmes Fladenbrot mit Honig: Gib Honig auf das frische Brot,assets/audio/voice/rec_flatbread_honey_s1.ogg,assets/audio/voice/rec_flatbread_honey_s1_slow.ogg
+rec_date_milk_s1,recipe_A2,اِخْلِطِ الحَلِيبَ البَارِدَ مَعَ التَّمْرِ الحُلْوِ,,Oasen-Dattelmilch: Mische die kuehle Milch mit suessen Datteln,assets/audio/voice/rec_date_milk_s1.ogg,assets/audio/voice/rec_date_milk_s1_slow.ogg
+rec_arabic_salad_s1,recipe_A2,قَطِّعِ الطَّمَاطِمَ وَالخِيَارَ,,Frischer Arabischer Salat: Schneide die Tomaten und die Gurke,assets/audio/voice/rec_arabic_salad_s1.ogg,assets/audio/voice/rec_arabic_salad_s1_slow.ogg
+rec_arabic_salad_s2,recipe_A2,أَضِفْ زَيْتَ الزَّيْتُونِ وَعَصِيرَ اللَّيْمُونِ,,Frischer Arabischer Salat: Fuege Olivenoel und Zitronensaft hinzu,assets/audio/voice/rec_arabic_salad_s2.ogg,assets/audio/voice/rec_arabic_salad_s2_slow.ogg
 story_a1_city_morning,library_A1,الشَّمْسُ سَاطِعَةٌ فِي مَدِينَةِ الحُرُوفِ. كَرِيم أُسْتَاذٌ طَيِّبٌ. هُوَ يَكْتُبُ حُرُوفًا جَمِيلَةً بِالقَلَمِ. البَابُ الكَبِيرُ مَفْتُوحٌ اليَوْمَ، وَالسُّوقُ قَرِيبٌ مِنَ السَّاحَةِ.,,Ein Morgen in der Stadt der Buchstaben (A1),assets/audio/voice/story_a1_city_morning.ogg,assets/audio/voice/story_a1_city_morning_slow.ogg
 story_a2_oasis_tea,library_A2,فِي الوَاحَةِ بَيْتٌ جَمِيلٌ وَحَدِيقَةٌ خَضْرَاءُ. طَبَخَتْ أَمِينَةُ شُورْبَةَ العَدَسِ وَأَعَدَّتْ شَايًا بِالنَّعْنَاعِ وَالعَسَلِ. جَلَسَ الأَصْدِقَاءُ عَلَى السَّجَّادَةِ الحَمْرَاءِ وَشَكَرُوهَا كَثِيرًا.,,Gastfreundschaft im Oasental (A2),assets/audio/voice/story_a2_oasis_tea.ogg,assets/audio/voice/story_a2_oasis_tea_slow.ogg
 story_b1_caravan_compass,library_B1,سَافَرَتِ القَافِلَةُ أَمْسِ عَبْرَ الصَّحْرَاءِ الوَاسِعَةِ. لَمْ يَضِعِ المُسَافِرُونَ لِأَنَّهُمْ حَمَلُوا خَرِيطَةً وَبُوصَلَةً. عِنْدَ البِئْرِ القَدِيمَةِ اتَّجَهُوا شَمَالًا حَتَّى وَصَلُوا إِلَى آثَارِ النُّجُومِ.,,Das Tagebuch der Karawane (B1),assets/audio/voice/story_b1_caravan_compass.ogg,assets/audio/voice/story_b1_caravan_compass_slow.ogg
 story_b2_observatory,library_B2,اِزْدَهَرَ عِلْمُ الفَلَكِ وَالهَنْدَسَةِ فِي قَصْرِ المَعْرِفَةِ. المَخْطُوطَاتُ الَّتِي اِكْتَشَفَهَا العُلَمَاءُ تَشْرَحُ كَيْفَ يَسْتَخْرِجُ البَاحِثُونَ الجُذُورَ اللُّغَوِيَّةَ وَكَيْفَ تَسَاهَمَتِ التَّرْجَمَةُ فِي تَوَاصُلِ الثَّقَافَاتِ.,,Das Observatorium des Palastes (B2),assets/audio/voice/story_b2_observatory.ogg,assets/audio/voice/story_b2_observatory_slow.ogg
 story_c1_charter_citadel,library_C1,كُتِبَ هَذَا المِيثَاقُ فِي قَلْعَةِ الأَسَاتِذَةِ لِيُحْفَظَ التُّرَاثُ لِلْأَجْيَالِ القَادِمَةِ. إِذَا اِجْتَمَعَ الحِوَارُ وَالحِكْمَةُ، تَوَصَّلَ المَجْلِسُ إِلَى اِتِّفَاقٍ عَادِلٍ. وَلَوْ أُهْمِلَتِ اللُّغَةُ، لَضَاعَتْ ذَاكِرَةُ المَمْلَكَةِ، لَكِنْ مَنْ جَدَّ وَجَدَ.,,Die Urkunde der wiederhergestellten Sprache (C1),assets/audio/voice/story_c1_charter_citadel.ogg,assets/audio/voice/story_c1_charter_citadel_slow.ogg
+story_a1_bazaar_colors,library_A1,فِي السُّوقِ الكَبِيرِ أَلْوَانٌ كَثِيرَةٌ. التُّفَّاحُ أَحْمَرُ وَالتَّمْرُ حُلْوٌ. الحَلِيبُ أَبْيَضُ وَالقَمِيصُ أَزْرَقُ. التَّاجِرُ يُوسُفُ يَبْتَسِمُ وَيَقُولُ: مَرْحَبًا، مَاذَا تُرِيدُ؟,,Farben auf dem Grossen Basar (A1),assets/audio/voice/story_a1_bazaar_colors.ogg,assets/audio/voice/story_a1_bazaar_colors_slow.ogg
+story_b1_oasis_rider,library_B1,رَكِبَ المُسَافِرُ الحِصَانَ السَّرِيعَ صَبَاحَ الخَمِيسِ. قَبْلَ السَّفَرِ شَرِبَ حَلِيبًا بِالتَّمْرِ تَحْتَ النَّخْلَةِ. بَعْدَ سَاعَةٍ وَصَلَ إِلَى رِمَالِ الصَّحْرَاءِ وَرَأَى صَقْرًا يَطِيرُ فَوْقَ الجَبَلِ.,,Der Ritt zwischen Oase und Duenen (B1),assets/audio/voice/story_b1_oasis_rider.ogg,assets/audio/voice/story_b1_oasis_rider_slow.ogg
+story_b2_roots_bridge,library_B2,تُعَدُّ اللُّغَةُ العَرَبِيَّةُ الفُصْحَى جِسْرًا يَرْبِطُ بَيْنَ التَّارِيخِ وَالمُسْتَقْبَلِ. إِذَا فَهِمَ القَارِئُ نِظَامَ الجُذُورِ الثُّلَاثِيَّةِ، اِسْتَطَاعَ أَنْ يَسْتَخْرِجَ مَعَانِيَ كَلِمَاتٍ كَثِيرَةٍ مِنَ السِّيَاقِ دُونَ تَوَقُّفٍ.,,Die Sprache als Bruecke der Kulturen (B2),assets/audio/voice/story_b2_roots_bridge.ogg,assets/audio/voice/story_b2_roots_bridge_slow.ogg

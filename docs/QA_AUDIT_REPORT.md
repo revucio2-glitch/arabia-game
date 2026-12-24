@@ -7,25 +7,25 @@
 | Bereich | Anzahl |
 | :--- | :---: |
 | Arabische Buchstaben (alle 4 Formen + RTL-Strichpfade) | 28 |
-| Kuratierte MSA-Vokabeln (100 % vokalisiert + unvokalisiert) | 202 |
-| Automatisch gruppierte 3-Konsonanten-Wortfamilien (الجذر) | 15 |
+| Kuratierte MSA-Vokabeln (100 % vokalisiert + unvokalisiert) | 302 |
+| Automatisch gruppierte 3-Konsonanten-Wortfamilien (الجذر) | 28 |
 | Vertonbare NPC-Dialoge mit Fehlererklaerung | 16 |
 | Zusammenhaengende Quests (A0–C1) | 20 |
-| Interaktive arabische Kochrezepte | 3 |
+| Interaktive arabische Kochrezepte | 6 |
 | Platzierbare Oasenhaus-Moebel | 6 |
-| Gestufte Bibliotheks-Texte (A1–C1) | 5 |
-| Audio-Aufnahmeskript-Eintraege | 276 |
+| Gestufte Bibliotheks-Texte (A1–C1) | 8 |
+| Audio-Aufnahmeskript-Eintraege | 383 |
 
 ## CEFR-Verteilung im Wortschatz
 
 | CEFR-Stufe | Vokabeln |
 | :---: | :---: |
 | **A0** | 31 |
-| **A1** | 71 |
-| **A2** | 33 |
-| **B1** | 27 |
-| **B2** | 24 |
-| **C1** | 16 |
+| **A1** | 93 |
+| **A2** | 67 |
+| **B1** | 44 |
+| **B2** | 40 |
+| **C1** | 27 |
 
 ## Gepruefte Qualitaetskriterien
 - 100 % der vokalisierten Vokabeln, Dialogzeilen und Bibliotheks-Texte enthalten gueltige arabische Harakat.

@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARABIA – Die verlorene Sprache | 5-Regionen 3D-Edition (A0–C1)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    dialog:modal { overscroll-behavior: contain; }
+    dialog::backdrop {
+      background: rgba(10, 14, 22, 0.74);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    dialog[open] { display: flex; flex-direction: column; }
+    :where(button, a, input, select, [tabindex="0"]):focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    #world-canvas { touch-action: none; cursor: grab; }
+    #world-canvas:active { cursor: grabbing; }
+    #write-canvas { touch-action: none; cursor: crosshair; }
+    .ar-text {
+      font-family: "Noto Naskh Arabic", "Amiri", "Scheherazade New", "Geeza Pro", "Segoe UI", serif;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 overflow-x-hidden">
+  <header class="border-b border-[var(--border)] bg-[var(--card)] px-3 sm:px-4 py-2.5">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="min-w-0">
+        <h1 class="text-sm sm:text-base font-semibold tracking-tight flex flex-wrap items-center gap-2">
+          <span>ARABIA – Die verlorene Sprache</span>
+          <span id="header-region-ar" class="ar-text text-sm font-normal text-[var(--muted-foreground)]" lang="ar" dir="rtl">مَدِينَةُ الحُرُوفِ</span>
+        </h1>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          5-Regionen 3D-Edition (A0–C1) · Modernes Hocharabisch (<span lang="ar" dir="rtl">الفصحى</span>) · 100 % Offline
+        </p>
+      </div>
+
+      <nav aria-label="Spielsteuerung und Lernoptionen" class="flex flex-wrap items-center gap-1.5 text-xs">
+        <span id="hud-stats" class="px-2 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] font-mono tabular-nums">
+          XP: 0 · 25 Muenzen · 0/28
+        </span>
+        <button id="btn-daynight" type="button" class="px-2.5 py-1.5 min-h-[32px] rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] font-medium">
+          Zeit: Morgen
+        </button>
+        <button id="btn-mode" type="button" class="px-2.5 py-1.5 min-h-[32px] rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] font-medium">
+          Entdecker
+        </button>
+        <button id="btn-harakat" type="button" class="px-2.5 py-1.5 min-h-[32px] rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] font-medium">
+          Harakat: Voll
+        </button>
+        <button id="btn-open-write" type="button" class="px-2.5 py-1.5 min-h-[32px] rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">
+          Schreiben
+        </button>
+        <button id="btn-open-codex" type="button" class="px-2.5 py-1.5 min-h-[32px] rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">
+          Reisekodex
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-3 sm:p-4 space-y-3">
+    <div id="live-status" aria-live="polite" class="sr-only"></div>
+
+    <!-- Regions-Schnellreise-Leiste (alle 5 Regionen + Oasental) -->
+    <nav aria-label="Regionen der Open World" class="flex gap-1.5 overflow-x-auto pb-1 text-xs">
+      <button type="button" data-region="stadt" class="region-tab shrink-0 px-3 py-1.5 min-h-[32px] rounded-md border border-[var(--border)] bg-[var(--card)] font-medium">1. Stadt der Buchstaben (A0–A1)</button>
+      <button type="button" data-region="basar" class="region-tab shrink-0 px-3 py-1.5 min-h-[32px] rounded-md border border-[var(--border)] bg-[var(--card)] font-medium">2. Grosser Basar (A1–A2)</button>
+      <button type="button" data-region="oase" class="region-tab shrink-0 px-3 py-1.5 min-h-[32px] rounded-md border border-[var(--border)] bg-[var(--card)] font-medium">Oasental: Haus, Kueche &amp; Reiten</button>
+      <button type="button" data-region="wueste" class="region-tab shrink-0 px-3 py-1.5 min-h-[32px] rounded-md border border-[var(--border)] bg-[var(--card)] font-medium">3. Wueste der Geheimnisse (B1)</button>
+      <button type="button" data-region="palast" class="region-tab shrink-0 px-3 py-1.5 min-h-[32px] rounded-md border border-[var(--border)] bg-[var(--card)] font-medium">4. Palast des Wissens (B2)</button>
+      <button type="button" data-region="zitadelle" class="region-tab shrink-0 px-3 py-1.5 min-h-[32px] rounded-md border border-[var(--border)] bg-[var(--card)] font-medium">5. Koenigreich der Meister (C1)</button>
+    </nav>
+
+    <!-- Quest & Kompass Statuszeile -->
+    <section class="rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="min-w-0">
+        <span class="font-semibold">Mission:</span>
+        <span id="quest-step-text" class="text-[var(--muted-foreground)] ml-1">Erkunde alle 5 Regionen von ARABIA!</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="compass-readout" class="font-mono text-[var(--muted-foreground)]">Kompass: Norden (شَمَال)</span>
+        <span id="toast-banner" class="hidden px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium"></span>
+      </div>
+    </section>
+
+    <!-- 3D Viewport + Minimap + Regions-Aktionen -->
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-3 items-start">
+      <div class="lg:col-span-3 rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden min-w-0">
+        <div class="relative w-full aspect-[16/10] min-h-[300px]">
+          <canvas
+            id="world-canvas"
+            class="w-full h-full block"
+            aria-label="3D-Ansicht von ARABIA. Steuere mit WASD oder Pfeilen, ziehe zum Umschauen und klicke Objekte an."
+          ></canvas>
+
+          <!-- Live 2D Radar Minimap -->
+          <canvas
+            id="minimap-canvas"
+            width="116"
+            height="116"
+            aria-hidden="true"
+            class="absolute top-2.5 right-2.5 rounded-lg border border-[var(--border)] shadow-md opacity-90"
+          ></canvas>
+
+          <!-- Proximity Interaction Prompt -->
+          <div id="world-prompt" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 max-w-[92%]">
+            <button
+              id="btn-world-interact"
+              type="button"
+              class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold shadow-lg border border-[var(--border)]"
+            >
+              [E] Interagieren
+            </button>
+          </div>
+        </div>
+
+        <div class="border-t border-[var(--border)] px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="text-[var(--muted-foreground)]">
+            <strong class="text-[var(--foreground)]">Steuerung:</strong>
+            <kbd class="px-1.5 py-0.5 rounded border border-[var(--border)]">W A S D</kbd> laufen ·
+            Maus ziehen = umschauen ·
+            <kbd class="px-1.5 py-0.5 rounded border border-[var(--border)]">E</kbd> oder <strong>klicken</strong>
+          </div>
+          <div class="flex items-center gap-1.5" aria-label="Touch-Steuerung">
+            <button data-move="left" type="button" class="touch-btn px-2.5 py-1.5 min-w-[34px] min-h-[32px] rounded border border-[var(--border)] bg-[var(--background)]" aria-label="Links drehen">◀</button>
+            <button data-move="forward" type="button" class="touch-btn px-2.5 py-1.5 min-w-[34px] min-h-[32px] rounded border border-[var(--border)] bg-[var(--background)]" aria-label="Vorwaerts">▲</button>
+            <button data-move="backward" type="button" class="touch-btn px-2.5 py-1.5 min-w-[34px] min-h-[32px] rounded border border-[var(--border)] bg-[var(--background)]" aria-label="Rueckwaerts">▼</button>
+            <button data-move="right" type="button" class="touch-btn px-2.5 py-1.5 min-w-[34px] min-h-[32px] rounded border border-[var(--border)] bg-[var(--background)]" aria-label="Rechts drehen">▶</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Regions-Interaktionen & Schnellzugriff -->
+      <aside class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 space-y-3 text-xs min-w-0">
+        <div>
+          <h2 id="aside-region-title" class="text-sm font-semibold">Stadt der Buchstaben</h2>
+          <p id="aside-region-desc" class="text-[var(--muted-foreground)] mt-0.5"></p>
+        </div>
+
+        <div id="aside-actions" class="space-y-1.5"></div>
+
+        <div class="pt-2 border-t border-[var(--border)] space-y-1.5">
+          <h3 class="font-semibold text-[var(--muted-foreground)] uppercase tracking-wide text-[11px]">Schnell-Training</h3>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button id="btn-quick-cooking" type="button" class="px-2 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] font-medium">Kueche (6)</button>
+            <button id="btn-quick-library" type="button" class="px-2 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] font-medium">Bibliothek (8)</button>
+            <button id="btn-quick-contrast" type="button" class="px-2 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] font-medium">Kontrast-Hoeren</button>
+            <button id="btn-quick-sentences" type="button" class="px-2 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] font-medium">Satzbau (A1–C1)</button>
+            <button id="btn-quick-srs" type="button" class="col-span-2 px-2 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] font-medium">Offline-SRS Wiederholung</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <dialog
+    id="game-dialog"
+    closedby="any"
+    aria-labelledby="dialog-title"
+    class="w-[min(95vw,760px)] max-h-[88vh] rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] p-0 shadow-2xl overflow-hidden"
+  >
+    <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-[var(--border)]">
+      <h1 id="dialog-title" class="text-base font-semibold">Titel</h1>
+      <form method="dialog">
+        <button type="submit" value="close" class="px-2.5 py-1 min-h-[32px] rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] text-xs font-medium">
+          Schliessen (Esc)
+        </button>
+      </form>
+    </div>
+    <div id="dialog-body" class="p-4 overflow-y-auto space-y-3 text-sm"></div>
+  </dialog>
+
+  <script>
+    const DATA = __ARABIA_BUNDLE_JSON__;
+
+    const REGIONS = {
+      stadt: {
+        id: "stadt", name_de: "Stadt der Buchstaben (A0–A1)", name_ar: "مَدِينَةُ الحُرُوفِ",
+        desc: "Entdecke Buchstaben-Stelen, sprich mit Meister Karim & Kalligrafin Nadia und oeffne das Tor بَاب.",
+        wallA: "#d8b88a", wallB: "#c5a171", groundA: "#b89972", groundB: "#8c7051",
+        npcs: ["dlg_karim_intro", "dlg_layla_stand", "dlg_nadia_calligraphy"],
+        letterIds: ["alif", "ba", "ta", "dal", "ra", "sin"],
+        gate: { id: "gate_bab", word: "باب", vow: "بَاب", de: "Tor / Tuer", tiles: ["ب", "ا", "ب", "ت", "د", "س"] }
+      },
+      basar: {
+        id: "basar", name_de: "Der grosse Basar (A1–A2)", name_ar: "السُّوقُ الكَبِيرُ",
+        desc: "Uebe Zahlen, Farben und Preisverhandlung auf Arabisch mit Gewuerzhaendler Yusuf und Teppichhaendler Hakim.",
+        wallA: "#cc9b66", wallB: "#b57e4b", groundA: "#b08e67", groundB: "#846444",
+        npcs: ["dlg_yusuf_bazaar", "dlg_hakim_bargain"],
+        letterIds: ["jim", "ha_sharp", "kha", "shin", "sad", "dad"],
+        gate: { id: "gate_kitab", word: "كتاب", vow: "كِتَاب", de: "Buch", tiles: ["ك", "ت", "ا", "ب", "م", "ر"] }
+      },
+      oase: {
+        id: "oase", name_de: "Oasental – Haus, Kueche & Reiten (A2)", name_ar: "وَاحَةُ البَيْتِ",
+        desc: "Richte dein eigenes Oasenhaus ein, koche 6 authentische arabische Rezepte und reite auf Pferd oder Kamel!",
+        wallA: "#c9b38a", wallB: "#ad976e", groundA: "#6a9155", groundB: "#476937",
+        npcs: ["dlg_amina_kitchen", "dlg_zayd_stables"],
+        letterIds: ["ta_emph", "za_emph", "ayn", "ghayn", "fa", "qaf"],
+        special: ["cooking", "house", "mount_horse", "mount_camel"]
+      },
+      wueste: {
+        id: "wueste", name_de: "Wueste der Geheimnisse (B1)", name_ar: "صَحْرَاءُ الأَسْرَارِ",
+        desc: "Folge arabischen Himmelsrichtungen am alten Brunnen, hebe den Karawanenschatz und meistere das Wurzelsystem!",
+        wallA: "#dfb978", wallB: "#c89f5c", groundA: "#dfb874", groundB: "#b58b47",
+        npcs: ["dlg_mariam_desert", "dlg_hassan_ruins"],
+        letterIds: ["kaf", "lam", "mim", "nun", "waw", "ya"],
+        special: ["chest_desert_north"],
+        gate: { id: "gate_waha", word: "واحة", vow: "وَاحَة", de: "Oase", tiles: ["و", "ا", "ح", "ة", "س", "ر"] }
+      },
+      palast: {
+        id: "palast", name_de: "Palast des Wissens (B2)", name_ar: "قَصْرُ المَعْرِفَةِ",
+        desc: "Restauriere Manuskripte in der Grossen Bibliothek mit Harakat-Leselupe und meistere Verbstaemme & Partizipien.",
+        wallA: "#e8e0cf", wallB: "#d4c8b2", groundA: "#cdc3b0", groundB: "#a89d8a",
+        npcs: ["dlg_farida_library", "dlg_samira_observatory"],
+        letterIds: ["tha", "dhal", "zay", "ha_soft"],
+        special: ["library"],
+        gate: { id: "gate_marifa", word: "معرفة", vow: "مَعْرِفَة", de: "Erkenntnis", tiles: ["م", "ع", "ر", "ف", "ة", "ك", "س"] }
+      },
+      zitadelle: {
+        id: "zitadelle", name_de: "Koenigreich der Meister (C1)", name_ar: "مَمْلَكَةُ الأَسَاتِذَةِ",
+        desc: "Vermittle diplomatisch im Rat, meistere Kasusendungen (I'rab) & Passiv und bestehe die finale C1-Meisterpruefung!",
+        wallA: "#e5decb", wallB: "#2b4b7e", groundA: "#c5bead", groundB: "#9b9382",
+        npcs: ["dlg_ibrahim_council", "dlg_mansur_archive", "dlg_hakima_final_exam"],
+        letterIds: [],
+        special: ["library_c1"]
+      }
+    };
+
+    const DAY_PHASES = [
+      { id: "morning", de: "Morgen", skyTop: "#285a90", skyMid: "#7ea8cc", skyBot: "#ebd0a6", sunCol: "rgba(255,248,214,0.95)", night: false },
+      { id: "noon", de: "Mittag", skyTop: "#1c58a6", skyMid: "#62a1db", skyBot: "#dbe8f2", sunCol: "rgba(255,255,235,0.98)", night: false },
+      { id: "golden", de: "Goldene Stunde", skyTop: "#2c3866", skyMid: "#a85c48", skyBot: "#f0a35c", sunCol: "rgba(255,204,112,0.95)", night: false },
+      { id: "night", de: "Sternennacht", skyTop: "#090f24", skyMid: "#132042", skyBot: "#243558", sunCol: "rgba(220,234,255,0.85)", night: true }
+    ];
+
+    const SAVE_KEY = "arabia_web_save_v2";
+    const HARAKAT_RE = /[\u064B-\u065F\u0670\u06D6-\u06ED]/g;
+    const LETTERS_BY_ID = Object.fromEntries(DATA.letters.map((l) => [l.id, l]));
+    const DLG_BY_ID = Object.fromEntries(DATA.dialogues.map((d) => [d.id, d]));
+    const VOCAB_BY_ID = Object.fromEntries(DATA.vocabulary.map((v) => [v.id, v]));
+
+    // Standalone-Offline-Fallback fuer CSS-Theme-Variablen (wenn ausserhalb eines Hosts geoeffnet)
+    (function ensureThemeVars() {
+      if (getComputedStyle(document.documentElement).getPropertyValue("--background").trim()) return;
+      const dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const vars = dark ? {
+        "--background": "#121622", "--foreground": "#f5efe0", "--card": "#1b2131",
+        "--border": "#303a52", "--primary": "#d99b38", "--primary-foreground": "#15120c",
+        "--secondary": "#2a354d", "--secondary-foreground": "#f5efe0",
+        "--accent": "#263147", "--muted-foreground": "#b3bdd1"
+      } : {
+        "--background": "#f8f4ec", "--foreground": "#1f1a14", "--card": "#fffdf8",
+        "--border": "#ddd1bd", "--primary": "#a35b1c", "--primary-foreground": "#fffdf8",
+        "--secondary": "#ebe1cf", "--secondary-foreground": "#1f1a14",
+        "--accent": "#f1e8d8", "--muted-foreground": "#5c5042"
+      };
+      for (const [k, v] of Object.entries(vars)) document.documentElement.style.setProperty(k, v);
+    })();
+
+    const state = {
+      regionId: "stadt",
+      dayIdx: 0,
+      mode: "explorer",
+      harakat: "full",
+      xp: 0,
+      coins: 45,
+      mounted: null,
+      discovered: new Set(),
+      written: new Set(),
+      solvedDialogs: new Set(),
+      openGates: new Set(),
+      cookedRecipes: new Set(),
+      placedFurniture: new Set(),
+      openedChests: new Set(),
+      restoredStories: new Set(),
+      solvedSentences: new Set(),
+      player: { x: 0, y: 1.65, z: 10.5, yaw: 0 },
+      gateAnims: {},
+      keys: new Set(),
+      touchMove: null,
+      focusedObj: null,
+      clickableScreenItems: []
+    };
+
+    const SET_KEYS = [
+      "discovered", "written", "solvedDialogs", "openGates",
+      "cookedRecipes", "placedFurniture", "openedChests", "restoredStories", "solvedSentences"
+    ];
+
+    function buildSavePayload() {
+      const out = {
+        format: "arabia-save-v1",
+        saved_at_iso: new Date().toISOString(),
+        xp: state.xp, coins: state.coins, mode: state.mode, harakat: state.harakat
+      };
+      for (const k of SET_KEYS) out[k] = [...state[k]];
+      return out;
+    }
+
+    function loadSave() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) return;
+        const s = JSON.parse(raw);
+        state.xp = Number(s.xp || 0);
+        state.coins = Number(s.coins ?? 45);
+        state.mode = s.mode === "scholar" ? "scholar" : "explorer";
+        state.harakat = s.harakat === "off" ? "off" : "full";
+        SET_KEYS.forEach((k) => {
+          if (Array.isArray(s[k])) state[k] = new Set(s[k]);
+        });
+      } catch (_) {}
+    }
+
+    function persistSave() {
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(buildSavePayload()));
+      } catch (_) {}
+    }
+
+    const fmtAr = (txt) => state.harakat === "full" ? txt : String(txt).replace(HARAKAT_RE, "");
+
+    let audioCtx = null;
+    function playChime(freqs) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        freqs.forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = f;
+          gain.gain.setValueAtTime(0.001, now + idx * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.10, now + idx * 0.09 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.22);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.09); osc.stop(now + idx * 0.09 + 0.24);
+        });
+      } catch (_) {}
+    }
+
+    function speakArabic(text, slow = false) {
+      if (!("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "ar-SA";
+        u.rate = slow ? 0.65 : 0.92;
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    }
+
+    function getRegionObjects() {
+      const reg = REGIONS[state.regionId];
+      const objs = [];
+      const steleSlots = [
+        { x: -4.4, z: 5.5 }, { x: 4.4, z: 3.5 },
+        { x: -4.4, z: -2.5 }, { x: 4.4, z: -4.5 },
+        { x: -4.4, z: -10.5 }, { x: 4.4, z: -12.5 }
+      ];
+      (reg.letterIds || []).forEach((lid, i) => {
+        const L = LETTERS_BY_ID[lid];
+        if (!L) return;
+        const pos = steleSlots[i % steleSlots.length];
+        objs.push({ kind: "letter", id: "letter_" + lid, letter: L, x: pos.x, z: pos.z, label: `Buchstabe ${L.name_de} (${L.form_isolated})` });
+      });
+      const npcSlots = [
+        { x: -2.0, z: 1.5 }, { x: 2.8, z: 4.0 }, { x: -2.2, z: -7.0 }
+      ];
+      (reg.npcs || []).forEach((did, i) => {
+        const D = DLG_BY_ID[did];
+        if (!D) return;
+        const pos = npcSlots[i % npcSlots.length];
+        objs.push({ kind: "npc", id: "dlg_" + did, dlg: D, x: pos.x, z: pos.z, label: `Mit ${D.npc_name_de} sprechen` });
+      });
+      if (reg.special?.includes("cooking")) objs.push({ kind: "special", id: "sp_cooking", x: 3.8, z: -3.0, ar: "المَطْبَخُ", de: "Arabische Kueche", label: "Arabisch kochen (6 Rezepte)" });
+      if (reg.special?.includes("house")) objs.push({ kind: "special", id: "sp_house", x: -3.8, z: -3.0, ar: "بَيْتُكَ", de: "Dein Oasenhaus", label: "Oasenhaus einrichten (6 Moebel)" });
+      if (reg.special?.includes("mount_horse")) objs.push({ kind: "special", id: "sp_horse", x: -3.6, z: -11.0, ar: "حِصَانٌ", de: "Arabisches Pferd", label: "Pferd reiten / absteigen" });
+      if (reg.special?.includes("mount_camel")) objs.push({ kind: "special", id: "sp_camel", x: 3.6, z: -11.0, ar: "جَمَلٌ", de: "Wuestenkamel", label: "Kamel reiten / absteigen" });
+      if (reg.special?.includes("chest_desert_north")) objs.push({ kind: "special", id: "sp_chest", x: 0.0, z: -14.5, ar: "كَنْزٌ", de: "Karawanen-Schatztruhe", label: "Schatztruhe oeffnen" });
+      if (reg.special?.includes("library")) objs.push({ kind: "special", id: "sp_library", x: -3.5, z: -10.5, ar: "المَكْتَبَةُ", de: "Grosse Bibliothek", label: "Manuskripte restaurieren (A1–C1)" });
+      if (reg.special?.includes("library_c1")) objs.push({ kind: "special", id: "sp_library_c1", x: 3.2, z: -10.5, ar: "مِيثَاقُ اللُّغَةِ", de: "C1-Archiv-Urkunde", label: "C1-Urkunde restaurieren" });
+      if (reg.gate) objs.push({ kind: "gate", id: "gate_" + reg.gate.id, gate: reg.gate, x: 0, z: -22.5, label: `Sprachraetsel-Tor: '${reg.gate.de}'` });
+      return objs;
+    }
+
+    // =========================================================================
+    // 3D CANVAS + MINIMAP RENDERER
+    // =========================================================================
+    const canvas = document.getElementById("world-canvas");
+    const ctx = canvas.getContext("2d");
+    const miniCanvas = document.getElementById("minimap-canvas");
+    const mctx = miniCanvas.getContext("2d");
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(320, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(200, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resizeCanvas);
+    window.addEventListener("themechange", () => render3D());
+
+    function worldToCamera(wx, wy, wz) {
+      const dx = wx - state.player.x;
+      const dy = wy - state.player.y;
+      const dz = wz - state.player.z;
+      const c = Math.cos(state.player.yaw);
+      const s = Math.sin(state.player.yaw);
+      return { x: dx * c - dz * s, y: dy, z: -(dx * s + dz * c) };
+    }
+
+    function projectPoint(wx, wy, wz, W, H) {
+      const p = worldToCamera(wx, wy, wz);
+      if (p.z <= 0.25) return null;
+      const fov = W * 0.72;
+      return { sx: W * 0.5 + (p.x / p.z) * fov, sy: H * 0.52 - (p.y / p.z) * fov, depth: p.z, scale: fov / p.z };
+    }
+
+    function addBoxFaces(list, cx, cy, cz, sx, sy, sz, cF, cS, cT) {
+      const hx = sx / 2, hy = sy / 2, hz = sz / 2;
+      const st = "rgba(40,26,12,0.22)";
+      list.push({ type: "quad", pts: [[cx-hx,cy-hy,cz+hz],[cx+hx,cy-hy,cz+hz],[cx+hx,cy+hy,cz+hz],[cx-hx,cy+hy,cz+hz]], fill: cF, stroke: st });
+      list.push({ type: "quad", pts: [[cx+hx,cy-hy,cz-hz],[cx-hx,cy-hy,cz-hz],[cx-hx,cy+hy,cz-hz],[cx+hx,cy+hy,cz-hz]], fill: cF, stroke: st });
+      list.push({ type: "quad", pts: [[cx-hx,cy-hy,cz-hz],[cx-hx,cy-hy,cz+hz],[cx-hx,cy+hy,cz+hz],[cx-hx,cy+hy,cz-hz]], fill: cS, stroke: st });
+      list.push({ type: "quad", pts: [[cx+hx,cy-hy,cz+hz],[cx+hx,cy-hy,cz-hz],[cx+hx,cy+hy,cz-hz],[cx+hx,cy+hy,cz+hz]], fill: cS, stroke: st });
+      if (cT) list.push({ type: "quad", pts: [[cx-hx,cy+hy,cz+hz],[cx+hx,cy+hy,cz+hz],[cx+hx,cy+hy,cz-hz],[cx-hx,cy+hy,cz-hz]], fill: cT, stroke: st });
+    }
+
+    function renderMinimap(objs) {
+      const mw = miniCanvas.width, mh = miniCanvas.height;
+      mctx.fillStyle = "rgba(18, 24, 36, 0.88)";
+      mctx.fillRect(0, 0, mw, mh);
+      const mapX = (x) => mw * 0.5 + (x / 16) * mw;
+      const mapY = (z) => mh * 0.72 + (z / 38) * mh;
+      objs.forEach((o) => {
+        mctx.fillStyle = o.kind === "letter" ? (state.discovered.has(o.letter.id) ? "#5ce08d" : "#f5c242")
+          : o.kind === "npc" ? "#6ec3ff"
+          : o.kind === "gate" ? "#ff7d66" : "#d69bff";
+        mctx.beginPath();
+        mctx.arc(mapX(o.x), mapY(o.z), 4, 0, Math.PI * 2);
+        mctx.fill();
+      });
+      const px = mapX(state.player.x), py = mapY(state.player.z);
+      mctx.fillStyle = "#ffffff";
+      mctx.beginPath(); mctx.arc(px, py, 4.5, 0, Math.PI * 2); mctx.fill();
+      mctx.strokeStyle = "#ffd86b"; mctx.lineWidth = 2;
+      mctx.beginPath(); mctx.moveTo(px, py);
+      mctx.lineTo(px + Math.sin(state.player.yaw) * 11, py - Math.cos(state.player.yaw) * 11);
+      mctx.stroke();
+    }
+
+    function render3D() {
+      const W = canvas.clientWidth || 640;
+      const H = canvas.clientHeight || 400;
+      const t = performance.now() * 0.001;
+      const reg = REGIONS[state.regionId];
+      const day = DAY_PHASES[state.dayIdx];
+
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, H * 0.55);
+      skyGrad.addColorStop(0, day.skyTop);
+      skyGrad.addColorStop(0.62, day.skyMid);
+      skyGrad.addColorStop(1, day.skyBot);
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, W, H * 0.54);
+
+      if (day.night) {
+        ctx.fillStyle = "rgba(255,252,225,0.75)";
+        for (let i = 0; i < 28; i++) {
+          const sx = ((i * 97 + 40 - state.player.yaw * 120) % W + W) % W;
+          const sy = 16 + (i * 37) % Math.max(40, Math.floor(H * 0.36));
+          ctx.fillRect(sx, sy, 2, 2);
+        }
+      }
+
+      const sunX = W * 0.78 - state.player.yaw * 140;
+      const sunGrad = ctx.createRadialGradient(sunX, H * 0.21, 5, sunX, H * 0.21, 58);
+      sunGrad.addColorStop(0, day.sunCol);
+      sunGrad.addColorStop(1, "rgba(255,214,130,0)");
+      ctx.fillStyle = sunGrad;
+      ctx.beginPath(); ctx.arc(sunX, H * 0.21, 58, 0, Math.PI * 2); ctx.fill();
+
+      const gGrad = ctx.createLinearGradient(0, H * 0.52, 0, H);
+      gGrad.addColorStop(0, reg.groundA);
+      gGrad.addColorStop(1, reg.groundB);
+      ctx.fillStyle = gGrad;
+      ctx.fillRect(0, H * 0.52, W, H * 0.48);
+
+      const drawables = [];
+      [-1, 1].forEach((side) => {
+        addBoxFaces(drawables, side * 8.4, 3.0, 4.0, 3.6, 6.0, 14.0, reg.wallA, reg.wallB, reg.wallA);
+        addBoxFaces(drawables, side * 8.4, 3.5, -9.5, 3.6, 7.0, 13.0, reg.wallB, reg.wallA, reg.wallB);
+        addBoxFaces(drawables, side * 8.4, 2.8, -19.5, 3.6, 5.6, 7.0, reg.wallA, reg.wallB, reg.wallA);
+      });
+
+      // Zentrales Wahrzeichen pro Region (Brunnen / Wasserkanal / Obelisk)
+      if (state.regionId === "palast") {
+        drawables.push({ type: "quad", pts: [[-1.4,0.03,5],[1.4,0.03,5],[1.4,0.03,-18],[-1.4,0.03,-18]], fill: "#2187a6" });
+      } else if (state.regionId === "zitadelle") {
+        addBoxFaces(drawables, 0, 3.2, -16, 1.5, 6.4, 1.5, "#d8b146", "#b89230", "#f2d26d");
+      } else {
+        addBoxFaces(drawables, 0, 0.42, -1.8, 2.4, 0.84, 2.4, "#9d7b52", "#886944", "#b89568");
+        drawables.push({ type: "quad", pts: [[-0.95,0.86,-0.85],[0.95,0.86,-0.85],[0.95,0.86,-2.75],[-0.95,0.86,-2.75]], fill: "#288aa8" });
+      }
+
+      const objs = getRegionObjects();
+      objs.forEach((o) => {
+        if (o.kind === "letter") {
+          addBoxFaces(drawables, o.x, 0.65, o.z, 0.9, 1.3, 0.55, "#9a774f", "#81623f", "#b28d62");
+          drawables.push({ type: "stele", id: o.id, letter: o.letter, wx: o.x, wy: 1.95 + Math.sin(t * 2.4 + o.z) * 0.1, wz: o.z, found: state.discovered.has(o.letter.id) });
+        } else if (o.kind === "npc") {
+          addBoxFaces(drawables, o.x, 0.78, o.z, 0.7, 1.5, 0.55, "#5a3426", "#45251a", "#d9b48f");
+          drawables.push({ type: "billboard", id: o.id, wx: o.x, wy: 2.25, wz: o.z, ar: fmtAr(o.dlg.npc_name_ar), de: o.dlg.npc_name_de, col: "#fff4d2", clickable: true });
+        } else if (o.kind === "special") {
+          addBoxFaces(drawables, o.x, 0.55, o.z, 1.3, 1.1, 1.0, "#754825", "#5a3519", "#d4a843");
+          drawables.push({ type: "billboard", id: o.id, wx: o.x, wy: 2.0, wz: o.z, ar: fmtAr(o.ar), de: o.de, col: "#ffe38c", clickable: true });
+        } else if (o.kind === "gate") {
+          const gz = o.z;
+          const isOpen = state.openGates.has(o.gate.id);
+          const anim = state.gateAnims[o.gate.id] || (isOpen ? 1 : 0);
+          addBoxFaces(drawables, -4.1, 3.0, gz, 2.6, 6.0, 1.6, reg.wallB, reg.wallA, reg.wallB);
+          addBoxFaces(drawables, 4.1, 3.0, gz, 2.6, 6.0, 1.6, reg.wallB, reg.wallA, reg.wallB);
+          addBoxFaces(drawables, 0, 5.3, gz, 10.8, 1.4, 1.8, "#d4b282", "#bd9868", "#e0c498");
+          const ang = anim * 1.65, lw = 2.75;
+          drawables.push({ type: "quad", pts: [[-2.8,0,gz],[-2.8+Math.cos(ang)*lw,0,gz-Math.sin(ang)*lw],[-2.8+Math.cos(ang)*lw,4.5,gz-Math.sin(ang)*lw],[-2.8,4.5,gz]], fill: "#5c361d", stroke: "#2c1709" });
+          drawables.push({ type: "quad", pts: [[2.8-Math.cos(ang)*lw,0,gz-Math.sin(ang)*lw],[2.8,0,gz],[2.8,4.5,gz],[2.8-Math.cos(ang)*lw,4.5,gz-Math.sin(ang)*lw]], fill: "#5c361d", stroke: "#2c1709" });
+          drawables.push({ type: "billboard", id: o.id, wx: 0, wy: 5.2, wz: gz + 1.0, ar: isOpen ? fmtAr(o.gate.vow) : "؟ ؟ ؟", de: isOpen ? "Tor geoeffnet!" : `Tor-Raetsel: ${o.gate.de}`, col: isOpen ? "#7ce59f" : "#ffd875", clickable: !isOpen });
+        }
+      });
+
+      const projected = [];
+      for (const item of drawables) {
+        if (item.type === "quad") {
+          const spts = []; let sumD = 0; let ok = true;
+          for (const [x, y, z] of item.pts) {
+            const p = projectPoint(x, y, z, W, H);
+            if (!p) { ok = false; break; }
+            spts.push(p); sumD += p.depth;
+          }
+          if (ok) projected.push({ ...item, spts, depth: sumD / spts.length });
+        } else {
+          const p = projectPoint(item.wx, item.wy, item.wz, W, H);
+          if (p && p.depth < 46) projected.push({ ...item, p, depth: p.depth });
+        }
+      }
+      projected.sort((a, b) => b.depth - a.depth);
+      state.clickableScreenItems = [];
+
+      for (const item of projected) {
+        if (item.type === "quad") {
+          ctx.beginPath();
+          ctx.moveTo(item.spts[0].sx, item.spts[0].sy);
+          for (let i = 1; i < item.spts.length; i++) ctx.lineTo(item.spts[i].sx, item.spts[i].sy);
+          ctx.closePath();
+          ctx.fillStyle = item.fill; ctx.fill();
+          if (item.stroke) { ctx.strokeStyle = item.stroke; ctx.lineWidth = 1; ctx.stroke(); }
+        } else if (item.type === "stele") {
+          const { sx, sy, scale } = item.p;
+          const r = Math.max(18, Math.min(44, scale * 0.52));
+          const gl = ctx.createRadialGradient(sx, sy, 4, sx, sy, r * 1.45);
+          gl.addColorStop(0, item.found ? "rgba(96,224,144,0.75)" : "rgba(255,206,86,0.88)");
+          gl.addColorStop(1, "rgba(255,206,86,0)");
+          ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(sx, sy, r * 1.45, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = item.found ? "#e8fff0" : "#fff8dc";
+          ctx.font = `700 ${Math.round(r * 1.25)}px "Noto Naskh Arabic", serif`;
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(item.letter.form_isolated, sx, sy);
+          state.clickableScreenItems.push({ id: item.id, x: sx, y: sy, radius: Math.max(28, r * 1.2) });
+        } else if (item.type === "billboard") {
+          const { sx, sy, scale } = item.p;
+          const fs = Math.max(12, Math.min(20, Math.round(scale * 0.25)));
+          ctx.font = `600 ${fs}px "Noto Naskh Arabic", serif`;
+          const w1 = ctx.measureText(item.ar).width;
+          ctx.font = `500 ${Math.max(11, fs - 3)}px sans-serif`;
+          const w2 = ctx.measureText(item.de).width;
+          const bw = Math.max(w1, w2) + 18, bh = fs * 2.2 + 10;
+          ctx.fillStyle = "rgba(18,24,36,0.80)";
+          ctx.beginPath(); ctx.roundRect(sx - bw / 2, sy - bh / 2, bw, bh, 8); ctx.fill();
+          ctx.strokeStyle = "rgba(240,206,128,0.6)"; ctx.lineWidth = 1.2; ctx.stroke();
+          ctx.fillStyle = item.col; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.font = `700 ${fs}px "Noto Naskh Arabic", serif`;
+          ctx.fillText(item.ar, sx, sy - bh * 0.16);
+          ctx.fillStyle = "#e8e3d5"; ctx.font = `500 ${Math.max(11, fs - 4)}px sans-serif`;
+          ctx.fillText(item.de, sx, sy + bh * 0.24);
+          if (item.clickable) state.clickableScreenItems.push({ id: item.id, x: sx, y: sy, radius: Math.max(34, bw * 0.45) });
+        }
+      }
+      renderMinimap(objs);
+    }
+
+    // =========================================================================
+    // DIALOG, SIMULATION & INTERAKTION
+    // =========================================================================
+    const dialog = document.getElementById("game-dialog");
+    const dialogTitle = document.getElementById("dialog-title");
+    const dialogBody = document.getElementById("dialog-body");
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      let pressedOutside = false;
+      const isOut = (e) => { const r = dialog.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+      dialog.addEventListener("pointerdown", (e) => { pressedOutside = isOut(e); });
+      dialog.addEventListener("pointerup", (e) => { if (pressedOutside && isOut(e)) dialog.close(); });
+    }
+    dialog.addEventListener("close", () => { dialog.returnValue = ""; state.keys.clear(); state.touchMove = null; });
+    window.addEventListener("blur", () => { state.keys.clear(); state.touchMove = null; });
+    function openDialogSafe() {
+      state.keys.clear();
+      state.touchMove = null;
+      if (!dialog.open) dialog.showModal();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast-banner");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      document.getElementById("live-status").textContent = msg;
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 4000);
+    }
+
+    function compassLabel() {
+      const fx = Math.sin(state.player.yaw), fz = -Math.cos(state.player.yaw);
+      if (Math.abs(fz) >= Math.abs(fx)) return fz < 0 ? "Norden (شَمَال)" : "Sueden (جَنُوب)";
+      return fx > 0 ? "Osten (شَرْق)" : "Westen (غَرْب)";
+    }
+
+    function updateSimulation(dt) {
+      for (const gid of state.openGates) {
+        state.gateAnims[gid] = Math.min(1, (state.gateAnims[gid] || 0) + dt * 0.9);
+      }
+      if (dialog.open) return;
+
+      const speed = state.mounted ? 11.5 : 5.4;
+      const turn = 1.9;
+      let fwd = 0, side = 0;
+      if (state.keys.has("KeyW") || state.keys.has("ArrowUp") || state.touchMove === "forward") fwd += 1;
+      if (state.keys.has("KeyS") || state.keys.has("ArrowDown") || state.touchMove === "backward") fwd -= 1;
+      if (state.keys.has("KeyA")) side -= 1;
+      if (state.keys.has("KeyD")) side += 1;
+      if (state.keys.has("ArrowLeft") || state.keys.has("KeyQ") || state.touchMove === "left") state.player.yaw -= turn * dt;
+      if (state.keys.has("ArrowRight") || state.touchMove === "right") state.player.yaw += turn * dt;
+
+      const fx = Math.sin(state.player.yaw), fz = -Math.cos(state.player.yaw);
+      const rx = Math.cos(state.player.yaw), rz = Math.sin(state.player.yaw);
+      const reg = REGIONS[state.regionId];
+      const gateClosed = reg.gate && !state.openGates.has(reg.gate.id);
+
+      state.player.x = Math.max(-5.6, Math.min(5.6, state.player.x + (fx * fwd + rx * side) * speed * dt));
+      state.player.z = Math.max(gateClosed ? -20.6 : -26.0, Math.min(12.2, state.player.z + (fz * fwd + rz * side) * speed * dt));
+
+      document.getElementById("compass-readout").textContent = `Kompass: ${compassLabel()}${state.mounted ? " · Reiten: " + state.mounted : ""}`;
+
+      let best = null, bestD = 4.4;
+      for (const o of getRegionObjects()) {
+        if (o.kind === "gate" && state.openGates.has(o.gate.id)) continue;
+        const d = Math.hypot(o.x - state.player.x, o.z - state.player.z);
+        if (d < bestD) { bestD = d; best = o; }
+      }
+      state.focusedObj = best;
+      const pw = document.getElementById("world-prompt");
+      if (best) {
+        document.getElementById("btn-world-interact").textContent = `[E] ${best.label}`;
+        pw.classList.remove("hidden");
+      } else {
+        pw.classList.add("hidden");
+      }
+    }
+
+    function switchRegion(rid) {
+      if (!REGIONS[rid]) return;
+      state.regionId = rid;
+      state.player = { x: 0, y: 1.65, z: 10.5, yaw: 0 };
+      showToast(`Region: ${REGIONS[rid].name_de}`);
+      updateUI();
+    }
+
+    function triggerAction(id) {
+      if (id.startsWith("letter_")) openLetterModal(id.replace("letter_", ""));
+      else if (id.startsWith("dlg_")) openDialogueModal(id.replace("dlg_", ""), null, "");
+      else if (id.startsWith("gate_")) openGateModal(REGIONS[state.regionId].gate, []);
+      else if (id === "sp_cooking") openCookingModal(DATA.recipes[0].id, 0, "");
+      else if (id === "sp_house") openHouseModal();
+      else if (id === "sp_horse" || id === "sp_camel") {
+        const name = id === "sp_horse" ? "Pferd (حِصَانٌ)" : "Kamel (جَمَلٌ)";
+        state.mounted = state.mounted === name ? null : name;
+        playChime([523.25, 659.25]);
+        showToast(state.mounted ? `Aufgestiegen: ${name} (hoehere Geschwindigkeit!)` : "Abgestiegen.");
+        updateUI();
+      } else if (id === "sp_chest") {
+        if (!state.openedChests.has("chest_desert_north")) {
+          state.openedChests.add("chest_desert_north");
+          state.coins += 85; state.xp += 80;
+          playChime([392, 493.88, 587.33, 783.99]);
+          showToast("Karawanenschatz gefunden! +85 Muenzen, +80 XP");
+          persistSave(); updateUI();
+        } else showToast("Du hast diesen Schatz bereits geborgen!");
+      } else if (id === "sp_library") openLibraryModal(DATA.library_stories[0].id, false, false, "");
+      else if (id === "sp_library_c1") openLibraryModal("story_c1_charter_citadel", false, false, "");
+    }
+
+    function updateUI() {
+      const reg = REGIONS[state.regionId];
+      document.getElementById("header-region-ar").textContent = fmtAr(reg.name_ar);
+      document.getElementById("hud-stats").textContent = `XP: ${state.xp} · ${state.coins} Muenzen · ${state.discovered.size}/28`;
+      document.getElementById("btn-daynight").textContent = `Zeit: ${DAY_PHASES[state.dayIdx].de}`;
+      document.getElementById("btn-mode").textContent = state.mode === "explorer" ? "Entdecker (Kind)" : "Gelehrter (Erw.)";
+      document.getElementById("btn-harakat").textContent = `Harakat: ${state.harakat === "full" ? "Voll" : "Aus"}`;
+      document.getElementById("quest-step-text").textContent = `${state.discovered.size}/28 Buchstaben · ${state.solvedDialogs.size}/16 Dialoge · ${state.cookedRecipes.size}/6 Rezepte · ${state.restoredStories.size}/8 Texte`;
+      document.getElementById("compass-readout").textContent = `Kompass: ${compassLabel()}${state.mounted ? " · Reiten: " + state.mounted : ""}`;
+
+      document.querySelectorAll(".region-tab").forEach((b) => {
+        const active = b.dataset.region === state.regionId;
+        b.className = `region-tab shrink-0 px-3 py-1.5 min-h-[32px] rounded-md border font-medium ${active ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]" : "border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)]"}`;
+      });
+
+      document.getElementById("aside-region-title").textContent = reg.name_de;
+      document.getElementById("aside-region-desc").textContent = reg.desc;
+      const wrap = document.getElementById("aside-actions");
+      wrap.innerHTML = "";
+      for (const o of getRegionObjects()) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "w-full text-left px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] flex justify-between items-center gap-2";
+        const badge = o.kind === "letter" ? o.letter.form_isolated : o.kind === "npc" ? fmtAr(o.dlg.npc_name_ar) : o.kind === "gate" ? fmtAr(o.gate.vow) : fmtAr(o.ar || "");
+        const done = (o.kind === "letter" && state.discovered.has(o.letter.id)) || (o.kind === "npc" && state.solvedDialogs.has(o.dlg.id)) || (o.kind === "gate" && state.openGates.has(o.gate.id));
+        btn.innerHTML = `<span class="truncate">${done ? "✓ " : ""}${o.label}</span><span class="ar-text text-sm shrink-0" lang="ar" dir="rtl">${badge}</span>`;
+        btn.addEventListener("click", () => triggerAction(o.id));
+        wrap.appendChild(btn);
+      }
+    }
+
+    // --- MODALS ---
+    function openLetterModal(lid) {
+      const L = LETTERS_BY_ID[lid]; if (!L) return;
+      if (!state.discovered.has(lid)) {
+        state.discovered.add(lid); state.xp += 25; playChime([523.25, 659.25, 783.99]);
+        showToast(`Buchstabe ${L.name_de} (${L.form_isolated}) entdeckt! +25 XP`);
+        persistSave(); updateUI();
+      }
+      dialogTitle.textContent = `Buchstabe: ${L.name_de} (${L.name_ar})`;
+      const forms = [L.form_isolated, L.form_initial, L.form_medial, L.form_final];
+      dialogBody.innerHTML = `
+        <div class="grid grid-cols-4 gap-2 text-center">
+          ${["Isoliert", "Anfang", "Mitte", "Ende"].map((lb, i) => `
+            <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <div class="text-[11px] text-[var(--muted-foreground)]">${lb}</div>
+              <div class="ar-text text-3xl font-bold mt-1" lang="ar" dir="rtl">${forms[i]}</div>
+            </div>`).join("")}
+        </div>
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1.5 text-xs sm:text-sm">
+          <p><strong>Aussprache [${L.transliteration}]:</strong> ${L.pronunciation_de}</p>
+          <p><strong>Verbindung nach links:</strong> ${L.connects_left ? "Ja (beidseitig)" : "Nein (trennt nach links)"}</p>
+          <p><strong>${state.mode === "explorer" ? "Merktipp" : "Grammatik"}:</strong> ${state.mode === "explorer" ? L.kid_tip_de : L.adult_note_de}</p>
+          <p><strong>Beispiel:</strong> <span class="ar-text text-lg font-bold mx-1" lang="ar" dir="rtl">${fmtAr(L.example_word_ar)}</span> (${L.example_word_de})</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="m-spk" type="button" class="px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-xs">Anhoeren (AR)</button>
+          <button id="m-spk-s" type="button" class="px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-xs">Langsam</button>
+          <button id="m-wr" type="button" autofocus class="px-3.5 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Nachzeichnen (RTL)</button>
+        </div>`;
+      document.getElementById("m-spk").addEventListener("click", () => speakArabic(L.example_word_ar, false));
+      document.getElementById("m-spk-s").addEventListener("click", () => speakArabic(L.example_word_ar, true));
+      document.getElementById("m-wr").addEventListener("click", () => openWritingModal(lid));
+      openDialogSafe();
+    }
+
+    function openDialogueModal(dlgId, nodeId, feedback) {
+      const dlg = DLG_BY_ID[dlgId]; if (!dlg) return;
+      const nid = nodeId || dlg.entry_node_id;
+      const node = dlg.nodes.find((n) => n.id === nid); if (!node) return;
+      dialogTitle.textContent = `${dlg.npc_name_de} [${dlg.cefr}]`;
+      dialogBody.innerHTML = `
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+          <div class="flex justify-between items-start gap-2">
+            <p class="ar-text text-xl font-bold" lang="ar" dir="rtl">${fmtAr(node.arabic_vocalized)}</p>
+            <button id="dlg-spk" type="button" class="shrink-0 px-2.5 py-1 rounded border border-[var(--border)] text-xs">Hoeren</button>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">${node.transliteration}</p>
+          <p class="text-xs"><strong>Deutsch:</strong> ${node.german_translation}</p>
+        </div>
+        ${feedback ? `<div class="p-2.5 rounded-lg border border-[var(--primary)] bg-[var(--accent)] text-xs"><strong>Hinweis:</strong> ${feedback}</div>` : ""}
+        <div id="dlg-opts" class="space-y-2"></div>`;
+      document.getElementById("dlg-spk").addEventListener("click", () => speakArabic(node.arabic_vocalized, false));
+      const ow = document.getElementById("dlg-opts");
+      if (!node.options.length || node.is_end) {
+        if (!state.solvedDialogs.has(dlgId)) {
+          state.solvedDialogs.add(dlgId); state.xp += 45; state.coins += 20;
+          persistSave(); updateUI();
+        }
+        const b = document.createElement("button");
+        b.type = "button"; b.autofocus = true;
+        b.className = "px-4 py-2 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold";
+        b.textContent = "Gespraech abschliessen";
+        b.addEventListener("click", () => dialog.close());
+        ow.appendChild(b);
+      } else {
+        node.options.forEach((opt, idx) => {
+          const b = document.createElement("button");
+          b.type = "button"; if (idx === 0) b.autofocus = true;
+          b.className = "w-full text-left p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] flex flex-wrap justify-between items-center gap-2";
+          b.innerHTML = `<span class="ar-text text-lg font-semibold" lang="ar" dir="rtl">${fmtAr(opt.arabic_vocalized)}</span><span class="text-xs text-[var(--muted-foreground)]">${opt.german_hint}</span>`;
+          b.addEventListener("click", () => {
+            if (opt.is_correct) {
+              playChime([587.33, 880]); state.xp += 20; persistSave(); updateUI();
+              openDialogueModal(dlgId, opt.next_node_id, opt.feedback_de);
+            } else {
+              playChime([440, 392]);
+              openDialogueModal(dlgId, nid, opt.feedback_de);
+            }
+          });
+          ow.appendChild(b);
+        });
+      }
+      openDialogSafe();
+    }
+
+    function openGateModal(gate, assembled, fb = "") {
+      const word = assembled.join("");
+      dialogTitle.textContent = `Sprachraetsel-Tor: Bilde '${gate.de}'`;
+      dialogBody.innerHTML = `
+        <div class="p-3.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-center">
+          <div class="ar-text text-4xl font-bold min-h-[44px]" lang="ar" dir="rtl">${word || "؟ ؟ ؟"}</div>
+        </div>
+        <div id="g-tiles" class="flex flex-wrap justify-center gap-2"></div>
+        ${fb ? `<div class="p-2.5 rounded-lg border border-[var(--primary)] bg-[var(--accent)] text-xs">${fb}</div>` : ""}
+        <div class="flex flex-wrap justify-end gap-2">
+          <button id="g-clr" type="button" class="px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-xs">Zuruecksetzen</button>
+          <button id="g-chk" type="button" class="px-4 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Tor oeffnen</button>
+        </div>`;
+      const tw = document.getElementById("g-tiles");
+      gate.tiles.forEach((ch) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "ar-text text-2xl font-bold px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] min-w-[50px]";
+        b.setAttribute("lang", "ar"); b.setAttribute("dir", "rtl"); b.textContent = ch;
+        b.addEventListener("click", () => openGateModal(gate, [...assembled, ch], ""));
+        tw.appendChild(b);
+      });
+      document.getElementById("g-clr").addEventListener("click", () => openGateModal(gate, [], ""));
+      document.getElementById("g-chk").addEventListener("click", () => {
+        if (word === gate.word) {
+          const firstTime = !state.openGates.has(gate.id);
+          state.openGates.add(gate.id);
+          if (firstTime) { state.xp += 80; state.coins += 35; }
+          playChime([261.63, 329.63, 392, 523.25]);
+          showToast(firstTime ? `Tor geoeffnet! ${gate.vow} = ${gate.de} (+80 XP)` : `Tor ${gate.vow} erneut bestaetigt.`);
+          persistSave(); updateUI(); dialog.close();
+        } else {
+          playChime([440, 392]);
+          openGateModal(gate, assembled, `Noch nicht ganz ('${word || "leer"}'). Gesucht: ${gate.vow} (${gate.de}).`);
+        }
+      });
+      openDialogSafe();
+    }
+
+    function openCookingModal(recId, stepIdx, fb) {
+      const rec = DATA.recipes.find((r) => r.id === recId) || DATA.recipes[0];
+      dialogTitle.textContent = `Arabische Kueche: ${rec.name_de}`;
+      const done = stepIdx >= rec.steps.length;
+      const step = done ? null : rec.steps[stepIdx];
+      dialogBody.innerHTML = `
+        <div class="flex flex-wrap gap-1.5">${DATA.recipes.map((r) => `<button data-rid="${r.id}" type="button" class="rec-pick px-2.5 py-1 rounded border text-xs ${r.id === rec.id ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]" : "border-[var(--border)] bg-[var(--background)]"}">${state.cookedRecipes.has(r.id) ? "✓ " : ""}${r.name_de}</button>`).join("")}</div>
+        ${done ? `<div class="p-3 rounded-lg border border-[var(--primary)] bg-[var(--accent)] text-sm font-medium">Wunderbar gekocht! <span class="ar-text font-bold" lang="ar" dir="rtl">${fmtAr(rec.name_ar)}</span> ist fertig! (+${rec.reward_xp} XP)</div>` : `
+          <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1">
+            <div class="text-xs text-[var(--muted-foreground)]">Schritt ${stepIdx + 1}/${rec.steps.length} – Arabische Anweisung:</div>
+            <div class="ar-text text-2xl font-bold" lang="ar" dir="rtl">${fmtAr(step.instruction_ar)}</div>
+          </div>
+          ${fb ? `<div class="p-2.5 rounded-lg border border-[var(--primary)] bg-[var(--accent)] text-xs">${fb}</div>` : ""}
+          <div id="cook-choices" class="space-y-2"></div>`}`;
+      document.querySelectorAll(".rec-pick").forEach((b) => b.addEventListener("click", () => openCookingModal(b.dataset.rid, 0, "")));
+      if (!done) {
+        const cw = document.getElementById("cook-choices");
+        step.choices.forEach((c) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "w-full text-left p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] flex justify-between items-center gap-2";
+          b.innerHTML = `<span class="ar-text text-lg font-semibold" lang="ar" dir="rtl">${fmtAr(c.label_ar)}</span><span class="text-xs text-[var(--muted-foreground)]">${c.label_de}</span>`;
+          b.addEventListener("click", () => {
+            if (c.id === step.expected_action) {
+              playChime([587.33, 880]);
+              if (stepIdx + 1 >= rec.steps.length && !state.cookedRecipes.has(rec.id)) {
+                state.cookedRecipes.add(rec.id); state.xp += rec.reward_xp; state.coins += 25;
+                persistSave(); updateUI();
+              }
+              openCookingModal(rec.id, stepIdx + 1, "Richtig umgesetzt!");
+            } else {
+              playChime([440, 392]);
+              openCookingModal(rec.id, stepIdx, step.wrong_feedback_de);
+            }
+          });
+          cw.appendChild(b);
+        });
+      }
+      openDialogSafe();
+    }
+
+    function openHouseModal() {
+      dialogTitle.textContent = `Dein eigenes Oasenhaus (Muenzen: ${state.coins})`;
+      dialogBody.innerHTML = `
+        <p class="text-xs text-[var(--muted-foreground)]">Kaufe und platziere Moebel in deinem Haus, um Raum-Vokabeln aktiv zu verknuepfen:</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="furn-grid"></div>`;
+      const fg = document.getElementById("furn-grid");
+      DATA.furniture.forEach((f) => {
+        const placed = state.placedFurniture.has(f.id);
+        const card = document.createElement("div");
+        card.className = "p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] flex justify-between items-center gap-2";
+        card.innerHTML = `<div><div class="font-semibold text-xs">${f.name_de} (${f.room})</div><div class="ar-text text-lg font-bold" lang="ar" dir="rtl">${fmtAr(f.name_ar)}</div></div>`;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `px-2.5 py-1.5 rounded-md text-xs font-medium ${placed ? "border border-[var(--border)] bg-[var(--accent)]" : "bg-[var(--primary)] text-[var(--primary-foreground)]"}`;
+        b.textContent = placed ? "✓ Platziert" : `${f.price_coins} Muenzen`;
+        b.addEventListener("click", () => {
+          if (placed) { speakArabic(f.name_ar); return; }
+          if (state.coins >= f.price_coins) {
+            state.coins -= f.price_coins; state.placedFurniture.add(f.id); state.xp += 35;
+            playChime([987.77, 1318.51]); speakArabic(f.name_ar);
+            showToast(`Platziert: ${f.name_de} (${f.name_ar})`);
+            persistSave(); updateUI(); openHouseModal();
+          } else {
+            playChime([440, 392]);
+            showToast(`Du brauchst ${f.price_coins} Muenzen.`);
+          }
+        });
+        card.appendChild(b); fg.appendChild(card);
+      });
+      openDialogSafe();
+    }
+
+    function openLibraryModal(storyId, lensOn, showDe, fb) {
+      const st = DATA.library_stories.find((s) => s.id === storyId) || DATA.library_stories[0];
+      const defaultUnvow = st.cefr === "B2" || st.cefr === "C1";
+      const vocal = !defaultUnvow || lensOn || state.mode === "explorer";
+      const bodyTxt = vocal ? st.text_ar_vocalized : st.text_ar_unvocalized;
+      dialogTitle.textContent = `Grosse Bibliothek [${st.cefr}]: ${st.title_de}`;
+      dialogBody.innerHTML = `
+        <div class="flex flex-wrap gap-1.5">${DATA.library_stories.map((s) => `<button data-sid="${s.id}" type="button" class="st-pick px-2 py-1 rounded border text-xs ${s.id === st.id ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]" : "border-[var(--border)] bg-[var(--background)]"}">${state.restoredStories.has(s.id) ? "✓ " : ""}[${s.cefr}] ${s.title_de}</button>`).join("")}</div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <button id="lib-lens" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)]">Leselupe (Harakat: ${vocal ? "An" : "Aus"})</button>
+          <button id="lib-de" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)]">Uebersetzung ${showDe ? "ausblenden" : "anzeigen"}</button>
+          <button id="lib-spk" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)]">Vorlesen (AR)</button>
+        </div>
+        <div class="p-3.5 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2">
+          <p class="ar-text text-xl" lang="ar" dir="rtl">${bodyTxt}</p>
+          ${showDe ? `<p class="text-xs text-[var(--muted-foreground)] border-t border-[var(--border)] pt-2">${st.translation_de}</p>` : ""}
+        </div>
+        <p class="text-xs font-semibold">Restaurations-Aufgabe: ${st.restoration_question_de}</p>
+        ${fb ? `<div class="p-2.5 rounded-lg border border-[var(--primary)] bg-[var(--accent)] text-xs">${fb}</div>` : ""}
+        <div id="lib-choices" class="space-y-2"></div>`;
+      document.querySelectorAll(".st-pick").forEach((b) => b.addEventListener("click", () => openLibraryModal(b.dataset.sid, false, false, "")));
+      document.getElementById("lib-lens").addEventListener("click", () => openLibraryModal(st.id, !lensOn, showDe, fb));
+      document.getElementById("lib-de").addEventListener("click", () => openLibraryModal(st.id, lensOn, !showDe, fb));
+      document.getElementById("lib-spk").addEventListener("click", () => speakArabic(st.text_ar_vocalized, false));
+      const lc = document.getElementById("lib-choices");
+      st.choices.forEach((c) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "w-full text-left p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] flex justify-between items-center gap-2";
+        b.innerHTML = `<span class="ar-text text-lg font-semibold" lang="ar" dir="rtl">${c.ar}</span><span class="text-xs text-[var(--muted-foreground)]">${c.de}</span>`;
+        b.addEventListener("click", () => {
+          if (c.is_correct) {
+            playChime([523.25, 659.25, 783.99, 1046.5]);
+            if (!state.restoredStories.has(st.id)) {
+              state.restoredStories.add(st.id); state.xp += st.reward_xp; state.coins += 30;
+              persistSave(); updateUI();
+            }
+            openLibraryModal(st.id, lensOn, true, "Restauriert! " + c.feedback_de);
+          } else {
+            playChime([440, 392]);
+            openLibraryModal(st.id, lensOn, showDe, "Hinweis: " + c.feedback_de);
+          }
+        });
+        lc.appendChild(b);
+      });
+      openDialogSafe();
+    }
+
+    function openContrastModal() {
+      dialogTitle.textContent = "Kontrast-Hoeren: Arabische Minimalpaare";
+      dialogBody.innerHTML = `<p class="text-xs text-[var(--muted-foreground)]">Unterscheide klangaehnliche Laute wie ق vs. ك oder س vs. ص gezielt im direkten Vergleich:</p>` +
+        DATA.contrast_pairs.map((p) => `
+          <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1.5 text-xs">
+            <div class="font-semibold">[${p.cefr}] ${p.title_de}</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-ar="${p.word_a.ar}" class="c-spk p-2 rounded border border-[var(--border)] hover:bg-[var(--accent)] text-center">
+                <div class="ar-text text-2xl font-bold" lang="ar" dir="rtl">${p.word_a.ar}</div>
+                <div>${p.word_a.tr} — ${p.word_a.de}</div>
+              </button>
+              <button type="button" data-ar="${p.word_b.ar}" class="c-spk p-2 rounded border border-[var(--border)] hover:bg-[var(--accent)] text-center">
+                <div class="ar-text text-2xl font-bold" lang="ar" dir="rtl">${p.word_b.ar}</div>
+                <div>${p.word_b.tr} — ${p.word_b.de}</div>
+              </button>
+            </div>
+            <div class="text-[var(--muted-foreground)]">${p.tip_de}</div>
+          </div>`).join("");
+      document.querySelectorAll(".c-spk").forEach((b) => b.addEventListener("click", () => speakArabic(b.dataset.ar, true)));
+      openDialogSafe();
+    }
+
+    function openSRSQuizModal(idx = 0, revealed = false) {
+      const pool = DATA.vocabulary.slice(0, 40);
+      const item = pool[idx % pool.length];
+      dialogTitle.textContent = `Offline-SRS Schnell-Wiederholung (${(idx % pool.length) + 1}/${pool.length})`;
+      dialogBody.innerHTML = `
+        <div class="p-5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-center space-y-2">
+          <div class="text-xs text-[var(--muted-foreground)]">[${item.cefr} · ${item.category}]</div>
+          <div class="ar-text text-4xl font-bold" lang="ar" dir="rtl">${fmtAr(item.arabic_vocalized)}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">${item.transliteration}</div>
+          ${revealed ? `<div class="pt-2 border-t border-[var(--border)] space-y-1">
+            <div class="text-base font-semibold">${item.german}</div>
+            <div class="ar-text text-lg" lang="ar" dir="rtl">${fmtAr(item.example_ar_vocalized)}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${item.example_de}</div>
+          </div>` : ""}
+        </div>
+        <div class="flex flex-wrap justify-center gap-2">
+          ${!revealed ? `<button id="srs-rev" type="button" autofocus class="px-4 py-2 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Aufloesung zeigen</button>` : `
+            <button data-g="1" type="button" class="srs-rate px-3 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] text-xs">Nochmal</button>
+            <button data-g="2" type="button" class="srs-rate px-3 py-2 rounded-md border border-[var(--border)] bg-[var(--background)] text-xs">Schwer</button>
+            <button data-g="3" type="button" class="srs-rate px-3 py-2 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Gut (+10 XP)</button>
+            <button data-g="4" type="button" class="srs-rate px-3 py-2 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold">Leicht (+15 XP)</button>`}
+        </div>`;
+      if (!revealed) {
+        document.getElementById("srs-rev").addEventListener("click", () => { speakArabic(item.arabic_vocalized); openSRSQuizModal(idx, true); });
+      } else {
+        document.querySelectorAll(".srs-rate").forEach((b) => b.addEventListener("click", () => {
+          const g = Number(b.dataset.g);
+          if (g >= 3) { state.xp += g === 4 ? 15 : 10; playChime([587.33, 880]); persistSave(); updateUI(); }
+          openSRSQuizModal(idx + 1, false);
+        }));
+      }
+      openDialogSafe();
+    }
+
+    function openWritingModal(letterId) {
+      const L = LETTERS_BY_ID[letterId] || DATA.letters[1];
+      dialogTitle.textContent = `RTL-Schreibtafel (Alle 28 Buchstaben): ${L.name_de} (${L.form_isolated})`;
+      dialogBody.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span>Starte am <strong>gruenen Punkt</strong> (rechts -> links).</span>
+          <label class="flex items-center gap-1.5">Buchstabe:
+            <select id="wr-sel" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)]">
+              ${DATA.letters.map((x) => `<option value="${x.id}" ${x.id === L.id ? "selected" : ""}>${x.order_index}. ${x.name_de} (${x.form_isolated})</option>`).join("")}
+            </select>
+          </label>
+        </div>
+        <canvas id="write-canvas" width="420" height="260" class="w-full max-w-[440px] mx-auto block rounded-lg border-2 border-[var(--border)]"></canvas>
+        <div id="wr-fb" class="text-xs text-center text-[var(--muted-foreground)] min-h-[20px]">Zeichne den Buchstaben nach.</div>
+        <div class="flex justify-center gap-2">
+          <button id="wr-clr" type="button" class="px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-xs">Neu zeichnen</button>
+          <button id="wr-eval" type="button" class="px-4 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Pruefen</button>
+        </div>`;
+      document.getElementById("wr-sel").addEventListener("change", (e) => openWritingModal(e.target.value));
+      const wc = document.getElementById("write-canvas"), wctx = wc.getContext("2d");
+      let strokes = [], cur = null;
+      function redraw() {
+        const W = wc.width, H = wc.height;
+        wctx.fillStyle = "#f5ebd4"; wctx.fillRect(0, 0, W, H);
+        wctx.strokeStyle = "rgba(145,118,82,0.45)"; wctx.lineWidth = 2;
+        wctx.beginPath(); wctx.moveTo(16, H * 0.66); wctx.lineTo(W - 16, H * 0.66); wctx.stroke();
+        L.stroke_guide.forEach((gs) => {
+          wctx.strokeStyle = "rgba(202,148,48,0.55)"; wctx.lineWidth = 11; wctx.lineCap = "round"; wctx.lineJoin = "round";
+          wctx.beginPath(); gs.forEach(([x, y], i) => i ? wctx.lineTo(x * W, y * H) : wctx.moveTo(x * W, y * H)); wctx.stroke();
+          wctx.fillStyle = "rgba(42,148,84,0.9)"; wctx.beginPath(); wctx.arc(gs[0][0] * W, gs[0][1] * H, 7, 0, Math.PI * 2); wctx.fill();
+        });
+        wctx.strokeStyle = "#1d273b"; wctx.fillStyle = "#1d273b"; wctx.lineWidth = 9; wctx.lineCap = "round";
+        for (const s of [...strokes, ...(cur ? [cur] : [])]) {
+          if (s.length === 1) { wctx.beginPath(); wctx.arc(s[0][0] * W, s[0][1] * H, 5, 0, Math.PI * 2); wctx.fill(); }
+          else if (s.length > 1) { wctx.beginPath(); s.forEach(([x, y], i) => i ? wctx.lineTo(x * W, y * H) : wctx.moveTo(x * W, y * H)); wctx.stroke(); }
+        }
+      }
+      const npos = (e) => {
+        const r = wc.getBoundingClientRect();
+        return [Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), Math.max(0, Math.min(1, (e.clientY - r.top) / r.height))];
+      };
+      wc.addEventListener("pointerdown", (e) => { wc.setPointerCapture(e.pointerId); cur = [npos(e)]; redraw(); });
+      wc.addEventListener("pointermove", (e) => { if (!cur) return; cur.push(npos(e)); redraw(); });
+      wc.addEventListener("pointerup", () => { if (cur) { strokes.push(cur); cur = null; redraw(); } });
+      document.getElementById("wr-clr").addEventListener("click", () => { strokes = []; cur = null; redraw(); });
+      document.getElementById("wr-eval").addEventListener("click", () => {
+        const fb = document.getElementById("wr-fb");
+        if (!strokes.length) { fb.textContent = "Zeichne zuerst von rechts nach links."; return; }
+        const upts = strokes.flat(), gpts = [];
+        for (const gs of L.stroke_guide) for (let i = 0; i < gs.length; i++) {
+          gpts.push(gs[i]);
+          if (i + 1 < gs.length) gpts.push([(gs[i][0] + gs[i + 1][0]) / 2, (gs[i][1] + gs[i + 1][1]) / 2]);
+        }
+        let hits = 0;
+        for (const [gx, gy] of gpts) if (upts.some(([ux, uy]) => Math.hypot(gx - ux, gy - uy) <= 0.14)) hits++;
+        const pct = Math.round((hits / Math.max(1, gpts.length)) * 100);
+        if (pct >= 62) {
+          const firstTime = !state.written.has(L.id);
+          state.written.add(L.id);
+          if (firstTime) state.xp += 30;
+          playChime([587.33, 880]);
+          fb.textContent = firstTime
+            ? `Ausgezeichnet! ${L.name_de} (${L.form_isolated}) mit ${pct}% Genauigkeit gemeistert (+30 XP).`
+            : `Ausgezeichnet geuebt! ${L.name_de} (${L.form_isolated}) mit ${pct}% Genauigkeit bestaetigt.`;
+          persistSave(); updateUI();
+        } else {
+          playChime([440, 392]);
+          fb.textContent = `Guter Versuch (${pct}%). Folge der goldenen Linie vom gruenen Punkt aus.`;
+        }
+      });
+      redraw();
+      openDialogSafe();
+    }
+
+    const SENTENCE_PUZZLES = [
+      {
+        id: "sent_a1_book", cefr: "A1", de: "Das Buch ist schoen.",
+        expected: ["الكِتَابُ", "جَمِيلٌ"],
+        tiles: ["جَمِيلٌ", "الكِتَابُ", "بَابٌ"],
+        tip_de: "Arabischer Nominalsatz ohne 'ist': Subjekt (المُبْتَدَأ) + Praedikat (الخَبَر)."
+      },
+      {
+        id: "sent_a2_tea", cefr: "A2", de: "Ich trinke heissen Tee.",
+        expected: ["أَشْرَبُ", "الشَّايَ", "السَّاخِنَ"],
+        tiles: ["السَّاخِنَ", "أَشْرَبُ", "الشَّايَ", "المَاءَ"],
+        tip_de: "Das Adjektiv steht im Arabischen hinter dem Substantiv und teilt den Artikel 'ال'."
+      },
+      {
+        id: "sent_b1_north", cefr: "B1", de: "Der Reisende geht nach Norden.",
+        expected: ["يَذْهَبُ", "المُسَافِرُ", "إِلَى", "الشَّمَالِ"],
+        tiles: ["الشَّمَالِ", "المُسَافِرُ", "يَذْهَبُ", "إِلَى"],
+        tip_de: "Klassischer Verbalsatz (VSO): Verb -> Subjekt -> Praeposition + Ort."
+      },
+      {
+        id: "sent_b2_lib", cefr: "B2", de: "Die Bibliothek bewahrt das alte Wissen.",
+        expected: ["تَحْفَظُ", "المَكْتَبَةُ", "المَعْرِفَةَ", "القَدِيمَةَ"],
+        tiles: ["القَدِيمَةَ", "تَحْفَظُ", "المَعْرِفَةَ", "المَكْتَبَةُ"],
+        tip_de: "Im Verbalsatz steht das Objekt im Akkusativ (-a) und das feminine Adjektiv kongruiert."
+      },
+      {
+        id: "sent_c1_diplomacy", cefr: "C1", de: "Der weise Rat sucht den dauerhaften Frieden.",
+        expected: ["يَسْعَى", "المَجْلِسُ", "الحَكِيمُ", "إِلَى", "السَّلَامِ", "الدَّائِمِ"],
+        tiles: ["الدَّائِمِ", "المَجْلِسُ", "يَسْعَى", "السَّلَامِ", "الحَكِيمُ", "إِلَى"],
+        tip_de: "C1-Stil: Verb + bestimmtes Subjekt mit Adjektiv + Praeposition + Genitiv-Attribut."
+      }
+    ];
+
+    function openSentenceModal(idx = 0, built = [], fb = "") {
+      const p = SENTENCE_PUZZLES[idx % SENTENCE_PUZZLES.length];
+      dialogTitle.textContent = `Satzbau-Trainer [${p.cefr}]: Arabische Wortstellung (VSO & Nominalsatz)`;
+      const sentenceStr = built.length ? built.join(" ") : "— Klicke die Wortkacheln in der richtigen Reihenfolge an —";
+      dialogBody.innerHTML = `
+        <div class="flex flex-wrap gap-1.5 text-xs">${SENTENCE_PUZZLES.map((x, i) => `<button data-sidx="${i}" type="button" class="s-pick px-2.5 py-1 rounded border ${i === (idx % SENTENCE_PUZZLES.length) ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]" : "border-[var(--border)] bg-[var(--background)]"}">${state.solvedSentences.has(x.id) ? "✓ " : ""}${x.cefr}</button>`).join("")}</div>
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2">
+          <div class="text-xs text-[var(--muted-foreground)]">Uebersetze durch Zusammensetzen:</div>
+          <div class="text-sm font-semibold">${p.de}</div>
+          <div id="sent-preview" class="ar-text text-2xl font-bold pt-2 border-t border-[var(--border)] min-h-[42px]" lang="ar" dir="rtl">${built.length ? fmtAr(sentenceStr) : sentenceStr}</div>
+        </div>
+        <div id="sent-tiles" class="flex flex-wrap justify-center gap-2"></div>
+        ${fb ? `<div id="sent-fb" class="p-2.5 rounded-lg border border-[var(--primary)] bg-[var(--accent)] text-xs">${fb}</div>` : ""}
+        <div class="flex flex-wrap justify-between gap-2">
+          <button id="sent-spk" type="button" class="px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-xs">Zielsatz anhoeren (AR)</button>
+          <div class="flex gap-2">
+            <button id="sent-clr" type="button" class="px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-xs">Zuruecksetzen</button>
+            <button id="sent-chk" type="button" class="px-4 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Satz pruefen</button>
+          </div>
+        </div>`;
+      document.querySelectorAll(".s-pick").forEach((b) => b.addEventListener("click", () => openSentenceModal(Number(b.dataset.sidx), [], "")));
+      const tw = document.getElementById("sent-tiles");
+      p.tiles.forEach((word) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "ar-text text-xl font-bold px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)]";
+        b.setAttribute("lang", "ar"); b.setAttribute("dir", "rtl");
+        b.textContent = fmtAr(word);
+        b.addEventListener("click", () => openSentenceModal(idx, [...built, word], ""));
+        tw.appendChild(b);
+      });
+      document.getElementById("sent-spk").addEventListener("click", () => speakArabic(p.expected.join(" "), true));
+      document.getElementById("sent-clr").addEventListener("click", () => openSentenceModal(idx, [], ""));
+      document.getElementById("sent-chk").addEventListener("click", () => {
+        if (built.join(" ") === p.expected.join(" ")) {
+          const firstTime = !state.solvedSentences.has(p.id);
+          state.solvedSentences.add(p.id);
+          if (firstTime) { state.xp += 35; state.coins += 15; }
+          playChime([523.25, 659.25, 783.99]);
+          persistSave(); updateUI();
+          openSentenceModal(idx, built, `Perfekt! ${p.tip_de}${firstTime ? " (+35 XP)" : ""}`);
+        } else {
+          playChime([440, 392]);
+          openSentenceModal(idx, built, `Noch nicht ganz. Grammatik-Tipp: ${p.tip_de}`);
+        }
+      });
+      openDialogSafe();
+    }
+
+    function openCodexModal(tab = "alphabet", cefrFilter = "ALL", confirmReset = false) {
+      dialogTitle.textContent = `Reisekodex – 28 Buchstaben · ${DATA.vocabulary.length} Vokabeln · ${DATA.word_families.length} Wortfamilien`;
+      const tabs = [
+        ["alphabet", "Alphabet (28)"],
+        ["vocab", `Wortschatz (${DATA.vocabulary.length})`],
+        ["roots", `Wortwurzeln (${DATA.word_families.length})`],
+        ["achievements", "Erfolge & Speicher"]
+      ];
+      let content = "";
+      if (tab === "alphabet") {
+        content = `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${DATA.letters.map((L) => `
+          <button data-wr="${L.id}" type="button" class="codex-wr p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] text-left text-xs">
+            <div class="flex justify-between items-center"><strong>${L.order_index}. ${L.name_de}</strong><span class="ar-text text-xl font-bold" lang="ar" dir="rtl">${L.form_isolated}</span></div>
+            <div class="ar-text text-xs text-[var(--muted-foreground)] mt-0.5" lang="ar" dir="rtl">${L.form_isolated} · ${L.form_initial} · ${L.form_medial} · ${L.form_final}</div>
+          </button>`).join("")}</div>`;
+      } else if (tab === "vocab") {
+        const list = cefrFilter === "ALL" ? DATA.vocabulary : DATA.vocabulary.filter((v) => v.cefr === cefrFilter);
+        content = `
+          <div class="flex flex-wrap gap-1.5 text-xs">${["ALL", "A0", "A1", "A2", "B1", "B2", "C1"].map((c) => `<button data-cefr="${c}" type="button" class="cefr-btn px-2.5 py-1 rounded border ${c === cefrFilter ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]" : "border-[var(--border)] bg-[var(--background)]"}">${c}</button>`).join("")}</div>
+          <div class="space-y-1.5 max-h-[50vh] overflow-y-auto">${list.slice(0, 80).map((v) => `
+            <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--background)] flex flex-wrap justify-between items-center gap-2 text-xs">
+              <div><span class="px-1.5 py-0.5 rounded bg-[var(--accent)] font-mono text-[11px] mr-1">${v.cefr}</span><strong>${v.german}</strong> <span class="text-[var(--muted-foreground)]">(${v.transliteration})</span></div>
+              <div class="ar-text text-lg font-bold" lang="ar" dir="rtl">${fmtAr(v.arabic_vocalized)}</div>
+            </div>`).join("")}</div>`;
+      } else if (tab === "roots") {
+        content = `<div class="space-y-2">${DATA.word_families.map((wf) => `
+          <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs space-y-1">
+            <div class="font-semibold">Wurzel: <span class="ar-text text-base font-bold mx-1" lang="ar" dir="rtl">${wf.root_ar}</span> (${wf.vocab_ids.length} Woerter)</div>
+            <div class="flex flex-wrap gap-1.5">${wf.vocab_ids.map((vid) => { const v = VOCAB_BY_ID[vid]; return v ? `<span class="px-2 py-0.5 rounded bg-[var(--accent)]"><span class="ar-text font-bold" lang="ar" dir="rtl">${fmtAr(v.arabic_vocalized)}</span> (${v.german})</span>` : ""; }).join("")}</div>
+          </div>`).join("")}</div>`;
+      } else {
+        const badges = [
+          ["Erster Buchstabe (أَوَّلُ حَرْفٍ)", state.discovered.size >= 1],
+          ["6 Buchstaben entdeckt", state.discovered.size >= 6],
+          ["Erster Dialog gemeistert", state.solvedDialogs.size >= 1],
+          ["Erstes Sprachraetsel-Tor geoeffnet", state.openGates.size >= 1],
+          ["Oasen-Koch (Rezept zubereitet)", state.cookedRecipes.size >= 1],
+          ["Oasenhaus-Einrichter (2 Moebel)", state.placedFurniture.size >= 2],
+          ["Wuestenschatz gefunden", state.openedChests.size >= 1],
+          ["Bibliotheks-Restaurator (2 Texte)", state.restoredStories.size >= 2],
+          ["Satzbau-Meister (2 Saetze)", state.solvedSentences.size >= 2],
+          ["C1-Meisterpruefung bestanden", state.solvedDialogs.has("dlg_hakima_final_exam")]
+        ];
+        content = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">${badges.map(([name, ok]) => `
+            <div class="p-2.5 rounded-lg border ${ok ? "border-[var(--primary)] bg-[var(--accent)]" : "border-[var(--border)] bg-[var(--background)]"}">${ok ? "★ " : "○ "}${name}</div>`).join("")}</div>
+          <div class="pt-3 mt-2 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-[var(--muted-foreground)]">100 % lokaler Offline-Speicherstand (kein Konto, keine Cloud)</span>
+            <div class="flex flex-wrap gap-2">
+              <button id="btn-export-save" type="button" class="px-3 py-1.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">Backup (.arabia-save)</button>
+              <button id="btn-reset-save" type="button" class="px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)]">${confirmReset ? "Wirklich loeschen? (Klick bestaetigt)" : "Speicherstand zuruecksetzen"}</button>
+            </div>
+          </div>`;
+      }
+      dialogBody.innerHTML = `
+        <div class="flex flex-wrap gap-1.5 pb-2 border-b border-[var(--border)] text-xs">
+          ${tabs.map(([id, label]) => `<button data-tab="${id}" type="button" class="codex-tab px-3 py-1.5 rounded-md border ${id === tab ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]" : "border-[var(--border)] bg-[var(--background)]"}">${label}</button>`).join("")}
+        </div>
+        ${content}`;
+      document.querySelectorAll(".codex-tab").forEach((b) => b.addEventListener("click", () => openCodexModal(b.dataset.tab, cefrFilter, false)));
+      document.querySelectorAll(".cefr-btn").forEach((b) => b.addEventListener("click", () => openCodexModal("vocab", b.dataset.cefr, false)));
+      document.querySelectorAll(".codex-wr").forEach((b) => b.addEventListener("click", () => openWritingModal(b.dataset.wr)));
+      const expBtn = document.getElementById("btn-export-save");
+      if (expBtn) {
+        expBtn.addEventListener("click", () => {
+          const json = JSON.stringify(buildSavePayload(), null, 2);
+          window.__lastExportedSave = json;
+          try {
+            const blob = new Blob([json], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url; a.download = "arabia_backup.arabia-save";
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 500);
+          } catch (_) {}
+          showToast("Offline-Backup (.arabia-save) erstellt!");
+        });
+      }
+      const rstBtn = document.getElementById("btn-reset-save");
+      if (rstBtn) {
+        rstBtn.addEventListener("click", () => {
+          if (!confirmReset) { openCodexModal("achievements", cefrFilter, true); return; }
+          state.xp = 0; state.coins = 45; state.mounted = null;
+          SET_KEYS.forEach((k) => state[k].clear());
+          try { localStorage.removeItem(SAVE_KEY); } catch (_) {}
+          updateUI();
+          showToast("Speicherstand zurueckgesetzt.");
+          openCodexModal("achievements", cefrFilter, false);
+        });
+      }
+      openDialogSafe();
+    }
+
+    // Input & Button Bindings
+    let dragging = false, lastX = 0, draggedDist = 0;
+    canvas.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; draggedDist = 0; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener("pointermove", (e) => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; draggedDist += Math.abs(dx); state.player.yaw -= dx * 0.0055; });
+    canvas.addEventListener("pointerup", (e) => {
+      if (!dragging) return; dragging = false;
+      if (draggedDist < 8) {
+        const r = canvas.getBoundingClientRect(), cx = e.clientX - r.left, cy = e.clientY - r.top;
+        for (const hit of state.clickableScreenItems) if (Math.hypot(hit.x - cx, hit.y - cy) <= hit.radius) { triggerAction(hit.id); break; }
+      }
+    });
+    window.addEventListener("keydown", (e) => {
+      if (dialog.open) return;
+      state.keys.add(e.code);
+      if (e.code === "KeyE" && state.focusedObj) { e.preventDefault(); triggerAction(state.focusedObj.id); }
+    });
+    window.addEventListener("keyup", (e) => state.keys.delete(e.code));
+    document.querySelectorAll(".touch-btn").forEach((b) => {
+      const d = b.dataset.move;
+      b.addEventListener("pointerdown", () => { state.touchMove = d; });
+      b.addEventListener("pointerup", () => { state.touchMove = null; });
+      b.addEventListener("pointerleave", () => { state.touchMove = null; });
+    });
+    document.getElementById("btn-world-interact").addEventListener("click", () => { if (state.focusedObj) triggerAction(state.focusedObj.id); });
+    document.querySelectorAll(".region-tab").forEach((b) => b.addEventListener("click", () => switchRegion(b.dataset.region)));
+    document.getElementById("btn-daynight").addEventListener("click", () => { state.dayIdx = (state.dayIdx + 1) % DAY_PHASES.length; updateUI(); });
+    document.getElementById("btn-mode").addEventListener("click", () => { state.mode = state.mode === "explorer" ? "scholar" : "explorer"; persistSave(); updateUI(); });
+    document.getElementById("btn-harakat").addEventListener("click", () => { state.harakat = state.harakat === "full" ? "off" : "full"; persistSave(); updateUI(); });
+    document.getElementById("btn-open-write").addEventListener("click", () => openWritingModal("ba"));
+    document.getElementById("btn-open-codex").addEventListener("click", () => openCodexModal("alphabet", "ALL"));
+    document.getElementById("btn-quick-cooking").addEventListener("click", () => openCookingModal(DATA.recipes[0].id, 0, ""));
+    document.getElementById("btn-quick-library").addEventListener("click", () => openLibraryModal(DATA.library_stories[0].id, false, false, ""));
+    document.getElementById("btn-quick-contrast").addEventListener("click", () => openContrastModal());
+    document.getElementById("btn-quick-sentences").addEventListener("click", () => openSentenceModal(0, [], ""));
+    document.getElementById("btn-quick-srs").addEventListener("click", () => openSRSQuizModal(0, false));
+
+    loadSave();
+    resizeCanvas();
+    updateUI();
+    let lastTs = performance.now();
+    function tick(now) {
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+      updateSimulation(dt);
+      render3D();
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

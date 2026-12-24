@@ -108,6 +108,80 @@
           "wrong_feedback_de": "اُطْبُخْ = koche/gare! العَدَسَ = die Linsen."
         }
       ]
+    },
+    {
+      "id": "rec_flatbread_honey",
+      "cefr": "A1",
+      "name_ar": "خُبْزٌ بِالعَسَلِ",
+      "name_de": "Warmes Fladenbrot mit Honig",
+      "description_de": "Schnelles Oasen-Fruehstueck fuer Einsteiger.",
+      "reward_xp": 55,
+      "steps": [
+        {
+          "step_order": 1,
+          "instruction_ar": "أَضِفِ العَسَلَ عَلَى الخُبْزِ الطَّازَجِ",
+          "instruction_de": "Gib Honig auf das frische Brot",
+          "expected_action": "honey_on_bread",
+          "choices": [
+            {"id": "honey_on_bread", "label_ar": "أَضِفِ العَسَلَ عَلَى الخُبْزِ", "label_de": "Honig auf Brot geben"},
+            {"id": "add_salt_bread", "label_ar": "أَضِفِ المِلْحَ عَلَى المَاءِ", "label_de": "Salz ins Wasser geben"}
+          ],
+          "wrong_feedback_de": "عَسَلٌ = Honig, خُبْزٌ = Brot!"
+        }
+      ]
+    },
+    {
+      "id": "rec_date_milk",
+      "cefr": "A2",
+      "name_ar": "حَلِيبٌ بِالتَّمْرِ",
+      "name_de": "Oasen-Dattelmilch",
+      "description_de": "Suesses Energiegetraenk fuer lange Ritte durch die Wueste.",
+      "reward_xp": 65,
+      "steps": [
+        {
+          "step_order": 1,
+          "instruction_ar": "اِخْلِطِ الحَلِيبَ البَارِدَ مَعَ التَّمْرِ الحُلْوِ",
+          "instruction_de": "Mische die kuehle Milch mit suessen Datteln",
+          "expected_action": "mix_milk_dates",
+          "choices": [
+            {"id": "mix_milk_dates", "label_ar": "اِخْلِطِ الحَلِيبَ وَالتَّمْرَ", "label_de": "Milch & Datteln mischen"},
+            {"id": "cut_cucumber", "label_ar": "قَطِّعِ الخِيَارَ", "label_de": "Gurke schneiden"}
+          ],
+          "wrong_feedback_de": "حَلِيبٌ = Milch, تَمْرٌ = Datteln, اِخْلِطْ = mische!"
+        }
+      ]
+    },
+    {
+      "id": "rec_arabic_salad",
+      "cefr": "A2",
+      "name_ar": "سَلَطَةٌ عَرَبِيَّةٌ",
+      "name_de": "Frischer Arabischer Salat",
+      "description_de": "Knackiger Salat mit Tomaten, Gurke, Zitrone und Olivenoel.",
+      "reward_xp": 80,
+      "steps": [
+        {
+          "step_order": 1,
+          "instruction_ar": "قَطِّعِ الطَّمَاطِمَ وَالخِيَارَ",
+          "instruction_de": "Schneide die Tomaten und die Gurke",
+          "expected_action": "cut_veg",
+          "choices": [
+            {"id": "cut_veg", "label_ar": "قَطِّعِ الطَّمَاطِمَ وَالخِيَارَ", "label_de": "Tomaten & Gurke schneiden"},
+            {"id": "boil_water_sal", "label_ar": "اِغْلِ المَاءَ", "label_de": "Wasser aufkochen"}
+          ],
+          "wrong_feedback_de": "قَطِّعْ = schneide! الطَّمَاطِمَ = Tomaten, الخِيَارَ = Gurke."
+        },
+        {
+          "step_order": 2,
+          "instruction_ar": "أَضِفْ زَيْتَ الزَّيْتُونِ وَعَصِيرَ اللَّيْمُونِ",
+          "instruction_de": "Fuege Olivenoel und Zitronensaft hinzu",
+          "expected_action": "dress_salad",
+          "choices": [
+            {"id": "dress_salad", "label_ar": "أَضِفِ الزَّيْتَ وَاللَّيْمُونَ", "label_de": "Oel & Zitrone hinzufuegen"},
+            {"id": "add_sugar_sal", "label_ar": "أَضِفِ السُّكَّرَ", "label_de": "Zucker hinzufuegen"}
+          ],
+          "wrong_feedback_de": "Fuer Salat brauchen wir زَيْتٌ (Oel) und لَيْمُونٌ (Zitrone), nicht سُكَّرٌ (Zucker)!"
+        }
+      ]
     }
   ],
   "furniture": [
