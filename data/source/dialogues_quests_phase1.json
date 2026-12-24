@@ -1,0 +1,221 @@
+{
+  "dialogues": [
+    {
+      "id": "dlg_karim_intro",
+      "npc_id": "npc_karim",
+      "npc_name_de": "Meister Karim (Kalligraf)",
+      "npc_name_ar": "الأُسْتَاذُ كَرِيم",
+      "region_id": "stadt_der_buchstaben",
+      "cefr": "A0",
+      "title_de": "Die verlorenen Buchstaben der Gasse",
+      "entry_node_id": "karim_1",
+      "nodes": [
+        {
+          "id": "karim_1",
+          "speaker": "npc",
+          "arabic_vocalized": "السَّلَامُ عَلَيْكُمْ! مَرْحَبًا بِكَ فِي مَدِينَةِ الحُرُوفِ.",
+          "german_translation": "Friede sei mit euch! Willkommen in der Stadt der Buchstaben.",
+          "transliteration": "as-salāmu ʿalaykum! marḥaban bika fī madīnati l-ḥurūf.",
+          "audio_id": "dlg_karim_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "karim_1_opt_a",
+              "arabic_vocalized": "وَعَلَيْكُمُ السَّلَامُ! شُكْرًا يَا أُسْتَاذُ.",
+              "german_hint": "Und mit euch sei Friede! Danke, Herr Lehrer.",
+              "transliteration": "wa-ʿalaykumu s-salām! šukran yā ustāḏu.",
+              "is_correct": 1,
+              "feedback_de": "Hervorragend! وَعَلَيْكُمُ السَّلَامُ ist die klassische und hoefliche Antwort auf السَّلَامُ عَلَيْكُمْ.",
+              "next_node_id": "karim_2",
+              "reward_vocab_id": "voc_wa_alaykum"
+            },
+            {
+              "id": "karim_1_opt_b",
+              "arabic_vocalized": "لَا، شُكْرًا.",
+              "german_hint": "Nein, danke.",
+              "transliteration": "lā, šukran.",
+              "is_correct": 0,
+              "feedback_de": "Fast – 'لَا، شُكْرًا' bedeutet 'Nein, danke' und passt eher, wenn du ein Angebot ablehnst. Auf 'السَّلَامُ عَلَيْكُمْ' antwortet man mit 'وَعَلَيْكُمُ السَّلَامُ'.",
+              "next_node_id": "karim_1",
+              "reward_vocab_id": null
+            },
+            {
+              "id": "karim_1_opt_c",
+              "arabic_vocalized": "كَمِ الثَّمَنُ؟",
+              "german_hint": "Wie viel kostet es?",
+              "transliteration": "kami ṯ-ṯamanu?",
+              "is_correct": 0,
+              "feedback_de": "'كَمِ الثَّمَنُ؟' fragt nach dem Preis (super fuer den Basar!). Begruesse Meister Karim zuerst mit 'وَعَلَيْكُمُ السَّلَامُ'.",
+              "next_node_id": "karim_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "karim_2",
+          "speaker": "npc",
+          "arabic_vocalized": "انْظُرْ إِلَى البَابِ الكَبِيرِ. حُرُوفُهُ مَفْقُودَةٌ! هَلْ تَعْرِفُ كَلِمَةَ 'Tor' بِالعَرَبِيَّةِ؟",
+          "german_translation": "Schau auf das grosse Tor. Seine Buchstaben sind verschwunden! Kennst du das Wort fuer 'Tor' auf Arabisch?",
+          "transliteration": "unẓur ilā l-bābi l-kabīr. ḥurūfuhu mafqūda! hal taʿrifu kalimata 'Tor' bi-l-ʿarabiyya?",
+          "audio_id": "dlg_karim_2",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "karim_2_opt_a",
+              "arabic_vocalized": "نَعَمْ! بَابٌ.",
+              "german_hint": "Ja! Tor (bab).",
+              "transliteration": "naʿam! bābun.",
+              "is_correct": 1,
+              "feedback_de": "Genau richtig! بَابٌ besteht aus Ba (ب) + Alif (ا) + Ba (ب). Sammel die Buchstaben-Tafeln in der Gasse und oeffne das Tor!",
+              "next_node_id": "karim_3",
+              "reward_vocab_id": "voc_bab"
+            },
+            {
+              "id": "karim_2_opt_b",
+              "arabic_vocalized": "كِتَابٌ.",
+              "german_hint": "Buch (kitab).",
+              "transliteration": "kitābun.",
+              "is_correct": 0,
+              "feedback_de": "'كِتَابٌ' bedeutet 'Buch' (Wurzel ك ت ب). Das Wort fuer 'Tor / Tuer' ist kuerzer: بَابٌ (Ba – Alif – Ba).",
+              "next_node_id": "karim_2",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "karim_3",
+          "speaker": "npc",
+          "arabic_vocalized": "مُمْتَازٌ! ابْحَثْ عَنِ الحُرُوفِ السِّتَّةِ فِي الزُّقَاقِ ثُمَّ افْتَحِ البَابَ.",
+          "german_translation": "Ausgezeichnet! Suche die sechs Buchstaben in der Gasse und oeffne dann das Tor.",
+          "transliteration": "mumtāzun! ibḥaṯ ʿani l-ḥurūfi s-sittati fī z-zuqāqi ṯumma ftaḥi l-bāb.",
+          "audio_id": "dlg_karim_3",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_layla_stand",
+      "npc_id": "npc_layla",
+      "npc_name_de": "Haendlerin Layla",
+      "npc_name_ar": "البَائِعَةُ لَيْلَى",
+      "region_id": "stadt_der_buchstaben",
+      "cefr": "A1",
+      "title_de": "Erster Einkauf am Gasseneingang",
+      "entry_node_id": "layla_1",
+      "nodes": [
+        {
+          "id": "layla_1",
+          "speaker": "npc",
+          "arabic_vocalized": "مَرْحَبًا! مَاذَا تُرِيدُ اليَوْمَ؟",
+          "german_translation": "Hallo! Was moechtest du heute?",
+          "transliteration": "marḥaban! māḏā turīdu l-yawm?",
+          "audio_id": "dlg_layla_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "layla_1_opt_a",
+              "arabic_vocalized": "أُرِيدُ مَاءً وَخُبْزًا مِنْ فَضْلِكِ.",
+              "german_hint": "Ich moechte Wasser und Brot, bitte.",
+              "transliteration": "urīdu māʾan wa-ḫubzan min faḍliki.",
+              "is_correct": 1,
+              "feedback_de": "Super! Du hast auch 'مِنْ فَضْلِكِ' (mit Kasra am Ende) fuer eine weibliche Gespraechspartnerin korrekt genutzt.",
+              "next_node_id": "layla_2",
+              "reward_vocab_id": "voc_urid"
+            },
+            {
+              "id": "layla_1_opt_b",
+              "arabic_vocalized": "هَذِهِ مَدِينَةٌ كَبِيرٌ.",
+              "german_hint": "Das ist eine grosse Stadt.",
+              "transliteration": "hāḏihi madīnatun kabīrun.",
+              "is_correct": 0,
+              "feedback_de": "Zwei kleine Hinweise: Erstens fragt Layla, was du kaufen moechtest ('مَاذَا تُرِيدُ؟'). Zweitens ist 'مَدِينَةٌ' feminin (ة), daher muesste es 'كَبِيرَةٌ' heissen.",
+              "next_node_id": "layla_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "layla_2",
+          "speaker": "npc",
+          "arabic_vocalized": "تَفَضَّلْ! هَذَا المَاءُ وَالخُبْزُ. حَظًّا سَعِيدًا فِي رِحْلَتِكَ!",
+          "german_translation": "Bitte sehr! Hier sind Wasser und Brot. Viel Erfolg auf deiner Reise!",
+          "transliteration": "tafaḍḍal! hāḏā l-māʾu wa-l-ḫubzu. ḥaẓẓan saʿīdan fī riḥlatika!",
+          "audio_id": "dlg_layla_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "quests": [
+    {
+      "id": "q_01_letter_alley",
+      "region_id": "stadt_der_buchstaben",
+      "cefr": "A0",
+      "quest_type": "main",
+      "title_de": "Die Gasse der ersten Buchstaben",
+      "title_ar": "زُقَاقُ الحُرُوفِ الأُولَى",
+      "description_kid_de": "Sprich mit Meister Karim, finde die 6 leuchtenden Buchstaben-Tafeln in der Gasse und oeffne das alte Stadttor!",
+      "description_adult_de": "Rekonstruiere die ersten sechs Grundbuchstaben (ا، ب، ت، د، ر، س) inklusive ihrer Verbindungsformen, fuehre deinen ersten Dialog auf Hocharabisch und loese das Inschriften-Raetsel am Tor.",
+      "reward_xp": 150,
+      "reward_coins": 50,
+      "steps": [
+        {
+          "id": "q_01_step_1",
+          "step_order": 1,
+          "objective_type": "talk_npc",
+          "target_id": "dlg_karim_intro",
+          "required_count": 1,
+          "description_de": "Sprich mit Meister Karim (الأُسْتَاذُ كَرِيم) am Platz."
+        },
+        {
+          "id": "q_01_step_2",
+          "step_order": 2,
+          "objective_type": "collect_letter",
+          "target_id": "any_alley_letter",
+          "required_count": 6,
+          "description_de": "Entdecke alle 6 Buchstaben-Steintafeln in der Gasse (ا، ب، ت، د، ر، س)."
+        },
+        {
+          "id": "q_01_step_3",
+          "step_order": 3,
+          "objective_type": "write_letter",
+          "target_id": "ba",
+          "required_count": 1,
+          "description_de": "Zeichne den Buchstaben Ba (ب) auf der Schreibtafel von rechts nach links nach."
+        },
+        {
+          "id": "q_01_step_4",
+          "step_order": 4,
+          "objective_type": "open_gate",
+          "target_id": "gate_bab",
+          "required_count": 1,
+          "description_de": "Bilde das Wort بَاب (Tor) am Sprachraetsel-Tor, um den Weg zum Basar zu oeffnen."
+        }
+      ]
+    },
+    {
+      "id": "q_02_first_trade",
+      "region_id": "stadt_der_buchstaben",
+      "cefr": "A1",
+      "quest_type": "region",
+      "title_de": "Erster Einkauf auf Arabisch",
+      "title_ar": "الشِّرَاءُ الأَوَّلُ بِالعَرَبِيَّةِ",
+      "description_kid_de": "Besuche Haendlerin Layla am Stand und bestelle Wasser und Brot auf Arabisch.",
+      "description_adult_de": "Uebe den Einkaufsdialog (مَاذَا تُرِيدُ؟ / أُرِيدُ ...) und achte auf die geschlechtsabhaengige Hoeflichkeitsformel.",
+      "reward_xp": 100,
+      "reward_coins": 30,
+      "steps": [
+        {
+          "id": "q_02_step_1",
+          "step_order": 1,
+          "objective_type": "talk_npc",
+          "target_id": "dlg_layla_stand",
+          "required_count": 1,
+          "description_de": "Bestelle Wasser und Brot bei Haendlerin Layla."
+        }
+      ]
+    }
+  ]
+}

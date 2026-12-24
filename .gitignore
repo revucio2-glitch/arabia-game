@@ -1,0 +1,29 @@
+# Godot 4 specific ignores
+.godot/
+*.translation
+export_presets.cfg.bak
+
+# Builds / Exports
+builds/
+*.apk
+*.aab
+*.exe
+*.pck
+*.x86_64
+
+# Local test saves & databases
+*.arabia-save
+user_saves/
+
+# Blender backup files
+*.blend1
+*.blend2
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,2321 @@
+{
+  "schema_version": 1,
+  "language_direction": "de->ar-MSA",
+  "letters": [
+    {
+      "id": "alif",
+      "order_index": 1,
+      "group_id": 1,
+      "group_name_de": "Nicht-verbundene Grundbuchstaben & Langvokale",
+      "name_ar": "أَلِف",
+      "name_de": "Alif",
+      "transliteration": "ā / a",
+      "form_isolated": "ا",
+      "form_initial": "ا",
+      "form_medial": "ـا",
+      "form_final": "ـا",
+      "connects_left": 0,
+      "dot_count": 0,
+      "dot_position": "none",
+      "pronunciation_de": "Langes 'aa' oder Traeger fuer den Stimmabsatz (Hamza).",
+      "kid_tip_de": "Ein gerader Turm von oben nach unten – er haelt nach links keine Hand!",
+      "adult_note_de": "Einer der 6 rechtsverbindenden Buchstaben (ا د ذ ر ز و), die sich nicht mit dem folgenden Buchstaben verbinden.",
+      "example_word_ar": "أَسَد",
+      "example_word_de": "Loewe",
+      "stroke_guide": [
+        [
+          [
+            0.52,
+            0.15
+          ],
+          [
+            0.52,
+            0.85
+          ]
+        ]
+      ],
+      "audio_id": "letter_alif"
+    },
+    {
+      "id": "ba",
+      "order_index": 2,
+      "group_id": 2,
+      "group_name_de": "Boots-Gruppe",
+      "name_ar": "بَاء",
+      "name_de": "Ba",
+      "transliteration": "b",
+      "form_isolated": "ب",
+      "form_initial": "بـ",
+      "form_medial": "ـبـ",
+      "form_final": "ـب",
+      "connects_left": 1,
+      "dot_count": 1,
+      "dot_position": "below",
+      "pronunciation_de": "Weiches 'b' wie in 'Boot'.",
+      "kid_tip_de": "Ein kleines Boot mit einem Punkt darunter – wie ein Ball im Wasser.",
+      "adult_note_de": "Grundform der Boots-Gruppe (ب ت ث). Unterscheidung erfolgt allein ueber Anzahl und Position der Punkte (Nuqta).",
+      "example_word_ar": "بَاب",
+      "example_word_de": "Tuer / Tor",
+      "stroke_guide": [
+        [
+          [
+            0.82,
+            0.45
+          ],
+          [
+            0.8,
+            0.62
+          ],
+          [
+            0.5,
+            0.66
+          ],
+          [
+            0.2,
+            0.6
+          ],
+          [
+            0.18,
+            0.45
+          ]
+        ],
+        [
+          [
+            0.5,
+            0.78
+          ],
+          [
+            0.5,
+            0.8
+          ]
+        ]
+      ],
+      "audio_id": "letter_ba"
+    },
+    {
+      "id": "ta",
+      "order_index": 3,
+      "group_id": 2,
+      "group_name_de": "Boots-Gruppe",
+      "name_ar": "تَاء",
+      "name_de": "Ta",
+      "transliteration": "t",
+      "form_isolated": "ت",
+      "form_initial": "تـ",
+      "form_medial": "ـتـ",
+      "form_final": "ـت",
+      "connects_left": 1,
+      "dot_count": 2,
+      "dot_position": "above",
+      "pronunciation_de": "Klares, helles 't' wie in 'Tisch'.",
+      "kid_tip_de": "Dasselbe Boot wie Ba, aber mit zwei Augen oben drauf!",
+      "adult_note_de": "Nicht mit dem emphatischen ط (Ta) verwechseln; ت wird vorne an den Zaehnen gesprochen.",
+      "example_word_ar": "تُفَّاح",
+      "example_word_de": "Apfel",
+      "stroke_guide": [
+        [
+          [
+            0.82,
+            0.48
+          ],
+          [
+            0.8,
+            0.65
+          ],
+          [
+            0.5,
+            0.68
+          ],
+          [
+            0.2,
+            0.64
+          ],
+          [
+            0.18,
+            0.48
+          ]
+        ],
+        [
+          [
+            0.44,
+            0.34
+          ],
+          [
+            0.44,
+            0.36
+          ]
+        ],
+        [
+          [
+            0.56,
+            0.34
+          ],
+          [
+            0.56,
+            0.36
+          ]
+        ]
+      ],
+      "audio_id": "letter_ta"
+    },
+    {
+      "id": "tha",
+      "order_index": 4,
+      "group_id": 2,
+      "group_name_de": "Boots-Gruppe",
+      "name_ar": "ثَاء",
+      "name_de": "Tha",
+      "transliteration": "th",
+      "form_isolated": "ث",
+      "form_initial": "ثـ",
+      "form_medial": "ـثـ",
+      "form_final": "ـث",
+      "connects_left": 1,
+      "dot_count": 3,
+      "dot_position": "above",
+      "pronunciation_de": "Stimmloses englisches 'th' wie in 'think' (Zungenspitze leicht zwischen den Zaehnen).",
+      "kid_tip_de": "Ein Boot mit drei Punkten wie eine kleine Krone oben drauf.",
+      "adult_note_de": "Interdentaler Frikativ; im Hocharabisch deutlich vom 's' (س) unterscheiden.",
+      "example_word_ar": "ثَلْج",
+      "example_word_de": "Schnee",
+      "stroke_guide": [
+        [
+          [
+            0.82,
+            0.5
+          ],
+          [
+            0.8,
+            0.66
+          ],
+          [
+            0.5,
+            0.7
+          ],
+          [
+            0.2,
+            0.65
+          ],
+          [
+            0.18,
+            0.5
+          ]
+        ],
+        [
+          [
+            0.42,
+            0.36
+          ],
+          [
+            0.42,
+            0.38
+          ]
+        ],
+        [
+          [
+            0.58,
+            0.36
+          ],
+          [
+            0.58,
+            0.38
+          ]
+        ],
+        [
+          [
+            0.5,
+            0.25
+          ],
+          [
+            0.5,
+            0.27
+          ]
+        ]
+      ],
+      "audio_id": "letter_tha"
+    },
+    {
+      "id": "jim",
+      "order_index": 5,
+      "group_id": 3,
+      "group_name_de": "Haken-Gruppe",
+      "name_ar": "جِيم",
+      "name_de": "Dschim",
+      "transliteration": "ǧ / dsch",
+      "form_isolated": "ج",
+      "form_initial": "جـ",
+      "form_medial": "ـجـ",
+      "form_final": "ـج",
+      "connects_left": 1,
+      "dot_count": 1,
+      "dot_position": "inside",
+      "pronunciation_de": "Weiches 'dsch' wie in 'Dschungel'.",
+      "kid_tip_de": "Ein kleiner Bauch mit einem Schatzpunkt genau in der Mitte.",
+      "adult_note_de": "Grundform der Haken-Gruppe (ج ح خ). Am Wortanfang bleibt nur der obere Bogen mit dem Punkt darunter.",
+      "example_word_ar": "جَمَل",
+      "example_word_de": "Kamel",
+      "stroke_guide": [
+        [
+          [
+            0.35,
+            0.3
+          ],
+          [
+            0.68,
+            0.28
+          ],
+          [
+            0.42,
+            0.48
+          ],
+          [
+            0.32,
+            0.68
+          ],
+          [
+            0.52,
+            0.8
+          ],
+          [
+            0.72,
+            0.72
+          ]
+        ],
+        [
+          [
+            0.52,
+            0.58
+          ],
+          [
+            0.52,
+            0.6
+          ]
+        ]
+      ],
+      "audio_id": "letter_jim"
+    },
+    {
+      "id": "ha_sharp",
+      "order_index": 6,
+      "group_id": 3,
+      "group_name_de": "Haken-Gruppe",
+      "name_ar": "حَاء",
+      "name_de": "Ha (scharf)",
+      "transliteration": "ḥ",
+      "form_isolated": "ح",
+      "form_initial": "حـ",
+      "form_medial": "ـحـ",
+      "form_final": "ـح",
+      "connects_left": 1,
+      "dot_count": 0,
+      "dot_position": "none",
+      "pronunciation_de": "Kraeftiges, gehauchtes 'h' tief aus dem Rachen (wie beim Anhauchen einer Brille).",
+      "kid_tip_de": "Wie Dschim, aber ganz leer ohne Punkt – atme warm wie gegen ein Fenster!",
+      "adult_note_de": "Stimmloser pharyngaler Frikativ; klar vom weichen ه (Ha) und rauen خ (Cha) abgrenzen.",
+      "example_word_ar": "حَدِيقَة",
+      "example_word_de": "Garten",
+      "stroke_guide": [
+        [
+          [
+            0.35,
+            0.3
+          ],
+          [
+            0.68,
+            0.28
+          ],
+          [
+            0.42,
+            0.48
+          ],
+          [
+            0.32,
+            0.68
+          ],
+          [
+            0.52,
+            0.8
+          ],
+          [
+            0.72,
+            0.72
+          ]
+        ]
+      ],
+      "audio_id": "letter_ha_sharp"
+    },
+    {
+      "id": "kha",
+      "order_index": 7,
+      "group_id": 3,
+      "group_name_de": "Haken-Gruppe",
+      "name_ar": "خَاء",
+      "name_de": "Cha",
+      "transliteration": "ḫ / ch",
+      "form_isolated": "خ",
+      "form_initial": "خـ",
+      "form_medial": "ـخـ",
+      "form_final": "ـخ",
+      "connects_left": 1,
+      "dot_count": 1,
+      "dot_position": "above",
+      "pronunciation_de": "Raues 'ch' wie in 'Bach' oder 'Nacht'.",
+      "kid_tip_de": "Die Haken-Form mit einem Hut-Punkt oben drauf.",
+      "adult_note_de": "Velarer/uvularer Frikativ, entspricht dem deutschen Ach-Laut.",
+      "example_word_ar": "خُبْز",
+      "example_word_de": "Brot",
+      "stroke_guide": [
+        [
+          [
+            0.35,
+            0.32
+          ],
+          [
+            0.68,
+            0.3
+          ],
+          [
+            0.42,
+            0.5
+          ],
+          [
+            0.32,
+            0.7
+          ],
+          [
+            0.52,
+            0.82
+          ],
+          [
+            0.72,
+            0.74
+          ]
+        ],
+        [
+          [
+            0.52,
+            0.18
+          ],
+          [
+            0.52,
+            0.2
+          ]
+        ]
+      ],
+      "audio_id": "letter_kha"
+    },
+    {
+      "id": "dal",
+      "order_index": 8,
+      "group_id": 1,
+      "group_name_de": "Nicht-verbundene Grundbuchstaben & Langvokale",
+      "name_ar": "دَال",
+      "name_de": "Dal",
+      "transliteration": "d",
+      "form_isolated": "د",
+      "form_initial": "د",
+      "form_medial": "ـد",
+      "form_final": "ـد",
+      "connects_left": 0,
+      "dot_count": 0,
+      "dot_position": "none",
+      "pronunciation_de": "Weiches 'd' wie in 'Dach'.",
+      "kid_tip_de": "Wie ein offener Schnabel nach links – verbindet sich nach links nicht.",
+      "adult_note_de": "Rechtsverbindender Buchstabe. Steht auf der Grundlinie (anders als ر, das darunter schwingt).",
+      "example_word_ar": "دَار",
+      "example_word_de": "Haus / Heim",
+      "stroke_guide": [
+        [
+          [
+            0.45,
+            0.32
+          ],
+          [
+            0.68,
+            0.48
+          ],
+          [
+            0.66,
+            0.64
+          ],
+          [
+            0.35,
+            0.68
+          ]
+        ]
+      ],
+      "audio_id": "letter_dal"
+    },
+    {
+      "id": "dhal",
+      "order_index": 9,
+      "group_id": 1,
+      "group_name_de": "Nicht-verbundene Grundbuchstaben & Langvokale",
+      "name_ar": "ذَال",
+      "name_de": "Dhal",
+      "transliteration": "ḏ",
+      "form_isolated": "ذ",
+      "form_initial": "ذ",
+      "form_medial": "ـذ",
+      "form_final": "ـذ",
+      "connects_left": 0,
+      "dot_count": 1,
+      "dot_position": "above",
+      "pronunciation_de": "Stimmhaftes englisches 'th' wie in 'this'.",
+      "kid_tip_de": "Wie Dal, aber mit einem Punkt darueber.",
+      "adult_note_de": "Stimmhaftes Gegenstueck zu ث (Tha); verbindet sich nicht nach links.",
+      "example_word_ar": "ذَهَب",
+      "example_word_de": "Gold",
+      "stroke_guide": [
+        [
+          [
+            0.45,
+            0.35
+          ],
+          [
+            0.68,
+            0.5
+          ],
+          [
+            0.66,
+            0.66
+          ],
+          [
+            0.35,
+            0.7
+          ]
+        ],
+        [
+          [
+            0.55,
+            0.22
+          ],
+          [
+            0.55,
+            0.24
+          ]
+        ]
+      ],
+      "audio_id": "letter_dhal"
+    },
+    {
+      "id": "ra",
+      "order_index": 10,
+      "group_id": 1,
+      "group_name_de": "Nicht-verbundene Grundbuchstaben & Langvokale",
+      "name_ar": "رَاء",
+      "name_de": "Ra",
+      "transliteration": "r",
+      "form_isolated": "ر",
+      "form_initial": "ر",
+      "form_medial": "ـر",
+      "form_final": "ـر",
+      "connects_left": 0,
+      "dot_count": 0,
+      "dot_position": "none",
+      "pronunciation_de": "Gerolltes Zungenspitzen-'r'.",
+      "kid_tip_de": "Eine sanfte Rutsche nach links unten – ohne Punkt.",
+      "adult_note_de": "Rechtsverbindend; sinkt unter die Grundlinie ab.",
+      "example_word_ar": "رَمْل",
+      "example_word_de": "Sand",
+      "stroke_guide": [
+        [
+          [
+            0.62,
+            0.35
+          ],
+          [
+            0.6,
+            0.56
+          ],
+          [
+            0.46,
+            0.72
+          ],
+          [
+            0.28,
+            0.78
+          ]
+        ]
+      ],
+      "audio_id": "letter_ra"
+    },
+    {
+      "id": "zay",
+      "order_index": 11,
+      "group_id": 1,
+      "group_name_de": "Nicht-verbundene Grundbuchstaben & Langvokale",
+      "name_ar": "زَاي",
+      "name_de": "Zay",
+      "transliteration": "z",
+      "form_isolated": "ز",
+      "form_initial": "ز",
+      "form_medial": "ـز",
+      "form_final": "ـز",
+      "connects_left": 0,
+      "dot_count": 1,
+      "dot_position": "above",
+      "pronunciation_de": "Stimmhaftes, summendes 's' wie in 'Sonne' oder 'Biene'.",
+      "kid_tip_de": "Die Rutsche Ra mit einem summenden Bienen-Punkt oben drauf.",
+      "adult_note_de": "Rechtsverbindend; stimmhafter alveolarer Frikativ.",
+      "example_word_ar": "زَيْت",
+      "example_word_de": "Oel",
+      "stroke_guide": [
+        [
+          [
+            0.62,
+            0.38
+          ],
+          [
+            0.6,
+            0.58
+          ],
+          [
+            0.46,
+            0.74
+          ],
+          [
+            0.28,
+            0.8
+          ]
+        ],
+        [
+          [
+            0.6,
+            0.24
+          ],
+          [
+            0.6,
+            0.26
+          ]
+        ]
+      ],
+      "audio_id": "letter_zay"
+    },
+    {
+      "id": "sin",
+      "order_index": 12,
+      "group_id": 4,
+      "group_name_de": "Zacken- & Schalen-Gruppe",
+      "name_ar": "سِين",
+      "name_de": "Sin",
+      "transliteration": "s",
+      "form_isolated": "س",
+      "form_initial": "سـ",
+      "form_medial": "ـسـ",
+      "form_final": "ـس",
+      "connects_left": 1,
+      "dot_count": 0,
+      "dot_position": "none",
+      "pronunciation_de": "Scharfes, stimmloses 's' wie in 'Wasser'.",
+      "kid_tip_de": "Zwei kleine Wellen und dann eine grosse Schale – ganz ohne Punkte.",
+      "adult_note_de": "Sonnenbuchstabe (assimiliert das ل des bestimmten Artikels الـ).",
+      "example_word_ar": "سَلَام",
+      "example_word_de": "Frieden",
+      "stroke_guide": [
+        [
+          [
+            0.84,
+            0.45
+          ],
+          [
+            0.76,
+            0.56
+          ],
+          [
+            0.68,
+            0.45
+          ],
+          [
+            0.6,
+            0.56
+          ],
+          [
+            0.52,
+            0.45
+          ],
+          [
+            0.48,
+            0.72
+          ],
+          [
+            0.3,
+            0.78
+          ],
+          [
+            0.16,
+            0.62
+          ]
+        ]
+      ],
+      "audio_id": "letter_sin"
+    },
+    {
+      "id": "shin",
+      "order_index": 13,
+      "group_id": 4,
+      "group_name_de": "Zacken- & Schalen-Gruppe",
+      "name_ar": "شِين",
+      "name_de": "Schin",
+      "transliteration": "š / sch",
+      "form_isolated": "ش",
+      "form_initial": "شـ",
+      "form_medial": "ـشـ",
+      "form_final": "ـش",
+      "connects_left": 1,
+      "dot_count": 3,
+      "dot_position": "above",
+      "pronunciation_de": "'sch' wie in 'Schule' oder 'Sonne' -> 'Schams'.",
+      "kid_tip_de": "Wie Sin, aber mit drei funkelnden Sternen ueber den Wellen!",
+      "adult_note_de": "Sonnenbuchstabe; Beispiel الشَّمْس (die Sonne) ist Namensgeber der Sonnenbuchstaben.",
+      "example_word_ar": "شَمْس",
+      "example_word_de": "Sonne",
+      "stroke_guide": [
+        [
+          [
+            0.84,
+            0.48
+          ],
+          [
+            0.76,
+            0.58
+          ],
+          [
+            0.68,
+            0.48
+          ],
+          [
+            0.6,
+            0.58
+          ],
+          [
+            0.52,
+            0.48
+          ],
+          [
+            0.48,
+            0.74
+          ],
+          [
+            0.3,
+            0.8
+          ],
+          [
+            0.16,
+            0.64
+          ]
+        ],
+        [
+          [
+            0.62,
+            0.34
+          ],
+          [
+            0.62,
+            0.36
+          ]
+        ],
+        [
+          [
+            0.76,
+            0.34
+          ],
+          [
+            0.76,
+            0.36
+          ]
+        ],
+        [
+          [
+            0.69,
+            0.24
+          ],
+          [
+            0.69,
+            0.26
+          ]
+        ]
+      ],
+      "audio_id": "letter_shin"
+    },
+    {
+      "id": "sad",
+      "order_index": 14,
+      "group_id": 4,
+      "group_name_de": "Zacken- & Schalen-Gruppe",
+      "name_ar": "صَاد",
+      "name_de": "Sad",
+      "transliteration": "ṣ",
+      "form_isolated": "ص",
+      "form_initial": "صـ",
+      "form_medial": "ـصـ",
+      "form_final": "ـص",
+      "connects_left": 1,
+      "dot_count": 0,
+      "dot_position": "none",
+      "pronunciation_de": "Dumpfes, emphatisches 's' (hinterer Zungenruecken leicht gehoben).",
+      "kid_tip_de": "Ein kleiner Huegel und eine tiefe Schale – klingt tiefer als das helle Sin.",
+      "adult_note_de": "Emphatischer Laut; faerbt benachbartes Fatha (a) leicht dunkel.",
+      "example_word_ar": "صَبَاح",
+      "example_word_de": "Morgen",
+      "stroke_guide": [
+        [
+          [
+            0.55,
+            0.55
+          ],
+          [
+            0.78,
+            0.4
+          ],
+          [
+            0.85,
+            0.54
+          ],
+          [
+            0.55,
+            0.58
+          ],
+          [
+            0.48,
+            0.74
+          ],
+          [
+            0.3,
+            0.78
+          ],
+          [
+            0.18,
+            0.62
+          ]
+        ]
+      ],
+      "audio_id": "letter_sad"
+    },
+    {
+      "id": "dad",
+      "order_index": 15,
+      "group_id": 4,
+      "group_name_de": "Zacken- & Schalen-Gruppe",
+      "name_ar": "ضَاد",
+      "name_de": "Dad",
+      "transliteration": "ḍ",
+      "form_isolated": "ض",
+      "form_initial": "ضـ",
+      "form_medial": "ـضـ",
+      "form_final": "ـض",
+      "connects_left": 1,
+      "dot_count": 1,
+      "dot_position": "above",
+      "pronunciation_de": "Dumpfes, emphatisches 'd'.",
+      "kid_tip_de": "Wie Sad, aber mit einem Punkt ueber dem Huegel.",
+      "adult_note_de": "Arabisch wird traditionell auch 'Sprache des Dad' (لغة الضاد) genannt.",
+      "example_word_ar": "ضَوْء",
+      "example_word_de": "Licht",
+      "stroke_guide": [
+        [
+          [
+            0.55,
+            0.56
+          ],
+          [
+            0.78,
+            0.42
+          ],
+          [
+            0.85,
+            0.56
+          ],
+          [
+            0.55,
+            0.6
+          ],
+          [
+            0.48,
+            0.76
+          ],
+          [
+            0.3,
+            0.8
+          ],
+          [
+            0.18,
+            0.64
+          ]
+        ],
+        [
+          [
+            0.72,
+            0.28
+          ],
+          [
+            0.72,
+            0.3
+          ]
+        ]
+      ],
+      "audio_id": "letter_dad"
+    },
+    {
+      "id": "ta_emph",
+      "order_index": 16,
+      "group_id": 5,
+      "group_name_de": "Schleifen- & Hals-Gruppe",
+      "name_ar": "طَاء",
+      "name_de": "Ta (emphatisch)",
+      "transliteration": "ṭ",
+      "form_isolated": "ط",
+      "form_initial": "طـ",
+      "form_medial": "ـطـ",
+      "form_final": "ـط",
+      "connects_left": 1,
+      "dot_count": 0,
+      "dot_position": "none",
+      "pronunciation_de": "Kraeftiges, dunkles 't'.",
+      "kid_tip_de": "Ein kleiner Huegel mit einem hohen Fahnenmast darueber.",
+      "adult_note_de": "Behaelt seine Schleifen- und Mastform in allen 4 Positionen.",
+      "example_word_ar": "طَرِيق",
+      "example_word_de": "Weg / Strasse",
+      "stroke_guide": [
+        [
+          [
+            0.35,
+            0.65
+          ],
+          [
+            0.65,
+            0.46
+          ],
+          [
+            0.78,
+            0.6
+          ],
+          [
+            0.22,
+            0.65
+          ]
+        ],
+        [
+          [
+            0.48,
+            0.18
+          ],
+          [
+            0.48,
+            0.62
+          ]
+        ]
+      ],
+      "audio_id": "letter_ta_emph"
+    },
+    {
+      "id": "za_emph",
+      "order_index": 17,
+      "group_id": 5,
+      "group_name_de": "Schleifen- & Hals-Gruppe",
+      "name_ar": "ظَاء",
+      "name_de": "Za (emphatisch)",
+      "transliteration": "ẓ",
+      "form_isolated": "ظ",
+      "form_initial": "ظـ",
+      "form_medial": "ـظـ",
+      "form_final": "ـظ",
+      "connects_left": 1,
+      "dot_count": 1,
+      "dot_position": "above",
+      "pronunciation_de": "Dunkles, stimmhaftes 'th' (emphatisches Gegenstueck zu ذ).",
+      "kid_tip_de": "Wie das starke Ta mit Fahnenmast, plus einem Punkt daneben.",
+      "adult_note_de": "Sonnenbuchstabe; in allen Positionen mit voller Schleife.",
+      "example_word_ar": "ظِلّ",
+      "example_word_de": "Schatten",
+      "stroke_guide": [
+        [
+          [
+            0.35,
+            0.65
+          ],
+          [
+            0.65,
+            0.46
+          ],
+          [
+            0.78,
+            0.6
+          ],
+          [
+            0.22,
+            0.65
+          ]
+        ],
+        [
+          [
+            0.48,
+            0.18
+          ],
+          [
+            0.48,
+            0.62
+          ]
+        ],
+        [
+          [
+            0.68,
+            0.32
+          ],
+          [
+            0.68,
+            0.34
+          ]
+        ]
+      ],
+      "audio_id": "letter_za_emph"
+    },
+    {
+      "id": "ayn",
+      "order_index": 18,
+      "group_id": 5,
+      "group_name_de": "Schleifen- & Hals-Gruppe",
+      "name_ar": "عَيْن",
+      "name_de": "Ayn",
+      "transliteration": "ʿ",
+      "form_isolated": "ع",
+      "form_initial": "عـ",
+      "form_medial": "ـعـ",
+      "form_final": "ـع",
+      "connects_left": 1,
+      "dot_count": 0,
+      "dot_position": "none",
+      "pronunciation_de": "Tiefer, stimmhafter Rachenlaut – einzigartig im Arabischen.",
+      "kid_tip_de": "Sieht aus wie eine umgedrehte 3 – erst ein kleiner Bogen, dann ein grosser.",
+      "adult_note_de": "Stimmhafter pharyngaler Laut; in der Wortmitte (ـعـ) schliesst sich der Kopf zu einem kleinen Dreieck.",
+      "example_word_ar": "عَيْن",
+      "example_word_de": "Auge / Quelle",
+      "stroke_guide": [
+        [
+          [
+            0.62,
+            0.24
+          ],
+          [
+            0.42,
+            0.28
+          ],
+          [
+            0.45,
+            0.44
+          ],
+          [
+            0.66,
+            0.44
+          ],
+          [
+            0.36,
+            0.56
+          ],
+          [
+            0.34,
+            0.76
+          ],
+          [
+            0.68,
+            0.8
+          ]
+        ]
+      ],
+      "audio_id": "letter_ayn"
+    },
+    {
+      "id": "ghayn",
+      "order_index": 19,
+      "group_id": 5,
+      "group_name_de": "Schleifen- & Hals-Gruppe",
+      "name_ar": "غَيْن",
+      "name_de": "Ghayn",
+      "transliteration": "ġ",
+      "form_isolated": "غ",
+      "form_initial": "غـ",
+      "form_medial": "ـغـ",
+      "form_final": "ـغ",
+      "connects_left": 1,
+      "dot_count": 1,
+      "dot_position": "above",
+      "pronunciation_de": "Wie das deutsche Zaepfchen-'r' in 'Regen', weich gegurgelt.",
+      "kid_tip_de": "Die umgedrehte 3 mit einem Punkt obendrauf.",
+      "adult_note_de": "Stimmhaftes Gegenstueck zu خ (Cha); Mondbuchstabe.",
+      "example_word_ar": "غَرْب",
+      "example_word_de": "Westen",
+      "stroke_guide": [
+        [
+          [
+            0.62,
+            0.28
+          ],
+          [
+            0.42,
+            0.32
+          ],
+          [
+            0.45,
+            0.48
+          ],
+          [
+            0.66,
+            0.48
+          ],
+          [
+            0.36,
+            0.6
+          ],
+          [
+            0.34,
+            0.78
+          ],
+          [
+            0.68,
+            0.82
+          ]
+        ],
+        [
+          [
+            0.52,
+            0.16
+          ],
+          [
+            0.52,
+            0.18
+          ]
+        ]
+      ],
+      "audio_id": "letter_ghayn"
+    },
+    {
+      "id": "fa",
+      "order_index": 20,
+      "group_id": 5,
+      "group_name_de": "Schleifen- & Hals-Gruppe",
+      "name_ar": "فَاء",
+      "name_de": "Fa",
+      "transliteration": "f",
+      "form_isolated": "ف",
+      "form_initial": "فـ",
+      "form_medial": "ـفـ",
+      "form_final": "ـف",
+      "connects_left": 1,
+      "dot_count": 1,
+      "dot_position": "above",
+      "pronunciation_de": "Klares 'f' wie in 'Fisch'.",
+      "kid_tip_de": "Ein kleiner Kopf mit einem Punkt darueber und einem flachen Boot.",
+      "adult_note_de": "Ruht flach auf der Grundlinie (im Unterschied zu ق mit tiefer Schale).",
+      "example_word_ar": "فَاكِهَة",
+      "example_word_de": "Obst",
+      "stroke_guide": [
+        [
+          [
+            0.72,
+            0.44
+          ],
+          [
+            0.8,
+            0.36
+          ],
+          [
+            0.82,
+            0.56
+          ],
+          [
+            0.52,
+            0.64
+          ],
+          [
+            0.2,
+            0.58
+          ],
+          [
+            0.18,
+            0.46
+          ]
+        ],
+        [
+          [
+            0.76,
+            0.24
+          ],
+          [
+            0.76,
+            0.26
+          ]
+        ]
+      ],
+      "audio_id": "letter_fa"
+    },
+    {
+      "id": "qaf",
+      "order_index": 21,
+      "group_id": 5,
+      "group_name_de": "Schleifen- & Hals-Gruppe",
+      "name_ar": "قَاف",
+      "name_de": "Qaf",
+      "transliteration": "q",
+      "form_isolated": "ق",
+      "form_initial": "قـ",
+      "form_medial": "ـقـ",
+      "form_final": "ـق",
+      "connects_left": 1,
+      "dot_count": 2,
+      "dot_position": "above",
+      "pronunciation_de": "Tiefes 'k' ganz hinten am Gaumenzaepfchen gesprochen.",
+      "kid_tip_de": "Wie Fa, aber mit einer runden Schale und zwei Punkten oben!",
+      "adult_note_de": "Stimmloser uvularer Plosiv; klar von ك (Kaf) unterscheiden (z. B. قَلْب Herz vs. كَلْب Hund).",
+      "example_word_ar": "قَمَر",
+      "example_word_de": "Mond",
+      "stroke_guide": [
+        [
+          [
+            0.68,
+            0.42
+          ],
+          [
+            0.76,
+            0.34
+          ],
+          [
+            0.76,
+            0.58
+          ],
+          [
+            0.52,
+            0.78
+          ],
+          [
+            0.26,
+            0.68
+          ],
+          [
+            0.24,
+            0.48
+          ]
+        ],
+        [
+          [
+            0.66,
+            0.22
+          ],
+          [
+            0.66,
+            0.24
+          ]
+        ],
+        [
+          [
+            0.78,
+            0.22
+          ],
+          [
+            0.78,
+            0.24
+          ]
+        ]
+      ],
+      "audio_id": "letter_qaf"
+    },
+    {
+      "id": "kaf",
+      "order_index": 22,
+      "group_id": 6,
+      "group_name_de": "Kernbuchstaben fuer Alltag & Grammatik",
+      "name_ar": "كَاف",
+      "name_de": "Kaf",
+      "transliteration": "k",
+      "form_isolated": "ك",
+      "form_initial": "كـ",
+      "form_medial": "ـكـ",
+      "form_final": "ـك",
+      "connects_left": 1,
+      "dot_count": 0,
+      "dot_position": "none",
+      "pronunciation_de": "Normales 'k' wie in 'Kiste'.",
+      "kid_tip_de": "Ein hoher Sitz mit einem kleinen Schnoerkel darin.",
+      "adult_note_de": "Aendert am Wortanfang/in der Mitte seine Form deutlich zu كـ (mit schraegem Dachstrich).",
+      "example_word_ar": "كِتَاب",
+      "example_word_de": "Buch",
+      "stroke_guide": [
+        [
+          [
+            0.72,
+            0.2
+          ],
+          [
+            0.72,
+            0.66
+          ],
+          [
+            0.24,
+            0.66
+          ],
+          [
+            0.24,
+            0.52
+          ]
+        ],
+        [
+          [
+            0.52,
+            0.36
+          ],
+          [
+            0.42,
+            0.44
+          ],
+          [
+            0.54,
+            0.48
+          ],
+          [
+            0.42,
+            0.54
+          ]
+        ]
+      ],
+      "audio_id": "letter_kaf"
+    },
+    {
+      "id": "lam",
+      "order_index": 23,
+      "group_id": 6,
+      "group_name_de": "Kernbuchstaben fuer Alltag & Grammatik",
+      "name_ar": "لَام",
+      "name_de": "Lam",
+      "transliteration": "l",
+      "form_isolated": "ل",
+      "form_initial": "لـ",
+      "form_medial": "ـلـ",
+      "form_final": "ـل",
+      "connects_left": 1,
+      "dot_count": 0,
+      "dot_position": "none",
+      "pronunciation_de": "Helles 'l' wie in 'Licht'.",
+      "kid_tip_de": "Ein langer Regenschirm-Griff – verbindet sich nach beiden Seiten!",
+      "adult_note_de": "Bildet mit Alif die verpflichtende Ligatur لا (Lam-Alif). Kernbestandteil des Artikels الـ.",
+      "example_word_ar": "لُغَة",
+      "example_word_de": "Sprache",
+      "stroke_guide": [
+        [
+          [
+            0.66,
+            0.16
+          ],
+          [
+            0.66,
+            0.66
+          ],
+          [
+            0.5,
+            0.8
+          ],
+          [
+            0.32,
+            0.72
+          ],
+          [
+            0.3,
+            0.56
+          ]
+        ]
+      ],
+      "audio_id": "letter_lam"
+    },
+    {
+      "id": "mim",
+      "order_index": 24,
+      "group_id": 6,
+      "group_name_de": "Kernbuchstaben fuer Alltag & Grammatik",
+      "name_ar": "مِيم",
+      "name_de": "Mim",
+      "transliteration": "m",
+      "form_isolated": "م",
+      "form_initial": "مـ",
+      "form_medial": "ـمـ",
+      "form_final": "ـم",
+      "connects_left": 1,
+      "dot_count": 0,
+      "dot_position": "none",
+      "pronunciation_de": "Normales 'm' wie in 'Mond'.",
+      "kid_tip_de": "Ein kleiner runder Kreis mit einem langen Bein nach unten.",
+      "adult_note_de": "Sehr haeufiger Praefix-Buchstabe fuer Ortsnomen (z. B. مَدْرَسَة Schule, مَكْتَبَة Bibliothek).",
+      "example_word_ar": "مَاء",
+      "example_word_de": "Wasser",
+      "stroke_guide": [
+        [
+          [
+            0.6,
+            0.42
+          ],
+          [
+            0.74,
+            0.48
+          ],
+          [
+            0.62,
+            0.56
+          ],
+          [
+            0.42,
+            0.5
+          ],
+          [
+            0.42,
+            0.84
+          ]
+        ]
+      ],
+      "audio_id": "letter_mim"
+    },
+    {
+      "id": "nun",
+      "order_index": 25,
+      "group_id": 2,
+      "group_name_de": "Boots-Gruppe",
+      "name_ar": "نُون",
+      "name_de": "Nun",
+      "transliteration": "n",
+      "form_isolated": "ن",
+      "form_initial": "نـ",
+      "form_medial": "ـنـ",
+      "form_final": "ـن",
+      "connects_left": 1,
+      "dot_count": 1,
+      "dot_position": "above",
+      "pronunciation_de": "Klares 'n' wie in 'Name'.",
+      "kid_tip_de": "Eine tiefe Suppen-Schale mit einer Erbse genau darueber.",
+      "adult_note_de": "Am Wortanfang/in der Mitte gleicht نـ der Boots-Gruppe (ein Punkt oben); am Ende tiefe Schale.",
+      "example_word_ar": "نُور",
+      "example_word_de": "Licht / Glanz",
+      "stroke_guide": [
+        [
+          [
+            0.72,
+            0.42
+          ],
+          [
+            0.7,
+            0.68
+          ],
+          [
+            0.5,
+            0.78
+          ],
+          [
+            0.3,
+            0.68
+          ],
+          [
+            0.28,
+            0.46
+          ]
+        ],
+        [
+          [
+            0.5,
+            0.42
+          ],
+          [
+            0.5,
+            0.44
+          ]
+        ]
+      ],
+      "audio_id": "letter_nun"
+    },
+    {
+      "id": "ha_soft",
+      "order_index": 26,
+      "group_id": 6,
+      "group_name_de": "Kernbuchstaben fuer Alltag & Grammatik",
+      "name_ar": "هَاء",
+      "name_de": "Ha (weich)",
+      "transliteration": "h",
+      "form_isolated": "ه",
+      "form_initial": "هـ",
+      "form_medial": "ـهـ",
+      "form_final": "ـه",
+      "connects_left": 1,
+      "dot_count": 0,
+      "dot_position": "none",
+      "pronunciation_de": "Weiches deutsches 'h' wie in 'Haus'.",
+      "kid_tip_de": "Ein kleiner runder Kreis – und in der Mitte eines Wortes wie eine Schleife!",
+      "adult_note_de": "Nicht mit Ta marbuta (ة, zwei Punkte) verwechseln; am Wortende oft Possessivsuffix '-sein' (ـهُ).",
+      "example_word_ar": "هَلَال",
+      "example_word_de": "Halbmond",
+      "stroke_guide": [
+        [
+          [
+            0.52,
+            0.34
+          ],
+          [
+            0.68,
+            0.48
+          ],
+          [
+            0.52,
+            0.66
+          ],
+          [
+            0.36,
+            0.48
+          ],
+          [
+            0.52,
+            0.34
+          ]
+        ]
+      ],
+      "audio_id": "letter_ha_soft"
+    },
+    {
+      "id": "waw",
+      "order_index": 27,
+      "group_id": 1,
+      "group_name_de": "Nicht-verbundene Grundbuchstaben & Langvokale",
+      "name_ar": "وَاو",
+      "name_de": "Waw",
+      "transliteration": "w / ū",
+      "form_isolated": "و",
+      "form_initial": "و",
+      "form_medial": "ـو",
+      "form_final": "ـو",
+      "connects_left": 0,
+      "dot_count": 0,
+      "dot_position": "none",
+      "pronunciation_de": "Wie englisches 'w' in 'water' oder als langes 'uu'.",
+      "kid_tip_de": "Ein kleiner Kopf mit Rutsche – und als einzelnes Wort bedeutet es 'und'!",
+      "adult_note_de": "Rechtsverbindend; dient als Konsonant (w), Langvokal (ū) und Konjunktion وَ (und).",
+      "example_word_ar": "وَرْدَة",
+      "example_word_de": "Rose",
+      "stroke_guide": [
+        [
+          [
+            0.58,
+            0.46
+          ],
+          [
+            0.66,
+            0.34
+          ],
+          [
+            0.54,
+            0.34
+          ],
+          [
+            0.64,
+            0.5
+          ],
+          [
+            0.52,
+            0.72
+          ],
+          [
+            0.32,
+            0.78
+          ]
+        ]
+      ],
+      "audio_id": "letter_waw"
+    },
+    {
+      "id": "ya",
+      "order_index": 28,
+      "group_id": 1,
+      "group_name_de": "Nicht-verbundene Grundbuchstaben & Langvokale",
+      "name_ar": "يَاء",
+      "name_de": "Ya",
+      "transliteration": "y / ī",
+      "form_isolated": "ي",
+      "form_initial": "يـ",
+      "form_medial": "ـيـ",
+      "form_final": "ـي",
+      "connects_left": 1,
+      "dot_count": 2,
+      "dot_position": "below",
+      "pronunciation_de": "Wie deutsches 'j' in 'Jahr' oder als langes 'ii'.",
+      "kid_tip_de": "Wie eine kleine Ente auf dem Wasser mit zwei Fuessen darunter!",
+      "adult_note_de": "Verbindet sich nach beiden Seiten; am Wortanfang/in der Mitte zwei Punkte unter dem Strich (يـ).",
+      "example_word_ar": "يَد",
+      "example_word_de": "Hand",
+      "stroke_guide": [
+        [
+          [
+            0.66,
+            0.34
+          ],
+          [
+            0.48,
+            0.42
+          ],
+          [
+            0.64,
+            0.56
+          ],
+          [
+            0.52,
+            0.74
+          ],
+          [
+            0.28,
+            0.7
+          ],
+          [
+            0.24,
+            0.54
+          ]
+        ],
+        [
+          [
+            0.44,
+            0.84
+          ],
+          [
+            0.44,
+            0.86
+          ]
+        ],
+        [
+          [
+            0.56,
+            0.84
+          ],
+          [
+            0.56,
+            0.86
+          ]
+        ]
+      ],
+      "audio_id": "letter_ya"
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "voc_salam",
+      "cefr": "A0",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Begruessung",
+      "arabic_vocalized": "السَّلَامُ عَلَيْكُمْ",
+      "german": "Friede sei mit euch (Guten Tag)",
+      "transliteration": "as-salāmu ʿalaykum",
+      "part_of_speech": "phrase",
+      "gender": "none",
+      "root_ar": "س ل م",
+      "plural_ar": "",
+      "example_ar_vocalized": "السَّلَامُ عَلَيْكُمْ يَا أُسْتَاذُ!",
+      "example_de": "Guten Tag, Herr Lehrer!",
+      "grammar_note_de": "Die klassische arabische Begruessung. Die uebliche Antwort lautet: وَعَلَيْكُمُ السَّلَامُ.",
+      "audio_id": "voc_salam",
+      "arabic_unvocalized": "السلام عليكم"
+    },
+    {
+      "id": "voc_wa_alaykum",
+      "cefr": "A0",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Begruessung",
+      "arabic_vocalized": "وَعَلَيْكُمُ السَّلَامُ",
+      "german": "Und mit euch sei Friede (Antwortgruss)",
+      "transliteration": "wa-ʿalaykumu s-salām",
+      "part_of_speech": "phrase",
+      "gender": "none",
+      "root_ar": "س ل م",
+      "plural_ar": "",
+      "example_ar_vocalized": "وَعَلَيْكُمُ السَّلَامُ وَأَهْلًا بِكَ!",
+      "example_de": "Und mit dir sei Friede – herzlich willkommen!",
+      "grammar_note_de": "Direkte Antwort auf السَّلَامُ عَلَيْكُمْ.",
+      "audio_id": "voc_wa_alaykum",
+      "arabic_unvocalized": "وعليكم السلام"
+    },
+    {
+      "id": "voc_marhaban",
+      "cefr": "A0",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Begruessung",
+      "arabic_vocalized": "مَرْحَبًا",
+      "german": "Hallo / Willkommen",
+      "transliteration": "marḥaban",
+      "part_of_speech": "phrase",
+      "gender": "none",
+      "root_ar": "ر ح ب",
+      "plural_ar": "",
+      "example_ar_vocalized": "مَرْحَبًا بِكَ فِي مَدِينَةِ الحُرُوفِ.",
+      "example_de": "Willkommen in der Stadt der Buchstaben.",
+      "grammar_note_de": "Freundliche Alltagsbegruessung fuer Kinder und Erwachsene.",
+      "audio_id": "voc_marhaban",
+      "arabic_unvocalized": "مرحبا"
+    },
+    {
+      "id": "voc_shukran",
+      "cefr": "A0",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Hoeflichkeit",
+      "arabic_vocalized": "شُكْرًا",
+      "german": "Danke",
+      "transliteration": "šukran",
+      "part_of_speech": "phrase",
+      "gender": "none",
+      "root_ar": "ش ك ر",
+      "plural_ar": "",
+      "example_ar_vocalized": "شُكْرًا جَزِيلًا عَلَى المُسَاعَدَةِ.",
+      "example_de": "Vielen Dank fuer die Hilfe.",
+      "grammar_note_de": "Endet auf Tanwin Fath (ـًا), gesprochen '-an'.",
+      "audio_id": "voc_shukran",
+      "arabic_unvocalized": "شكرا"
+    },
+    {
+      "id": "voc_afwan",
+      "cefr": "A0",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Hoeflichkeit",
+      "arabic_vocalized": "عَفْوًا",
+      "german": "Bitte sehr / Gern geschehen",
+      "transliteration": "ʿafwan",
+      "part_of_speech": "phrase",
+      "gender": "none",
+      "root_ar": "ع ف و",
+      "plural_ar": "",
+      "example_ar_vocalized": "عَفْوًا، بِكُلِّ سُرُورٍ!",
+      "example_de": "Gern geschehen, sehr gerne!",
+      "grammar_note_de": "Uebliche Antwort auf شُكْرًا.",
+      "audio_id": "voc_afwan",
+      "arabic_unvocalized": "عفوا"
+    },
+    {
+      "id": "voc_min_fadlika",
+      "cefr": "A0",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Hoeflichkeit",
+      "arabic_vocalized": "مِنْ فَضْلِكَ",
+      "german": "Bitte (zu einer maennlichen Person)",
+      "transliteration": "min faḍlika",
+      "part_of_speech": "phrase",
+      "gender": "m",
+      "root_ar": "ف ض ل",
+      "plural_ar": "",
+      "example_ar_vocalized": "مَاءٌ مِنْ فَضْلِكَ.",
+      "example_de": "Wasser, bitte.",
+      "grammar_note_de": "Zu einer weiblichen Person sagt man مِنْ فَضْلِكِ (mit Kasra am Ende).",
+      "audio_id": "voc_min_fadlika",
+      "arabic_unvocalized": "من فضلك"
+    },
+    {
+      "id": "voc_naam",
+      "cefr": "A0",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Grundlagen",
+      "arabic_vocalized": "نَعَمْ",
+      "german": "Ja",
+      "transliteration": "naʿam",
+      "part_of_speech": "particle",
+      "gender": "none",
+      "root_ar": "ن ع م",
+      "plural_ar": "",
+      "example_ar_vocalized": "نَعَمْ، أَفْهَمُ هَذَا الحَرْفَ.",
+      "example_de": "Ja, ich verstehe diesen Buchstaben.",
+      "grammar_note_de": "",
+      "audio_id": "voc_naam",
+      "arabic_unvocalized": "نعم"
+    },
+    {
+      "id": "voc_la",
+      "cefr": "A0",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Grundlagen",
+      "arabic_vocalized": "لَا",
+      "german": "Nein / Nicht",
+      "transliteration": "lā",
+      "part_of_speech": "particle",
+      "gender": "none",
+      "root_ar": "",
+      "plural_ar": "",
+      "example_ar_vocalized": "لَا، شُكْرًا.",
+      "example_de": "Nein, danke.",
+      "grammar_note_de": "Ligatur aus Lam (ل) + Alif (ا).",
+      "audio_id": "voc_la",
+      "arabic_unvocalized": "لا"
+    },
+    {
+      "id": "voc_bab",
+      "cefr": "A0",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Stadt",
+      "arabic_vocalized": "بَابٌ",
+      "german": "Tuer / Tor",
+      "transliteration": "bābun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ب و ب",
+      "plural_ar": "أَبْوَابٌ",
+      "example_ar_vocalized": "هَذَا بَابٌ كَبِيرٌ.",
+      "example_de": "Das ist ein grosses Tor.",
+      "grammar_note_de": "Besteht aus den ersten Buchstaben ب + ا + ب – perfekt fuer das erste Sprachraetsel-Tor!",
+      "audio_id": "voc_bab",
+      "arabic_unvocalized": "باب"
+    },
+    {
+      "id": "voc_dar",
+      "cefr": "A0",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Stadt",
+      "arabic_vocalized": "دَارٌ",
+      "german": "Haus / Wohnhaus",
+      "transliteration": "dārun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "د و ر",
+      "plural_ar": "دُورٌ",
+      "example_ar_vocalized": "هَذِهِ دَارٌ جَمِيلَةٌ.",
+      "example_de": "Das ist ein schoenes Haus.",
+      "grammar_note_de": "Besteht nur aus rechtsverbindenden Buchstaben (د ا ر) – kein Buchstabe verbindet sich hier.",
+      "audio_id": "voc_dar",
+      "arabic_unvocalized": "دار"
+    },
+    {
+      "id": "voc_kitab",
+      "cefr": "A0",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Lernen",
+      "arabic_vocalized": "كِتَابٌ",
+      "german": "Buch",
+      "transliteration": "kitābun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ك ت ب",
+      "plural_ar": "كُتُبٌ",
+      "example_ar_vocalized": "الكِتَابُ مَفْتُوحٌ.",
+      "example_de": "Das Buch ist offen.",
+      "grammar_note_de": "Wurzel ك ت ب steht fuer alles rund um Schreiben (مَكْتَب Schreibtisch, مَكْتَبَة Bibliothek).",
+      "audio_id": "voc_kitab",
+      "arabic_unvocalized": "كتاب"
+    },
+    {
+      "id": "voc_harf",
+      "cefr": "A0",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Lernen",
+      "arabic_vocalized": "حَرْفٌ",
+      "german": "Buchstabe",
+      "transliteration": "ḥarfun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ح ر ف",
+      "plural_ar": "حُرُوفٌ",
+      "example_ar_vocalized": "وَجَدْتُ حَرْفًا جَدِيدًا!",
+      "example_de": "Ich habe einen neuen Buchstaben gefunden!",
+      "grammar_note_de": "Plural حُرُوف (Buchstaben) kommt im Namen 'Stadt der Buchstaben' (مَدِينَةُ الحُرُوفِ) vor.",
+      "audio_id": "voc_harf",
+      "arabic_unvocalized": "حرف"
+    },
+    {
+      "id": "voc_kalima",
+      "cefr": "A0",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Lernen",
+      "arabic_vocalized": "كَلِمَةٌ",
+      "german": "Wort",
+      "transliteration": "kalimatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ك ل م",
+      "plural_ar": "كَلِمَاتٌ",
+      "example_ar_vocalized": "هَذِهِ كَلِمَةٌ عَرَبِيَّةٌ.",
+      "example_de": "Das ist ein arabisches Wort.",
+      "grammar_note_de": "Endet auf Ta marbuta (ة) – typisches Zeichen fuer feminine Nomen.",
+      "audio_id": "voc_kalima",
+      "arabic_unvocalized": "كلمة"
+    },
+    {
+      "id": "voc_lugha",
+      "cefr": "A0",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Lernen",
+      "arabic_vocalized": "لُغَةٌ",
+      "german": "Sprache",
+      "transliteration": "luġatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ل غ و",
+      "plural_ar": "لُغَاتٌ",
+      "example_ar_vocalized": "اللُّغَةُ العَرَبِيَّةُ جَمِيلَةٌ.",
+      "example_de": "Die arabische Sprache ist schoen.",
+      "grammar_note_de": "Feminin (ة); das Adjektiv العَرَبِيَّةُ passt sich an.",
+      "audio_id": "voc_lugha",
+      "arabic_unvocalized": "لغة"
+    },
+    {
+      "id": "voc_madina",
+      "cefr": "A1",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Stadt",
+      "arabic_vocalized": "مَدِينَةٌ",
+      "german": "Stadt",
+      "transliteration": "madīnatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "م د ن",
+      "plural_ar": "مُدُنٌ",
+      "example_ar_vocalized": "المَدِينَةُ كَبِيرَةٌ.",
+      "example_de": "Die Stadt ist gross.",
+      "grammar_note_de": "Feminin – Adjektive erhalten deshalb ebenfalls ة (كَبِيرَةٌ).",
+      "audio_id": "voc_madina",
+      "arabic_unvocalized": "مدينة"
+    },
+    {
+      "id": "voc_maa",
+      "cefr": "A1",
+      "region_id": "der_grosse_basar",
+      "category": "Lebensmittel",
+      "arabic_vocalized": "مَاءٌ",
+      "german": "Wasser",
+      "transliteration": "māʾun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "م و ه",
+      "plural_ar": "مِيَاهٌ",
+      "example_ar_vocalized": "أُرِيدُ مَاءً بَارِدًا مِنْ فَضْلِكَ.",
+      "example_de": "Ich moechte bitte kaltes Wasser.",
+      "grammar_note_de": "",
+      "audio_id": "voc_maa",
+      "arabic_unvocalized": "ماء"
+    },
+    {
+      "id": "voc_khubz",
+      "cefr": "A1",
+      "region_id": "der_grosse_basar",
+      "category": "Lebensmittel",
+      "arabic_vocalized": "خُبْزٌ",
+      "german": "Brot",
+      "transliteration": "ḫubzun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "خ ب ز",
+      "plural_ar": "",
+      "example_ar_vocalized": "هَذَا خُبْزٌ طَازَجٌ.",
+      "example_de": "Das ist frisches Brot.",
+      "grammar_note_de": "",
+      "audio_id": "voc_khubz",
+      "arabic_unvocalized": "خبز"
+    },
+    {
+      "id": "voc_tuffah",
+      "cefr": "A1",
+      "region_id": "der_grosse_basar",
+      "category": "Lebensmittel",
+      "arabic_vocalized": "تُفَّاحٌ",
+      "german": "Aepfel / Apfel (Kollektiv)",
+      "transliteration": "tuffāḥun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ت ف ح",
+      "plural_ar": "تُفَّاحَاتٌ",
+      "example_ar_vocalized": "التُّفَّاحُ أَحْمَرُ.",
+      "example_de": "Die Aepfel sind rot.",
+      "grammar_note_de": "Ein einzelner Apfel ist تُفَّاحَةٌ (mit Ta marbuta).",
+      "audio_id": "voc_tuffah",
+      "arabic_unvocalized": "تفاح"
+    },
+    {
+      "id": "voc_madha_turid",
+      "cefr": "A1",
+      "region_id": "der_grosse_basar",
+      "category": "Einkaufen",
+      "arabic_vocalized": "مَاذَا تُرِيدُ؟",
+      "german": "Was moechtest du?",
+      "transliteration": "māḏā turīdu?",
+      "part_of_speech": "phrase",
+      "gender": "m",
+      "root_ar": "ر و د",
+      "plural_ar": "",
+      "example_ar_vocalized": "أَهْلًا! مَاذَا تُرِيدُ اليَوْمَ؟",
+      "example_de": "Hallo! Was moechtest du heute?",
+      "grammar_note_de": "Standardfrage der Haendler im Grossen Basar. Antwort beginnt mit أُرِيدُ ... (Ich moechte ...).",
+      "audio_id": "voc_madha_turid",
+      "arabic_unvocalized": "ماذا تريد؟"
+    },
+    {
+      "id": "voc_urid",
+      "cefr": "A1",
+      "region_id": "der_grosse_basar",
+      "category": "Einkaufen",
+      "arabic_vocalized": "أُرِيدُ",
+      "german": "Ich moechte / Ich will",
+      "transliteration": "urīdu",
+      "part_of_speech": "verb",
+      "gender": "none",
+      "root_ar": "ر و د",
+      "plural_ar": "",
+      "example_ar_vocalized": "أُرِيدُ خُبْزًا وَمَاءً.",
+      "example_de": "Ich moechte Brot und Wasser.",
+      "grammar_note_de": "1. Person Singular Praesens von أَرَادَ (wollen, Stamm IV).",
+      "audio_id": "voc_urid",
+      "arabic_unvocalized": "أريد"
+    },
+    {
+      "id": "voc_kam_thaman",
+      "cefr": "A1",
+      "region_id": "der_grosse_basar",
+      "category": "Einkaufen",
+      "arabic_vocalized": "كَمِ الثَّمَنُ؟",
+      "german": "Wie viel kostet es?",
+      "transliteration": "kami ṯ-ṯamanu?",
+      "part_of_speech": "phrase",
+      "gender": "none",
+      "root_ar": "ث م ن",
+      "plural_ar": "",
+      "example_ar_vocalized": "مِنْ فَضْلِكَ، كَمِ الثَّمَنُ؟",
+      "example_de": "Bitte, wie viel kostet es?",
+      "grammar_note_de": "Wichtigster Satz fuer Verhandlungen im Basar.",
+      "audio_id": "voc_kam_thaman",
+      "arabic_unvocalized": "كم الثمن؟"
+    },
+    {
+      "id": "voc_shams",
+      "cefr": "A1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Natur",
+      "arabic_vocalized": "شَمْسٌ",
+      "german": "Sonne",
+      "transliteration": "šamsun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ش م س",
+      "plural_ar": "شُمُوسٌ",
+      "example_ar_vocalized": "الشَّمْسُ سَاطِعَةٌ.",
+      "example_de": "Die Sonne scheint hell.",
+      "grammar_note_de": "Grammatikalisch feminin, auch ohne ة! Mit Artikel: الشَّمْسُ (Sonnenbuchstabe ش).",
+      "audio_id": "voc_shams",
+      "arabic_unvocalized": "شمس"
+    },
+    {
+      "id": "voc_qamar",
+      "cefr": "A1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Natur",
+      "arabic_vocalized": "قَمَرٌ",
+      "german": "Mond",
+      "transliteration": "qamarun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ق م ر",
+      "plural_ar": "أَقْمَارٌ",
+      "example_ar_vocalized": "القَمَرُ مُنِيرٌ فِي اللَّيْلِ.",
+      "example_de": "Der Mond leuchtet in der Nacht.",
+      "grammar_note_de": "Namensgeber der Mondbuchstaben (das ل in القَمَرُ wird ausgesprochen).",
+      "audio_id": "voc_qamar",
+      "arabic_unvocalized": "قمر"
+    },
+    {
+      "id": "voc_shamal",
+      "cefr": "A1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Richtungen",
+      "arabic_vocalized": "شَمَالٌ",
+      "german": "Norden",
+      "transliteration": "šamālun",
+      "part_of_speech": "direction",
+      "gender": "m",
+      "root_ar": "ش م ل",
+      "plural_ar": "",
+      "example_ar_vocalized": "اتَّجِهْ شَمَالًا عِنْدَ البَابِ.",
+      "example_de": "Gehe beim Tor nach Norden.",
+      "grammar_note_de": "",
+      "audio_id": "voc_shamal",
+      "arabic_unvocalized": "شمال"
+    },
+    {
+      "id": "voc_wahid",
+      "cefr": "A1",
+      "region_id": "der_grosse_basar",
+      "category": "Zahlen",
+      "arabic_vocalized": "وَاحِدٌ",
+      "german": "Eins (1)",
+      "transliteration": "wāḥidun",
+      "part_of_speech": "number",
+      "gender": "m",
+      "root_ar": "و ح د",
+      "plural_ar": "",
+      "example_ar_vocalized": "كِتَابٌ وَاحِدٌ.",
+      "example_de": "Ein Buch.",
+      "grammar_note_de": "Die Zahlen 1 und 2 stehen im Arabischen hinter dem Nomen und passen sich im Genus an.",
+      "audio_id": "voc_wahid",
+      "arabic_unvocalized": "واحد"
+    },
+    {
+      "id": "voc_ithnan",
+      "cefr": "A1",
+      "region_id": "der_grosse_basar",
+      "category": "Zahlen",
+      "arabic_vocalized": "اِثْنَانِ",
+      "german": "Zwei (2)",
+      "transliteration": "iṯnāni",
+      "part_of_speech": "number",
+      "gender": "m",
+      "root_ar": "ث ن ي",
+      "plural_ar": "",
+      "example_ar_vocalized": "بَابَانِ اثْنَانِ.",
+      "example_de": "Zwei Tore.",
+      "grammar_note_de": "",
+      "audio_id": "voc_ithnan",
+      "arabic_unvocalized": "اثنان"
+    },
+    {
+      "id": "voc_thalatha",
+      "cefr": "A1",
+      "region_id": "der_grosse_basar",
+      "category": "Zahlen",
+      "arabic_vocalized": "ثَلَاثَةٌ",
+      "german": "Drei (3)",
+      "transliteration": "ṯalāṯatun",
+      "part_of_speech": "number",
+      "gender": "f",
+      "root_ar": "ث ل ث",
+      "plural_ar": "",
+      "example_ar_vocalized": "ثَلَاثَةُ كُتُبٍ.",
+      "example_de": "Drei Buecher.",
+      "grammar_note_de": "",
+      "audio_id": "voc_thalatha",
+      "arabic_unvocalized": "ثلاثة"
+    },
+    {
+      "id": "voc_kabir",
+      "cefr": "A1",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Adjektive",
+      "arabic_vocalized": "كَبِيرٌ",
+      "german": "gross (maskulin)",
+      "transliteration": "kabīrun",
+      "part_of_speech": "adjective",
+      "gender": "m",
+      "root_ar": "ك ب ر",
+      "plural_ar": "كِبَارٌ",
+      "example_ar_vocalized": "هَذَا بَابٌ كَبِيرٌ.",
+      "example_de": "Das ist ein grosses Tor.",
+      "grammar_note_de": "Die feminine Form ist كَبِيرَةٌ (z. B. مَدِينَةٌ كَبِيرَةٌ – eine grosse Stadt).",
+      "audio_id": "voc_kabir",
+      "arabic_unvocalized": "كبير"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "dlg_karim_intro",
+      "npc_id": "npc_karim",
+      "npc_name_de": "Meister Karim (Kalligraf)",
+      "npc_name_ar": "الأُسْتَاذُ كَرِيم",
+      "region_id": "stadt_der_buchstaben",
+      "cefr": "A0",
+      "title_de": "Die verlorenen Buchstaben der Gasse",
+      "entry_node_id": "karim_1",
+      "nodes": [
+        {
+          "id": "karim_1",
+          "speaker": "npc",
+          "arabic_vocalized": "السَّلَامُ عَلَيْكُمْ! مَرْحَبًا بِكَ فِي مَدِينَةِ الحُرُوفِ.",
+          "german_translation": "Friede sei mit euch! Willkommen in der Stadt der Buchstaben.",
+          "transliteration": "as-salāmu ʿalaykum! marḥaban bika fī madīnati l-ḥurūf.",
+          "audio_id": "dlg_karim_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "karim_1_opt_a",
+              "arabic_vocalized": "وَعَلَيْكُمُ السَّلَامُ! شُكْرًا يَا أُسْتَاذُ.",
+              "german_hint": "Und mit euch sei Friede! Danke, Herr Lehrer.",
+              "transliteration": "wa-ʿalaykumu s-salām! šukran yā ustāḏu.",
+              "is_correct": 1,
+              "feedback_de": "Hervorragend! وَعَلَيْكُمُ السَّلَامُ ist die klassische und hoefliche Antwort auf السَّلَامُ عَلَيْكُمْ.",
+              "next_node_id": "karim_2",
+              "reward_vocab_id": "voc_wa_alaykum"
+            },
+            {
+              "id": "karim_1_opt_b",
+              "arabic_vocalized": "لَا، شُكْرًا.",
+              "german_hint": "Nein, danke.",
+              "transliteration": "lā, šukran.",
+              "is_correct": 0,
+              "feedback_de": "Fast – 'لَا، شُكْرًا' bedeutet 'Nein, danke' und passt eher, wenn du ein Angebot ablehnst. Auf 'السَّلَامُ عَلَيْكُمْ' antwortet man mit 'وَعَلَيْكُمُ السَّلَامُ'.",
+              "next_node_id": "karim_1",
+              "reward_vocab_id": null
+            },
+            {
+              "id": "karim_1_opt_c",
+              "arabic_vocalized": "كَمِ الثَّمَنُ؟",
+              "german_hint": "Wie viel kostet es?",
+              "transliteration": "kami ṯ-ṯamanu?",
+              "is_correct": 0,
+              "feedback_de": "'كَمِ الثَّمَنُ؟' fragt nach dem Preis (super fuer den Basar!). Begruesse Meister Karim zuerst mit 'وَعَلَيْكُمُ السَّلَامُ'.",
+              "next_node_id": "karim_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "karim_2",
+          "speaker": "npc",
+          "arabic_vocalized": "انْظُرْ إِلَى البَابِ الكَبِيرِ. حُرُوفُهُ مَفْقُودَةٌ! هَلْ تَعْرِفُ كَلِمَةَ 'Tor' بِالعَرَبِيَّةِ؟",
+          "german_translation": "Schau auf das grosse Tor. Seine Buchstaben sind verschwunden! Kennst du das Wort fuer 'Tor' auf Arabisch?",
+          "transliteration": "unẓur ilā l-bābi l-kabīr. ḥurūfuhu mafqūda! hal taʿrifu kalimata 'Tor' bi-l-ʿarabiyya?",
+          "audio_id": "dlg_karim_2",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "karim_2_opt_a",
+              "arabic_vocalized": "نَعَمْ! بَابٌ.",
+              "german_hint": "Ja! Tor (bab).",
+              "transliteration": "naʿam! bābun.",
+              "is_correct": 1,
+              "feedback_de": "Genau richtig! بَابٌ besteht aus Ba (ب) + Alif (ا) + Ba (ب). Sammel die Buchstaben-Tafeln in der Gasse und oeffne das Tor!",
+              "next_node_id": "karim_3",
+              "reward_vocab_id": "voc_bab"
+            },
+            {
+              "id": "karim_2_opt_b",
+              "arabic_vocalized": "كِتَابٌ.",
+              "german_hint": "Buch (kitab).",
+              "transliteration": "kitābun.",
+              "is_correct": 0,
+              "feedback_de": "'كِتَابٌ' bedeutet 'Buch' (Wurzel ك ت ب). Das Wort fuer 'Tor / Tuer' ist kuerzer: بَابٌ (Ba – Alif – Ba).",
+              "next_node_id": "karim_2",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "karim_3",
+          "speaker": "npc",
+          "arabic_vocalized": "مُمْتَازٌ! ابْحَثْ عَنِ الحُرُوفِ السِّتَّةِ فِي الزُّقَاقِ ثُمَّ افْتَحِ البَابَ.",
+          "german_translation": "Ausgezeichnet! Suche die sechs Buchstaben in der Gasse und oeffne dann das Tor.",
+          "transliteration": "mumtāzun! ibḥaṯ ʿani l-ḥurūfi s-sittati fī z-zuqāqi ṯumma ftaḥi l-bāb.",
+          "audio_id": "dlg_karim_3",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_layla_stand",
+      "npc_id": "npc_layla",
+      "npc_name_de": "Haendlerin Layla",
+      "npc_name_ar": "البَائِعَةُ لَيْلَى",
+      "region_id": "stadt_der_buchstaben",
+      "cefr": "A1",
+      "title_de": "Erster Einkauf am Gasseneingang",
+      "entry_node_id": "layla_1",
+      "nodes": [
+        {
+          "id": "layla_1",
+          "speaker": "npc",
+          "arabic_vocalized": "مَرْحَبًا! مَاذَا تُرِيدُ اليَوْمَ؟",
+          "german_translation": "Hallo! Was moechtest du heute?",
+          "transliteration": "marḥaban! māḏā turīdu l-yawm?",
+          "audio_id": "dlg_layla_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "layla_1_opt_a",
+              "arabic_vocalized": "أُرِيدُ مَاءً وَخُبْزًا مِنْ فَضْلِكِ.",
+              "german_hint": "Ich moechte Wasser und Brot, bitte.",
+              "transliteration": "urīdu māʾan wa-ḫubzan min faḍliki.",
+              "is_correct": 1,
+              "feedback_de": "Super! Du hast auch 'مِنْ فَضْلِكِ' (mit Kasra am Ende) fuer eine weibliche Gespraechspartnerin korrekt genutzt.",
+              "next_node_id": "layla_2",
+              "reward_vocab_id": "voc_urid"
+            },
+            {
+              "id": "layla_1_opt_b",
+              "arabic_vocalized": "هَذِهِ مَدِينَةٌ كَبِيرٌ.",
+              "german_hint": "Das ist eine grosse Stadt.",
+              "transliteration": "hāḏihi madīnatun kabīrun.",
+              "is_correct": 0,
+              "feedback_de": "Zwei kleine Hinweise: Erstens fragt Layla, was du kaufen moechtest ('مَاذَا تُرِيدُ؟'). Zweitens ist 'مَدِينَةٌ' feminin (ة), daher muesste es 'كَبِيرَةٌ' heissen.",
+              "next_node_id": "layla_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "layla_2",
+          "speaker": "npc",
+          "arabic_vocalized": "تَفَضَّلْ! هَذَا المَاءُ وَالخُبْزُ. حَظًّا سَعِيدًا فِي رِحْلَتِكَ!",
+          "german_translation": "Bitte sehr! Hier sind Wasser und Brot. Viel Erfolg auf deiner Reise!",
+          "transliteration": "tafaḍḍal! hāḏā l-māʾu wa-l-ḫubzu. ḥaẓẓan saʿīdan fī riḥlatika!",
+          "audio_id": "dlg_layla_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "quests": [
+    {
+      "id": "q_01_letter_alley",
+      "region_id": "stadt_der_buchstaben",
+      "cefr": "A0",
+      "quest_type": "main",
+      "title_de": "Die Gasse der ersten Buchstaben",
+      "title_ar": "زُقَاقُ الحُرُوفِ الأُولَى",
+      "description_kid_de": "Sprich mit Meister Karim, finde die 6 leuchtenden Buchstaben-Tafeln in der Gasse und oeffne das alte Stadttor!",
+      "description_adult_de": "Rekonstruiere die ersten sechs Grundbuchstaben (ا، ب، ت، د، ر، س) inklusive ihrer Verbindungsformen, fuehre deinen ersten Dialog auf Hocharabisch und loese das Inschriften-Raetsel am Tor.",
+      "reward_xp": 150,
+      "reward_coins": 50,
+      "steps": [
+        {
+          "id": "q_01_step_1",
+          "step_order": 1,
+          "objective_type": "talk_npc",
+          "target_id": "dlg_karim_intro",
+          "required_count": 1,
+          "description_de": "Sprich mit Meister Karim (الأُسْتَاذُ كَرِيم) am Platz."
+        },
+        {
+          "id": "q_01_step_2",
+          "step_order": 2,
+          "objective_type": "collect_letter",
+          "target_id": "any_alley_letter",
+          "required_count": 6,
+          "description_de": "Entdecke alle 6 Buchstaben-Steintafeln in der Gasse (ا، ب، ت، د، ر، س)."
+        },
+        {
+          "id": "q_01_step_3",
+          "step_order": 3,
+          "objective_type": "write_letter",
+          "target_id": "ba",
+          "required_count": 1,
+          "description_de": "Zeichne den Buchstaben Ba (ب) auf der Schreibtafel von rechts nach links nach."
+        },
+        {
+          "id": "q_01_step_4",
+          "step_order": 4,
+          "objective_type": "open_gate",
+          "target_id": "gate_bab",
+          "required_count": 1,
+          "description_de": "Bilde das Wort بَاب (Tor) am Sprachraetsel-Tor, um den Weg zum Basar zu oeffnen."
+        }
+      ]
+    },
+    {
+      "id": "q_02_first_trade",
+      "region_id": "stadt_der_buchstaben",
+      "cefr": "A1",
+      "quest_type": "region",
+      "title_de": "Erster Einkauf auf Arabisch",
+      "title_ar": "الشِّرَاءُ الأَوَّلُ بِالعَرَبِيَّةِ",
+      "description_kid_de": "Besuche Haendlerin Layla am Stand und bestelle Wasser und Brot auf Arabisch.",
+      "description_adult_de": "Uebe den Einkaufsdialog (مَاذَا تُرِيدُ؟ / أُرِيدُ ...) und achte auf die geschlechtsabhaengige Hoeflichkeitsformel.",
+      "reward_xp": 100,
+      "reward_coins": 30,
+      "steps": [
+        {
+          "id": "q_02_step_1",
+          "step_order": 1,
+          "objective_type": "talk_npc",
+          "target_id": "dlg_layla_stand",
+          "required_count": 1,
+          "description_de": "Bestelle Wasser und Brot bei Haendlerin Layla."
+        }
+      ]
+    }
+  ]
+}

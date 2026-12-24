@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="sand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D4A35A"/>
+      <stop offset="100%" stop-color="#8C5327"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="24" fill="#1C2A3A"/>
+  <circle cx="64" cy="64" r="46" fill="none" stroke="url(#sand)" stroke-width="6"/>
+  <path d="M64 26 L72 52 L98 64 L72 76 L64 102 L56 76 L30 64 L56 52 Z" fill="url(#sand)" opacity="0.25"/>
+  <text x="64" y="80" text-anchor="middle" font-family="serif" font-size="52" font-weight="bold" fill="#F5DFB0">ع</text>
+</svg>
