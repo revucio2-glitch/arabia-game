@@ -6,10 +6,14 @@ extends CanvasLayer
 const WritingPadScript := preload("res://scripts/ui/writing_pad.gd")
 
 var _player: PlayerController
+var _perf_manager: WorldPerformanceManager
 var _active_modal: Control = null
 
 # HUD-Elemente
+var _hud_root: Control
 var _stats_label: Label
+var _compass_label: Label
+var _compass_timer: float = 0.0
 var _mode_button: Button
 var _harakat_button: Button
 var _quest_title_label: Label
@@ -48,6 +52,7 @@ func _ready() -> void:
 	_build_touch_controls_if_needed()
 	_build_modal_backdrop()
 	_connect_signals()
+	_apply_accessibility_theme()
 	_refresh_hud()
 
 
@@ -55,6 +60,14 @@ func bind_player(p: PlayerController) -> void:
 	_player = p
 	if _player:
 		_player.interactable_focus_changed.connect(_on_focus_changed)
+
+
+func bind_performance_manager(pm: WorldPerformanceManager) -> void:
+	_perf_manager = pm
+	if _perf_manager:
+		_perf_manager.region_entered.connect(func(de_name, ar_name):
+			show_toast("Region: %s (%s)" % [de_name, ar_name])
+		)
 
 
 func has_open_modal() -> bool:
@@ -66,6 +79,15 @@ func _process(delta: float) -> void:
 		_toast_timer -= delta
 		if _toast_timer <= 0.0 and _toast_label:
 			_toast_label.visible = false
+	_compass_timer += delta
+	if _compass_timer >= 0.25 and _compass_label and _player:
+		_compass_timer = 0.0
+		var reg_txt := ""
+		if _perf_manager:
+			var r := _perf_manager.get_current_region_info()
+			reg_txt = "%s (%s) | " % [r["de"], r["ar"]]
+		var mount_txt := (" | Reiten: " + _player.current_mount_name) if _player.is_mounted else ""
+		_compass_label.text = "%sKompass: %s%s" % [reg_txt, _player.get_compass_direction_de_ar(), mount_txt]
 
 
 func show_toast(message: String) -> void:
@@ -81,19 +103,39 @@ func _connect_signals() -> void:
 	ProfileManager.settings_changed.connect(func(_m, _h): _refresh_hud())
 	QuestManager.quest_updated.connect(func(_qid): _refresh_hud())
 	QuestManager.notification_requested.connect(func(msg, _ar): show_toast(msg))
+	AccessibilityManager.accessibility_changed.connect(func(_s, _hc): _apply_accessibility_theme())
+
+
+func _apply_accessibility_theme() -> void:
+	var th := AccessibilityManager.build_theme()
+	if _hud_root:
+		_hud_root.theme = th
+	if _modal_backdrop:
+		_modal_backdrop.theme = th
 
 
 func _build_hud() -> void:
-	var root := Control.new()
-	root.set_anchors_preset(Control.PRESET_FULL_RECT)
-	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(root)
+	_hud_root = Control.new()
+	_hud_root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_hud_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_hud_root)
+	var root := _hud_root
 
 	# Obere Leiste (Profil, XP, Muenzen, Modus, Harakat, Kodex, Schreiben)
 	var top_bar := PanelContainer.new()
 	top_bar.position = Vector2(16, 14)
 	top_bar.size = Vector2(1248, 52)
 	root.add_child(top_bar)
+
+	# Kompass- & Regions-Anzeige rechts oben
+	var compass_panel := PanelContainer.new()
+	compass_panel.position = Vector2(760, 78)
+	compass_panel.custom_minimum_size = Vector2(504, 40)
+	root.add_child(compass_panel)
+	_compass_label = Label.new()
+	_compass_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_compass_label.text = "Kompass: Norden (شَمَال)"
+	compass_panel.add_child(_compass_label)
 
 	var hbox := HBoxContainer.new()
 	hbox.add_theme_constant_override("separation", 12)
@@ -800,13 +842,16 @@ func _build_codex_srs_tab() -> VBoxContainer:
 
 func _build_codex_profile_tab() -> VBoxContainer:
 	var box := VBoxContainer.new()
-	box.name = "Profil & Backup"
+	box.name = "Profil & Optionen"
+	box.add_theme_constant_override("separation", 8)
 	var p := ProfileManager.get_active_profile()
 	var skills: Dictionary = p.get("skills", {})
 
 	var info := Label.new()
-	info.text = "Lokales Offline-Profil: %s\nFaehigkeiten: Lesen %d | Schreiben %d | Hoeren %d | Sprechen %d | Wortschatz %d | Grammatik %d\nGekochte Rezepte: %d | Moebel im Oasenhaus: %d | Restaurierte Texte: %d" % [
+	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	info.text = "Aktives Offline-Profil: %s (%s)\nFaehigkeiten: Lesen %d | Schreiben %d | Hoeren %d | Sprechen %d | Wortschatz %d | Grammatik %d\nGekochte Rezepte: %d | Moebel: %d | Restaurierte Texte: %d" % [
 		p.get("display_name", ""),
+		"Entdecker" if ProfileManager.is_explorer_mode() else "Gelehrter",
 		int(skills.get("reading", 0)),
 		int(skills.get("writing", 0)),
 		int(skills.get("listening", 0)),
@@ -818,6 +863,63 @@ func _build_codex_profile_tab() -> VBoxContainer:
 		(p.get("restored_stories", []) as Array).size(),
 	]
 	box.add_child(info)
+
+	# Barrierefreiheit & Grafik-Qualitaet
+	var a11y_row := HBoxContainer.new()
+	a11y_row.add_theme_constant_override("separation", 8)
+	box.add_child(a11y_row)
+
+	var btn_font := Button.new()
+	btn_font.text = "Schriftgroesse: %d%%" % int(round(AccessibilityManager.font_scale * 100.0))
+	btn_font.pressed.connect(func():
+		var sc := AccessibilityManager.cycle_font_scale()
+		show_toast("Schriftgroesse: %d%%" % int(round(sc * 100.0)))
+		open_codex()
+	)
+	a11y_row.add_child(btn_font)
+
+	var btn_hc := Button.new()
+	btn_hc.text = "Hochkontrast: %s" % ("An" if AccessibilityManager.high_contrast else "Aus")
+	btn_hc.pressed.connect(func():
+		AccessibilityManager.toggle_high_contrast()
+		open_codex()
+	)
+	a11y_row.add_child(btn_hc)
+
+	var btn_qual := Button.new()
+	var q_cur := _perf_manager.get_quality_preset() if _perf_manager else "high"
+	btn_qual.text = "3D-Qualitaet: %s" % q_cur
+	btn_qual.pressed.connect(func():
+		if _perf_manager:
+			var nq := _perf_manager.cycle_quality_preset()
+			show_toast("3D-Grafikprofil: %s" % nq)
+			open_codex()
+	)
+	a11y_row.add_child(btn_qual)
+
+	# Lokale Familien-Profile (bis zu 5)
+	var prof_row := HBoxContainer.new()
+	prof_row.add_theme_constant_override("separation", 6)
+	box.add_child(prof_row)
+	for prof in ProfileManager.get_profile_list():
+		var pid := String(prof.get("profile_id", ""))
+		var pb := Button.new()
+		var active_mark := "★ " if pid == ProfileManager.active_profile_id else ""
+		pb.text = "%s%s" % [active_mark, prof.get("display_name", "Profil")]
+		pb.pressed.connect(func():
+			ProfileManager.switch_profile(pid)
+			open_codex()
+		)
+		prof_row.add_child(pb)
+
+	var btn_new_prof := Button.new()
+	btn_new_prof.text = "+ Neues Gelehrten-Profil"
+	btn_new_prof.pressed.connect(func():
+		var idx := ProfileManager.get_profile_list().size() + 1
+		ProfileManager.create_profile("Profil %d" % idx, "scholar")
+		open_codex()
+	)
+	prof_row.add_child(btn_new_prof)
 
 	var btn_backup := Button.new()
 	btn_backup.text = "Offline-Backup exportieren (.arabia-save)"

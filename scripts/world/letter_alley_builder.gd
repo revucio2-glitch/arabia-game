@@ -6,9 +6,13 @@ extends Node3D
 const UIManagerScript := preload("res://scripts/ui/ui_manager.gd")
 const Phase3BuilderScript := preload("res://scripts/world/phase3_regions_builder.gd")
 const Phase4BuilderScript := preload("res://scripts/world/phase4_regions_builder.gd")
+const PerfManagerScript := preload("res://scripts/world/world_performance_manager.gd")
 
 var player: PlayerController
 var ui_manager: CanvasLayer
+var perf_manager: WorldPerformanceManager
+var _sun_light: DirectionalLight3D
+var _world_env_node: WorldEnvironment
 
 var _mat_sandstone: StandardMaterial3D
 var _mat_sandstone_dark: StandardMaterial3D
@@ -31,6 +35,7 @@ func _ready() -> void:
 	_spawn_all_npcs()
 	_spawn_word_puzzle_gates()
 	_attach_ui_manager()
+	_attach_performance_manager()
 
 
 func _attach_open_world_regions() -> void:
@@ -43,6 +48,15 @@ func _attach_open_world_regions() -> void:
 	p4.name = "Phase4OpenWorld"
 	add_child(p4)
 	p4.build_all_phase4_regions()
+
+
+func _attach_performance_manager() -> void:
+	perf_manager = PerfManagerScript.new()
+	perf_manager.name = "WorldPerformanceManager"
+	add_child(perf_manager)
+	perf_manager.configure(player, _sun_light, _world_env_node, self)
+	if ui_manager and ui_manager.has_method("bind_performance_manager"):
+		ui_manager.bind_performance_manager(perf_manager)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -97,18 +111,18 @@ func _build_environment_and_sun() -> void:
 	env.fog_light_color = Color(0.88, 0.78, 0.64)
 	env.fog_density = 0.0022
 
-	var world_env := WorldEnvironment.new()
-	world_env.name = "WorldEnvironment"
-	world_env.environment = env
-	add_child(world_env)
+	_world_env_node = WorldEnvironment.new()
+	_world_env_node.name = "WorldEnvironment"
+	_world_env_node.environment = env
+	add_child(_world_env_node)
 
-	var sun := DirectionalLight3D.new()
-	sun.name = "SunLight"
-	sun.light_color = Color(1.0, 0.92, 0.78)
-	sun.light_energy = 1.65
-	sun.shadow_enabled = true
-	sun.rotation_degrees = Vector3(-40.0, -32.0, 0.0)
-	add_child(sun)
+	_sun_light = DirectionalLight3D.new()
+	_sun_light.name = "SunLight"
+	_sun_light.light_color = Color(1.0, 0.92, 0.78)
+	_sun_light.light_energy = 1.65
+	_sun_light.shadow_enabled = true
+	_sun_light.rotation_degrees = Vector3(-40.0, -32.0, 0.0)
+	add_child(_sun_light)
 
 
 func _build_city_architecture() -> void:

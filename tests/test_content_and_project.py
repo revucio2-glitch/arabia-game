@@ -9,6 +9,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT / "tools"))
 
+import arabic_qa_audit  # noqa: E402
 import audio_pipeline  # noqa: E402
 import build_content_db  # noqa: E402
 
@@ -21,6 +22,12 @@ class TestArabiaContentAndProject(unittest.TestCase):
         cls.recording_csv, cls.recording_rows = audio_pipeline.export_recording_script(PROJECT_ROOT)
         cls.db_path = PROJECT_ROOT / "data" / "arabia_content.db"
         cls.bundle_path = PROJECT_ROOT / "data" / "generated" / "content_bundle.json"
+
+    def test_arabic_linguistic_qa_passes(self) -> None:
+        errors, _warnings, summary = arabic_qa_audit.run_audit(PROJECT_ROOT)
+        self.assertEqual(errors, [], f"Arabisch-QA-Audit meldet Fehler: {errors}")
+        self.assertGreaterEqual(summary["vocabulary"], 200)
+        self.assertTrue((PROJECT_ROOT / "docs" / "QA_AUDIT_REPORT.md").is_file())
 
     def test_phase4_full_a0_to_c1_scale(self) -> None:
         self.assertTrue(self.db_path.is_file(), "SQLite-Datenbank fehlt.")

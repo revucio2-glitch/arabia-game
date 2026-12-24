@@ -74,6 +74,19 @@ func get_active_profile() -> Dictionary:
 	return profiles.get(active_profile_id, {})
 
 
+func get_profile_list() -> Array:
+	return profiles.values()
+
+
+func switch_profile(profile_id: String) -> bool:
+	if not profiles.has(profile_id):
+		return false
+	active_profile_id = profile_id
+	profile_changed.emit(get_active_profile())
+	progress_updated.emit()
+	return true
+
+
 func is_explorer_mode() -> bool:
 	return String(get_active_profile().get("mode", "explorer")) == "explorer"
 
