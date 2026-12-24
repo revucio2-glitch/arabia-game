@@ -633,6 +633,7 @@ func open_codex() -> void:
 
 	tabs.add_child(_build_codex_alphabet_tab())
 	tabs.add_child(_build_codex_vocab_tab())
+	tabs.add_child(_build_codex_roots_tab())
 	tabs.add_child(_build_codex_srs_tab())
 	tabs.add_child(_build_codex_profile_tab())
 
@@ -699,6 +700,35 @@ func _build_codex_vocab_tab() -> ScrollContainer:
 	return scroll
 
 
+func _build_codex_roots_tab() -> ScrollContainer:
+	var scroll := ScrollContainer.new()
+	scroll.name = "Wortwurzeln (الجذر)"
+	var list := VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", 8)
+	scroll.add_child(list)
+
+	var intro := Label.new()
+	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	intro.text = "Im Arabischen entstehen ganze Wortfamilien aus einer 3-Konsonanten-Wurzel (الجذر):"
+	list.add_child(intro)
+
+	var hmode := ProfileManager.get_harakat_mode()
+	for fam in ContentDB.word_families:
+		var root_str := String(fam.get("root_ar", ""))
+		var members: Array[String] = []
+		for vid in fam.get("vocab_ids", []):
+			var v := ContentDB.get_vocab(String(vid))
+			if not v.is_empty():
+				var ar := ArabicTextHelper.format_arabic(String(v["arabic_vocalized"]), hmode, true)
+				members.append("%s (%s)" % [ar, v["german"]])
+		var lbl := Label.new()
+		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		lbl.text = "Wurzel [ %s ]  ->  %s" % [root_str, "  |  ".join(members)]
+		list.add_child(lbl)
+	return scroll
+
+
 func _build_codex_srs_tab() -> VBoxContainer:
 	var box := VBoxContainer.new()
 	box.name = "Wiederholung (SRS)"
@@ -744,7 +774,7 @@ func _build_codex_profile_tab() -> VBoxContainer:
 	var skills: Dictionary = p.get("skills", {})
 
 	var info := Label.new()
-	info.text = "Lokales Offline-Profil: %s\nFaehigkeiten: Lesen %d | Schreiben %d | Hoeren %d | Sprechen %d | Wortschatz %d | Grammatik %d" % [
+	info.text = "Lokales Offline-Profil: %s\nFaehigkeiten: Lesen %d | Schreiben %d | Hoeren %d | Sprechen %d | Wortschatz %d | Grammatik %d\nGekochte Rezepte: %d | Moebel im Oasenhaus: %d" % [
 		p.get("display_name", ""),
 		int(skills.get("reading", 0)),
 		int(skills.get("writing", 0)),
@@ -752,6 +782,8 @@ func _build_codex_profile_tab() -> VBoxContainer:
 		int(skills.get("speaking", 0)),
 		int(skills.get("vocabulary", 0)),
 		int(skills.get("grammar", 0)),
+		(p.get("cooked_recipes", []) as Array).size(),
+		(p.get("placed_furniture", []) as Array).size(),
 	]
 	box.add_child(info)
 
@@ -764,6 +796,97 @@ func _build_codex_profile_tab() -> VBoxContainer:
 	)
 	box.add_child(btn_backup)
 	return box
+
+
+# =============================================================================
+# 6. ARABISCHE KUECHE (OASENTAL - A2/B1 REZEPTE)
+# =============================================================================
+func open_cooking_modal(recipe_id: String = "rec_mint_tea", step_index: int = 0, feedback_msg: String = "") -> void:
+	var recipe := ContentDB.get_recipe(recipe_id)
+	if recipe.is_empty() and not ContentDB.recipes_list.is_empty():
+		recipe = ContentDB.recipes_list[0]
+		recipe_id = String(recipe["id"])
+	if recipe.is_empty():
+		return
+
+	var panel := _create_centered_panel(720, 480)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 10)
+	panel.add_child(vb)
+
+	# Rezept-Auswahlleiste oben
+	var picker := HBoxContainer.new()
+	picker.add_theme_constant_override("separation", 6)
+	vb.add_child(picker)
+	for rec in ContentDB.recipes_list:
+		var rb := Button.new()
+		rb.text = "%s (%s)" % [rec["name_de"], rec["cefr"]]
+		var rid := String(rec["id"])
+		rb.pressed.connect(func(): open_cooking_modal(rid, 0, ""))
+		picker.add_child(rb)
+
+	var title := Label.new()
+	var name_ar := ArabicTextHelper.format_arabic(String(recipe["name_ar"]), ProfileManager.get_harakat_mode(), true)
+	title.text = "Kochen: %s  (%s)" % [recipe["name_de"], name_ar]
+	vb.add_child(title)
+
+	var steps: Array = recipe.get("steps", [])
+	if step_index >= steps.size():
+		var done_lbl := Label.new()
+		done_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		done_lbl.text = "Wunderbar gekocht! %s (%s) ist fertig! (+%d XP)" % [
+			recipe["name_de"], name_ar, int(recipe.get("reward_xp", 60))
+		]
+		vb.add_child(done_lbl)
+		var btn_finish := Button.new()
+		btn_finish.text = "Kueche schliessen"
+		btn_finish.pressed.connect(_close_active_modal)
+		vb.add_child(btn_finish)
+	else:
+		var step: Dictionary = steps[step_index]
+		var inst_ar := ArabicTextHelper.format_arabic(String(step["instruction_ar"]), ProfileManager.get_harakat_mode(), true)
+		var prompt := Label.new()
+		prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		prompt.text = "Schritt %d/%d — Anweisung auf Arabisch:\n%s" % [step_index + 1, steps.size(), inst_ar]
+		vb.add_child(prompt)
+
+		if ProfileManager.is_explorer_mode():
+			var sub_hint := Label.new()
+			sub_hint.text = "Hilfe: Waehle den passenden Kochschritt auf Deutsch/Arabisch."
+			vb.add_child(sub_hint)
+
+		if feedback_msg != "":
+			var fb := Label.new()
+			fb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			fb.text = "Hinweis: " + feedback_msg
+			fb.modulate = Color(1.0, 0.88, 0.5)
+			vb.add_child(fb)
+
+		for choice in step.get("choices", []):
+			var cb := Button.new()
+			var c_ar := ArabicTextHelper.format_arabic(String(choice["label_ar"]), ProfileManager.get_harakat_mode(), true)
+			cb.text = "%s  —  (%s)" % [c_ar, choice["label_de"]]
+			cb.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			cb.pressed.connect(func():
+				if String(choice["id"]) == String(step["expected_action"]):
+					AudioManager.play_sfx("correct")
+					if step_index + 1 >= steps.size():
+						AudioManager.play_sfx("cook_done")
+						ProfileManager.mark_recipe_cooked(recipe_id, int(recipe.get("reward_xp", 60)))
+						QuestManager.record_event("cook_recipe", recipe_id, 1)
+					open_cooking_modal(recipe_id, step_index + 1, "Richtig umgesetzt!")
+				else:
+					AudioManager.play_sfx("hint")
+					open_cooking_modal(recipe_id, step_index, String(step.get("wrong_feedback_de", "Versuche es noch einmal.")))
+			)
+			vb.add_child(cb)
+
+	var btn_close := Button.new()
+	btn_close.text = "Schliessen"
+	btn_close.pressed.connect(_close_active_modal)
+	vb.add_child(btn_close)
+
+	_open_modal(panel)
 
 
 func _create_centered_panel(w: int, h: int) -> PanelContainer:

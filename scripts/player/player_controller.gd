@@ -12,6 +12,9 @@ signal interactable_focus_changed(interactable: Interactable)
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity", 9.8)
 var input_locked: bool = false
+var is_mounted: bool = false
+var current_mount_name: String = ""
+var _mount_speed: float = 12.5
 
 var _touch_move_vector: Vector2 = Vector2.ZERO
 var _nearby_interactables: Array[Interactable] = []
@@ -29,6 +32,30 @@ func _ready() -> void:
 	if interaction_area:
 		interaction_area.area_entered.connect(_on_interaction_area_entered)
 		interaction_area.area_exited.connect(_on_interaction_area_exited)
+
+
+func toggle_mount(mount_de: String, mount_ar: String, speed_val: float) -> bool:
+	is_mounted = not is_mounted
+	if is_mounted:
+		current_mount_name = "%s (%s)" % [mount_de, mount_ar]
+		_mount_speed = speed_val
+		if avatar_mesh:
+			avatar_mesh.position.y = 0.75
+	else:
+		current_mount_name = ""
+		if avatar_mesh:
+			avatar_mesh.position.y = 0.0
+	return is_mounted
+
+
+func get_compass_direction_de_ar() -> String:
+	## Liefert aktuelle Blickrichtung als deutsche + arabische Himmelsrichtung fuer die Wueste.
+	if camera_pivot == null:
+		return "Norden (شَمَال)"
+	var fwd := -camera_pivot.global_transform.basis.z
+	if absf(fwd.z) >= absf(fwd.x):
+		return "Norden (شَمَال)" if fwd.z < 0.0 else "Sueden (جَنُوب)"
+	return "Osten (شَرْق)" if fwd.x > 0.0 else "Westen (غَرْب)"
 
 
 func set_input_locked(locked: bool) -> void:
@@ -94,7 +121,7 @@ func _physics_process(delta: float) -> void:
 	var basis_yaw := Basis(Vector3.UP, camera_pivot.global_rotation.y)
 	var direction := (basis_yaw * Vector3(input_vec.x, 0.0, input_vec.y)).normalized()
 
-	var current_speed := sprint_speed if Input.is_action_pressed("sprint") else walk_speed
+	var current_speed := _mount_speed if is_mounted else (sprint_speed if Input.is_action_pressed("sprint") else walk_speed)
 
 	if direction.length() > 0.05:
 		velocity.x = move_toward(velocity.x, direction.x * current_speed, current_speed * 8.0 * delta)

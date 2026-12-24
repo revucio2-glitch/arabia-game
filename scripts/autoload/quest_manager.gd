@@ -47,7 +47,12 @@ func record_event(objective_type: String, target_id: String, amount: int = 1) ->
 			var req_target := String(step["target_id"])
 			var req_count := int(step.get("required_count", 1))
 
-			var target_matches := (req_target == target_id) or (req_target == "any_alley_letter" and objective_type == "collect_letter")
+			var target_matches := (
+				req_target == target_id
+				or (req_target == "any_alley_letter" and objective_type == "collect_letter")
+				or (req_target == "any_furniture" and objective_type == "place_furniture")
+				or (req_target == "any_mount" and objective_type == "mount_animal")
+			)
 			if req_type == objective_type and target_matches:
 				var current := int(steps_prog.get(step_id, 0))
 				if current < req_count:

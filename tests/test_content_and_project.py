@@ -22,28 +22,40 @@ class TestArabiaContentAndProject(unittest.TestCase):
         cls.db_path = PROJECT_ROOT / "data" / "arabia_content.db"
         cls.bundle_path = PROJECT_ROOT / "data" / "generated" / "content_bundle.json"
 
-    def test_phase2_build_outputs_and_scale(self) -> None:
+    def test_phase3_build_outputs_and_scale(self) -> None:
         self.assertTrue(self.db_path.is_file(), "SQLite-Datenbank fehlt.")
         self.assertTrue(self.bundle_path.is_file(), "Godot-JSON-Bundle fehlt.")
         self.assertEqual(self.stats["letters"], 28)
-        self.assertGreaterEqual(self.stats["vocabulary"], 100)
-        self.assertGreaterEqual(self.stats["dialogues"], 6)
-        self.assertGreaterEqual(self.stats["quests"], 8)
+        self.assertGreaterEqual(self.stats["vocabulary"], 160)
+        self.assertGreaterEqual(self.stats["word_families"], 12)
+        self.assertGreaterEqual(self.stats["dialogues"], 11)
+        self.assertGreaterEqual(self.stats["quests"], 14)
+        self.assertGreaterEqual(self.stats["recipes"], 3)
+        self.assertGreaterEqual(self.stats["furniture"], 6)
 
-    def test_sqlite_alphabet_completeness(self) -> None:
+    def test_sqlite_alphabet_and_phase3_tables(self) -> None:
         conn = sqlite3.connect(self.db_path)
         try:
             rows = conn.execute(
-                "SELECT id, order_index, form_isolated, form_initial, form_medial, form_final, connects_left FROM letters ORDER BY order_index"
+                "SELECT id, order_index, connects_left FROM letters ORDER BY order_index"
             ).fetchall()
             self.assertEqual(len(rows), 28)
-            orders = [r[1] for r in rows]
-            self.assertEqual(orders, list(range(1, 29)))
-
-            non_connectors = {r[0] for r in rows if r[6] == 0}
+            self.assertEqual([r[1] for r in rows], list(range(1, 29)))
+            non_connectors = {r[0] for r in rows if r[2] == 0}
             self.assertEqual(non_connectors, {"alif", "dal", "dhal", "ra", "zay", "waw"})
+
+            recipe_count = conn.execute("SELECT COUNT(*) FROM recipes").fetchone()[0]
+            furn_count = conn.execute("SELECT COUNT(*) FROM furniture").fetchone()[0]
+            self.assertGreaterEqual(recipe_count, 3)
+            self.assertGreaterEqual(furn_count, 6)
         finally:
             conn.close()
+
+    def test_word_families_contain_ktb_root(self) -> None:
+        bundle = json.loads(self.bundle_path.read_text(encoding="utf-8"))
+        roots = {wf["root_ar"]: wf["vocab_ids"] for wf in bundle["word_families"]}
+        self.assertIn("ك ت ب", roots)
+        self.assertGreaterEqual(len(roots["ك ت ب"]), 4)
 
     def test_all_28_letters_placed_in_3d_city(self) -> None:
         bundle = json.loads(self.bundle_path.read_text(encoding="utf-8"))
@@ -56,11 +68,11 @@ class TestArabiaContentAndProject(unittest.TestCase):
             )
 
     def test_audio_pipeline_outputs(self) -> None:
-        self.assertEqual(len(self.sfx_files), 4)
+        self.assertEqual(len(self.sfx_files), 7)
         for p in self.sfx_files:
             self.assertTrue(p.is_file() and p.stat().st_size > 1000)
         self.assertTrue(self.recording_csv.is_file())
-        self.assertGreaterEqual(self.recording_rows, 140)
+        self.assertGreaterEqual(self.recording_rows, 210)
         with self.recording_csv.open("r", encoding="utf-8") as f:
             rows = list(csv.DictReader(f))
         self.assertEqual(len(rows), self.recording_rows)

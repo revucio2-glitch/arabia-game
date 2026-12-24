@@ -1,0 +1,365 @@
+{
+  "dialogues": [
+    {
+      "id": "dlg_hakim_bargain",
+      "npc_id": "npc_hakim",
+      "npc_name_de": "Teppichhaendler Hakim (Basar)",
+      "npc_name_ar": "التَّاجِرُ حَكِيم",
+      "region_id": "der_grosse_basar",
+      "cefr": "A2",
+      "title_de": "Verhandeln im Grossen Basar",
+      "entry_node_id": "hakim_1",
+      "nodes": [
+        {
+          "id": "hakim_1",
+          "speaker": "npc",
+          "arabic_vocalized": "أَهْلًا بِكَ فِي السُّوقِ الكَبِيرِ! هَذِهِ سَجَّادَةٌ حَمْرَاءُ جَمِيلَةٌ. ثَمَنُهَا خَمْسُونَ دِينَارًا.",
+          "german_translation": "Willkommen im Grossen Basar! Das ist ein schoener roter Teppich. Sein Preis ist fuenfzig Muenzen.",
+          "transliteration": "ahlan bika fī s-sūqi l-kabīr! hāḏihi saǧǧādatun ḥamrāʾu ǧamīla. ṯamanuhā ḫamsūna dīnāran.",
+          "audio_id": "dlg_hakim_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "hakim_1_opt_a",
+              "arabic_vocalized": "هَذَا السِّعْرُ غَالٍ قَلِيلًا. هَلْ يُمْكِنُ تَخْفِيضُ السِّعْرِ إِلَى ثَلَاثِينَ دِينَارًا؟",
+              "german_hint": "Dieser Preis ist etwas teuer. Ist ein Rabatt auf 30 Muenzen moeglich?",
+              "transliteration": "hāḏā s-siʿru ġālin qalīlan. hal yumkinu taḫfīḍu s-siʿri ilā ṯalāṯīna dīnāran?",
+              "is_correct": 1,
+              "feedback_de": "Meisterhaft verhandelt! Du hast غَالٍ (teuer), تَخْفِيضٌ (Rabatt) und ثَلَاثِينَ (30) genau richtig eingesetzt.",
+              "next_node_id": "hakim_2",
+              "reward_vocab_id": "voc_a2_takhfid"
+            },
+            {
+              "id": "hakim_1_opt_b",
+              "arabic_vocalized": "اِغْلِ المَاءَ مِنْ فَضْلِكَ.",
+              "german_hint": "Koche bitte das Wasser auf.",
+              "transliteration": "iġli l-māʾa min faḍlika.",
+              "is_correct": 0,
+              "feedback_de": "'اِغْلِ المَاءَ' gehoert in die Kueche! Zum Verhandeln im Basar nutze غَالٍ (teuer) und تَخْفِيضٌ (Rabatt).",
+              "next_node_id": "hakim_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "hakim_2",
+          "speaker": "npc",
+          "arabic_vocalized": "مُوَافِقٌ! ثَلَاثُونَ دِينَارًا سِعْرٌ عَادِلٌ. يُمْكِنُكَ وَضْعُ السَّجَّادَةِ فِي بَيْتِكَ فِي الوَاحَةِ!",
+          "german_translation": "Einverstanden! Dreissig Muenzen ist ein fairer Preis. Du kannst den Teppich in dein Haus in der Oase legen!",
+          "transliteration": "muwāfiqun! ṯalāṯūna dīnāran siʿrun ʿādilun. yumkinuka waḍʿu s-saǧǧādati fī baytika fī l-wāḥa!",
+          "audio_id": "dlg_hakim_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_amina_kitchen",
+      "npc_id": "npc_amina",
+      "npc_name_de": "Koechin Amina (Oasental)",
+      "npc_name_ar": "الطَّبَّاخَةُ أَمِينَة",
+      "region_id": "oasental",
+      "cefr": "A2",
+      "title_de": "Kochen nach arabischen Rezepten",
+      "entry_node_id": "amina_1",
+      "nodes": [
+        {
+          "id": "amina_1",
+          "speaker": "npc",
+          "arabic_vocalized": "مَرْحَبًا فِي الوَاحَةِ! أَعْطَيْتُكَ مِفْتَاحَ بَيْتِكَ الجَدِيدِ. مَا مَعْنَى كَلِمَةِ 'مَطْبَخٌ'؟",
+          "german_translation": "Willkommen in der Oase! Ich habe dir den Schluessel zu deinem neuen Haus gegeben. Was bedeutet 'مَطْبَخٌ'?",
+          "transliteration": "marḥaban fī l-wāḥa! aʿṭaytuka miftāḥa baytika l-ǧadīd. mā maʿnā kalimati 'maṭbaḫun'?",
+          "audio_id": "dlg_amina_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "amina_1_opt_a",
+              "arabic_vocalized": "مَطْبَخٌ يَعْنِي 'Kueche' (مِنْ جَذْرِ ط ب خ).",
+              "german_hint": "Kueche (aus der Wurzel ط ب خ = kochen).",
+              "transliteration": "maṭbaḫun yaʿnī 'Kueche' (min ǧaḏri ṭ-b-ḫ).",
+              "is_correct": 1,
+              "feedback_de": "Genau! Aus der Wurzel ط ب خ entstehen طَبَخَ (kochen), طَبَّاخَةٌ (Koechin) und مَطْبَخٌ (Kueche).",
+              "next_node_id": "amina_2",
+              "reward_vocab_id": "voc_a2_utbukh"
+            },
+            {
+              "id": "amina_1_opt_b",
+              "arabic_vocalized": "مَطْبَخٌ يَعْنِي 'Bibliothek'.",
+              "german_hint": "Bibliothek.",
+              "transliteration": "maṭbaḫun yaʿnī 'Bibliothek'.",
+              "is_correct": 0,
+              "feedback_de": "Bibliothek heisst مَكْتَبَةٌ (Wurzel ك ت ب = schreiben). مَطْبَخٌ kommt von ط ب خ (kochen) und bedeutet 'Kueche'!",
+              "next_node_id": "amina_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "amina_2",
+          "speaker": "npc",
+          "arabic_vocalized": "مُمْتَازٌ! جَرِّبِ الوَصْفَةَ الأُولَى عِنْدَ المَوْقِدِ: شَايٌ بِالنَّعْنَاعِ!",
+          "german_translation": "Ausgezeichnet! Probiere das erste Rezept an der Kochstelle aus: Arabischer Minztee!",
+          "transliteration": "mumtāzun! ǧarribi l-waṣfata l-ūlā ʿinda l-mawqid: šāyun bi-n-naʿnāʿ!",
+          "audio_id": "dlg_amina_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_zayd_stables",
+      "npc_id": "npc_zayd",
+      "npc_name_de": "Stallmeister Zayd (Oasental)",
+      "npc_name_ar": "زَيْدٌ رَاعِي الخَيْلِ",
+      "region_id": "oasental",
+      "cefr": "A2",
+      "title_de": "Reittiere fuer die Wueste",
+      "entry_node_id": "zayd_1",
+      "nodes": [
+        {
+          "id": "zayd_1",
+          "speaker": "npc",
+          "arabic_vocalized": "الصَّحْرَاءُ وَاسِعَةٌ! هَلْ تُرِيدُ أَنْ تَرْكَبَ الحِصَانَ السَّرِيعَ أَمِ الجَمَلَ؟",
+          "german_translation": "Die Wueste ist weit! Moechtest du das schnelle Pferd oder das Kamel reiten?",
+          "transliteration": "aṣ-ṣaḥrāʾu wāsiʿatun! hal turīdu an tarkaba l-ḥiṣāna s-sarīʿa ami l-ǧamala?",
+          "audio_id": "dlg_zayd_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "zayd_1_opt_a",
+              "arabic_vocalized": "أُرِيدُ أَنْ أَرْكَبَ الحِصَانَ السَّرِيعَ، شُكْرًا!",
+              "german_hint": "Ich moechte das schnelle Pferd reiten, danke!",
+              "transliteration": "urīdu an arkaba l-ḥiṣāna s-sarīʿa, šukran!",
+              "is_correct": 1,
+              "feedback_de": "Wunderbar! Du kannst ab sofort am Stall im Oasental jederzeit auf- und absteigen (Reitgeschwindigkeit aktiv).",
+              "next_node_id": "zayd_2",
+              "reward_vocab_id": "voc_a2_yarkab"
+            },
+            {
+              "id": "zayd_1_opt_b",
+              "arabic_vocalized": "أُرِيدُ أَنْ أَرْكَبَ الجَمَلَ فِي الصَّحْرَاءِ!",
+              "german_hint": "Ich moechte das Kamel in der Wueste reiten!",
+              "transliteration": "urīdu an arkaba l-ǧamala fī ṣ-ṣaḥrāʾ!",
+              "is_correct": 1,
+              "feedback_de": "Kluge Wahl! الجَمَلُ (das Kamel) ist ideal fuer die Wueste der Geheimnisse.",
+              "next_node_id": "zayd_2",
+              "reward_vocab_id": "voc_jamal"
+            }
+          ]
+        },
+        {
+          "id": "zayd_2",
+          "speaker": "npc",
+          "arabic_vocalized": "السَّرْجُ جَاهِزٌ! اِقْتَرِبْ مِنَ الحِصَانِ أَوِ الجَمَلِ وَاضْغَطْ E لِلرُّكُوبِ.",
+          "german_translation": "Der Sattel ist bereit! Gehe zum Pferd oder Kamel und druecke E zum Aufsteigen.",
+          "transliteration": "as-sarǧu ǧāhizun! iqtarib mina l-ḥiṣāni awi l-ǧamali wa-ḍġaṭ E li-r-rukūb.",
+          "audio_id": "dlg_zayd_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_mariam_desert",
+      "npc_id": "npc_mariam",
+      "npc_name_de": "Karawanenfuehrerin Mariam (Wueste)",
+      "npc_name_ar": "مَرْيَمُ قَائِدَةُ القَافِلَةِ",
+      "region_id": "wueste_der_geheimnisse",
+      "cefr": "B1",
+      "title_de": "Der Schatz der alten Karawane",
+      "entry_node_id": "mariam_1",
+      "nodes": [
+        {
+          "id": "mariam_1",
+          "speaker": "npc",
+          "arabic_vocalized": "سَافَرَتْ قَافِلَةٌ قَدِيمَةٌ أَمْسِ نَحْوَ الآثَارِ. كَتَبَ الرَّحَّالَةُ دَلِيلًا: 'اِتَّجِهْ شَمَالًا عِنْدَ البِئْرِ القَدِيمَةِ.' إِلَى أَيْنَ تَذْهَبُ؟",
+          "german_translation": "Eine alte Karawane reiste gestern Richtung Ruinen. Der Reisende schrieb einen Hinweis: 'Gehe am alten Brunnen nach Norden.' Wohin gehst du?",
+          "transliteration": "sāfarat qāfilatun qadīmatun amsi naḥwa l-āṯār. kataba r-raḥḥālatu dalīlan: 'ittaǧih šamālan ʿinda l-biʾri l-qadīma.' ilā ayna taḏhabu?",
+          "audio_id": "dlg_mariam_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "mariam_1_opt_a",
+              "arabic_vocalized": "أَتَّجِهُ شَمَالًا عِنْدَ البِئْرِ لِأَجِدَ الكَنْزَ!",
+              "german_hint": "Ich gehe beim Brunnen nach Norden, um den Schatz zu finden!",
+              "transliteration": "attaǧihu šamālan ʿinda l-biʾri li-aǧida l-kanz!",
+              "is_correct": 1,
+              "feedback_de": "Perfekt gelesen! شَمَالًا = nach Norden, البِئْرُ = der Brunnen, الكَنْزُ = der Schatz. Folge dem Hinweis in den Duenen!",
+              "next_node_id": "mariam_2",
+              "reward_vocab_id": "voc_b1_kanz"
+            },
+            {
+              "id": "mariam_1_opt_b",
+              "arabic_vocalized": "أَتَّجِهُ جَنُوبًا إِلَى المِينَاءِ.",
+              "german_hint": "Ich gehe nach Sueden zum Hafen.",
+              "transliteration": "attaǧihu ǧanūban ilā l-mīnāʾ.",
+              "is_correct": 0,
+              "feedback_de": "جَنُوبًا ist Sueden! Im Hinweis stand 'شَمَالًا' – das bedeutet Norden.",
+              "next_node_id": "mariam_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "mariam_2",
+          "speaker": "npc",
+          "arabic_vocalized": "لَنْ تَضِيعَ مَعَ البُوصَلَةِ! اِبْحَثْ عَنْ صُنْدُوقِ الكَنْزِ شَمَالَ البِئْرِ.",
+          "german_translation": "Mit dem Kompass wirst du dich nicht verirren! Suche die Schatztruhe noerdlich des Brunnens.",
+          "transliteration": "lan taḍīʿa maʿa l-būṣala! ibḥaṯ ʿan ṣundūqi l-kanzi šamāla l-biʾr.",
+          "audio_id": "dlg_mariam_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_hassan_ruins",
+      "npc_id": "npc_hassan",
+      "npc_name_de": "Astronom Hassan (Sternenruinen)",
+      "npc_name_ar": "الفَلَكِيُّ حَسَن",
+      "region_id": "wueste_der_geheimnisse",
+      "cefr": "B1",
+      "title_de": "Geheimnis des 3-Konsonanten-Wurzelsystems",
+      "entry_node_id": "hassan_1",
+      "nodes": [
+        {
+          "id": "hassan_1",
+          "speaker": "npc",
+          "arabic_vocalized": "تَأَمَّلْ هَذِهِ الكَلِمَاتِ: كِتَابٌ، مَكْتَبٌ، مَكْتَبَةٌ، كَتَبَ. مَا هُوَ الجَذْرُ الثُّلَاثِيُّ المُشْتَرَكُ؟",
+          "german_translation": "Betrachte diese Woerter: Buch, Schreibtisch, Bibliothek, er schrieb. Was ist die gemeinsame 3-Konsonanten-Wurzel?",
+          "transliteration": "taʾammal hāḏihi l-kalimāt: kitābun, maktabun, maktabatun, kataba. mā huwa l-ǧaḏru ṯ-ṯulāṯiyyu l-muštarak?",
+          "audio_id": "dlg_hassan_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "hassan_1_opt_a",
+              "arabic_vocalized": "الجَذْرُ هُوَ (ك ت ب) – وَيَدُلُّ عَلَى الكِتَابَةِ.",
+              "german_hint": "Die Wurzel ist (ك ت ب) – sie steht fuer Schreiben.",
+              "transliteration": "al-ǧaḏru huwa (k-t-b) – wa-yadullu ʿalā l-kitāba.",
+              "is_correct": 1,
+              "feedback_de": "Brillant! Wer das Wurzelsystem (الجذر) versteht, erschließt sich hunderte arabische Woerter ganz von selbst – schau dir auch den neuen Wurzel-Tab im Reisekodex an!",
+              "next_node_id": "hassan_2",
+              "reward_vocab_id": "voc_b1_jadhr"
+            },
+            {
+              "id": "hassan_1_opt_b",
+              "arabic_vocalized": "الجَذْرُ هُوَ (س ف ر).",
+              "german_hint": "Die Wurzel ist (س ف ر).",
+              "transliteration": "al-ǧaḏru huwa (s-f-r).",
+              "is_correct": 0,
+              "feedback_de": "(س ف ر) ist die Wurzel fuer 'Reisen' (سَافَرَ / مُسَافِرٌ). In كِتَاب، مَكْتَب، كَتَبَ erscheinen immer dieselben drei Konsonanten: ك – ت – ب!",
+              "next_node_id": "hassan_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "hassan_2",
+          "speaker": "npc",
+          "arabic_vocalized": "أَنْتَ الآنَ مُسْتَعِدٌّ لِقَصْرِ المَعْرِفَةِ! جَرِّبْ وَضْعَ الحَرَكَاتِ الجُزْئِيَّ (B1) فِي الرِّحْلَةِ القَادِمَةِ.",
+          "german_translation": "Du bist jetzt bereit fuer den Palast des Wissens! Probiere fuer deine naechste Etappe den Teil-Harakat-Modus (B1) aus.",
+          "transliteration": "anta l-āna mustaʿiddun li-qaṣri l-maʿrifa! ǧarrib waḍʿa l-ḥarakāti l-ǧuzʾiyya (B1) fī r-riḥlati l-qādima.",
+          "audio_id": "dlg_hassan_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "quests": [
+    {
+      "id": "q_09_bazaar_bargain",
+      "region_id": "der_grosse_basar",
+      "cefr": "A2",
+      "quest_type": "main",
+      "title_de": "Verhandeln im Grossen Basar",
+      "title_ar": "المُسَاوَمَةُ فِي السُّوقِ الكَبِيرِ",
+      "description_kid_de": "Sprich mit Teppichhaendler Hakim im Grossen Basar und handle einen fairen Preis auf Arabisch aus!",
+      "description_adult_de": "Wende Zehnerzahlen (عِشْرُونَ، ثَلَاثُونَ، خَمْسُونَ) und Handelsvokabular (غَالٍ، تَخْفِيضٌ) im Basar-Gespraech an.",
+      "reward_xp": 180,
+      "reward_coins": 60,
+      "steps": [
+        {"id":"q_09_step_1","step_order":1,"objective_type":"talk_npc","target_id":"dlg_hakim_bargain","required_count":1,"description_de":"Verhandle mit Haendler Hakim ueber den roten Teppich."}
+      ]
+    },
+    {
+      "id": "q_10_oasis_cooking",
+      "region_id": "oasental",
+      "cefr": "A2",
+      "quest_type": "region",
+      "title_de": "Die Kueche der Oase",
+      "title_ar": "مَطْبَخُ الوَاحَةِ",
+      "description_kid_de": "Besuche Koechin Amina im Oasental und bereite an der Kochstelle deinen ersten arabischen Minztee zu!",
+      "description_adult_de": "Lerne arabische Koch-Imperative (اِغْلِ، أَضِفْ، قَطِّعْ) und koche ein Rezept vollstaendig nach arabischer Anleitung.",
+      "reward_xp": 200,
+      "reward_coins": 55,
+      "steps": [
+        {"id":"q_10_step_1","step_order":1,"objective_type":"talk_npc","target_id":"dlg_amina_kitchen","required_count":1,"description_de":"Sprich mit Koechin Amina im Oasental."},
+        {"id":"q_10_step_2","step_order":2,"objective_type":"cook_recipe","target_id":"rec_mint_tea","required_count":1,"description_de":"Bereite arabischen Minztee (شَايٌ بِالنَّعْنَاعِ) an der Kochstelle zu."}
+      ]
+    },
+    {
+      "id": "q_11_oasis_home",
+      "region_id": "oasental",
+      "cefr": "A2",
+      "quest_type": "region",
+      "title_de": "Dein eigenes Haus in der Oase",
+      "title_ar": "بَيْتُكَ فِي الوَاحَةِ",
+      "description_kid_de": "Richte dein Haus im Oasental ein: Kaufe und platziere mindestens 2 Moebelstuecke und lerne ihre arabischen Namen!",
+      "description_adult_de": "Verknuepfe Raum- und Moebelvokabular (طَاوِلَةٌ، كُرْسِيٌّ، سَجَّادَةٌ، مَكْتَبٌ) durch aktives Einrichten deines Oasenhauses.",
+      "reward_xp": 180,
+      "reward_coins": 45,
+      "steps": [
+        {"id":"q_11_step_1","step_order":1,"objective_type":"place_furniture","target_id":"any_furniture","required_count":2,"description_de":"Platziere 2 Moebelstuecke in deinem Haus im Oasental."}
+      ]
+    },
+    {
+      "id": "q_12_riding_desert",
+      "region_id": "oasental",
+      "cefr": "A2",
+      "quest_type": "region",
+      "title_de": "Reiten in die Wueste",
+      "title_ar": "الرُّكُوبُ إِلَى الصَّحْرَاءِ",
+      "description_kid_de": "Sprich mit Stallmeister Zayd und steige auf dein Pferd oder Kamel, um schneller durch die Welt zu reisen!",
+      "description_adult_de": "Schalte das Reitsystem im Oasental frei und erkunde die Wueste der Geheimnisse.",
+      "reward_xp": 160,
+      "reward_coins": 40,
+      "steps": [
+        {"id":"q_12_step_1","step_order":1,"objective_type":"talk_npc","target_id":"dlg_zayd_stables","required_count":1,"description_de":"Sprich mit Stallmeister Zayd im Oasental."},
+        {"id":"q_12_step_2","step_order":2,"objective_type":"mount_animal","target_id":"any_mount","required_count":1,"description_de":"Steige auf ein Pferd (حِصَانٌ) oder Kamel (جَمَلٌ) auf."}
+      ]
+    },
+    {
+      "id": "q_13_desert_treasure",
+      "region_id": "wueste_der_geheimnisse",
+      "cefr": "B1",
+      "quest_type": "treasure",
+      "title_de": "Der Schatz noerdlich des Brunnens",
+      "title_ar": "كَنْزُ شَمَالِ البِئْرِ",
+      "description_kid_de": "Lies den Wegweiser-Hinweis bei Mariam und finde die versteckte Schatztruhe noerdlich des alten Wuestenbrunnens!",
+      "description_adult_de": "Verstehe arabische Richtungsangaben (شَمَالًا / جَنُوبًا / عِنْدَ البِئْرِ) und oeffne die Schatztruhe in den Duenen.",
+      "reward_xp": 260,
+      "reward_coins": 120,
+      "steps": [
+        {"id":"q_13_step_1","step_order":1,"objective_type":"talk_npc","target_id":"dlg_mariam_desert","required_count":1,"description_de":"Entschluessele den Hinweis bei Karawanenfuehrerin Mariam."},
+        {"id":"q_13_step_2","step_order":2,"objective_type":"open_treasure","target_id":"chest_desert_north","required_count":1,"description_de":"Finde und oeffne die Schatztruhe noerdlich des alten Brunnens."}
+      ]
+    },
+    {
+      "id": "q_14_roots_mastery",
+      "region_id": "wueste_der_geheimnisse",
+      "cefr": "B1",
+      "quest_type": "exam",
+      "title_de": "Das Geheimnis der Wortwurzeln (B1)",
+      "title_ar": "سِرُّ الجُذُورِ العَرَبِيَّةِ",
+      "description_kid_de": "Lerne bei Astronom Hassan an den Sternenruinen, wie aus 3 Buchstaben ganze Wortfamilien entstehen!",
+      "description_adult_de": "Abschluss Region 3 (B1): Beherrsche das 3-Konsonanten-Wurzelsystem (الجذر) und oeffne das Wuesten-Siegel (وَاحَة).",
+      "reward_xp": 300,
+      "reward_coins": 120,
+      "steps": [
+        {"id":"q_14_step_1","step_order":1,"objective_type":"talk_npc","target_id":"dlg_hassan_ruins","required_count":1,"description_de":"Loese Astronom Hassans Wurzel-Raetsel (ك ت ب)."},
+        {"id":"q_14_step_2","step_order":2,"objective_type":"open_gate","target_id":"gate_waha","required_count":1,"description_de":"Oeffne das alte Ruinen-Tor zum Palast des Wissens mit dem Wort وَاحَة (Oase)."}
+      ]
+    }
+  ]
+}

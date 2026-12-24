@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "language_direction": "de->ar-MSA",
   "letters": [
     {
@@ -3429,6 +3429,1190 @@
       "grammar_note_de": "",
       "audio_id": "voc_yafham",
       "arabic_unvocalized": "يفهم"
+    },
+    {
+      "id": "voc_a2_ghali",
+      "cefr": "A2",
+      "region_id": "der_grosse_basar",
+      "category": "Handel",
+      "arabic_vocalized": "غَالٍ",
+      "german": "teuer (m.)",
+      "transliteration": "ġālin",
+      "part_of_speech": "adjective",
+      "gender": "m",
+      "root_ar": "غ ل و",
+      "plural_ar": "",
+      "example_ar_vocalized": "هَذَا السِّعْرُ غَالٍ قَلِيلًا.",
+      "example_de": "Dieser Preis ist ein wenig teuer.",
+      "grammar_note_de": "Feminin: غَالِيَةٌ. Wichtig zum Verhandeln im Basar.",
+      "audio_id": "voc_a2_ghali",
+      "arabic_unvocalized": "غال"
+    },
+    {
+      "id": "voc_a2_rakhis",
+      "cefr": "A2",
+      "region_id": "der_grosse_basar",
+      "category": "Handel",
+      "arabic_vocalized": "رَخِيصٌ",
+      "german": "guenstig / billig",
+      "transliteration": "raḫīṣun",
+      "part_of_speech": "adjective",
+      "gender": "m",
+      "root_ar": "ر خ ص",
+      "plural_ar": "",
+      "example_ar_vocalized": "هَذَا سِعْرٌ رَخِيصٌ وَعَادِلٌ.",
+      "example_de": "Das ist ein guenstiger und fairer Preis.",
+      "grammar_note_de": "Gegenteil von غَالٍ (teuer).",
+      "audio_id": "voc_a2_rakhis",
+      "arabic_unvocalized": "رخيص"
+    },
+    {
+      "id": "voc_a2_sir",
+      "cefr": "A2",
+      "region_id": "der_grosse_basar",
+      "category": "Handel",
+      "arabic_vocalized": "سِعْرٌ",
+      "german": "Preis",
+      "transliteration": "siʿrun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "س ع ر",
+      "plural_ar": "أَسْعَارٌ",
+      "example_ar_vocalized": "مَا سِعْرُ السَّجَّادَةِ؟",
+      "example_de": "Was ist der Preis des Teppichs?",
+      "grammar_note_de": "Synonym zu ثَمَنٌ.",
+      "audio_id": "voc_a2_sir",
+      "arabic_unvocalized": "سعر"
+    },
+    {
+      "id": "voc_a2_takhfid",
+      "cefr": "A2",
+      "region_id": "der_grosse_basar",
+      "category": "Handel",
+      "arabic_vocalized": "تَخْفِيضٌ",
+      "german": "Rabatt / Preisnachlass",
+      "transliteration": "taḫfīḍun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "خ ف ض",
+      "plural_ar": "تَخْفِيضَاتٌ",
+      "example_ar_vocalized": "هَلْ يُمْكِنُ تَخْفِيضُ السِّعْرِ؟",
+      "example_de": "Ist ein Preisnachlass moeglich?",
+      "grammar_note_de": "Verbalnomen (Masdar) Stamm II von خَفَّضَ (senken).",
+      "audio_id": "voc_a2_takhfid",
+      "arabic_unvocalized": "تخفيض"
+    },
+    {
+      "id": "voc_a2_dinars",
+      "cefr": "A2",
+      "region_id": "der_grosse_basar",
+      "category": "Handel",
+      "arabic_vocalized": "دِينَارٌ",
+      "german": "Dinar / Goldmuenze",
+      "transliteration": "dīnārun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "",
+      "plural_ar": "دَنَانِيرُ",
+      "example_ar_vocalized": "ثَمَنُ الطَّاوِلَةِ عِشْرُونَ دِينَارًا.",
+      "example_de": "Der Preis des Tisches ist zwanzig Muenzen.",
+      "grammar_note_de": "Ab 11 steht das gezaehlte Nomen im Akkusativ Singular (دِينَارًا).",
+      "audio_id": "voc_a2_dinars",
+      "arabic_unvocalized": "دينار"
+    },
+    {
+      "id": "voc_a2_ishrun",
+      "cefr": "A2",
+      "region_id": "der_grosse_basar",
+      "category": "Zahlen",
+      "arabic_vocalized": "عِشْرُونَ",
+      "german": "Zwanzig (20)",
+      "transliteration": "ʿišrūna",
+      "part_of_speech": "number",
+      "gender": "none",
+      "root_ar": "ع ش ر",
+      "plural_ar": "",
+      "example_ar_vocalized": "لَدَيَّ عِشْرُونَ دِينَارًا.",
+      "example_de": "Ich habe zwanzig Muenzen.",
+      "grammar_note_de": "Zehnerzahlen haben im Nominativ ـُونَ, im Akkusativ/Genitiv ـِينَ.",
+      "audio_id": "voc_a2_ishrun",
+      "arabic_unvocalized": "عشرون"
+    },
+    {
+      "id": "voc_a2_thalathun",
+      "cefr": "A2",
+      "region_id": "der_grosse_basar",
+      "category": "Zahlen",
+      "arabic_vocalized": "ثَلَاثُونَ",
+      "german": "Dreissig (30)",
+      "transliteration": "ṯalāṯūna",
+      "part_of_speech": "number",
+      "gender": "none",
+      "root_ar": "ث ل ث",
+      "plural_ar": "",
+      "example_ar_vocalized": "السِّعْرُ ثَلَاثُونَ دِينَارًا.",
+      "example_de": "Der Preis ist dreissig Muenzen.",
+      "grammar_note_de": "",
+      "audio_id": "voc_a2_thalathun",
+      "arabic_unvocalized": "ثلاثون"
+    },
+    {
+      "id": "voc_a2_khamsun",
+      "cefr": "A2",
+      "region_id": "der_grosse_basar",
+      "category": "Zahlen",
+      "arabic_vocalized": "خَمْسُونَ",
+      "german": "Fuenfzig (50)",
+      "transliteration": "ḫamsūna",
+      "part_of_speech": "number",
+      "gender": "none",
+      "root_ar": "خ م س",
+      "plural_ar": "",
+      "example_ar_vocalized": "خَمْسُونَ دِينَارًا لِلسَّجَّادَةِ.",
+      "example_de": "Fuenfzig Muenzen fuer den Teppich.",
+      "grammar_note_de": "",
+      "audio_id": "voc_a2_khamsun",
+      "arabic_unvocalized": "خمسون"
+    },
+    {
+      "id": "voc_a2_mia",
+      "cefr": "A2",
+      "region_id": "der_grosse_basar",
+      "category": "Zahlen",
+      "arabic_vocalized": "مِئَةٌ",
+      "german": "Hundert (100)",
+      "transliteration": "miʾatun",
+      "part_of_speech": "number",
+      "gender": "f",
+      "root_ar": "",
+      "plural_ar": "مِئَاتٌ",
+      "example_ar_vocalized": "مِئَةُ كِتَابٍ فِي المَكْتَبَةِ.",
+      "example_de": "Hundert Buecher in der Bibliothek.",
+      "grammar_note_de": "",
+      "audio_id": "voc_a2_mia",
+      "arabic_unvocalized": "مئة"
+    },
+    {
+      "id": "voc_a2_sajjada",
+      "cefr": "A2",
+      "region_id": "oasental",
+      "category": "Haus",
+      "arabic_vocalized": "سَجَّادَةٌ",
+      "german": "Teppich",
+      "transliteration": "saǧǧādatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "س ج د",
+      "plural_ar": "سَجَّادَاتٌ",
+      "example_ar_vocalized": "السَّجَّادَةُ الحَمْرَاءُ فِي الغُرْفَةِ.",
+      "example_de": "Der rote Teppich liegt im Zimmer.",
+      "grammar_note_de": "",
+      "audio_id": "voc_a2_sajjada",
+      "arabic_unvocalized": "سجادة"
+    },
+    {
+      "id": "voc_a2_maktab",
+      "cefr": "A2",
+      "region_id": "oasental",
+      "category": "Haus",
+      "arabic_vocalized": "مَكْتَبٌ",
+      "german": "Schreibtisch / Buero",
+      "transliteration": "maktabun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ك ت ب",
+      "plural_ar": "مَكَاتِبُ",
+      "example_ar_vocalized": "أَدْرُسُ عَلَى المَكْتَبِ.",
+      "example_de": "Ich lerne am Schreibtisch.",
+      "grammar_note_de": "Wortfamilie ك ت ب (كِتَاب Buch, مَكْتَب Schreibtisch, مَكْتَبَة Bibliothek).",
+      "audio_id": "voc_a2_maktab",
+      "arabic_unvocalized": "مكتب"
+    },
+    {
+      "id": "voc_a2_misbah",
+      "cefr": "A2",
+      "region_id": "oasental",
+      "category": "Haus",
+      "arabic_vocalized": "مِصْبَاحٌ",
+      "german": "Lampe / Laterne",
+      "transliteration": "miṣbāḥun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ص ب ح",
+      "plural_ar": "مَصَابِيحُ",
+      "example_ar_vocalized": "المِصْبَاحُ يُنِيرُ البَيْتَ.",
+      "example_de": "Die Lampe erleuchtet das Haus.",
+      "grammar_note_de": "Muster مِفْعَال bildet Werkzeugnomen (aus Wurzel ص ب ح = Morgen/Licht).",
+      "audio_id": "voc_a2_misbah",
+      "arabic_unvocalized": "مصباح"
+    },
+    {
+      "id": "voc_a2_miftah",
+      "cefr": "A2",
+      "region_id": "oasental",
+      "category": "Haus",
+      "arabic_vocalized": "مِفْتَاحٌ",
+      "german": "Schluessel",
+      "transliteration": "miftāḥun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ف ت ح",
+      "plural_ar": "مَفَاتِيحُ",
+      "example_ar_vocalized": "هَذَا مِفْتَاحُ البَيْتِ الجَدِيدِ.",
+      "example_de": "Das ist der Schluessel zum neuen Haus.",
+      "grammar_note_de": "Werkzeugnomen aus Wurzel ف ت ح (oeffnen).",
+      "audio_id": "voc_a2_miftah",
+      "arabic_unvocalized": "مفتاح"
+    },
+    {
+      "id": "voc_a2_hadiqa",
+      "cefr": "A2",
+      "region_id": "oasental",
+      "category": "Haus",
+      "arabic_vocalized": "حَدِيقَةٌ",
+      "german": "Garten",
+      "transliteration": "ḥadīqatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ح د ق",
+      "plural_ar": "حَدَائِقُ",
+      "example_ar_vocalized": "حَدِيقَةُ البَيْتِ خَضْرَاءُ.",
+      "example_de": "Der Garten des Hauses ist gruen.",
+      "grammar_note_de": "Beispiel fuer eine Idafa (حَدِيقَةُ البَيْتِ = Garten des Hauses).",
+      "audio_id": "voc_a2_hadiqa",
+      "arabic_unvocalized": "حديقة"
+    },
+    {
+      "id": "voc_a2_qatti",
+      "cefr": "A2",
+      "region_id": "oasental",
+      "category": "Kochen",
+      "arabic_vocalized": "قَطِّعْ",
+      "german": "schneide! (Imperativ)",
+      "transliteration": "qaṭṭiʿ",
+      "part_of_speech": "verb",
+      "gender": "m",
+      "root_ar": "ق ط ع",
+      "plural_ar": "",
+      "example_ar_vocalized": "قَطِّعِ الطَّمَاطِمَ إِلَى قِطَعٍ صَغِيرَةٍ.",
+      "example_de": "Schneide die Tomaten in kleine Stuecke.",
+      "grammar_note_de": "Imperativ Stamm II (قَطَّعَ = zerschneiden).",
+      "audio_id": "voc_a2_qatti",
+      "arabic_unvocalized": "قطع"
+    },
+    {
+      "id": "voc_a2_adif",
+      "cefr": "A2",
+      "region_id": "oasental",
+      "category": "Kochen",
+      "arabic_vocalized": "أَضِفْ",
+      "german": "fuege hinzu! (Imperativ)",
+      "transliteration": "aḍif",
+      "part_of_speech": "verb",
+      "gender": "m",
+      "root_ar": "ض ي ف",
+      "plural_ar": "",
+      "example_ar_vocalized": "أَضِفْ قَلِيلًا مِنَ الزَّيْتِ وَالمِلْحِ.",
+      "example_de": "Fuege ein wenig Oel und Salz hinzu.",
+      "grammar_note_de": "Imperativ Stamm IV (أَضَافَ = hinzufuegen).",
+      "audio_id": "voc_a2_adif",
+      "arabic_unvocalized": "أضف"
+    },
+    {
+      "id": "voc_a2_ikhlit",
+      "cefr": "A2",
+      "region_id": "oasental",
+      "category": "Kochen",
+      "arabic_vocalized": "اِخْلِطْ",
+      "german": "mische / verruehre! (Imperativ)",
+      "transliteration": "iḫliṭ",
+      "part_of_speech": "verb",
+      "gender": "m",
+      "root_ar": "خ ل ط",
+      "plural_ar": "",
+      "example_ar_vocalized": "اِخْلِطِ الحِمَّصَ مَعَ الزَّيْتِ.",
+      "example_de": "Mische die Kichererbsen mit dem Oel.",
+      "grammar_note_de": "",
+      "audio_id": "voc_a2_ikhlit",
+      "arabic_unvocalized": "اخلط"
+    },
+    {
+      "id": "voc_a2_ighli",
+      "cefr": "A2",
+      "region_id": "oasental",
+      "category": "Kochen",
+      "arabic_vocalized": "اِغْلِ",
+      "german": "koche auf / bringe zum Kochen!",
+      "transliteration": "iġli",
+      "part_of_speech": "verb",
+      "gender": "m",
+      "root_ar": "غ ل ي",
+      "plural_ar": "",
+      "example_ar_vocalized": "اِغْلِ المَاءَ لِلشَّايِ.",
+      "example_de": "Koche das Wasser fuer den Tee auf.",
+      "grammar_note_de": "",
+      "audio_id": "voc_a2_ighli",
+      "arabic_unvocalized": "اغل"
+    },
+    {
+      "id": "voc_a2_utbukh",
+      "cefr": "A2",
+      "region_id": "oasental",
+      "category": "Kochen",
+      "arabic_vocalized": "اُطْبُخْ",
+      "german": "koche / gare! (Imperativ)",
+      "transliteration": "uṭbuḫ",
+      "part_of_speech": "verb",
+      "gender": "m",
+      "root_ar": "ط ب خ",
+      "plural_ar": "",
+      "example_ar_vocalized": "اُطْبُخِ العَدَسَ عِشْرِينَ دَقِيقَةً.",
+      "example_de": "Koche die Linsen zwanzig Minuten lang.",
+      "grammar_note_de": "Wurzel ط ب خ -> مَطْبَخٌ (Kueche), طَبَّاخٌ (Koch).",
+      "audio_id": "voc_a2_utbukh",
+      "arabic_unvocalized": "اطبخ"
+    },
+    {
+      "id": "voc_a2_tamatim",
+      "cefr": "A2",
+      "region_id": "oasental",
+      "category": "Kochen",
+      "arabic_vocalized": "طَمَاطِمُ",
+      "german": "Tomaten",
+      "transliteration": "ṭamāṭimu",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "",
+      "plural_ar": "",
+      "example_ar_vocalized": "الطَّمَاطِمُ طَازَجَةٌ وَحَمْرَاءُ.",
+      "example_de": "Die Tomaten sind frisch und rot.",
+      "grammar_note_de": "",
+      "audio_id": "voc_a2_tamatim",
+      "arabic_unvocalized": "طماطم"
+    },
+    {
+      "id": "voc_a2_nana",
+      "cefr": "A2",
+      "region_id": "oasental",
+      "category": "Kochen",
+      "arabic_vocalized": "نَعْنَاعٌ",
+      "german": "Minze",
+      "transliteration": "naʿnāʿun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ن ع ن ع",
+      "plural_ar": "",
+      "example_ar_vocalized": "الشَّايُ بِالنَّعْنَاعِ لَذِيذٌ جِدًّا.",
+      "example_de": "Minztee ist sehr koestlich.",
+      "grammar_note_de": "",
+      "audio_id": "voc_a2_nana",
+      "arabic_unvocalized": "نعناع"
+    },
+    {
+      "id": "voc_a2_hummus",
+      "cefr": "A2",
+      "region_id": "oasental",
+      "category": "Kochen",
+      "arabic_vocalized": "حِمَّصٌ",
+      "german": "Kichererbsen / Hummus",
+      "transliteration": "ḥimmaṣun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ح م ص",
+      "plural_ar": "",
+      "example_ar_vocalized": "نُحَضِّرُ الحِمَّصَ بِزَيْتِ الزَّيْتُونِ.",
+      "example_de": "Wir bereiten Hummus mit Olivenoel zu.",
+      "grammar_note_de": "",
+      "audio_id": "voc_a2_hummus",
+      "arabic_unvocalized": "حمص"
+    },
+    {
+      "id": "voc_a2_adas",
+      "cefr": "A2",
+      "region_id": "oasental",
+      "category": "Kochen",
+      "arabic_vocalized": "عَدَسٌ",
+      "german": "Linsen",
+      "transliteration": "ʿadasun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ع د س",
+      "plural_ar": "",
+      "example_ar_vocalized": "شُورْبَةُ العَدَسِ دَافِئَةٌ.",
+      "example_de": "Die Linsensuppe ist warm.",
+      "grammar_note_de": "",
+      "audio_id": "voc_a2_adas",
+      "arabic_unvocalized": "عدس"
+    },
+    {
+      "id": "voc_a2_laymun",
+      "cefr": "A2",
+      "region_id": "oasental",
+      "category": "Kochen",
+      "arabic_vocalized": "لَيْمُونٌ",
+      "german": "Zitrone",
+      "transliteration": "laymūnun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "",
+      "plural_ar": "",
+      "example_ar_vocalized": "أَضِفْ عَصِيرَ اللَّيْمُونِ.",
+      "example_de": "Fuege Zitronensaft hinzu.",
+      "grammar_note_de": "",
+      "audio_id": "voc_a2_laymun",
+      "arabic_unvocalized": "ليمون"
+    },
+    {
+      "id": "voc_a2_sukkar",
+      "cefr": "A2",
+      "region_id": "oasental",
+      "category": "Kochen",
+      "arabic_vocalized": "سُكَّرٌ",
+      "german": "Zucker",
+      "transliteration": "sukkarun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "",
+      "plural_ar": "",
+      "example_ar_vocalized": "قَلِيلٌ مِنَ السُّكَّرِ أَوِ العَسَلِ.",
+      "example_de": "Ein wenig Zucker oder Honig.",
+      "grammar_note_de": "Das deutsche Wort 'Zucker' stammt historisch vom arabischen سُكَّرٌ.",
+      "audio_id": "voc_a2_sukkar",
+      "arabic_unvocalized": "سكر"
+    },
+    {
+      "id": "voc_a2_wasfa",
+      "cefr": "A2",
+      "region_id": "oasental",
+      "category": "Kochen",
+      "arabic_vocalized": "وَصْفَةٌ",
+      "german": "Rezept / Beschreibung",
+      "transliteration": "waṣfatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "و ص ف",
+      "plural_ar": "وَصَفَاتٌ",
+      "example_ar_vocalized": "اِقْرَأِ الوَصْفَةَ قَبْلَ الطَّبْخِ.",
+      "example_de": "Lies das Rezept vor dem Kochen.",
+      "grammar_note_de": "",
+      "audio_id": "voc_a2_wasfa",
+      "arabic_unvocalized": "وصفة"
+    },
+    {
+      "id": "voc_a2_taam",
+      "cefr": "A2",
+      "region_id": "oasental",
+      "category": "Kochen",
+      "arabic_vocalized": "طَعَامٌ",
+      "german": "Essen / Speise",
+      "transliteration": "ṭaʿāmun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ط ع م",
+      "plural_ar": "أَطْعِمَةٌ",
+      "example_ar_vocalized": "الطَّعَامُ جَاهِزٌ الآنَ!",
+      "example_de": "Das Essen ist jetzt fertig!",
+      "grammar_note_de": "",
+      "audio_id": "voc_a2_taam",
+      "arabic_unvocalized": "طعام"
+    },
+    {
+      "id": "voc_a2_yarkab",
+      "cefr": "A2",
+      "region_id": "oasental",
+      "category": "Reiten",
+      "arabic_vocalized": "يَرْكَبُ",
+      "german": "er reitet / steigt auf",
+      "transliteration": "yarkabu",
+      "part_of_speech": "verb",
+      "gender": "m",
+      "root_ar": "ر ك ب",
+      "plural_ar": "",
+      "example_ar_vocalized": "أَرْكَبُ الحِصَانَ فِي الوَاحَةِ.",
+      "example_de": "Ich reite das Pferd in der Oase.",
+      "grammar_note_de": "",
+      "audio_id": "voc_a2_yarkab",
+      "arabic_unvocalized": "يركب"
+    },
+    {
+      "id": "voc_a2_sarj",
+      "cefr": "A2",
+      "region_id": "oasental",
+      "category": "Reiten",
+      "arabic_vocalized": "سَرْجٌ",
+      "german": "Sattel",
+      "transliteration": "sarǧun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "س ر ج",
+      "plural_ar": "سُرُوجٌ",
+      "example_ar_vocalized": "السَّرْجُ جَاهِزٌ عَلَى الحِصَانِ.",
+      "example_de": "Der Sattel ist auf dem Pferd bereit.",
+      "grammar_note_de": "",
+      "audio_id": "voc_a2_sarj",
+      "arabic_unvocalized": "سرج"
+    },
+    {
+      "id": "voc_a2_sari",
+      "cefr": "A2",
+      "region_id": "oasental",
+      "category": "Reiten",
+      "arabic_vocalized": "سَرِيعٌ",
+      "german": "schnell",
+      "transliteration": "sarīʿun",
+      "part_of_speech": "adjective",
+      "gender": "m",
+      "root_ar": "س ر ع",
+      "plural_ar": "",
+      "example_ar_vocalized": "الحِصَانُ سَرِيعٌ جِدًّا.",
+      "example_de": "Das Pferd ist sehr schnell.",
+      "grammar_note_de": "Gegenteil: بَطِيءٌ (langsam).",
+      "audio_id": "voc_a2_sari",
+      "arabic_unvocalized": "سريع"
+    },
+    {
+      "id": "voc_a2_alyawm",
+      "cefr": "A2",
+      "region_id": "der_grosse_basar",
+      "category": "Zeit",
+      "arabic_vocalized": "اليَوْمَ",
+      "german": "heute",
+      "transliteration": "al-yawma",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ي و م",
+      "plural_ar": "أَيَّامٌ",
+      "example_ar_vocalized": "اليَوْمَ الطَّقْسُ جَمِيلٌ.",
+      "example_de": "Heute ist das Wetter schoen.",
+      "grammar_note_de": "",
+      "audio_id": "voc_a2_alyawm",
+      "arabic_unvocalized": "اليوم"
+    },
+    {
+      "id": "voc_a2_ams",
+      "cefr": "A2",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Zeit",
+      "arabic_vocalized": "أَمْسِ",
+      "german": "gestern",
+      "transliteration": "amsi",
+      "part_of_speech": "noun",
+      "gender": "none",
+      "root_ar": "",
+      "plural_ar": "",
+      "example_ar_vocalized": "وَصَلَتِ القَافِلَةُ أَمْسِ.",
+      "example_de": "Die Karawane kam gestern an.",
+      "grammar_note_de": "Signalwort fuer die Vergangenheit (الماضي).",
+      "audio_id": "voc_a2_ams",
+      "arabic_unvocalized": "أمس"
+    },
+    {
+      "id": "voc_a2_ghadan",
+      "cefr": "A2",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Zeit",
+      "arabic_vocalized": "غَدًا",
+      "german": "morgen",
+      "transliteration": "ġadan",
+      "part_of_speech": "noun",
+      "gender": "none",
+      "root_ar": "غ د و",
+      "plural_ar": "",
+      "example_ar_vocalized": "سَأُسَافِرُ غَدًا إِلَى الوَاحَةِ.",
+      "example_de": "Ich werde morgen zur Oase reisen.",
+      "grammar_note_de": "Signalwort fuer Zukunft (سَـ / سَوْفَ + Praesens).",
+      "audio_id": "voc_a2_ghadan",
+      "arabic_unvocalized": "غدا"
+    },
+    {
+      "id": "voc_b1_qafila",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Wueste",
+      "arabic_vocalized": "قَافِلَةٌ",
+      "german": "Karawane",
+      "transliteration": "qāfilatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ق ف ل",
+      "plural_ar": "قَوَافِلُ",
+      "example_ar_vocalized": "تَتَّجِهُ القَافِلَةُ نَحْوَ الشَّرْقِ.",
+      "example_de": "Die Karawane zieht Richtung Osten.",
+      "grammar_note_de": "",
+      "audio_id": "voc_b1_qafila",
+      "arabic_unvocalized": "قافلة"
+    },
+    {
+      "id": "voc_b1_bir",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Wueste",
+      "arabic_vocalized": "بِئْرٌ",
+      "german": "Brunnen (Wuestenbrunnen)",
+      "transliteration": "biʾrun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ب أ ر",
+      "plural_ar": "آبَارٌ",
+      "example_ar_vocalized": "اِتَّجِهْ شَمَالًا عِنْدَ البِئْرِ القَدِيمَةِ.",
+      "example_de": "Gehe am alten Brunnen nach Norden.",
+      "grammar_note_de": "بِئْرٌ ist grammatikalisch feminin trotz fehlendem ة.",
+      "audio_id": "voc_b1_bir",
+      "arabic_unvocalized": "بئر"
+    },
+    {
+      "id": "voc_b1_kanz",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Wueste",
+      "arabic_vocalized": "كَنْزٌ",
+      "german": "Schatz",
+      "transliteration": "kanzun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ك ن ز",
+      "plural_ar": "كُنُوزٌ",
+      "example_ar_vocalized": "وَجَدْنَا كَنْزَ المَخْطُوطَاتِ القَدِيمَةِ!",
+      "example_de": "Wir haben den Schatz der alten Manuskripte gefunden!",
+      "grammar_note_de": "",
+      "audio_id": "voc_b1_kanz",
+      "arabic_unvocalized": "كنز"
+    },
+    {
+      "id": "voc_b1_kharita",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Wueste",
+      "arabic_vocalized": "خَرِيطَةٌ",
+      "german": "Landkarte / Schatzkarte",
+      "transliteration": "ḫarīṭatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "خ ر ط",
+      "plural_ar": "خَرَائِطُ",
+      "example_ar_vocalized": "هَذِهِ خَرِيطَةُ الصَّحْرَاءِ.",
+      "example_de": "Das ist die Karte der Wueste.",
+      "grammar_note_de": "Idafa: خَرِيطَةُ الصَّحْرَاءِ (das erste Nomen verliert الـ).",
+      "audio_id": "voc_b1_kharita",
+      "arabic_unvocalized": "خريطة"
+    },
+    {
+      "id": "voc_b1_busala",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Wueste",
+      "arabic_vocalized": "بُوصَلَةٌ",
+      "german": "Kompass",
+      "transliteration": "būṣalatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "",
+      "plural_ar": "بُوصَلَاتٌ",
+      "example_ar_vocalized": "تُشِيرُ البُوصَلَةُ إِلَى الشَّمَالِ.",
+      "example_de": "Der Kompass zeigt nach Norden.",
+      "grammar_note_de": "",
+      "audio_id": "voc_b1_busala",
+      "arabic_unvocalized": "بوصلة"
+    },
+    {
+      "id": "voc_b1_athar",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Wueste",
+      "arabic_vocalized": "آثَارٌ",
+      "german": "Ruinen / Spuren / Denkmaeler",
+      "transliteration": "āṯārun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "أ ث ر",
+      "plural_ar": "آثَارٌ",
+      "example_ar_vocalized": "تُوجَدُ نُقُوشٌ قَدِيمَةٌ فِي الآثَارِ.",
+      "example_de": "In den Ruinen gibt es alte Inschriften.",
+      "grammar_note_de": "Unbelebte Plurale werden im Arabischen wie Feminin Singular behandelt (قَدِيمَةٌ).",
+      "audio_id": "voc_b1_athar",
+      "arabic_unvocalized": "آثار"
+    },
+    {
+      "id": "voc_b1_raml",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Wueste",
+      "arabic_vocalized": "رَمْلٌ",
+      "german": "Sand",
+      "transliteration": "ramlun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ر م ل",
+      "plural_ar": "رِمَالٌ",
+      "example_ar_vocalized": "الرِّمَالُ ذَهَبِيَّةٌ عِنْدَ الغُرُوبِ.",
+      "example_de": "Der Sand ist bei Sonnenuntergang golden.",
+      "grammar_note_de": "",
+      "audio_id": "voc_b1_raml",
+      "arabic_unvocalized": "رمل"
+    },
+    {
+      "id": "voc_b1_rih",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Natur",
+      "arabic_vocalized": "رِيحٌ",
+      "german": "Wind",
+      "transliteration": "rīḥun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ر و ح",
+      "plural_ar": "رِيَاحٌ",
+      "example_ar_vocalized": "الرِّيحُ هَادِئَةٌ اللَّيْلَةَ.",
+      "example_de": "Der Wind ist heute Nacht ruhig.",
+      "grammar_note_de": "",
+      "audio_id": "voc_b1_rih",
+      "arabic_unvocalized": "ريح"
+    },
+    {
+      "id": "voc_b1_saqr",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Tiere",
+      "arabic_vocalized": "صَقْرٌ",
+      "german": "Falke",
+      "transliteration": "ṣaqrun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ص ق ر",
+      "plural_ar": "صُقُورٌ",
+      "example_ar_vocalized": "يَطِيرُ الصَّقْرُ فَوْقَ الكُثْبَانِ.",
+      "example_de": "Der Falke fliegt ueber die Duenen.",
+      "grammar_note_de": "",
+      "audio_id": "voc_b1_saqr",
+      "arabic_unvocalized": "صقر"
+    },
+    {
+      "id": "voc_b1_ghazal",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Tiere",
+      "arabic_vocalized": "غَزَالٌ",
+      "german": "Gazelle",
+      "transliteration": "ġazālun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "غ ز ل",
+      "plural_ar": "غِزْلَانٌ",
+      "example_ar_vocalized": "رَأَيْتُ غَزَالًا قُرْبَ الوَاحَةِ.",
+      "example_de": "Ich sah eine Gazelle nahe der Oase.",
+      "grammar_note_de": "Das deutsche Wort 'Gazelle' stammt vom arabischen غَزَالٌ.",
+      "audio_id": "voc_b1_ghazal",
+      "arabic_unvocalized": "غزال"
+    },
+    {
+      "id": "voc_b1_ittajih",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Navigation",
+      "arabic_vocalized": "اِتَّجِهْ",
+      "german": "wende dich / gehe in Richtung!",
+      "transliteration": "ittaǧih",
+      "part_of_speech": "verb",
+      "gender": "m",
+      "root_ar": "و ج ه",
+      "plural_ar": "",
+      "example_ar_vocalized": "اِتَّجِهْ غَرْبًا حَتَّى تَصِلَ إِلَى النَّخِيلِ.",
+      "example_de": "Gehe nach Westen, bis du die Palmen erreichst.",
+      "grammar_note_de": "Stamm VIII (اِتَّجَهَ) von Wurzel و ج ه (Gesicht/Richtung).",
+      "audio_id": "voc_b1_ittajih",
+      "arabic_unvocalized": "اتجه"
+    },
+    {
+      "id": "voc_b1_kataba",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Grammatik",
+      "arabic_vocalized": "كَتَبَ",
+      "german": "er schrieb (Vergangenheit)",
+      "transliteration": "kataba",
+      "part_of_speech": "verb",
+      "gender": "m",
+      "root_ar": "ك ت ب",
+      "plural_ar": "",
+      "example_ar_vocalized": "كَتَبَ الرَّحَّالَةُ دَلِيلًا فِي الصَّخْرِ.",
+      "example_de": "Der Reisende schrieb einen Hinweis in den Fels.",
+      "grammar_note_de": "3. Person Mask. Vergangenheit = Grundform im Woerterbuch (Wurzel ك ت ب).",
+      "audio_id": "voc_b1_kataba",
+      "arabic_unvocalized": "كتب"
+    },
+    {
+      "id": "voc_b1_wajada",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Grammatik",
+      "arabic_vocalized": "وَجَدَ",
+      "german": "er fand (Vergangenheit)",
+      "transliteration": "waǧada",
+      "part_of_speech": "verb",
+      "gender": "m",
+      "root_ar": "و ج د",
+      "plural_ar": "",
+      "example_ar_vocalized": "وَجَدْتُ المِفْتَاحَ تَحْتَ النَّخْلَةِ.",
+      "example_de": "Ich fand den Schluessel unter der Palme.",
+      "grammar_note_de": "Suffix ـتُ bedeutet 'ich' in der Vergangenheit (وَجَدْتُ = ich fand).",
+      "audio_id": "voc_b1_wajada",
+      "arabic_unvocalized": "وجد"
+    },
+    {
+      "id": "voc_b1_safara",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Grammatik",
+      "arabic_vocalized": "سَافَرَ",
+      "german": "er reiste (Vergangenheit)",
+      "transliteration": "sāfara",
+      "part_of_speech": "verb",
+      "gender": "m",
+      "root_ar": "س ف ر",
+      "plural_ar": "",
+      "example_ar_vocalized": "سَافَرَتِ القَافِلَةُ عَبْرَ الصَّحْرَاءِ.",
+      "example_de": "Die Karawane reiste durch die Wueste.",
+      "grammar_note_de": "Wurzel س ف ر -> سَفَرٌ (Reise), مُسَافِرٌ (Reisender).",
+      "audio_id": "voc_b1_safara",
+      "arabic_unvocalized": "سافر"
+    },
+    {
+      "id": "voc_b1_lam",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Grammatik",
+      "arabic_vocalized": "لَمْ",
+      "german": "nicht (Verneinung Vergangenheit)",
+      "transliteration": "lam",
+      "part_of_speech": "particle",
+      "gender": "none",
+      "root_ar": "",
+      "plural_ar": "",
+      "example_ar_vocalized": "لَمْ أَنْسَ اللُّغَةَ العَرَبِيَّةَ.",
+      "example_de": "Ich habe die arabische Sprache nicht vergessen.",
+      "grammar_note_de": "لَمْ + Jussiv (Kurzform des Praesens) verneint die Vergangenheit.",
+      "audio_id": "voc_b1_lam",
+      "arabic_unvocalized": "لم"
+    },
+    {
+      "id": "voc_b1_lan",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Grammatik",
+      "arabic_vocalized": "لَنْ",
+      "german": "werden nicht (Verneinung Zukunft)",
+      "transliteration": "lan",
+      "part_of_speech": "particle",
+      "gender": "none",
+      "root_ar": "",
+      "plural_ar": "",
+      "example_ar_vocalized": "لَنْ نَضِيعَ مَعَ البُوصَلَةِ.",
+      "example_de": "Wir werden uns mit dem Kompass nicht verirren.",
+      "grammar_note_de": "لَنْ + Konjunktiv verneint die Zukunft.",
+      "audio_id": "voc_b1_lan",
+      "arabic_unvocalized": "لن"
+    },
+    {
+      "id": "voc_b1_laysa",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Grammatik",
+      "arabic_vocalized": "لَيْسَ",
+      "german": "ist nicht (Verneinung Nominalsatz)",
+      "transliteration": "laysa",
+      "part_of_speech": "verb",
+      "gender": "m",
+      "root_ar": "",
+      "plural_ar": "",
+      "example_ar_vocalized": "الطَّرِيقُ لَيْسَ بَعِيدًا.",
+      "example_de": "Der Weg ist nicht weit.",
+      "grammar_note_de": "Verneint Nominalsaetze; das Praedikat steht im Akkusativ (بَعِيدًا).",
+      "audio_id": "voc_b1_laysa",
+      "arabic_unvocalized": "ليس"
+    },
+    {
+      "id": "voc_b1_ilm",
+      "cefr": "B1",
+      "region_id": "palast_des_wissens",
+      "category": "Wurzelsystem",
+      "arabic_vocalized": "عِلْمٌ",
+      "german": "Wissen / Wissenschaft",
+      "transliteration": "ʿilmun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ع ل م",
+      "plural_ar": "عُلُومٌ",
+      "example_ar_vocalized": "العِلْمُ نُورٌ.",
+      "example_de": "Wissen ist Licht.",
+      "grammar_note_de": "Wurzel ع ل م -> عَالِمٌ (Gelehrter), مُعَلِّمٌ (Lehrer), تَعَلَّمَ (lernen).",
+      "audio_id": "voc_b1_ilm",
+      "arabic_unvocalized": "علم"
+    },
+    {
+      "id": "voc_b1_muallim",
+      "cefr": "B1",
+      "region_id": "palast_des_wissens",
+      "category": "Wurzelsystem",
+      "arabic_vocalized": "مُعَلِّمٌ",
+      "german": "Lehrer (aus Wurzel ع ل م)",
+      "transliteration": "muʿallimun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ع ل م",
+      "plural_ar": "مُعَلِّمُونَ",
+      "example_ar_vocalized": "المُعَلِّمُ يَشْرَحُ الجَذْرَ الثُّلَاثِيَّ.",
+      "example_de": "Der Lehrer erklaert die dreikonsonantige Wurzel.",
+      "grammar_note_de": "Aktivpartizip Stamm II von عَلَّمَ (lehren).",
+      "audio_id": "voc_b1_muallim",
+      "arabic_unvocalized": "معلم"
+    },
+    {
+      "id": "voc_b1_jadhr",
+      "cefr": "B1",
+      "region_id": "palast_des_wissens",
+      "category": "Wurzelsystem",
+      "arabic_vocalized": "جَذْرٌ",
+      "german": "Wurzel (Wortwurzel im Arabischen)",
+      "transliteration": "ǧaḏrun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ج ذ ر",
+      "plural_ar": "جُذُورٌ",
+      "example_ar_vocalized": "جَذْرُ كَلِمَةِ 'كِتَاب' هُوَ (ك ت ب).",
+      "example_de": "Die Wurzel des Wortes 'Buch' ist (k-t-b).",
+      "grammar_note_de": "Fast jedes arabische Wort entsteht aus einer 3-Konsonanten-Wurzel + Wortmuster (وَزْن).",
+      "audio_id": "voc_b1_jadhr",
+      "arabic_unvocalized": "جذر"
+    },
+    {
+      "id": "voc_b1_sirr",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Wueste",
+      "arabic_vocalized": "سِرٌّ",
+      "german": "Geheimnis",
+      "transliteration": "sirrun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "س ر ر",
+      "plural_ar": "أَسْرَارٌ",
+      "example_ar_vocalized": "صَحْرَاءُ الأَسْرَارِ مَلِيئَةٌ بِالأَلْغَازِ.",
+      "example_de": "Die Wueste der Geheimnisse ist voller Raetsel.",
+      "grammar_note_de": "Plural أَسْرَارٌ (Geheimnisse).",
+      "audio_id": "voc_b1_sirr",
+      "arabic_unvocalized": "سر"
+    },
+    {
+      "id": "voc_b1_lughz",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Wueste",
+      "arabic_vocalized": "لُغْزٌ",
+      "german": "Raetsel",
+      "transliteration": "luġzun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ل غ ز",
+      "plural_ar": "أَلْغَازٌ",
+      "example_ar_vocalized": "حَلَلْنَا اللُّغْزَ بِسُهُولَةٍ.",
+      "example_de": "Wir haben das Raetsel mit Leichtigkeit geloest.",
+      "grammar_note_de": "",
+      "audio_id": "voc_b1_lughz",
+      "arabic_unvocalized": "لغز"
+    },
+    {
+      "id": "voc_b1_dalil",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Navigation",
+      "arabic_vocalized": "دَلِيلٌ",
+      "german": "Hinweis / Fuehrer / Beweis",
+      "transliteration": "dalīlun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "د ل ل",
+      "plural_ar": "أَدِلَّةٌ",
+      "example_ar_vocalized": "وَجَدْنَا دَلِيلًا عِنْدَ البِئْرِ.",
+      "example_de": "Wir fanden einen Hinweis beim Brunnen.",
+      "grammar_note_de": "",
+      "audio_id": "voc_b1_dalil",
+      "arabic_unvocalized": "دليل"
+    },
+    {
+      "id": "voc_b1_qasr",
+      "cefr": "B1",
+      "region_id": "palast_des_wissens",
+      "category": "Stadt",
+      "arabic_vocalized": "قَصْرٌ",
+      "german": "Palast",
+      "transliteration": "qaṣrun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ق ص ر",
+      "plural_ar": "قُصُورٌ",
+      "example_ar_vocalized": "قَصْرُ المَعْرِفَةِ فِي الشَّمَالِ.",
+      "example_de": "Der Palast des Wissens liegt im Norden.",
+      "grammar_note_de": "",
+      "audio_id": "voc_b1_qasr",
+      "arabic_unvocalized": "قصر"
+    },
+    {
+      "id": "voc_b1_marifa",
+      "cefr": "B1",
+      "region_id": "palast_des_wissens",
+      "category": "Wurzelsystem",
+      "arabic_vocalized": "مَعْرِفَةٌ",
+      "german": "Erkenntnis / Wissen",
+      "transliteration": "maʿrifatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ع ر ف",
+      "plural_ar": "مَعَارِفُ",
+      "example_ar_vocalized": "قَصْرُ المَعْرِفَةِ يَحْفَظُ التَّارِيخَ.",
+      "example_de": "Der Palast des Wissens bewahrt die Geschichte.",
+      "grammar_note_de": "Wurzel ع ر ف (kennen/wissen).",
+      "audio_id": "voc_b1_marifa",
+      "arabic_unvocalized": "معرفة"
+    },
+    {
+      "id": "voc_b1_qissa",
+      "cefr": "B1",
+      "region_id": "palast_des_wissens",
+      "category": "Lernen",
+      "arabic_vocalized": "قِصَّةٌ",
+      "german": "Geschichte / Erzaehlung",
+      "transliteration": "qiṣṣatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ق ص ص",
+      "plural_ar": "قِصَصٌ",
+      "example_ar_vocalized": "قَرَأْتُ قِصَّةً عَنْ قَافِلَةٍ قَدِيمَةٍ.",
+      "example_de": "Ich las eine Geschichte ueber eine alte Karawane.",
+      "grammar_note_de": "",
+      "audio_id": "voc_b1_qissa",
+      "arabic_unvocalized": "قصة"
+    },
+    {
+      "id": "voc_b1_musafir",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Wurzelsystem",
+      "arabic_vocalized": "مُسَافِرٌ",
+      "german": "Reisender",
+      "transliteration": "musāfirun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "س ف ر",
+      "plural_ar": "مُسَافِرُونَ",
+      "example_ar_vocalized": "المُسَافِرُ يَحْمِلُ خَرِيطَةً وَمَاءً.",
+      "example_de": "Der Reisende traegt eine Karte und Wasser.",
+      "grammar_note_de": "Aktivpartizip Stamm III von سَافَرَ (reisen).",
+      "audio_id": "voc_b1_musafir",
+      "arabic_unvocalized": "مسافر"
+    }
+  ],
+  "word_families": [
+    {
+      "root_ar": "ك ت ب",
+      "vocab_ids": [
+        "voc_kitab",
+        "voc_maktaba",
+        "voc_yaktub",
+        "voc_a2_maktab",
+        "voc_b1_kataba"
+      ]
+    },
+    {
+      "root_ar": "س ل م",
+      "vocab_ids": [
+        "voc_salam",
+        "voc_wa_alaykum",
+        "voc_maa_assalama"
+      ]
+    },
+    {
+      "root_ar": "أ خ و",
+      "vocab_ids": [
+        "voc_akh",
+        "voc_ukht"
+      ]
+    },
+    {
+      "root_ar": "ث ل ث",
+      "vocab_ids": [
+        "voc_thalatha",
+        "voc_a2_thalathun"
+      ]
+    },
+    {
+      "root_ar": "ث م ن",
+      "vocab_ids": [
+        "voc_kam_thaman",
+        "voc_thamaniya"
+      ]
+    },
+    {
+      "root_ar": "ج م ل",
+      "vocab_ids": [
+        "voc_jamal",
+        "voc_jamil"
+      ]
+    },
+    {
+      "root_ar": "خ م س",
+      "vocab_ids": [
+        "voc_khamsa",
+        "voc_a2_khamsun"
+      ]
+    },
+    {
+      "root_ar": "ر و د",
+      "vocab_ids": [
+        "voc_madha_turid",
+        "voc_urid"
+      ]
+    },
+    {
+      "root_ar": "س ر ر",
+      "vocab_ids": [
+        "voc_sarir",
+        "voc_b1_sirr"
+      ]
+    },
+    {
+      "root_ar": "س ف ر",
+      "vocab_ids": [
+        "voc_b1_safara",
+        "voc_b1_musafir"
+      ]
+    },
+    {
+      "root_ar": "ص ب ح",
+      "vocab_ids": [
+        "voc_sabah_alkhayr",
+        "voc_a2_misbah"
+      ]
+    },
+    {
+      "root_ar": "ط ب خ",
+      "vocab_ids": [
+        "voc_matbakh",
+        "voc_a2_utbukh"
+      ]
+    },
+    {
+      "root_ar": "ع ش ر",
+      "vocab_ids": [
+        "voc_ashara",
+        "voc_a2_ishrun"
+      ]
+    },
+    {
+      "root_ar": "ع ل م",
+      "vocab_ids": [
+        "voc_b1_ilm",
+        "voc_b1_muallim"
+      ]
     }
   ],
   "dialogues": [
@@ -3790,6 +4974,271 @@
           "options": []
         }
       ]
+    },
+    {
+      "id": "dlg_hakim_bargain",
+      "npc_id": "npc_hakim",
+      "npc_name_de": "Teppichhaendler Hakim (Basar)",
+      "npc_name_ar": "التَّاجِرُ حَكِيم",
+      "region_id": "der_grosse_basar",
+      "cefr": "A2",
+      "title_de": "Verhandeln im Grossen Basar",
+      "entry_node_id": "hakim_1",
+      "nodes": [
+        {
+          "id": "hakim_1",
+          "speaker": "npc",
+          "arabic_vocalized": "أَهْلًا بِكَ فِي السُّوقِ الكَبِيرِ! هَذِهِ سَجَّادَةٌ حَمْرَاءُ جَمِيلَةٌ. ثَمَنُهَا خَمْسُونَ دِينَارًا.",
+          "german_translation": "Willkommen im Grossen Basar! Das ist ein schoener roter Teppich. Sein Preis ist fuenfzig Muenzen.",
+          "transliteration": "ahlan bika fī s-sūqi l-kabīr! hāḏihi saǧǧādatun ḥamrāʾu ǧamīla. ṯamanuhā ḫamsūna dīnāran.",
+          "audio_id": "dlg_hakim_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "hakim_1_opt_a",
+              "arabic_vocalized": "هَذَا السِّعْرُ غَالٍ قَلِيلًا. هَلْ يُمْكِنُ تَخْفِيضُ السِّعْرِ إِلَى ثَلَاثِينَ دِينَارًا؟",
+              "german_hint": "Dieser Preis ist etwas teuer. Ist ein Rabatt auf 30 Muenzen moeglich?",
+              "transliteration": "hāḏā s-siʿru ġālin qalīlan. hal yumkinu taḫfīḍu s-siʿri ilā ṯalāṯīna dīnāran?",
+              "is_correct": 1,
+              "feedback_de": "Meisterhaft verhandelt! Du hast غَالٍ (teuer), تَخْفِيضٌ (Rabatt) und ثَلَاثِينَ (30) genau richtig eingesetzt.",
+              "next_node_id": "hakim_2",
+              "reward_vocab_id": "voc_a2_takhfid"
+            },
+            {
+              "id": "hakim_1_opt_b",
+              "arabic_vocalized": "اِغْلِ المَاءَ مِنْ فَضْلِكَ.",
+              "german_hint": "Koche bitte das Wasser auf.",
+              "transliteration": "iġli l-māʾa min faḍlika.",
+              "is_correct": 0,
+              "feedback_de": "'اِغْلِ المَاءَ' gehoert in die Kueche! Zum Verhandeln im Basar nutze غَالٍ (teuer) und تَخْفِيضٌ (Rabatt).",
+              "next_node_id": "hakim_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "hakim_2",
+          "speaker": "npc",
+          "arabic_vocalized": "مُوَافِقٌ! ثَلَاثُونَ دِينَارًا سِعْرٌ عَادِلٌ. يُمْكِنُكَ وَضْعُ السَّجَّادَةِ فِي بَيْتِكَ فِي الوَاحَةِ!",
+          "german_translation": "Einverstanden! Dreissig Muenzen ist ein fairer Preis. Du kannst den Teppich in dein Haus in der Oase legen!",
+          "transliteration": "muwāfiqun! ṯalāṯūna dīnāran siʿrun ʿādilun. yumkinuka waḍʿu s-saǧǧādati fī baytika fī l-wāḥa!",
+          "audio_id": "dlg_hakim_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_amina_kitchen",
+      "npc_id": "npc_amina",
+      "npc_name_de": "Koechin Amina (Oasental)",
+      "npc_name_ar": "الطَّبَّاخَةُ أَمِينَة",
+      "region_id": "oasental",
+      "cefr": "A2",
+      "title_de": "Kochen nach arabischen Rezepten",
+      "entry_node_id": "amina_1",
+      "nodes": [
+        {
+          "id": "amina_1",
+          "speaker": "npc",
+          "arabic_vocalized": "مَرْحَبًا فِي الوَاحَةِ! أَعْطَيْتُكَ مِفْتَاحَ بَيْتِكَ الجَدِيدِ. مَا مَعْنَى كَلِمَةِ 'مَطْبَخٌ'؟",
+          "german_translation": "Willkommen in der Oase! Ich habe dir den Schluessel zu deinem neuen Haus gegeben. Was bedeutet 'مَطْبَخٌ'?",
+          "transliteration": "marḥaban fī l-wāḥa! aʿṭaytuka miftāḥa baytika l-ǧadīd. mā maʿnā kalimati 'maṭbaḫun'?",
+          "audio_id": "dlg_amina_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "amina_1_opt_a",
+              "arabic_vocalized": "مَطْبَخٌ يَعْنِي 'Kueche' (مِنْ جَذْرِ ط ب خ).",
+              "german_hint": "Kueche (aus der Wurzel ط ب خ = kochen).",
+              "transliteration": "maṭbaḫun yaʿnī 'Kueche' (min ǧaḏri ṭ-b-ḫ).",
+              "is_correct": 1,
+              "feedback_de": "Genau! Aus der Wurzel ط ب خ entstehen طَبَخَ (kochen), طَبَّاخَةٌ (Koechin) und مَطْبَخٌ (Kueche).",
+              "next_node_id": "amina_2",
+              "reward_vocab_id": "voc_a2_utbukh"
+            },
+            {
+              "id": "amina_1_opt_b",
+              "arabic_vocalized": "مَطْبَخٌ يَعْنِي 'Bibliothek'.",
+              "german_hint": "Bibliothek.",
+              "transliteration": "maṭbaḫun yaʿnī 'Bibliothek'.",
+              "is_correct": 0,
+              "feedback_de": "Bibliothek heisst مَكْتَبَةٌ (Wurzel ك ت ب = schreiben). مَطْبَخٌ kommt von ط ب خ (kochen) und bedeutet 'Kueche'!",
+              "next_node_id": "amina_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "amina_2",
+          "speaker": "npc",
+          "arabic_vocalized": "مُمْتَازٌ! جَرِّبِ الوَصْفَةَ الأُولَى عِنْدَ المَوْقِدِ: شَايٌ بِالنَّعْنَاعِ!",
+          "german_translation": "Ausgezeichnet! Probiere das erste Rezept an der Kochstelle aus: Arabischer Minztee!",
+          "transliteration": "mumtāzun! ǧarribi l-waṣfata l-ūlā ʿinda l-mawqid: šāyun bi-n-naʿnāʿ!",
+          "audio_id": "dlg_amina_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_zayd_stables",
+      "npc_id": "npc_zayd",
+      "npc_name_de": "Stallmeister Zayd (Oasental)",
+      "npc_name_ar": "زَيْدٌ رَاعِي الخَيْلِ",
+      "region_id": "oasental",
+      "cefr": "A2",
+      "title_de": "Reittiere fuer die Wueste",
+      "entry_node_id": "zayd_1",
+      "nodes": [
+        {
+          "id": "zayd_1",
+          "speaker": "npc",
+          "arabic_vocalized": "الصَّحْرَاءُ وَاسِعَةٌ! هَلْ تُرِيدُ أَنْ تَرْكَبَ الحِصَانَ السَّرِيعَ أَمِ الجَمَلَ؟",
+          "german_translation": "Die Wueste ist weit! Moechtest du das schnelle Pferd oder das Kamel reiten?",
+          "transliteration": "aṣ-ṣaḥrāʾu wāsiʿatun! hal turīdu an tarkaba l-ḥiṣāna s-sarīʿa ami l-ǧamala?",
+          "audio_id": "dlg_zayd_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "zayd_1_opt_a",
+              "arabic_vocalized": "أُرِيدُ أَنْ أَرْكَبَ الحِصَانَ السَّرِيعَ، شُكْرًا!",
+              "german_hint": "Ich moechte das schnelle Pferd reiten, danke!",
+              "transliteration": "urīdu an arkaba l-ḥiṣāna s-sarīʿa, šukran!",
+              "is_correct": 1,
+              "feedback_de": "Wunderbar! Du kannst ab sofort am Stall im Oasental jederzeit auf- und absteigen (Reitgeschwindigkeit aktiv).",
+              "next_node_id": "zayd_2",
+              "reward_vocab_id": "voc_a2_yarkab"
+            },
+            {
+              "id": "zayd_1_opt_b",
+              "arabic_vocalized": "أُرِيدُ أَنْ أَرْكَبَ الجَمَلَ فِي الصَّحْرَاءِ!",
+              "german_hint": "Ich moechte das Kamel in der Wueste reiten!",
+              "transliteration": "urīdu an arkaba l-ǧamala fī ṣ-ṣaḥrāʾ!",
+              "is_correct": 1,
+              "feedback_de": "Kluge Wahl! الجَمَلُ (das Kamel) ist ideal fuer die Wueste der Geheimnisse.",
+              "next_node_id": "zayd_2",
+              "reward_vocab_id": "voc_jamal"
+            }
+          ]
+        },
+        {
+          "id": "zayd_2",
+          "speaker": "npc",
+          "arabic_vocalized": "السَّرْجُ جَاهِزٌ! اِقْتَرِبْ مِنَ الحِصَانِ أَوِ الجَمَلِ وَاضْغَطْ E لِلرُّكُوبِ.",
+          "german_translation": "Der Sattel ist bereit! Gehe zum Pferd oder Kamel und druecke E zum Aufsteigen.",
+          "transliteration": "as-sarǧu ǧāhizun! iqtarib mina l-ḥiṣāni awi l-ǧamali wa-ḍġaṭ E li-r-rukūb.",
+          "audio_id": "dlg_zayd_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_mariam_desert",
+      "npc_id": "npc_mariam",
+      "npc_name_de": "Karawanenfuehrerin Mariam (Wueste)",
+      "npc_name_ar": "مَرْيَمُ قَائِدَةُ القَافِلَةِ",
+      "region_id": "wueste_der_geheimnisse",
+      "cefr": "B1",
+      "title_de": "Der Schatz der alten Karawane",
+      "entry_node_id": "mariam_1",
+      "nodes": [
+        {
+          "id": "mariam_1",
+          "speaker": "npc",
+          "arabic_vocalized": "سَافَرَتْ قَافِلَةٌ قَدِيمَةٌ أَمْسِ نَحْوَ الآثَارِ. كَتَبَ الرَّحَّالَةُ دَلِيلًا: 'اِتَّجِهْ شَمَالًا عِنْدَ البِئْرِ القَدِيمَةِ.' إِلَى أَيْنَ تَذْهَبُ؟",
+          "german_translation": "Eine alte Karawane reiste gestern Richtung Ruinen. Der Reisende schrieb einen Hinweis: 'Gehe am alten Brunnen nach Norden.' Wohin gehst du?",
+          "transliteration": "sāfarat qāfilatun qadīmatun amsi naḥwa l-āṯār. kataba r-raḥḥālatu dalīlan: 'ittaǧih šamālan ʿinda l-biʾri l-qadīma.' ilā ayna taḏhabu?",
+          "audio_id": "dlg_mariam_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "mariam_1_opt_a",
+              "arabic_vocalized": "أَتَّجِهُ شَمَالًا عِنْدَ البِئْرِ لِأَجِدَ الكَنْزَ!",
+              "german_hint": "Ich gehe beim Brunnen nach Norden, um den Schatz zu finden!",
+              "transliteration": "attaǧihu šamālan ʿinda l-biʾri li-aǧida l-kanz!",
+              "is_correct": 1,
+              "feedback_de": "Perfekt gelesen! شَمَالًا = nach Norden, البِئْرُ = der Brunnen, الكَنْزُ = der Schatz. Folge dem Hinweis in den Duenen!",
+              "next_node_id": "mariam_2",
+              "reward_vocab_id": "voc_b1_kanz"
+            },
+            {
+              "id": "mariam_1_opt_b",
+              "arabic_vocalized": "أَتَّجِهُ جَنُوبًا إِلَى المِينَاءِ.",
+              "german_hint": "Ich gehe nach Sueden zum Hafen.",
+              "transliteration": "attaǧihu ǧanūban ilā l-mīnāʾ.",
+              "is_correct": 0,
+              "feedback_de": "جَنُوبًا ist Sueden! Im Hinweis stand 'شَمَالًا' – das bedeutet Norden.",
+              "next_node_id": "mariam_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "mariam_2",
+          "speaker": "npc",
+          "arabic_vocalized": "لَنْ تَضِيعَ مَعَ البُوصَلَةِ! اِبْحَثْ عَنْ صُنْدُوقِ الكَنْزِ شَمَالَ البِئْرِ.",
+          "german_translation": "Mit dem Kompass wirst du dich nicht verirren! Suche die Schatztruhe noerdlich des Brunnens.",
+          "transliteration": "lan taḍīʿa maʿa l-būṣala! ibḥaṯ ʿan ṣundūqi l-kanzi šamāla l-biʾr.",
+          "audio_id": "dlg_mariam_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_hassan_ruins",
+      "npc_id": "npc_hassan",
+      "npc_name_de": "Astronom Hassan (Sternenruinen)",
+      "npc_name_ar": "الفَلَكِيُّ حَسَن",
+      "region_id": "wueste_der_geheimnisse",
+      "cefr": "B1",
+      "title_de": "Geheimnis des 3-Konsonanten-Wurzelsystems",
+      "entry_node_id": "hassan_1",
+      "nodes": [
+        {
+          "id": "hassan_1",
+          "speaker": "npc",
+          "arabic_vocalized": "تَأَمَّلْ هَذِهِ الكَلِمَاتِ: كِتَابٌ، مَكْتَبٌ، مَكْتَبَةٌ، كَتَبَ. مَا هُوَ الجَذْرُ الثُّلَاثِيُّ المُشْتَرَكُ؟",
+          "german_translation": "Betrachte diese Woerter: Buch, Schreibtisch, Bibliothek, er schrieb. Was ist die gemeinsame 3-Konsonanten-Wurzel?",
+          "transliteration": "taʾammal hāḏihi l-kalimāt: kitābun, maktabun, maktabatun, kataba. mā huwa l-ǧaḏru ṯ-ṯulāṯiyyu l-muštarak?",
+          "audio_id": "dlg_hassan_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "hassan_1_opt_a",
+              "arabic_vocalized": "الجَذْرُ هُوَ (ك ت ب) – وَيَدُلُّ عَلَى الكِتَابَةِ.",
+              "german_hint": "Die Wurzel ist (ك ت ب) – sie steht fuer Schreiben.",
+              "transliteration": "al-ǧaḏru huwa (k-t-b) – wa-yadullu ʿalā l-kitāba.",
+              "is_correct": 1,
+              "feedback_de": "Brillant! Wer das Wurzelsystem (الجذر) versteht, erschließt sich hunderte arabische Woerter ganz von selbst – schau dir auch den neuen Wurzel-Tab im Reisekodex an!",
+              "next_node_id": "hassan_2",
+              "reward_vocab_id": "voc_b1_jadhr"
+            },
+            {
+              "id": "hassan_1_opt_b",
+              "arabic_vocalized": "الجَذْرُ هُوَ (س ف ر).",
+              "german_hint": "Die Wurzel ist (س ف ر).",
+              "transliteration": "al-ǧaḏru huwa (s-f-r).",
+              "is_correct": 0,
+              "feedback_de": "(س ف ر) ist die Wurzel fuer 'Reisen' (سَافَرَ / مُسَافِرٌ). In كِتَاب، مَكْتَب، كَتَبَ erscheinen immer dieselben drei Konsonanten: ك – ت – ب!",
+              "next_node_id": "hassan_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "hassan_2",
+          "speaker": "npc",
+          "arabic_vocalized": "أَنْتَ الآنَ مُسْتَعِدٌّ لِقَصْرِ المَعْرِفَةِ! جَرِّبْ وَضْعَ الحَرَكَاتِ الجُزْئِيَّ (B1) فِي الرِّحْلَةِ القَادِمَةِ.",
+          "german_translation": "Du bist jetzt bereit fuer den Palast des Wissens! Probiere fuer deine naechste Etappe den Teil-Harakat-Modus (B1) aus.",
+          "transliteration": "anta l-āna mustaʿiddun li-qaṣri l-maʿrifa! ǧarrib waḍʿa l-ḥarakāti l-ǧuzʾiyya (B1) fī r-riḥlati l-qādima.",
+          "audio_id": "dlg_hassan_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
     }
   ],
   "quests": [
@@ -4000,6 +5449,401 @@
           "description_de": "Bestehe die A1-Pruefung bei Gelehrte Salma."
         }
       ]
+    },
+    {
+      "id": "q_09_bazaar_bargain",
+      "region_id": "der_grosse_basar",
+      "cefr": "A2",
+      "quest_type": "main",
+      "title_de": "Verhandeln im Grossen Basar",
+      "title_ar": "المُسَاوَمَةُ فِي السُّوقِ الكَبِيرِ",
+      "description_kid_de": "Sprich mit Teppichhaendler Hakim im Grossen Basar und handle einen fairen Preis auf Arabisch aus!",
+      "description_adult_de": "Wende Zehnerzahlen (عِشْرُونَ، ثَلَاثُونَ، خَمْسُونَ) und Handelsvokabular (غَالٍ، تَخْفِيضٌ) im Basar-Gespraech an.",
+      "reward_xp": 180,
+      "reward_coins": 60,
+      "steps": [
+        {
+          "id": "q_09_step_1",
+          "step_order": 1,
+          "objective_type": "talk_npc",
+          "target_id": "dlg_hakim_bargain",
+          "required_count": 1,
+          "description_de": "Verhandle mit Haendler Hakim ueber den roten Teppich."
+        }
+      ]
+    },
+    {
+      "id": "q_10_oasis_cooking",
+      "region_id": "oasental",
+      "cefr": "A2",
+      "quest_type": "region",
+      "title_de": "Die Kueche der Oase",
+      "title_ar": "مَطْبَخُ الوَاحَةِ",
+      "description_kid_de": "Besuche Koechin Amina im Oasental und bereite an der Kochstelle deinen ersten arabischen Minztee zu!",
+      "description_adult_de": "Lerne arabische Koch-Imperative (اِغْلِ، أَضِفْ، قَطِّعْ) und koche ein Rezept vollstaendig nach arabischer Anleitung.",
+      "reward_xp": 200,
+      "reward_coins": 55,
+      "steps": [
+        {
+          "id": "q_10_step_1",
+          "step_order": 1,
+          "objective_type": "talk_npc",
+          "target_id": "dlg_amina_kitchen",
+          "required_count": 1,
+          "description_de": "Sprich mit Koechin Amina im Oasental."
+        },
+        {
+          "id": "q_10_step_2",
+          "step_order": 2,
+          "objective_type": "cook_recipe",
+          "target_id": "rec_mint_tea",
+          "required_count": 1,
+          "description_de": "Bereite arabischen Minztee (شَايٌ بِالنَّعْنَاعِ) an der Kochstelle zu."
+        }
+      ]
+    },
+    {
+      "id": "q_11_oasis_home",
+      "region_id": "oasental",
+      "cefr": "A2",
+      "quest_type": "region",
+      "title_de": "Dein eigenes Haus in der Oase",
+      "title_ar": "بَيْتُكَ فِي الوَاحَةِ",
+      "description_kid_de": "Richte dein Haus im Oasental ein: Kaufe und platziere mindestens 2 Moebelstuecke und lerne ihre arabischen Namen!",
+      "description_adult_de": "Verknuepfe Raum- und Moebelvokabular (طَاوِلَةٌ، كُرْسِيٌّ، سَجَّادَةٌ، مَكْتَبٌ) durch aktives Einrichten deines Oasenhauses.",
+      "reward_xp": 180,
+      "reward_coins": 45,
+      "steps": [
+        {
+          "id": "q_11_step_1",
+          "step_order": 1,
+          "objective_type": "place_furniture",
+          "target_id": "any_furniture",
+          "required_count": 2,
+          "description_de": "Platziere 2 Moebelstuecke in deinem Haus im Oasental."
+        }
+      ]
+    },
+    {
+      "id": "q_12_riding_desert",
+      "region_id": "oasental",
+      "cefr": "A2",
+      "quest_type": "region",
+      "title_de": "Reiten in die Wueste",
+      "title_ar": "الرُّكُوبُ إِلَى الصَّحْرَاءِ",
+      "description_kid_de": "Sprich mit Stallmeister Zayd und steige auf dein Pferd oder Kamel, um schneller durch die Welt zu reisen!",
+      "description_adult_de": "Schalte das Reitsystem im Oasental frei und erkunde die Wueste der Geheimnisse.",
+      "reward_xp": 160,
+      "reward_coins": 40,
+      "steps": [
+        {
+          "id": "q_12_step_1",
+          "step_order": 1,
+          "objective_type": "talk_npc",
+          "target_id": "dlg_zayd_stables",
+          "required_count": 1,
+          "description_de": "Sprich mit Stallmeister Zayd im Oasental."
+        },
+        {
+          "id": "q_12_step_2",
+          "step_order": 2,
+          "objective_type": "mount_animal",
+          "target_id": "any_mount",
+          "required_count": 1,
+          "description_de": "Steige auf ein Pferd (حِصَانٌ) oder Kamel (جَمَلٌ) auf."
+        }
+      ]
+    },
+    {
+      "id": "q_13_desert_treasure",
+      "region_id": "wueste_der_geheimnisse",
+      "cefr": "B1",
+      "quest_type": "treasure",
+      "title_de": "Der Schatz noerdlich des Brunnens",
+      "title_ar": "كَنْزُ شَمَالِ البِئْرِ",
+      "description_kid_de": "Lies den Wegweiser-Hinweis bei Mariam und finde die versteckte Schatztruhe noerdlich des alten Wuestenbrunnens!",
+      "description_adult_de": "Verstehe arabische Richtungsangaben (شَمَالًا / جَنُوبًا / عِنْدَ البِئْرِ) und oeffne die Schatztruhe in den Duenen.",
+      "reward_xp": 260,
+      "reward_coins": 120,
+      "steps": [
+        {
+          "id": "q_13_step_1",
+          "step_order": 1,
+          "objective_type": "talk_npc",
+          "target_id": "dlg_mariam_desert",
+          "required_count": 1,
+          "description_de": "Entschluessele den Hinweis bei Karawanenfuehrerin Mariam."
+        },
+        {
+          "id": "q_13_step_2",
+          "step_order": 2,
+          "objective_type": "open_treasure",
+          "target_id": "chest_desert_north",
+          "required_count": 1,
+          "description_de": "Finde und oeffne die Schatztruhe noerdlich des alten Brunnens."
+        }
+      ]
+    },
+    {
+      "id": "q_14_roots_mastery",
+      "region_id": "wueste_der_geheimnisse",
+      "cefr": "B1",
+      "quest_type": "exam",
+      "title_de": "Das Geheimnis der Wortwurzeln (B1)",
+      "title_ar": "سِرُّ الجُذُورِ العَرَبِيَّةِ",
+      "description_kid_de": "Lerne bei Astronom Hassan an den Sternenruinen, wie aus 3 Buchstaben ganze Wortfamilien entstehen!",
+      "description_adult_de": "Abschluss Region 3 (B1): Beherrsche das 3-Konsonanten-Wurzelsystem (الجذر) und oeffne das Wuesten-Siegel (وَاحَة).",
+      "reward_xp": 300,
+      "reward_coins": 120,
+      "steps": [
+        {
+          "id": "q_14_step_1",
+          "step_order": 1,
+          "objective_type": "talk_npc",
+          "target_id": "dlg_hassan_ruins",
+          "required_count": 1,
+          "description_de": "Loese Astronom Hassans Wurzel-Raetsel (ك ت ب)."
+        },
+        {
+          "id": "q_14_step_2",
+          "step_order": 2,
+          "objective_type": "open_gate",
+          "target_id": "gate_waha",
+          "required_count": 1,
+          "description_de": "Oeffne das alte Ruinen-Tor zum Palast des Wissens mit dem Wort وَاحَة (Oase)."
+        }
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "rec_mint_tea",
+      "cefr": "A2",
+      "name_ar": "شَايٌ بِالنَّعْنَاعِ",
+      "name_de": "Arabischer Minztee",
+      "description_de": "Ein duftender Minztee zur Begruessung im Oasenhaus.",
+      "reward_xp": 60,
+      "steps": [
+        {
+          "step_order": 1,
+          "instruction_ar": "اِغْلِ المَاءَ",
+          "instruction_de": "Koche das Wasser auf",
+          "expected_action": "boil_water",
+          "choices": [
+            {
+              "id": "boil_water",
+              "label_ar": "اِغْلِ المَاءَ",
+              "label_de": "Wasser aufkochen"
+            },
+            {
+              "id": "cut_tomato",
+              "label_ar": "قَطِّعِ الطَّمَاطِمَ",
+              "label_de": "Tomaten schneiden"
+            },
+            {
+              "id": "add_salt",
+              "label_ar": "أَضِفِ المِلْحَ",
+              "label_de": "Salz hinzufuegen"
+            }
+          ],
+          "wrong_feedback_de": "Achte auf das Verb اِغْلِ (koche auf) und المَاءَ (das Wasser)!"
+        },
+        {
+          "step_order": 2,
+          "instruction_ar": "أَضِفِ الشَّايَ وَالنَّعْنَاعَ",
+          "instruction_de": "Fuege Tee und Minze hinzu",
+          "expected_action": "add_tea_mint",
+          "choices": [
+            {
+              "id": "add_tea_mint",
+              "label_ar": "أَضِفِ الشَّايَ وَالنَّعْنَاعَ",
+              "label_de": "Tee & Minze hinzufuegen"
+            },
+            {
+              "id": "cook_lentils",
+              "label_ar": "اُطْبُخِ العَدَسَ",
+              "label_de": "Linsen kochen"
+            },
+            {
+              "id": "mix_oil",
+              "label_ar": "اِخْلِطِ الزَّيْتَ",
+              "label_de": "Oel mischen"
+            }
+          ],
+          "wrong_feedback_de": "Gesucht ist أَضِفْ (fuege hinzu) + الشَّايَ (Tee) + النَّعْنَاعَ (Minze)."
+        },
+        {
+          "step_order": 3,
+          "instruction_ar": "أَضِفْ قَلِيلًا مِنَ العَسَلِ أَوِ السُّكَّرِ",
+          "instruction_de": "Fuege ein wenig Honig oder Zucker hinzu",
+          "expected_action": "add_sweetener",
+          "choices": [
+            {
+              "id": "add_sweetener",
+              "label_ar": "أَضِفِ العَسَلَ",
+              "label_de": "Honig/Zucker hinzufuegen"
+            },
+            {
+              "id": "add_salt_2",
+              "label_ar": "أَضِفِ المِلْحَ",
+              "label_de": "Salz hinzufuegen"
+            }
+          ],
+          "wrong_feedback_de": "مِلْحٌ ist Salz – fuer suessen Minztee brauchen wir عَسَلٌ (Honig) oder سُكَّرٌ (Zucker)!"
+        }
+      ]
+    },
+    {
+      "id": "rec_hummus",
+      "cefr": "A2",
+      "name_ar": "حِمَّصٌ بِزَيْتِ الزَّيْتُونِ",
+      "name_de": "Hummus mit Olivenoel",
+      "description_de": "Klassischer Kichererbsen-Dip mit Zitrone und Olivenoel.",
+      "reward_xp": 75,
+      "steps": [
+        {
+          "step_order": 1,
+          "instruction_ar": "اِخْلِطِ الحِمَّصَ مَعَ عَصِيرِ اللَّيْمُونِ",
+          "instruction_de": "Mische die Kichererbsen mit Zitronensaft",
+          "expected_action": "mix_hummus_lemon",
+          "choices": [
+            {
+              "id": "mix_hummus_lemon",
+              "label_ar": "اِخْلِطِ الحِمَّصَ وَاللَّيْمُونَ",
+              "label_de": "Kichererbsen & Zitrone mischen"
+            },
+            {
+              "id": "boil_milk",
+              "label_ar": "اِغْلِ الحَلِيبَ",
+              "label_de": "Milch aufkochen"
+            }
+          ],
+          "wrong_feedback_de": "اِخْلِطْ bedeutet 'mische!' – kombiniert mit الحِمَّصَ (Kichererbsen) und اللَّيْمُونَ (Zitrone)."
+        },
+        {
+          "step_order": 2,
+          "instruction_ar": "أَضِفْ زَيْتَ الزَّيْتُونِ وَقَلِيلًا مِنَ المِلْحِ",
+          "instruction_de": "Fuege Olivenoel und etwas Salz hinzu",
+          "expected_action": "add_oil_salt",
+          "choices": [
+            {
+              "id": "add_oil_salt",
+              "label_ar": "أَضِفِ الزَّيْتَ وَالمِلْحَ",
+              "label_de": "Oel & Salz hinzufuegen"
+            },
+            {
+              "id": "add_honey",
+              "label_ar": "أَضِفِ العَسَلَ",
+              "label_de": "Honig hinzufuegen"
+            }
+          ],
+          "wrong_feedback_de": "زَيْتٌ = Oel und مِلْحٌ = Salz!"
+        }
+      ]
+    },
+    {
+      "id": "rec_lentil_soup",
+      "cefr": "B1",
+      "name_ar": "شُورْبَةُ العَدَسِ",
+      "name_de": "Wuerzige Linsensuppe",
+      "description_de": "Naehrhafte Suppe fuer lange Karawanenreisen durch die Wueste.",
+      "reward_xp": 90,
+      "steps": [
+        {
+          "step_order": 1,
+          "instruction_ar": "قَطِّعِ الطَّمَاطِمَ إِلَى قِطَعٍ صَغِيرَةٍ",
+          "instruction_de": "Schneide die Tomaten in kleine Stuecke",
+          "expected_action": "cut_tomatoes",
+          "choices": [
+            {
+              "id": "cut_tomatoes",
+              "label_ar": "قَطِّعِ الطَّمَاطِمَ",
+              "label_de": "Tomaten schneiden"
+            },
+            {
+              "id": "add_dates",
+              "label_ar": "أَضِفِ التَّمْرَ",
+              "label_de": "Datteln hinzufuegen"
+            }
+          ],
+          "wrong_feedback_de": "قَطِّعْ = schneide! الطَّمَاطِمَ = die Tomaten."
+        },
+        {
+          "step_order": 2,
+          "instruction_ar": "اُطْبُخِ العَدَسَ فِي المَاءِ عِشْرِينَ دَقِيقَةً",
+          "instruction_de": "Koche die Linsen zwanzig Minuten lang im Wasser",
+          "expected_action": "cook_lentils",
+          "choices": [
+            {
+              "id": "cook_lentils",
+              "label_ar": "اُطْبُخِ العَدَسَ فِي المَاءِ",
+              "label_de": "Linsen in Wasser kochen"
+            },
+            {
+              "id": "boil_tea",
+              "label_ar": "اِغْلِ الشَّايَ",
+              "label_de": "Tee aufkochen"
+            }
+          ],
+          "wrong_feedback_de": "اُطْبُخْ = koche/gare! العَدَسَ = die Linsen."
+        }
+      ]
+    }
+  ],
+  "furniture": [
+    {
+      "id": "furn_table",
+      "vocab_id": "voc_tawila",
+      "name_ar": "طَاوِلَةٌ",
+      "name_de": "Zedernholz-Tisch",
+      "price_coins": 25,
+      "room": "Wohnzimmer",
+      "color_hex": "#704224"
+    },
+    {
+      "id": "furn_chair",
+      "vocab_id": "voc_kursi",
+      "name_ar": "كُرْسِيٌّ",
+      "name_de": "Geschnitzter Stuhl",
+      "price_coins": 15,
+      "room": "Wohnzimmer",
+      "color_hex": "#85522d"
+    },
+    {
+      "id": "furn_carpet",
+      "vocab_id": "voc_a2_sajjada",
+      "name_ar": "سَجَّادَةٌ",
+      "name_de": "Roter Basar-Teppich",
+      "price_coins": 30,
+      "room": "Wohnzimmer",
+      "color_hex": "#a82e24"
+    },
+    {
+      "id": "furn_desk",
+      "vocab_id": "voc_a2_maktab",
+      "name_ar": "مَكْتَبٌ",
+      "name_de": "Lern-Schreibtisch",
+      "price_coins": 35,
+      "room": "Bibliothek",
+      "color_hex": "#5e381e"
+    },
+    {
+      "id": "furn_lamp",
+      "vocab_id": "voc_a2_misbah",
+      "name_ar": "مِصْبَاحٌ",
+      "name_de": "Messing-Laterne",
+      "price_coins": 20,
+      "room": "Bibliothek",
+      "color_hex": "#d9a738"
+    },
+    {
+      "id": "furn_bed",
+      "vocab_id": "voc_sarir",
+      "name_ar": "سَرِيرٌ",
+      "name_de": "Oasen-Bett",
+      "price_coins": 40,
+      "room": "Schlafzimmer",
+      "color_hex": "#355c7d"
     }
   ]
 }

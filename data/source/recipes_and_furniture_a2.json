@@ -1,0 +1,121 @@
+{
+  "recipes": [
+    {
+      "id": "rec_mint_tea",
+      "cefr": "A2",
+      "name_ar": "شَايٌ بِالنَّعْنَاعِ",
+      "name_de": "Arabischer Minztee",
+      "description_de": "Ein duftender Minztee zur Begruessung im Oasenhaus.",
+      "reward_xp": 60,
+      "steps": [
+        {
+          "step_order": 1,
+          "instruction_ar": "اِغْلِ المَاءَ",
+          "instruction_de": "Koche das Wasser auf",
+          "expected_action": "boil_water",
+          "choices": [
+            {"id": "boil_water", "label_ar": "اِغْلِ المَاءَ", "label_de": "Wasser aufkochen"},
+            {"id": "cut_tomato", "label_ar": "قَطِّعِ الطَّمَاطِمَ", "label_de": "Tomaten schneiden"},
+            {"id": "add_salt", "label_ar": "أَضِفِ المِلْحَ", "label_de": "Salz hinzufuegen"}
+          ],
+          "wrong_feedback_de": "Achte auf das Verb اِغْلِ (koche auf) und المَاءَ (das Wasser)!"
+        },
+        {
+          "step_order": 2,
+          "instruction_ar": "أَضِفِ الشَّايَ وَالنَّعْنَاعَ",
+          "instruction_de": "Fuege Tee und Minze hinzu",
+          "expected_action": "add_tea_mint",
+          "choices": [
+            {"id": "add_tea_mint", "label_ar": "أَضِفِ الشَّايَ وَالنَّعْنَاعَ", "label_de": "Tee & Minze hinzufuegen"},
+            {"id": "cook_lentils", "label_ar": "اُطْبُخِ العَدَسَ", "label_de": "Linsen kochen"},
+            {"id": "mix_oil", "label_ar": "اِخْلِطِ الزَّيْتَ", "label_de": "Oel mischen"}
+          ],
+          "wrong_feedback_de": "Gesucht ist أَضِفْ (fuege hinzu) + الشَّايَ (Tee) + النَّعْنَاعَ (Minze)."
+        },
+        {
+          "step_order": 3,
+          "instruction_ar": "أَضِفْ قَلِيلًا مِنَ العَسَلِ أَوِ السُّكَّرِ",
+          "instruction_de": "Fuege ein wenig Honig oder Zucker hinzu",
+          "expected_action": "add_sweetener",
+          "choices": [
+            {"id": "add_sweetener", "label_ar": "أَضِفِ العَسَلَ", "label_de": "Honig/Zucker hinzufuegen"},
+            {"id": "add_salt_2", "label_ar": "أَضِفِ المِلْحَ", "label_de": "Salz hinzufuegen"}
+          ],
+          "wrong_feedback_de": "مِلْحٌ ist Salz – fuer suessen Minztee brauchen wir عَسَلٌ (Honig) oder سُكَّرٌ (Zucker)!"
+        }
+      ]
+    },
+    {
+      "id": "rec_hummus",
+      "cefr": "A2",
+      "name_ar": "حِمَّصٌ بِزَيْتِ الزَّيْتُونِ",
+      "name_de": "Hummus mit Olivenoel",
+      "description_de": "Klassischer Kichererbsen-Dip mit Zitrone und Olivenoel.",
+      "reward_xp": 75,
+      "steps": [
+        {
+          "step_order": 1,
+          "instruction_ar": "اِخْلِطِ الحِمَّصَ مَعَ عَصِيرِ اللَّيْمُونِ",
+          "instruction_de": "Mische die Kichererbsen mit Zitronensaft",
+          "expected_action": "mix_hummus_lemon",
+          "choices": [
+            {"id": "mix_hummus_lemon", "label_ar": "اِخْلِطِ الحِمَّصَ وَاللَّيْمُونَ", "label_de": "Kichererbsen & Zitrone mischen"},
+            {"id": "boil_milk", "label_ar": "اِغْلِ الحَلِيبَ", "label_de": "Milch aufkochen"}
+          ],
+          "wrong_feedback_de": "اِخْلِطْ bedeutet 'mische!' – kombiniert mit الحِمَّصَ (Kichererbsen) und اللَّيْمُونَ (Zitrone)."
+        },
+        {
+          "step_order": 2,
+          "instruction_ar": "أَضِفْ زَيْتَ الزَّيْتُونِ وَقَلِيلًا مِنَ المِلْحِ",
+          "instruction_de": "Fuege Olivenoel und etwas Salz hinzu",
+          "expected_action": "add_oil_salt",
+          "choices": [
+            {"id": "add_oil_salt", "label_ar": "أَضِفِ الزَّيْتَ وَالمِلْحَ", "label_de": "Oel & Salz hinzufuegen"},
+            {"id": "add_honey", "label_ar": "أَضِفِ العَسَلَ", "label_de": "Honig hinzufuegen"}
+          ],
+          "wrong_feedback_de": "زَيْتٌ = Oel und مِلْحٌ = Salz!"
+        }
+      ]
+    },
+    {
+      "id": "rec_lentil_soup",
+      "cefr": "B1",
+      "name_ar": "شُورْبَةُ العَدَسِ",
+      "name_de": "Wuerzige Linsensuppe",
+      "description_de": "Naehrhafte Suppe fuer lange Karawanenreisen durch die Wueste.",
+      "reward_xp": 90,
+      "steps": [
+        {
+          "step_order": 1,
+          "instruction_ar": "قَطِّعِ الطَّمَاطِمَ إِلَى قِطَعٍ صَغِيرَةٍ",
+          "instruction_de": "Schneide die Tomaten in kleine Stuecke",
+          "expected_action": "cut_tomatoes",
+          "choices": [
+            {"id": "cut_tomatoes", "label_ar": "قَطِّعِ الطَّمَاطِمَ", "label_de": "Tomaten schneiden"},
+            {"id": "add_dates", "label_ar": "أَضِفِ التَّمْرَ", "label_de": "Datteln hinzufuegen"}
+          ],
+          "wrong_feedback_de": "قَطِّعْ = schneide! الطَّمَاطِمَ = die Tomaten."
+        },
+        {
+          "step_order": 2,
+          "instruction_ar": "اُطْبُخِ العَدَسَ فِي المَاءِ عِشْرِينَ دَقِيقَةً",
+          "instruction_de": "Koche die Linsen zwanzig Minuten lang im Wasser",
+          "expected_action": "cook_lentils",
+          "choices": [
+            {"id": "cook_lentils", "label_ar": "اُطْبُخِ العَدَسَ فِي المَاءِ", "label_de": "Linsen in Wasser kochen"},
+            {"id": "boil_tea", "label_ar": "اِغْلِ الشَّايَ", "label_de": "Tee aufkochen"}
+          ],
+          "wrong_feedback_de": "اُطْبُخْ = koche/gare! العَدَسَ = die Linsen."
+        }
+      ]
+    }
+  ],
+  "furniture": [
+    {"id": "furn_table", "vocab_id": "voc_tawila", "name_ar": "طَاوِلَةٌ", "name_de": "Zedernholz-Tisch", "price_coins": 25, "room": "Wohnzimmer", "color_hex": "#704224"},
+    {"id": "furn_chair", "vocab_id": "voc_kursi", "name_ar": "كُرْسِيٌّ", "name_de": "Geschnitzter Stuhl", "price_coins": 15, "room": "Wohnzimmer", "color_hex": "#85522d"},
+    {"id": "furn_carpet", "vocab_id": "voc_a2_sajjada", "name_ar": "سَجَّادَةٌ", "name_de": "Roter Basar-Teppich", "price_coins": 30, "room": "Wohnzimmer", "color_hex": "#a82e24"},
+    {"id": "furn_desk", "vocab_id": "voc_a2_maktab", "name_ar": "مَكْتَبٌ", "name_de": "Lern-Schreibtisch", "price_coins": 35, "room": "Bibliothek", "color_hex": "#5e381e"},
+    {"id": "furn_lamp", "vocab_id": "voc_a2_misbah", "name_ar": "مِصْبَاحٌ", "name_de": "Messing-Laterne", "price_coins": 20, "room": "Bibliothek", "color_hex": "#d9a738"},
+    {"id": "furn_bed", "vocab_id": "voc_sarir", "name_ar": "سَرِيرٌ", "name_de": "Oasen-Bett", "price_coins": 40, "room": "Schlafzimmer", "color_hex": "#355c7d"}
+  ]
+}

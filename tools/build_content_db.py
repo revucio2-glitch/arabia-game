@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """
 ARABIA - Die verlorene Sprache
-Offline Content Build & Validation Pipeline.
+Offline Content Build & Validation Pipeline (Phase 0 -> Phase 4 erweiterbar).
 
-Liest die kuratierten JSON-Quelldaten unter data/source/, prueft sprachliche und
-strukturelle Konsistenz (28 Buchstaben, Harakat-Bereinigung, Referenzen, Strichpfade)
-und erzeugt:
-  1) data/arabia_content.db         (SQLite-Datenbank nach database/schema.sql)
+Liest alle kuratierten JSON-Quelldaten unter data/source/:
+  - letters_a0.json
+  - vocabulary_*.json (alle Stufen automatisch zusammengefuehrt)
+  - dialogues_quests_*.json (alle Phasen automatisch zusammengefuehrt)
+  - recipes_and_furniture_a2.json
+
+Erzeugt:
+  1) data/arabia_content.db             (SQLite-Datenbank nach database/schema.sql)
   2) data/generated/content_bundle.json (direkt durch Godot 4 ohne Zusatz-Plugin ladbar)
 """
 
@@ -15,15 +19,15 @@ from __future__ import annotations
 import json
 import re
 import sqlite3
+from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-# Unicode-Bereich fuer arabische Harakat / Tashkeel + Tatweel
 HARAKAT_PATTERN = re.compile(r"[\u064B-\u065F\u0670\u06D6-\u06ED]")
 
 
 def strip_harakat(text: str) -> str:
-    """Entfernt arabische Vokalzeichen (Harakat/Tashkeel) fuer Suche und B2/C1-Lesemodus."""
+    """Entfernt arabische Vokalzeichen (Harakat/Tashkeel) fuer Suche und B1/B2/C1-Lesemodus."""
     return HARAKAT_PATTERN.sub("", text)
 
 
@@ -71,9 +75,15 @@ def validate_vocabulary(vocab: list[dict[str, Any]]) -> None:
 
 
 def validate_dialogues_and_quests(
-    data: dict[str, Any], vocab_ids: set[str]
+    dialogues: list[dict[str, Any]],
+    quests: list[dict[str, Any]],
+    vocab_ids: set[str],
 ) -> None:
-    for dlg in data["dialogues"]:
+    seen_dlg: set[str] = set()
+    for dlg in dialogues:
+        if dlg["id"] in seen_dlg:
+            raise ValueError(f"Doppelte Dialog-ID: {dlg['id']}")
+        seen_dlg.add(dlg["id"])
         node_ids = {node["id"] for node in dlg["nodes"]}
         if dlg["entry_node_id"] not in node_ids:
             raise ValueError(f"Dialog {dlg['id']}: entry_node_id {dlg['entry_node_id']} existiert nicht.")
@@ -86,9 +96,32 @@ def validate_dialogues_and_quests(
                 if reward_vid and reward_vid not in vocab_ids:
                     raise ValueError(f"Option {opt['id']}: unbekannte reward_vocab_id {reward_vid}.")
 
-    for quest in data["quests"]:
+    seen_q: set[str] = set()
+    for quest in quests:
+        if quest["id"] in seen_q:
+            raise ValueError(f"Doppelte Quest-ID: {quest['id']}")
+        seen_q.add(quest["id"])
         if not quest.get("steps"):
             raise ValueError(f"Quest {quest['id']} hat keine Schritte.")
+
+
+def validate_recipes_and_furniture(
+    recipes: list[dict[str, Any]],
+    furniture: list[dict[str, Any]],
+    vocab_ids: set[str],
+) -> None:
+    for r in recipes:
+        if not r.get("steps"):
+            raise ValueError(f"Rezept {r['id']} hat keine Schritte.")
+        for step in r["steps"]:
+            choice_ids = {c["id"] for c in step.get("choices", [])}
+            if step["expected_action"] not in choice_ids:
+                raise ValueError(f"Rezept {r['id']} Schritt {step['step_order']}: expected_action fehlt in choices.")
+
+    for f in furniture:
+        vid = f.get("vocab_id")
+        if vid and vid not in vocab_ids:
+            raise ValueError(f"Moebelstueck {f['id']}: unbekannte vocab_id {vid}.")
 
 
 def build(project_root: Path) -> dict[str, int]:
@@ -98,12 +131,43 @@ def build(project_root: Path) -> dict[str, int]:
 
     schema_sql = (project_root / "database" / "schema.sql").read_text(encoding="utf-8")
     letters = json.loads((source_dir / "letters_a0.json").read_text(encoding="utf-8"))
-    vocab = json.loads((source_dir / "vocabulary_a0_a1.json").read_text(encoding="utf-8"))
-    dq = json.loads((source_dir / "dialogues_quests_phase1.json").read_text(encoding="utf-8"))
+
+    vocab: list[dict[str, Any]] = []
+    for vf in sorted(source_dir.glob("vocabulary_*.json")):
+        vocab.extend(json.loads(vf.read_text(encoding="utf-8")))
+
+    dialogues: list[dict[str, Any]] = []
+    quests: list[dict[str, Any]] = []
+    for dqf in sorted(source_dir.glob("dialogues_quests_*.json")):
+        payload = json.loads(dqf.read_text(encoding="utf-8"))
+        dialogues.extend(payload.get("dialogues", []))
+        quests.extend(payload.get("quests", []))
+
+    recipes: list[dict[str, Any]] = []
+    furniture: list[dict[str, Any]] = []
+    rf_path = source_dir / "recipes_and_furniture_a2.json"
+    if rf_path.is_file():
+        rf_data = json.loads(rf_path.read_text(encoding="utf-8"))
+        recipes = rf_data.get("recipes", [])
+        furniture = rf_data.get("furniture", [])
 
     validate_letters(letters)
     validate_vocabulary(vocab)
-    validate_dialogues_and_quests(dq, {v["id"] for v in vocab})
+    vocab_ids = {v["id"] for v in vocab}
+    validate_dialogues_and_quests(dialogues, quests, vocab_ids)
+    validate_recipes_and_furniture(recipes, furniture, vocab_ids)
+
+    # Wortfamilien nach 3-Konsonanten-Wurzel (الجذر) fuer den B1-Kodex gruppieren
+    roots_map: dict[str, list[str]] = defaultdict(list)
+    for v in vocab:
+        root = str(v.get("root_ar", "")).strip()
+        if root:
+            roots_map[root].append(v["id"])
+    word_families = [
+        {"root_ar": root, "vocab_ids": vids}
+        for root, vids in sorted(roots_map.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+        if len(vids) >= 2
+    ]
 
     db_path = project_root / "data" / "arabia_content.db"
     if db_path.exists():
@@ -155,7 +219,7 @@ def build(project_root: Path) -> dict[str, int]:
                 ),
             )
 
-        for dlg in dq["dialogues"]:
+        for dlg in dialogues:
             conn.execute(
                 """
                 INSERT INTO dialogues (
@@ -196,7 +260,7 @@ def build(project_root: Path) -> dict[str, int]:
                         ),
                     )
 
-        for q in dq["quests"]:
+        for q in quests:
             conn.execute(
                 """
                 INSERT INTO quests (
@@ -224,17 +288,60 @@ def build(project_root: Path) -> dict[str, int]:
                     ),
                 )
 
+        for r in recipes:
+            conn.execute(
+                """
+                INSERT INTO recipes (id, cefr, name_ar, name_de, description_de, reward_xp)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (r["id"], r["cefr"], r["name_ar"], r["name_de"], r["description_de"], int(r["reward_xp"])),
+            )
+            for step in r["steps"]:
+                conn.execute(
+                    """
+                    INSERT INTO recipe_steps (
+                        id, recipe_id, step_order, instruction_ar, instruction_de,
+                        expected_action, choices_json, wrong_feedback_de
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        f"{r['id']}_s{step['step_order']}",
+                        r["id"],
+                        int(step["step_order"]),
+                        step["instruction_ar"],
+                        step["instruction_de"],
+                        step["expected_action"],
+                        json.dumps(step["choices"], ensure_ascii=False),
+                        step["wrong_feedback_de"],
+                    ),
+                )
+
+        for f in furniture:
+            conn.execute(
+                """
+                INSERT INTO furniture (id, vocab_id, name_ar, name_de, price_coins, room, color_hex)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    f["id"], f.get("vocab_id"), f["name_ar"], f["name_de"],
+                    int(f["price_coins"]), f["room"], f["color_hex"],
+                ),
+            )
+
         conn.commit()
     finally:
         conn.close()
 
     bundle = {
-        "schema_version": 1,
+        "schema_version": 2,
         "language_direction": "de->ar-MSA",
         "letters": letters,
         "vocabulary": vocab,
-        "dialogues": dq["dialogues"],
-        "quests": dq["quests"],
+        "word_families": word_families,
+        "dialogues": dialogues,
+        "quests": quests,
+        "recipes": recipes,
+        "furniture": furniture,
     }
     bundle_path = generated_dir / "content_bundle.json"
     bundle_path.write_text(json.dumps(bundle, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -242,8 +349,11 @@ def build(project_root: Path) -> dict[str, int]:
     return {
         "letters": len(letters),
         "vocabulary": len(vocab),
-        "dialogues": len(dq["dialogues"]),
-        "quests": len(dq["quests"]),
+        "word_families": len(word_families),
+        "dialogues": len(dialogues),
+        "quests": len(quests),
+        "recipes": len(recipes),
+        "furniture": len(furniture),
     }
 
 
@@ -251,6 +361,7 @@ if __name__ == "__main__":
     root = Path(__file__).resolve().parent.parent
     stats = build(root)
     print(
-        f"Build erfolgreich: {stats['letters']} Buchstaben, {stats['vocabulary']} Vokabeln, "
-        f"{stats['dialogues']} Dialoge, {stats['quests']} Quests -> SQLite & JSON erzeugt."
+        f"Build erfolgreich: {stats['letters']} Buchstaben, {stats['vocabulary']} Vokabeln "
+        f"({stats['word_families']} Wortfamilien), {stats['dialogues']} Dialoge, "
+        f"{stats['quests']} Quests, {stats['recipes']} Rezepte, {stats['furniture']} Moebel -> SQLite & JSON."
     )

@@ -129,6 +129,66 @@ voc_qadim,vocab_A1,قَدِيمٌ,qadīmun,"alt (Dinge/Orte, m.)",assets/audio/v
 voc_yaktub,vocab_A1,يَكْتُبُ,yaktubu,er schreibt (Wurzel: schreiben),assets/audio/voice/voc_yaktub.ogg,assets/audio/voice/voc_yaktub_slow.ogg
 voc_yaqra,vocab_A1,يَقْرَأُ,yaqraʾu,er liest (Wurzel: lesen),assets/audio/voice/voc_yaqra.ogg,assets/audio/voice/voc_yaqra_slow.ogg
 voc_yafham,vocab_A1,يَفْهَمُ,yafhamu,er versteht (Wurzel: verstehen),assets/audio/voice/voc_yafham.ogg,assets/audio/voice/voc_yafham_slow.ogg
+voc_a2_ghali,vocab_A2,غَالٍ,ġālin,teuer (m.),assets/audio/voice/voc_a2_ghali.ogg,assets/audio/voice/voc_a2_ghali_slow.ogg
+voc_a2_rakhis,vocab_A2,رَخِيصٌ,raḫīṣun,guenstig / billig,assets/audio/voice/voc_a2_rakhis.ogg,assets/audio/voice/voc_a2_rakhis_slow.ogg
+voc_a2_sir,vocab_A2,سِعْرٌ,siʿrun,Preis,assets/audio/voice/voc_a2_sir.ogg,assets/audio/voice/voc_a2_sir_slow.ogg
+voc_a2_takhfid,vocab_A2,تَخْفِيضٌ,taḫfīḍun,Rabatt / Preisnachlass,assets/audio/voice/voc_a2_takhfid.ogg,assets/audio/voice/voc_a2_takhfid_slow.ogg
+voc_a2_dinars,vocab_A2,دِينَارٌ,dīnārun,Dinar / Goldmuenze,assets/audio/voice/voc_a2_dinars.ogg,assets/audio/voice/voc_a2_dinars_slow.ogg
+voc_a2_ishrun,vocab_A2,عِشْرُونَ,ʿišrūna,Zwanzig (20),assets/audio/voice/voc_a2_ishrun.ogg,assets/audio/voice/voc_a2_ishrun_slow.ogg
+voc_a2_thalathun,vocab_A2,ثَلَاثُونَ,ṯalāṯūna,Dreissig (30),assets/audio/voice/voc_a2_thalathun.ogg,assets/audio/voice/voc_a2_thalathun_slow.ogg
+voc_a2_khamsun,vocab_A2,خَمْسُونَ,ḫamsūna,Fuenfzig (50),assets/audio/voice/voc_a2_khamsun.ogg,assets/audio/voice/voc_a2_khamsun_slow.ogg
+voc_a2_mia,vocab_A2,مِئَةٌ,miʾatun,Hundert (100),assets/audio/voice/voc_a2_mia.ogg,assets/audio/voice/voc_a2_mia_slow.ogg
+voc_a2_sajjada,vocab_A2,سَجَّادَةٌ,saǧǧādatun,Teppich,assets/audio/voice/voc_a2_sajjada.ogg,assets/audio/voice/voc_a2_sajjada_slow.ogg
+voc_a2_maktab,vocab_A2,مَكْتَبٌ,maktabun,Schreibtisch / Buero,assets/audio/voice/voc_a2_maktab.ogg,assets/audio/voice/voc_a2_maktab_slow.ogg
+voc_a2_misbah,vocab_A2,مِصْبَاحٌ,miṣbāḥun,Lampe / Laterne,assets/audio/voice/voc_a2_misbah.ogg,assets/audio/voice/voc_a2_misbah_slow.ogg
+voc_a2_miftah,vocab_A2,مِفْتَاحٌ,miftāḥun,Schluessel,assets/audio/voice/voc_a2_miftah.ogg,assets/audio/voice/voc_a2_miftah_slow.ogg
+voc_a2_hadiqa,vocab_A2,حَدِيقَةٌ,ḥadīqatun,Garten,assets/audio/voice/voc_a2_hadiqa.ogg,assets/audio/voice/voc_a2_hadiqa_slow.ogg
+voc_a2_qatti,vocab_A2,قَطِّعْ,qaṭṭiʿ,schneide! (Imperativ),assets/audio/voice/voc_a2_qatti.ogg,assets/audio/voice/voc_a2_qatti_slow.ogg
+voc_a2_adif,vocab_A2,أَضِفْ,aḍif,fuege hinzu! (Imperativ),assets/audio/voice/voc_a2_adif.ogg,assets/audio/voice/voc_a2_adif_slow.ogg
+voc_a2_ikhlit,vocab_A2,اِخْلِطْ,iḫliṭ,mische / verruehre! (Imperativ),assets/audio/voice/voc_a2_ikhlit.ogg,assets/audio/voice/voc_a2_ikhlit_slow.ogg
+voc_a2_ighli,vocab_A2,اِغْلِ,iġli,koche auf / bringe zum Kochen!,assets/audio/voice/voc_a2_ighli.ogg,assets/audio/voice/voc_a2_ighli_slow.ogg
+voc_a2_utbukh,vocab_A2,اُطْبُخْ,uṭbuḫ,koche / gare! (Imperativ),assets/audio/voice/voc_a2_utbukh.ogg,assets/audio/voice/voc_a2_utbukh_slow.ogg
+voc_a2_tamatim,vocab_A2,طَمَاطِمُ,ṭamāṭimu,Tomaten,assets/audio/voice/voc_a2_tamatim.ogg,assets/audio/voice/voc_a2_tamatim_slow.ogg
+voc_a2_nana,vocab_A2,نَعْنَاعٌ,naʿnāʿun,Minze,assets/audio/voice/voc_a2_nana.ogg,assets/audio/voice/voc_a2_nana_slow.ogg
+voc_a2_hummus,vocab_A2,حِمَّصٌ,ḥimmaṣun,Kichererbsen / Hummus,assets/audio/voice/voc_a2_hummus.ogg,assets/audio/voice/voc_a2_hummus_slow.ogg
+voc_a2_adas,vocab_A2,عَدَسٌ,ʿadasun,Linsen,assets/audio/voice/voc_a2_adas.ogg,assets/audio/voice/voc_a2_adas_slow.ogg
+voc_a2_laymun,vocab_A2,لَيْمُونٌ,laymūnun,Zitrone,assets/audio/voice/voc_a2_laymun.ogg,assets/audio/voice/voc_a2_laymun_slow.ogg
+voc_a2_sukkar,vocab_A2,سُكَّرٌ,sukkarun,Zucker,assets/audio/voice/voc_a2_sukkar.ogg,assets/audio/voice/voc_a2_sukkar_slow.ogg
+voc_a2_wasfa,vocab_A2,وَصْفَةٌ,waṣfatun,Rezept / Beschreibung,assets/audio/voice/voc_a2_wasfa.ogg,assets/audio/voice/voc_a2_wasfa_slow.ogg
+voc_a2_taam,vocab_A2,طَعَامٌ,ṭaʿāmun,Essen / Speise,assets/audio/voice/voc_a2_taam.ogg,assets/audio/voice/voc_a2_taam_slow.ogg
+voc_a2_yarkab,vocab_A2,يَرْكَبُ,yarkabu,er reitet / steigt auf,assets/audio/voice/voc_a2_yarkab.ogg,assets/audio/voice/voc_a2_yarkab_slow.ogg
+voc_a2_sarj,vocab_A2,سَرْجٌ,sarǧun,Sattel,assets/audio/voice/voc_a2_sarj.ogg,assets/audio/voice/voc_a2_sarj_slow.ogg
+voc_a2_sari,vocab_A2,سَرِيعٌ,sarīʿun,schnell,assets/audio/voice/voc_a2_sari.ogg,assets/audio/voice/voc_a2_sari_slow.ogg
+voc_a2_alyawm,vocab_A2,اليَوْمَ,al-yawma,heute,assets/audio/voice/voc_a2_alyawm.ogg,assets/audio/voice/voc_a2_alyawm_slow.ogg
+voc_a2_ams,vocab_A2,أَمْسِ,amsi,gestern,assets/audio/voice/voc_a2_ams.ogg,assets/audio/voice/voc_a2_ams_slow.ogg
+voc_a2_ghadan,vocab_A2,غَدًا,ġadan,morgen,assets/audio/voice/voc_a2_ghadan.ogg,assets/audio/voice/voc_a2_ghadan_slow.ogg
+voc_b1_qafila,vocab_B1,قَافِلَةٌ,qāfilatun,Karawane,assets/audio/voice/voc_b1_qafila.ogg,assets/audio/voice/voc_b1_qafila_slow.ogg
+voc_b1_bir,vocab_B1,بِئْرٌ,biʾrun,Brunnen (Wuestenbrunnen),assets/audio/voice/voc_b1_bir.ogg,assets/audio/voice/voc_b1_bir_slow.ogg
+voc_b1_kanz,vocab_B1,كَنْزٌ,kanzun,Schatz,assets/audio/voice/voc_b1_kanz.ogg,assets/audio/voice/voc_b1_kanz_slow.ogg
+voc_b1_kharita,vocab_B1,خَرِيطَةٌ,ḫarīṭatun,Landkarte / Schatzkarte,assets/audio/voice/voc_b1_kharita.ogg,assets/audio/voice/voc_b1_kharita_slow.ogg
+voc_b1_busala,vocab_B1,بُوصَلَةٌ,būṣalatun,Kompass,assets/audio/voice/voc_b1_busala.ogg,assets/audio/voice/voc_b1_busala_slow.ogg
+voc_b1_athar,vocab_B1,آثَارٌ,āṯārun,Ruinen / Spuren / Denkmaeler,assets/audio/voice/voc_b1_athar.ogg,assets/audio/voice/voc_b1_athar_slow.ogg
+voc_b1_raml,vocab_B1,رَمْلٌ,ramlun,Sand,assets/audio/voice/voc_b1_raml.ogg,assets/audio/voice/voc_b1_raml_slow.ogg
+voc_b1_rih,vocab_B1,رِيحٌ,rīḥun,Wind,assets/audio/voice/voc_b1_rih.ogg,assets/audio/voice/voc_b1_rih_slow.ogg
+voc_b1_saqr,vocab_B1,صَقْرٌ,ṣaqrun,Falke,assets/audio/voice/voc_b1_saqr.ogg,assets/audio/voice/voc_b1_saqr_slow.ogg
+voc_b1_ghazal,vocab_B1,غَزَالٌ,ġazālun,Gazelle,assets/audio/voice/voc_b1_ghazal.ogg,assets/audio/voice/voc_b1_ghazal_slow.ogg
+voc_b1_ittajih,vocab_B1,اِتَّجِهْ,ittaǧih,wende dich / gehe in Richtung!,assets/audio/voice/voc_b1_ittajih.ogg,assets/audio/voice/voc_b1_ittajih_slow.ogg
+voc_b1_kataba,vocab_B1,كَتَبَ,kataba,er schrieb (Vergangenheit),assets/audio/voice/voc_b1_kataba.ogg,assets/audio/voice/voc_b1_kataba_slow.ogg
+voc_b1_wajada,vocab_B1,وَجَدَ,waǧada,er fand (Vergangenheit),assets/audio/voice/voc_b1_wajada.ogg,assets/audio/voice/voc_b1_wajada_slow.ogg
+voc_b1_safara,vocab_B1,سَافَرَ,sāfara,er reiste (Vergangenheit),assets/audio/voice/voc_b1_safara.ogg,assets/audio/voice/voc_b1_safara_slow.ogg
+voc_b1_lam,vocab_B1,لَمْ,lam,nicht (Verneinung Vergangenheit),assets/audio/voice/voc_b1_lam.ogg,assets/audio/voice/voc_b1_lam_slow.ogg
+voc_b1_lan,vocab_B1,لَنْ,lan,werden nicht (Verneinung Zukunft),assets/audio/voice/voc_b1_lan.ogg,assets/audio/voice/voc_b1_lan_slow.ogg
+voc_b1_laysa,vocab_B1,لَيْسَ,laysa,ist nicht (Verneinung Nominalsatz),assets/audio/voice/voc_b1_laysa.ogg,assets/audio/voice/voc_b1_laysa_slow.ogg
+voc_b1_ilm,vocab_B1,عِلْمٌ,ʿilmun,Wissen / Wissenschaft,assets/audio/voice/voc_b1_ilm.ogg,assets/audio/voice/voc_b1_ilm_slow.ogg
+voc_b1_muallim,vocab_B1,مُعَلِّمٌ,muʿallimun,Lehrer (aus Wurzel ع ل م),assets/audio/voice/voc_b1_muallim.ogg,assets/audio/voice/voc_b1_muallim_slow.ogg
+voc_b1_jadhr,vocab_B1,جَذْرٌ,ǧaḏrun,Wurzel (Wortwurzel im Arabischen),assets/audio/voice/voc_b1_jadhr.ogg,assets/audio/voice/voc_b1_jadhr_slow.ogg
+voc_b1_sirr,vocab_B1,سِرٌّ,sirrun,Geheimnis,assets/audio/voice/voc_b1_sirr.ogg,assets/audio/voice/voc_b1_sirr_slow.ogg
+voc_b1_lughz,vocab_B1,لُغْزٌ,luġzun,Raetsel,assets/audio/voice/voc_b1_lughz.ogg,assets/audio/voice/voc_b1_lughz_slow.ogg
+voc_b1_dalil,vocab_B1,دَلِيلٌ,dalīlun,Hinweis / Fuehrer / Beweis,assets/audio/voice/voc_b1_dalil.ogg,assets/audio/voice/voc_b1_dalil_slow.ogg
+voc_b1_qasr,vocab_B1,قَصْرٌ,qaṣrun,Palast,assets/audio/voice/voc_b1_qasr.ogg,assets/audio/voice/voc_b1_qasr_slow.ogg
+voc_b1_marifa,vocab_B1,مَعْرِفَةٌ,maʿrifatun,Erkenntnis / Wissen,assets/audio/voice/voc_b1_marifa.ogg,assets/audio/voice/voc_b1_marifa_slow.ogg
+voc_b1_qissa,vocab_B1,قِصَّةٌ,qiṣṣatun,Geschichte / Erzaehlung,assets/audio/voice/voc_b1_qissa.ogg,assets/audio/voice/voc_b1_qissa_slow.ogg
+voc_b1_musafir,vocab_B1,مُسَافِرٌ,musāfirun,Reisender,assets/audio/voice/voc_b1_musafir.ogg,assets/audio/voice/voc_b1_musafir_slow.ogg
 dlg_karim_1,dialogue_dlg_karim_intro,السَّلَامُ عَلَيْكُمْ! مَرْحَبًا بِكَ فِي مَدِينَةِ الحُرُوفِ.,as-salāmu ʿalaykum! marḥaban bika fī madīnati l-ḥurūf.,Friede sei mit euch! Willkommen in der Stadt der Buchstaben.,assets/audio/voice/dlg_karim_1.ogg,assets/audio/voice/dlg_karim_1_slow.ogg
 dlg_karim_2,dialogue_dlg_karim_intro,انْظُرْ إِلَى البَابِ الكَبِيرِ. حُرُوفُهُ مَفْقُودَةٌ! هَلْ تَعْرِفُ كَلِمَةَ 'Tor' بِالعَرَبِيَّةِ؟,unẓur ilā l-bābi l-kabīr. ḥurūfuhu mafqūda! hal taʿrifu kalimata 'Tor' bi-l-ʿarabiyya?,Schau auf das grosse Tor. Seine Buchstaben sind verschwunden! Kennst du das Wort fuer 'Tor' auf Arabisch?,assets/audio/voice/dlg_karim_2.ogg,assets/audio/voice/dlg_karim_2_slow.ogg
 dlg_karim_3,dialogue_dlg_karim_intro,مُمْتَازٌ! ابْحَثْ عَنِ الحُرُوفِ فِي أَحْيَاءِ المَدِينَةِ ثُمَّ افْتَحِ البَابَ.,mumtāzun! ibḥaṯ ʿani l-ḥurūfi fī aḥyāʾi l-madīnati ṯumma ftaḥi l-bāb.,Ausgezeichnet! Suche die Buchstaben in den Vierteln der Stadt und oeffne dann das Tor.,assets/audio/voice/dlg_karim_3.ogg,assets/audio/voice/dlg_karim_3_slow.ogg
@@ -142,3 +202,20 @@ dlg_yusuf_1,dialogue_dlg_yusuf_bazaar,مَرْحَبًا فِي السُّوقِ
 dlg_yusuf_2,dialogue_dlg_yusuf_bazaar,مُمْتَازٌ! تَفَضَّلْ تَمْرًا حُلْوًا هَدِيَّةً لَكَ.,mumtāzun! tafaḍḍal tamran ḥulwan hadiyyatan laka.,Ausgezeichnet! Hier hast du suesse Datteln als Geschenk.,assets/audio/voice/dlg_yusuf_2.ogg,assets/audio/voice/dlg_yusuf_2_slow.ogg
 dlg_salma_1,dialogue_dlg_salma_exam,أَهْلًا بِكَ! هَلْ أَنْتَ مُسْتَعِدٌّ لِاخْتِبَارِ مَدِينَةِ الحُرُوفِ؟ أَيُّ جُمْلَةٍ صَحِيحَةٌ نَحْوِيًّا؟,ahlan bika! hal anta mustaʿiddun li-ḫtibāri madīnati l-ḥurūf? ayyu ǧumlatin ṣaḥīḥatun naḥwiyyan?,Willkommen! Bist du bereit fuer die Pruefung der Stadt der Buchstaben? Welcher Satz ist grammatikalisch richtig?,assets/audio/voice/dlg_salma_1.ogg,assets/audio/voice/dlg_salma_1_slow.ogg
 dlg_salma_2,dialogue_dlg_salma_exam,مَبْرُوكٌ! نَجَحْتَ فِي اخْتِبَارِ مَدِينَةِ الحُرُوفِ. الطَّرِيقُ إِلَى السُّوقِ الكَبِيرِ مَفْتُوحٌ لَكَ!,mabrūkun! naǧaḥta fī ḫtibāri madīnati l-ḥurūf. aṭ-ṭarīqu ilā s-sūqi l-kabīri maftūḥun laka!,Herzlichen Glueckwunsch! Du hast die Pruefung der Stadt der Buchstaben bestanden. Der Weg zum Grossen Basar steht dir offen!,assets/audio/voice/dlg_salma_2.ogg,assets/audio/voice/dlg_salma_2_slow.ogg
+dlg_hakim_1,dialogue_dlg_hakim_bargain,أَهْلًا بِكَ فِي السُّوقِ الكَبِيرِ! هَذِهِ سَجَّادَةٌ حَمْرَاءُ جَمِيلَةٌ. ثَمَنُهَا خَمْسُونَ دِينَارًا.,ahlan bika fī s-sūqi l-kabīr! hāḏihi saǧǧādatun ḥamrāʾu ǧamīla. ṯamanuhā ḫamsūna dīnāran.,Willkommen im Grossen Basar! Das ist ein schoener roter Teppich. Sein Preis ist fuenfzig Muenzen.,assets/audio/voice/dlg_hakim_1.ogg,assets/audio/voice/dlg_hakim_1_slow.ogg
+dlg_hakim_2,dialogue_dlg_hakim_bargain,مُوَافِقٌ! ثَلَاثُونَ دِينَارًا سِعْرٌ عَادِلٌ. يُمْكِنُكَ وَضْعُ السَّجَّادَةِ فِي بَيْتِكَ فِي الوَاحَةِ!,muwāfiqun! ṯalāṯūna dīnāran siʿrun ʿādilun. yumkinuka waḍʿu s-saǧǧādati fī baytika fī l-wāḥa!,Einverstanden! Dreissig Muenzen ist ein fairer Preis. Du kannst den Teppich in dein Haus in der Oase legen!,assets/audio/voice/dlg_hakim_2.ogg,assets/audio/voice/dlg_hakim_2_slow.ogg
+dlg_amina_1,dialogue_dlg_amina_kitchen,مَرْحَبًا فِي الوَاحَةِ! أَعْطَيْتُكَ مِفْتَاحَ بَيْتِكَ الجَدِيدِ. مَا مَعْنَى كَلِمَةِ 'مَطْبَخٌ'؟,marḥaban fī l-wāḥa! aʿṭaytuka miftāḥa baytika l-ǧadīd. mā maʿnā kalimati 'maṭbaḫun'?,Willkommen in der Oase! Ich habe dir den Schluessel zu deinem neuen Haus gegeben. Was bedeutet 'مَطْبَخٌ'?,assets/audio/voice/dlg_amina_1.ogg,assets/audio/voice/dlg_amina_1_slow.ogg
+dlg_amina_2,dialogue_dlg_amina_kitchen,مُمْتَازٌ! جَرِّبِ الوَصْفَةَ الأُولَى عِنْدَ المَوْقِدِ: شَايٌ بِالنَّعْنَاعِ!,mumtāzun! ǧarribi l-waṣfata l-ūlā ʿinda l-mawqid: šāyun bi-n-naʿnāʿ!,Ausgezeichnet! Probiere das erste Rezept an der Kochstelle aus: Arabischer Minztee!,assets/audio/voice/dlg_amina_2.ogg,assets/audio/voice/dlg_amina_2_slow.ogg
+dlg_zayd_1,dialogue_dlg_zayd_stables,الصَّحْرَاءُ وَاسِعَةٌ! هَلْ تُرِيدُ أَنْ تَرْكَبَ الحِصَانَ السَّرِيعَ أَمِ الجَمَلَ؟,aṣ-ṣaḥrāʾu wāsiʿatun! hal turīdu an tarkaba l-ḥiṣāna s-sarīʿa ami l-ǧamala?,Die Wueste ist weit! Moechtest du das schnelle Pferd oder das Kamel reiten?,assets/audio/voice/dlg_zayd_1.ogg,assets/audio/voice/dlg_zayd_1_slow.ogg
+dlg_zayd_2,dialogue_dlg_zayd_stables,السَّرْجُ جَاهِزٌ! اِقْتَرِبْ مِنَ الحِصَانِ أَوِ الجَمَلِ وَاضْغَطْ E لِلرُّكُوبِ.,as-sarǧu ǧāhizun! iqtarib mina l-ḥiṣāni awi l-ǧamali wa-ḍġaṭ E li-r-rukūb.,Der Sattel ist bereit! Gehe zum Pferd oder Kamel und druecke E zum Aufsteigen.,assets/audio/voice/dlg_zayd_2.ogg,assets/audio/voice/dlg_zayd_2_slow.ogg
+dlg_mariam_1,dialogue_dlg_mariam_desert,سَافَرَتْ قَافِلَةٌ قَدِيمَةٌ أَمْسِ نَحْوَ الآثَارِ. كَتَبَ الرَّحَّالَةُ دَلِيلًا: 'اِتَّجِهْ شَمَالًا عِنْدَ البِئْرِ القَدِيمَةِ.' إِلَى أَيْنَ تَذْهَبُ؟,sāfarat qāfilatun qadīmatun amsi naḥwa l-āṯār. kataba r-raḥḥālatu dalīlan: 'ittaǧih šamālan ʿinda l-biʾri l-qadīma.' ilā ayna taḏhabu?,Eine alte Karawane reiste gestern Richtung Ruinen. Der Reisende schrieb einen Hinweis: 'Gehe am alten Brunnen nach Norden.' Wohin gehst du?,assets/audio/voice/dlg_mariam_1.ogg,assets/audio/voice/dlg_mariam_1_slow.ogg
+dlg_mariam_2,dialogue_dlg_mariam_desert,لَنْ تَضِيعَ مَعَ البُوصَلَةِ! اِبْحَثْ عَنْ صُنْدُوقِ الكَنْزِ شَمَالَ البِئْرِ.,lan taḍīʿa maʿa l-būṣala! ibḥaṯ ʿan ṣundūqi l-kanzi šamāla l-biʾr.,Mit dem Kompass wirst du dich nicht verirren! Suche die Schatztruhe noerdlich des Brunnens.,assets/audio/voice/dlg_mariam_2.ogg,assets/audio/voice/dlg_mariam_2_slow.ogg
+dlg_hassan_1,dialogue_dlg_hassan_ruins,تَأَمَّلْ هَذِهِ الكَلِمَاتِ: كِتَابٌ، مَكْتَبٌ، مَكْتَبَةٌ، كَتَبَ. مَا هُوَ الجَذْرُ الثُّلَاثِيُّ المُشْتَرَكُ؟,"taʾammal hāḏihi l-kalimāt: kitābun, maktabun, maktabatun, kataba. mā huwa l-ǧaḏru ṯ-ṯulāṯiyyu l-muštarak?","Betrachte diese Woerter: Buch, Schreibtisch, Bibliothek, er schrieb. Was ist die gemeinsame 3-Konsonanten-Wurzel?",assets/audio/voice/dlg_hassan_1.ogg,assets/audio/voice/dlg_hassan_1_slow.ogg
+dlg_hassan_2,dialogue_dlg_hassan_ruins,أَنْتَ الآنَ مُسْتَعِدٌّ لِقَصْرِ المَعْرِفَةِ! جَرِّبْ وَضْعَ الحَرَكَاتِ الجُزْئِيَّ (B1) فِي الرِّحْلَةِ القَادِمَةِ.,anta l-āna mustaʿiddun li-qaṣri l-maʿrifa! ǧarrib waḍʿa l-ḥarakāti l-ǧuzʾiyya (B1) fī r-riḥlati l-qādima.,Du bist jetzt bereit fuer den Palast des Wissens! Probiere fuer deine naechste Etappe den Teil-Harakat-Modus (B1) aus.,assets/audio/voice/dlg_hassan_2.ogg,assets/audio/voice/dlg_hassan_2_slow.ogg
+rec_mint_tea_s1,recipe_A2,اِغْلِ المَاءَ,,Arabischer Minztee: Koche das Wasser auf,assets/audio/voice/rec_mint_tea_s1.ogg,assets/audio/voice/rec_mint_tea_s1_slow.ogg
+rec_mint_tea_s2,recipe_A2,أَضِفِ الشَّايَ وَالنَّعْنَاعَ,,Arabischer Minztee: Fuege Tee und Minze hinzu,assets/audio/voice/rec_mint_tea_s2.ogg,assets/audio/voice/rec_mint_tea_s2_slow.ogg
+rec_mint_tea_s3,recipe_A2,أَضِفْ قَلِيلًا مِنَ العَسَلِ أَوِ السُّكَّرِ,,Arabischer Minztee: Fuege ein wenig Honig oder Zucker hinzu,assets/audio/voice/rec_mint_tea_s3.ogg,assets/audio/voice/rec_mint_tea_s3_slow.ogg
+rec_hummus_s1,recipe_A2,اِخْلِطِ الحِمَّصَ مَعَ عَصِيرِ اللَّيْمُونِ,,Hummus mit Olivenoel: Mische die Kichererbsen mit Zitronensaft,assets/audio/voice/rec_hummus_s1.ogg,assets/audio/voice/rec_hummus_s1_slow.ogg
+rec_hummus_s2,recipe_A2,أَضِفْ زَيْتَ الزَّيْتُونِ وَقَلِيلًا مِنَ المِلْحِ,,Hummus mit Olivenoel: Fuege Olivenoel und etwas Salz hinzu,assets/audio/voice/rec_hummus_s2.ogg,assets/audio/voice/rec_hummus_s2_slow.ogg
+rec_lentil_soup_s1,recipe_B1,قَطِّعِ الطَّمَاطِمَ إِلَى قِطَعٍ صَغِيرَةٍ,,Wuerzige Linsensuppe: Schneide die Tomaten in kleine Stuecke,assets/audio/voice/rec_lentil_soup_s1.ogg,assets/audio/voice/rec_lentil_soup_s1_slow.ogg
+rec_lentil_soup_s2,recipe_B1,اُطْبُخِ العَدَسَ فِي المَاءِ عِشْرِينَ دَقِيقَةً,,Wuerzige Linsensuppe: Koche die Linsen zwanzig Minuten lang im Wasser,assets/audio/voice/rec_lentil_soup_s2.ogg,assets/audio/voice/rec_lentil_soup_s2_slow.ogg

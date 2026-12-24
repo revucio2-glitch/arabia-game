@@ -60,6 +60,9 @@ def generate_default_sfx(project_root: Path) -> list[Path]:
         "correct.wav": [(587.33, 0.10, 0.35), (880.00, 0.22, 0.40)],
         "hint.wav": [(440.00, 0.12, 0.28), (392.00, 0.16, 0.25)],
         "gate_open.wav": [(261.63, 0.16, 0.35), (329.63, 0.16, 0.38), (392.00, 0.18, 0.40), (523.25, 0.32, 0.45)],
+        "cook_done.wav": [(440.00, 0.10, 0.32), (554.37, 0.12, 0.35), (659.25, 0.20, 0.40)],
+        "coin_buy.wav": [(987.77, 0.08, 0.30), (1318.51, 0.18, 0.34)],
+        "treasure_open.wav": [(392.00, 0.12, 0.35), (493.88, 0.12, 0.38), (587.33, 0.14, 0.40), (783.99, 0.34, 0.44)],
     }
 
     for filename, notes in sfx_specs.items():
@@ -118,6 +121,16 @@ def export_recording_script(project_root: Path) -> tuple[Path, int]:
                 node["arabic_vocalized"],
                 node["transliteration"],
                 node["german_translation"],
+            )
+
+    for rec in bundle.get("recipes", []):
+        for step in rec.get("steps", []):
+            add_row(
+                f"{rec['id']}_s{step['step_order']}",
+                f"recipe_{rec['cefr']}",
+                step["instruction_ar"],
+                "",
+                f"{rec['name_de']}: {step['instruction_de']}",
             )
 
     csv_path = project_root / "data" / "generated" / "recording_script_ar.csv"

@@ -139,6 +139,38 @@ CREATE TABLE IF NOT EXISTS quest_progress (
     PRIMARY KEY (profile_id, quest_id)
 );
 
+-- 6. Kochrezepte (A2/B1) & Eigenes Haus im Oasental
+CREATE TABLE IF NOT EXISTS recipes (
+    id TEXT PRIMARY KEY,
+    cefr TEXT NOT NULL,
+    name_ar TEXT NOT NULL,
+    name_de TEXT NOT NULL,
+    description_de TEXT NOT NULL,
+    reward_xp INTEGER NOT NULL DEFAULT 60
+);
+
+CREATE TABLE IF NOT EXISTS recipe_steps (
+    id TEXT PRIMARY KEY,
+    recipe_id TEXT NOT NULL REFERENCES recipes(id) ON DELETE CASCADE,
+    step_order INTEGER NOT NULL,
+    instruction_ar TEXT NOT NULL,
+    instruction_de TEXT NOT NULL,
+    expected_action TEXT NOT NULL,
+    choices_json TEXT NOT NULL,
+    wrong_feedback_de TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS furniture (
+    id TEXT PRIMARY KEY,
+    vocab_id TEXT REFERENCES vocabulary(id),
+    name_ar TEXT NOT NULL,
+    name_de TEXT NOT NULL,
+    price_coins INTEGER NOT NULL DEFAULT 20,
+    room TEXT NOT NULL,
+    color_hex TEXT NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_vocab_cefr_region ON vocabulary(cefr, region_id);
+CREATE INDEX IF NOT EXISTS idx_vocab_root ON vocabulary(root_ar);
 CREATE INDEX IF NOT EXISTS idx_letters_group ON letters(group_id, order_index);
 CREATE INDEX IF NOT EXISTS idx_srs_due ON srs_cards(profile_id, due_unix);

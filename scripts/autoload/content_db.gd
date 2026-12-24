@@ -1,6 +1,6 @@
 extends Node
-## Laedt alle statischen Offline-Lerninhalte (Buchstaben, Vokabeln, Dialoge, Quests)
-## aus dem generierten JSON-Bundle (erzeugt aus der SQLite-Datenbank).
+## Laedt alle statischen Offline-Lerninhalte (Buchstaben, Vokabeln, Wortfamilien,
+## Dialoge, Quests, Rezepte, Moebel) aus dem generierten JSON-Bundle.
 
 const BUNDLE_PATH := "res://data/generated/content_bundle.json"
 
@@ -9,10 +9,17 @@ var letters_by_id: Dictionary = {}
 
 var vocab_list: Array = []
 var vocab_by_id: Dictionary = {}
+var word_families: Array = []
 
 var dialogues_by_id: Dictionary = {}
 var quests_list: Array = []
 var quests_by_id: Dictionary = {}
+
+var recipes_list: Array = []
+var recipes_by_id: Dictionary = {}
+
+var furniture_list: Array = []
+var furniture_by_id: Dictionary = {}
 
 var is_loaded: bool = false
 
@@ -44,6 +51,8 @@ func load_bundle() -> bool:
 	for v in vocab_list:
 		vocab_by_id[v["id"]] = v
 
+	word_families = parsed.get("word_families", [])
+
 	dialogues_by_id.clear()
 	for d in parsed.get("dialogues", []):
 		dialogues_by_id[d["id"]] = d
@@ -52,6 +61,16 @@ func load_bundle() -> bool:
 	quests_by_id.clear()
 	for q in quests_list:
 		quests_by_id[q["id"]] = q
+
+	recipes_list = parsed.get("recipes", [])
+	recipes_by_id.clear()
+	for r in recipes_list:
+		recipes_by_id[r["id"]] = r
+
+	furniture_list = parsed.get("furniture", [])
+	furniture_by_id.clear()
+	for f in furniture_list:
+		furniture_by_id[f["id"]] = f
 
 	is_loaded = true
 	return true
@@ -87,3 +106,11 @@ func get_dialogue(dialogue_id: String) -> Dictionary:
 
 func get_quest(quest_id: String) -> Dictionary:
 	return quests_by_id.get(quest_id, {})
+
+
+func get_recipe(recipe_id: String) -> Dictionary:
+	return recipes_by_id.get(recipe_id, {})
+
+
+func get_furniture(furn_id: String) -> Dictionary:
+	return furniture_by_id.get(furn_id, {})

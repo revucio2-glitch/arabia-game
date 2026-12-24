@@ -54,6 +54,9 @@ func create_profile(display_name: String, mode: String = "explorer") -> Dictiona
 		"srs_cards": {},
 		"quest_progress": {},
 		"opened_gates": [],
+		"cooked_recipes": [],
+		"placed_furniture": [],
+		"opened_chests": [],
 		"created_at": now_iso,
 		"updated_at": now_iso,
 	}
@@ -161,6 +164,58 @@ func mark_gate_opened(gate_id: String) -> void:
 
 func is_gate_opened(gate_id: String) -> bool:
 	return gate_id in get_active_profile().get("opened_gates", [])
+
+
+func mark_recipe_cooked(recipe_id: String, reward_xp: int) -> void:
+	var p := get_active_profile()
+	var cooked: Array = p.get("cooked_recipes", [])
+	if not (recipe_id in cooked):
+		cooked.append(recipe_id)
+		p["cooked_recipes"] = cooked
+	add_xp(reward_xp, "reading")
+	_save_profiles()
+	progress_updated.emit()
+
+
+func is_furniture_placed(furn_id: String) -> bool:
+	return furn_id in get_active_profile().get("placed_furniture", [])
+
+
+func buy_and_place_furniture(furn_id: String, price_coins: int, vocab_id: String) -> bool:
+	var p := get_active_profile()
+	if is_furniture_placed(furn_id):
+		return true
+	var cur_coins := int(p.get("coins", 0))
+	if cur_coins < price_coins:
+		return false
+	p["coins"] = cur_coins - price_coins
+	var placed: Array = p.get("placed_furniture", [])
+	placed.append(furn_id)
+	p["placed_furniture"] = placed
+	if vocab_id != "":
+		mark_vocab_learned(vocab_id)
+	add_xp(35, "vocabulary")
+	_save_profiles()
+	progress_updated.emit()
+	return true
+
+
+func is_chest_opened(chest_id: String) -> bool:
+	return chest_id in get_active_profile().get("opened_chests", [])
+
+
+func mark_chest_opened(chest_id: String, reward_coins: int) -> bool:
+	if is_chest_opened(chest_id):
+		return false
+	var p := get_active_profile()
+	var chests: Array = p.get("opened_chests", [])
+	chests.append(chest_id)
+	p["opened_chests"] = chests
+	p["coins"] = int(p.get("coins", 0)) + reward_coins
+	add_xp(80, "reading")
+	_save_profiles()
+	progress_updated.emit()
+	return true
 
 
 func add_xp(amount: int, skill_key: String = "") -> void:

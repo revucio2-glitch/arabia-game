@@ -4,6 +4,7 @@ extends Node3D
 ## 2 Sprachraetsel-Toren (بَاب zum Basar, كِتَاب zum Bibliothekshof).
 
 const UIManagerScript := preload("res://scripts/ui/ui_manager.gd")
+const Phase3BuilderScript := preload("res://scripts/world/phase3_regions_builder.gd")
 
 var player: PlayerController
 var ui_manager: CanvasLayer
@@ -23,11 +24,19 @@ func _ready() -> void:
 	_init_pbr_materials()
 	_build_environment_and_sun()
 	_build_city_architecture()
+	_attach_phase3_open_world()
 	_spawn_player()
 	_spawn_all_28_letter_tablets()
 	_spawn_all_npcs()
 	_spawn_word_puzzle_gates()
 	_attach_ui_manager()
+
+
+func _attach_phase3_open_world() -> void:
+	var p3: Phase3RegionsBuilder = Phase3BuilderScript.new()
+	p3.name = "Phase3OpenWorld"
+	add_child(p3)
+	p3.build_all_phase3_regions()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -80,7 +89,7 @@ func _build_environment_and_sun() -> void:
 	env.ambient_light_energy = 0.65
 	env.fog_enabled = true
 	env.fog_light_color = Color(0.88, 0.78, 0.64)
-	env.fog_density = 0.0028
+	env.fog_density = 0.0022
 
 	var world_env := WorldEnvironment.new()
 	world_env.name = "WorldEnvironment"
@@ -101,14 +110,13 @@ func _build_city_architecture() -> void:
 	world_root.name = "CityOfLetters"
 	add_child(world_root)
 
-	# Grosser zusammenhaengender Boden: Stadt der Buchstaben + Seitenhoefe + Basar-Vorplatz
-	_add_static_box(world_root, "GroundMain", Vector3(0, -0.5, -14), Vector3(88, 1.0, 108), _mat_cobble)
+	# Boden Region 1 + Uebergang Basar
+	_add_static_box(world_root, "GroundMain", Vector3(0, -0.5, -2), Vector3(88, 1.0, 76), _mat_cobble)
 
-	# Aeussere Stadtmauern (Nord/Sued/Ost/West) fuer klares Open-World-Viertel
+	# Stadtmauern Region 1 (offen nach Westen bei Basar -> Oasental und nach Norden -> Wueste)
 	_add_static_box(world_root, "OuterWallSouth", Vector3(0, 3.0, 34), Vector3(86, 6.0, 2.5), _mat_sandstone_dark)
-	_add_static_box(world_root, "OuterWallWest", Vector3(-42, 3.0, -14), Vector3(2.5, 6.0, 104), _mat_sandstone_dark)
-	_add_static_box(world_root, "OuterWallEast", Vector3(42, 3.0, -14), Vector3(2.5, 6.0, 104), _mat_sandstone_dark)
-	_add_static_box(world_root, "OuterWallNorth", Vector3(0, 3.0, -64), Vector3(86, 6.0, 2.5), _mat_sandstone_dark)
+	_add_static_box(world_root, "OuterWallWestCity", Vector3(-42, 3.0, 0), Vector3(2.5, 6.0, 68), _mat_sandstone_dark)
+	_add_static_box(world_root, "OuterWallEast", Vector3(42, 3.0, -24), Vector3(2.5, 6.0, 120), _mat_sandstone_dark)
 
 	# Trennwand zwischen Region 1 (Stadt der Buchstaben) und Region 2 (Basar-Vorplatz) bei z = -34
 	_add_static_box(world_root, "BazaarWallWest", Vector3(-24, 3.2, -34), Vector3(36, 6.4, 2.2), _mat_sandstone)
