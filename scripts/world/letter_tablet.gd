@@ -1,6 +1,6 @@
 class_name LetterTablet
 extends Interactable
-## Leuchtende Buchstaben-Steintafel in der 3D-Welt (z. B. Stadt der Buchstaben).
+## Leuchtende Buchstaben-Steintafel in der 3D-Welt (alle 28 Buchstaben in Region 1).
 
 @export var letter_id: String = "alif"
 
@@ -40,6 +40,8 @@ func interact(_player: PlayerController, ui_manager: Node) -> void:
 	var newly_discovered := ProfileManager.mark_letter_discovered(letter_id)
 	if newly_discovered:
 		QuestManager.record_event("collect_letter", letter_id, 1)
+		AudioManager.play_sfx("letter_found")
+	AudioManager.play_voice(String(data.get("audio_id", "")), false)
 	_refresh_appearance()
 	if ui_manager and ui_manager.has_method("open_letter_discovery"):
 		ui_manager.open_letter_discovery(letter_id, newly_discovered)

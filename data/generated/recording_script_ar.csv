@@ -1,0 +1,144 @@
+audio_id,category,arabic_vocalized,transliteration,german_context,target_ogg,target_slow_ogg
+letter_alif,letter,أَلِف (ا),ā / a,Buchstabe Alif,assets/audio/voice/letter_alif.ogg,assets/audio/voice/letter_alif_slow.ogg
+letter_ba,letter,بَاء (ب),b,Buchstabe Ba,assets/audio/voice/letter_ba.ogg,assets/audio/voice/letter_ba_slow.ogg
+letter_ta,letter,تَاء (ت),t,Buchstabe Ta,assets/audio/voice/letter_ta.ogg,assets/audio/voice/letter_ta_slow.ogg
+letter_tha,letter,ثَاء (ث),th,Buchstabe Tha,assets/audio/voice/letter_tha.ogg,assets/audio/voice/letter_tha_slow.ogg
+letter_jim,letter,جِيم (ج),ǧ / dsch,Buchstabe Dschim,assets/audio/voice/letter_jim.ogg,assets/audio/voice/letter_jim_slow.ogg
+letter_ha_sharp,letter,حَاء (ح),ḥ,Buchstabe Ha (scharf),assets/audio/voice/letter_ha_sharp.ogg,assets/audio/voice/letter_ha_sharp_slow.ogg
+letter_kha,letter,خَاء (خ),ḫ / ch,Buchstabe Cha,assets/audio/voice/letter_kha.ogg,assets/audio/voice/letter_kha_slow.ogg
+letter_dal,letter,دَال (د),d,Buchstabe Dal,assets/audio/voice/letter_dal.ogg,assets/audio/voice/letter_dal_slow.ogg
+letter_dhal,letter,ذَال (ذ),ḏ,Buchstabe Dhal,assets/audio/voice/letter_dhal.ogg,assets/audio/voice/letter_dhal_slow.ogg
+letter_ra,letter,رَاء (ر),r,Buchstabe Ra,assets/audio/voice/letter_ra.ogg,assets/audio/voice/letter_ra_slow.ogg
+letter_zay,letter,زَاي (ز),z,Buchstabe Zay,assets/audio/voice/letter_zay.ogg,assets/audio/voice/letter_zay_slow.ogg
+letter_sin,letter,سِين (س),s,Buchstabe Sin,assets/audio/voice/letter_sin.ogg,assets/audio/voice/letter_sin_slow.ogg
+letter_shin,letter,شِين (ش),š / sch,Buchstabe Schin,assets/audio/voice/letter_shin.ogg,assets/audio/voice/letter_shin_slow.ogg
+letter_sad,letter,صَاد (ص),ṣ,Buchstabe Sad,assets/audio/voice/letter_sad.ogg,assets/audio/voice/letter_sad_slow.ogg
+letter_dad,letter,ضَاد (ض),ḍ,Buchstabe Dad,assets/audio/voice/letter_dad.ogg,assets/audio/voice/letter_dad_slow.ogg
+letter_ta_emph,letter,طَاء (ط),ṭ,Buchstabe Ta (emphatisch),assets/audio/voice/letter_ta_emph.ogg,assets/audio/voice/letter_ta_emph_slow.ogg
+letter_za_emph,letter,ظَاء (ظ),ẓ,Buchstabe Za (emphatisch),assets/audio/voice/letter_za_emph.ogg,assets/audio/voice/letter_za_emph_slow.ogg
+letter_ayn,letter,عَيْن (ع),ʿ,Buchstabe Ayn,assets/audio/voice/letter_ayn.ogg,assets/audio/voice/letter_ayn_slow.ogg
+letter_ghayn,letter,غَيْن (غ),ġ,Buchstabe Ghayn,assets/audio/voice/letter_ghayn.ogg,assets/audio/voice/letter_ghayn_slow.ogg
+letter_fa,letter,فَاء (ف),f,Buchstabe Fa,assets/audio/voice/letter_fa.ogg,assets/audio/voice/letter_fa_slow.ogg
+letter_qaf,letter,قَاف (ق),q,Buchstabe Qaf,assets/audio/voice/letter_qaf.ogg,assets/audio/voice/letter_qaf_slow.ogg
+letter_kaf,letter,كَاف (ك),k,Buchstabe Kaf,assets/audio/voice/letter_kaf.ogg,assets/audio/voice/letter_kaf_slow.ogg
+letter_lam,letter,لَام (ل),l,Buchstabe Lam,assets/audio/voice/letter_lam.ogg,assets/audio/voice/letter_lam_slow.ogg
+letter_mim,letter,مِيم (م),m,Buchstabe Mim,assets/audio/voice/letter_mim.ogg,assets/audio/voice/letter_mim_slow.ogg
+letter_nun,letter,نُون (ن),n,Buchstabe Nun,assets/audio/voice/letter_nun.ogg,assets/audio/voice/letter_nun_slow.ogg
+letter_ha_soft,letter,هَاء (ه),h,Buchstabe Ha (weich),assets/audio/voice/letter_ha_soft.ogg,assets/audio/voice/letter_ha_soft_slow.ogg
+letter_waw,letter,وَاو (و),w / ū,Buchstabe Waw,assets/audio/voice/letter_waw.ogg,assets/audio/voice/letter_waw_slow.ogg
+letter_ya,letter,يَاء (ي),y / ī,Buchstabe Ya,assets/audio/voice/letter_ya.ogg,assets/audio/voice/letter_ya_slow.ogg
+voc_salam,vocab_A0,السَّلَامُ عَلَيْكُمْ,as-salāmu ʿalaykum,Friede sei mit euch (Guten Tag),assets/audio/voice/voc_salam.ogg,assets/audio/voice/voc_salam_slow.ogg
+voc_wa_alaykum,vocab_A0,وَعَلَيْكُمُ السَّلَامُ,wa-ʿalaykumu s-salām,Und mit euch sei Friede (Antwortgruss),assets/audio/voice/voc_wa_alaykum.ogg,assets/audio/voice/voc_wa_alaykum_slow.ogg
+voc_marhaban,vocab_A0,مَرْحَبًا,marḥaban,Hallo / Willkommen,assets/audio/voice/voc_marhaban.ogg,assets/audio/voice/voc_marhaban_slow.ogg
+voc_sabah_alkhayr,vocab_A0,صَبَاحُ الخَيْرِ,ṣabāḥu l-ḫayr,Guten Morgen,assets/audio/voice/voc_sabah_alkhayr.ogg,assets/audio/voice/voc_sabah_alkhayr_slow.ogg
+voc_masa_alkhayr,vocab_A0,مَسَاءُ الخَيْرِ,masāʾu l-ḫayr,Guten Abend,assets/audio/voice/voc_masa_alkhayr.ogg,assets/audio/voice/voc_masa_alkhayr_slow.ogg
+voc_kayfa_haluka,vocab_A0,كَيْفَ حَالُكَ؟,kayfa ḥāluka?,Wie geht es dir? (m.),assets/audio/voice/voc_kayfa_haluka.ogg,assets/audio/voice/voc_kayfa_haluka_slow.ogg
+voc_bikhayr,vocab_A0,بِخَيْرٍ، شُكْرًا,"bi-ḫayrin, šukran","Mir geht es gut, danke",assets/audio/voice/voc_bikhayr.ogg,assets/audio/voice/voc_bikhayr_slow.ogg
+voc_maa_assalama,vocab_A0,مَعَ السَّلَامَةِ,maʿa s-salāma,Auf Wiedersehen (Geh in Frieden),assets/audio/voice/voc_maa_assalama.ogg,assets/audio/voice/voc_maa_assalama_slow.ogg
+voc_shukran,vocab_A0,شُكْرًا,šukran,Danke,assets/audio/voice/voc_shukran.ogg,assets/audio/voice/voc_shukran_slow.ogg
+voc_afwan,vocab_A0,عَفْوًا,ʿafwan,Bitte sehr / Gern geschehen,assets/audio/voice/voc_afwan.ogg,assets/audio/voice/voc_afwan_slow.ogg
+voc_min_fadlika,vocab_A0,مِنْ فَضْلِكَ,min faḍlika,Bitte (zu m.),assets/audio/voice/voc_min_fadlika.ogg,assets/audio/voice/voc_min_fadlika_slow.ogg
+voc_ismi,vocab_A0,اِسْمِي,ismī,Mein Name ist ...,assets/audio/voice/voc_ismi.ogg,assets/audio/voice/voc_ismi_slow.ogg
+voc_ana,vocab_A0,أَنَا,anā,ich,assets/audio/voice/voc_ana.ogg,assets/audio/voice/voc_ana_slow.ogg
+voc_anta,vocab_A0,أَنْتَ,anta,du (maennlich),assets/audio/voice/voc_anta.ogg,assets/audio/voice/voc_anta_slow.ogg
+voc_anti,vocab_A0,أَنْتِ,anti,du (weiblich),assets/audio/voice/voc_anti.ogg,assets/audio/voice/voc_anti_slow.ogg
+voc_huwa,vocab_A0,هُوَ,huwa,er,assets/audio/voice/voc_huwa.ogg,assets/audio/voice/voc_huwa_slow.ogg
+voc_hiya,vocab_A0,هِيَ,hiya,sie (Singular),assets/audio/voice/voc_hiya.ogg,assets/audio/voice/voc_hiya_slow.ogg
+voc_naam,vocab_A0,نَعَمْ,naʿam,Ja,assets/audio/voice/voc_naam.ogg,assets/audio/voice/voc_naam_slow.ogg
+voc_la,vocab_A0,لَا,lā,Nein / Nicht,assets/audio/voice/voc_la.ogg,assets/audio/voice/voc_la_slow.ogg
+voc_hadha,vocab_A0,هَذَا,hāḏā,dieser / das (m.),assets/audio/voice/voc_hadha.ogg,assets/audio/voice/voc_hadha_slow.ogg
+voc_hadhihi,vocab_A0,هَذِهِ,hāḏihi,diese / das (f.),assets/audio/voice/voc_hadhihi.ogg,assets/audio/voice/voc_hadhihi_slow.ogg
+voc_bab,vocab_A0,بَابٌ,bābun,Tuer / Tor,assets/audio/voice/voc_bab.ogg,assets/audio/voice/voc_bab_slow.ogg
+voc_dar,vocab_A0,دَارٌ,dārun,Haus / Heim,assets/audio/voice/voc_dar.ogg,assets/audio/voice/voc_dar_slow.ogg
+voc_bayt,vocab_A0,بَيْتٌ,baytun,Haus / Zuhause,assets/audio/voice/voc_bayt.ogg,assets/audio/voice/voc_bayt_slow.ogg
+voc_kitab,vocab_A0,كِتَابٌ,kitābun,Buch,assets/audio/voice/voc_kitab.ogg,assets/audio/voice/voc_kitab_slow.ogg
+voc_qalam,vocab_A0,قَلَمٌ,qalamun,Stift / Schreibrohr,assets/audio/voice/voc_qalam.ogg,assets/audio/voice/voc_qalam_slow.ogg
+voc_harf,vocab_A0,حَرْفٌ,ḥarfun,Buchstabe,assets/audio/voice/voc_harf.ogg,assets/audio/voice/voc_harf_slow.ogg
+voc_kalima,vocab_A0,كَلِمَةٌ,kalimatun,Wort,assets/audio/voice/voc_kalima.ogg,assets/audio/voice/voc_kalima_slow.ogg
+voc_lugha,vocab_A0,لُغَةٌ,luġatun,Sprache,assets/audio/voice/voc_lugha.ogg,assets/audio/voice/voc_lugha_slow.ogg
+voc_madrasa,vocab_A0,مَدْرَسَةٌ,madrasatun,Schule,assets/audio/voice/voc_madrasa.ogg,assets/audio/voice/voc_madrasa_slow.ogg
+voc_maktaba,vocab_A1,مَكْتَبَةٌ,maktabatun,Bibliothek / Buchladen,assets/audio/voice/voc_maktaba.ogg,assets/audio/voice/voc_maktaba_slow.ogg
+voc_ustadh,vocab_A0,أُسْتَاذٌ,ustāḏun,Lehrer / Meister,assets/audio/voice/voc_ustadh.ogg,assets/audio/voice/voc_ustadh_slow.ogg
+voc_talib,vocab_A1,طَالِبٌ,ṭālibun,Schueler / Student,assets/audio/voice/voc_talib.ogg,assets/audio/voice/voc_talib_slow.ogg
+voc_madina,vocab_A1,مَدِينَةٌ,madīnatun,Stadt,assets/audio/voice/voc_madina.ogg,assets/audio/voice/voc_madina_slow.ogg
+voc_suq,vocab_A1,سُوقٌ,sūqun,Markt / Basar,assets/audio/voice/voc_suq.ogg,assets/audio/voice/voc_suq_slow.ogg
+voc_tariq,vocab_A1,طَرِيقٌ,ṭarīqun,Weg / Strasse,assets/audio/voice/voc_tariq.ogg,assets/audio/voice/voc_tariq_slow.ogg
+voc_saha,vocab_A1,سَاحَةٌ,sāḥatun,Platz / Marktplatz,assets/audio/voice/voc_saha.ogg,assets/audio/voice/voc_saha_slow.ogg
+voc_mina,vocab_A1,مِينَاءٌ,mīnāʾun,Hafen,assets/audio/voice/voc_mina.ogg,assets/audio/voice/voc_mina_slow.ogg
+voc_jabal,vocab_A1,جَبَلٌ,ǧabalun,Berg,assets/audio/voice/voc_jabal.ogg,assets/audio/voice/voc_jabal_slow.ogg
+voc_bahr,vocab_A1,بَحْرٌ,baḥrun,Meer,assets/audio/voice/voc_bahr.ogg,assets/audio/voice/voc_bahr_slow.ogg
+voc_sahra,vocab_A1,صَحْرَاءُ,ṣaḥrāʾu,Wueste,assets/audio/voice/voc_sahra.ogg,assets/audio/voice/voc_sahra_slow.ogg
+voc_waha,vocab_A1,وَاحَةٌ,wāḥatun,Oase,assets/audio/voice/voc_waha.ogg,assets/audio/voice/voc_waha_slow.ogg
+voc_shams,vocab_A1,شَمْسٌ,šamsun,Sonne,assets/audio/voice/voc_shams.ogg,assets/audio/voice/voc_shams_slow.ogg
+voc_qamar,vocab_A1,قَمَرٌ,qamarun,Mond,assets/audio/voice/voc_qamar.ogg,assets/audio/voice/voc_qamar_slow.ogg
+voc_najm,vocab_A1,نَجْمٌ,naǧmun,Stern,assets/audio/voice/voc_najm.ogg,assets/audio/voice/voc_najm_slow.ogg
+voc_shajara,vocab_A1,شَجَرَةٌ,šaǧaratun,Baum,assets/audio/voice/voc_shajara.ogg,assets/audio/voice/voc_shajara_slow.ogg
+voc_jamal,vocab_A1,جَمَلٌ,ǧamalun,Kamel,assets/audio/voice/voc_jamal.ogg,assets/audio/voice/voc_jamal_slow.ogg
+voc_hisan,vocab_A1,حِصَانٌ,ḥiṣānun,Pferd,assets/audio/voice/voc_hisan.ogg,assets/audio/voice/voc_hisan_slow.ogg
+voc_usra,vocab_A1,أُسْرَةٌ,usratun,Familie,assets/audio/voice/voc_usra.ogg,assets/audio/voice/voc_usra_slow.ogg
+voc_ab,vocab_A1,أَبٌ,abun,Vater,assets/audio/voice/voc_ab.ogg,assets/audio/voice/voc_ab_slow.ogg
+voc_umm,vocab_A1,أُمٌّ,ummun,Mutter,assets/audio/voice/voc_umm.ogg,assets/audio/voice/voc_umm_slow.ogg
+voc_akh,vocab_A1,أَخٌ,aḫun,Bruder,assets/audio/voice/voc_akh.ogg,assets/audio/voice/voc_akh_slow.ogg
+voc_ukht,vocab_A1,أُخْتٌ,uḫtun,Schwester,assets/audio/voice/voc_ukht.ogg,assets/audio/voice/voc_ukht_slow.ogg
+voc_sadiq,vocab_A1,صَدِيقٌ,ṣadīqun,Freund,assets/audio/voice/voc_sadiq.ogg,assets/audio/voice/voc_sadiq_slow.ogg
+voc_tawila,vocab_A1,طَاوِلَةٌ,ṭāwilatun,Tisch,assets/audio/voice/voc_tawila.ogg,assets/audio/voice/voc_tawila_slow.ogg
+voc_kursi,vocab_A1,كُرْسِيٌّ,kursiyyun,Stuhl,assets/audio/voice/voc_kursi.ogg,assets/audio/voice/voc_kursi_slow.ogg
+voc_sarir,vocab_A1,سَرِيرٌ,sarīrun,Bett,assets/audio/voice/voc_sarir.ogg,assets/audio/voice/voc_sarir_slow.ogg
+voc_nafida,vocab_A1,نَافِذَةٌ,nāfiḏatun,Fenster,assets/audio/voice/voc_nafida.ogg,assets/audio/voice/voc_nafida_slow.ogg
+voc_ghurfa,vocab_A1,غُرْفَةٌ,ġurfatun,Zimmer / Raum,assets/audio/voice/voc_ghurfa.ogg,assets/audio/voice/voc_ghurfa_slow.ogg
+voc_matbakh,vocab_A1,مَطْبَخٌ,maṭbaḫun,Kueche,assets/audio/voice/voc_matbakh.ogg,assets/audio/voice/voc_matbakh_slow.ogg
+voc_maa,vocab_A1,مَاءٌ,māʾun,Wasser,assets/audio/voice/voc_maa.ogg,assets/audio/voice/voc_maa_slow.ogg
+voc_khubz,vocab_A1,خُبْزٌ,ḫubzun,Brot,assets/audio/voice/voc_khubz.ogg,assets/audio/voice/voc_khubz_slow.ogg
+voc_tuffah,vocab_A1,تُفَّاحٌ,tuffāḥun,Aepfel / Apfel,assets/audio/voice/voc_tuffah.ogg,assets/audio/voice/voc_tuffah_slow.ogg
+voc_tamr,vocab_A1,تَمْرٌ,tamrun,Datteln,assets/audio/voice/voc_tamr.ogg,assets/audio/voice/voc_tamr_slow.ogg
+voc_asal,vocab_A1,عَسَلٌ,ʿasalun,Honig,assets/audio/voice/voc_asal.ogg,assets/audio/voice/voc_asal_slow.ogg
+voc_zayt,vocab_A1,زَيْتٌ,zaytun,Oel (z. B. Olivenoel),assets/audio/voice/voc_zayt.ogg,assets/audio/voice/voc_zayt_slow.ogg
+voc_milh,vocab_A1,مِلْحٌ,milḥun,Salz,assets/audio/voice/voc_milh.ogg,assets/audio/voice/voc_milh_slow.ogg
+voc_shay,vocab_A1,شَايٌ,šāyun,Tee,assets/audio/voice/voc_shay.ogg,assets/audio/voice/voc_shay_slow.ogg
+voc_halib,vocab_A1,حَلِيبٌ,ḥalībun,Milch,assets/audio/voice/voc_halib.ogg,assets/audio/voice/voc_halib_slow.ogg
+voc_madha_turid,vocab_A1,مَاذَا تُرِيدُ؟,māḏā turīdu?,Was moechtest du?,assets/audio/voice/voc_madha_turid.ogg,assets/audio/voice/voc_madha_turid_slow.ogg
+voc_urid,vocab_A1,أُرِيدُ,urīdu,Ich moechte / Ich will,assets/audio/voice/voc_urid.ogg,assets/audio/voice/voc_urid_slow.ogg
+voc_kam_thaman,vocab_A1,كَمِ الثَّمَنُ؟,kami ṯ-ṯamanu?,Wie viel kostet es?,assets/audio/voice/voc_kam_thaman.ogg,assets/audio/voice/voc_kam_thaman_slow.ogg
+voc_wahid,vocab_A1,وَاحِدٌ,wāḥidun,Eins (1),assets/audio/voice/voc_wahid.ogg,assets/audio/voice/voc_wahid_slow.ogg
+voc_ithnan,vocab_A1,اِثْنَانِ,iṯnāni,Zwei (2),assets/audio/voice/voc_ithnan.ogg,assets/audio/voice/voc_ithnan_slow.ogg
+voc_thalatha,vocab_A1,ثَلَاثَةٌ,ṯalāṯatun,Drei (3),assets/audio/voice/voc_thalatha.ogg,assets/audio/voice/voc_thalatha_slow.ogg
+voc_arbaa,vocab_A1,أَرْبَعَةٌ,arbaʿatun,Vier (4),assets/audio/voice/voc_arbaa.ogg,assets/audio/voice/voc_arbaa_slow.ogg
+voc_khamsa,vocab_A1,خَمْسَةٌ,ḫamsatun,Fuenf (5),assets/audio/voice/voc_khamsa.ogg,assets/audio/voice/voc_khamsa_slow.ogg
+voc_sitta,vocab_A1,سِتَّةٌ,sittatun,Sechs (6),assets/audio/voice/voc_sitta.ogg,assets/audio/voice/voc_sitta_slow.ogg
+voc_sabaa,vocab_A1,سَبْعَةٌ,sabʿatun,Sieben (7),assets/audio/voice/voc_sabaa.ogg,assets/audio/voice/voc_sabaa_slow.ogg
+voc_thamaniya,vocab_A1,ثَمَانِيَةٌ,ṯamāniyatun,Acht (8),assets/audio/voice/voc_thamaniya.ogg,assets/audio/voice/voc_thamaniya_slow.ogg
+voc_tisaa,vocab_A1,تِسْعَةٌ,tisʿatun,Neun (9),assets/audio/voice/voc_tisaa.ogg,assets/audio/voice/voc_tisaa_slow.ogg
+voc_ashara,vocab_A1,عَشَرَةٌ,ʿašaratun,Zehn (10),assets/audio/voice/voc_ashara.ogg,assets/audio/voice/voc_ashara_slow.ogg
+voc_ahmar,vocab_A1,أَحْمَرُ,aḥmaru,rot (m.),assets/audio/voice/voc_ahmar.ogg,assets/audio/voice/voc_ahmar_slow.ogg
+voc_azraq,vocab_A1,أَزْرَقُ,azraqu,blau (m.),assets/audio/voice/voc_azraq.ogg,assets/audio/voice/voc_azraq_slow.ogg
+voc_akhdar,vocab_A1,أَخْضَرُ,aḫḍaru,gruen (m.),assets/audio/voice/voc_akhdar.ogg,assets/audio/voice/voc_akhdar_slow.ogg
+voc_asfar,vocab_A1,أَصْفَرُ,aṣfaru,gelb (m.),assets/audio/voice/voc_asfar.ogg,assets/audio/voice/voc_asfar_slow.ogg
+voc_abyad,vocab_A1,أَبْيَضُ,abyaḍu,weiss (m.),assets/audio/voice/voc_abyad.ogg,assets/audio/voice/voc_abyad_slow.ogg
+voc_aswad,vocab_A1,أَسْوَدُ,aswadu,schwarz (m.),assets/audio/voice/voc_aswad.ogg,assets/audio/voice/voc_aswad_slow.ogg
+voc_shamal,vocab_A1,شَمَالٌ,šamālun,Norden,assets/audio/voice/voc_shamal.ogg,assets/audio/voice/voc_shamal_slow.ogg
+voc_janub,vocab_A1,جَنُوبٌ,ǧanūbun,Sueden,assets/audio/voice/voc_janub.ogg,assets/audio/voice/voc_janub_slow.ogg
+voc_sharq,vocab_A1,شَرْقٌ,šarqun,Osten,assets/audio/voice/voc_sharq.ogg,assets/audio/voice/voc_sharq_slow.ogg
+voc_gharb,vocab_A1,غَرْبٌ,ġarbun,Westen,assets/audio/voice/voc_gharb.ogg,assets/audio/voice/voc_gharb_slow.ogg
+voc_yamin,vocab_A1,يَمِينٌ,yamīnun,rechts,assets/audio/voice/voc_yamin.ogg,assets/audio/voice/voc_yamin_slow.ogg
+voc_yasar,vocab_A1,يَسَارٌ,yasārun,links,assets/audio/voice/voc_yasar.ogg,assets/audio/voice/voc_yasar_slow.ogg
+voc_kabir,vocab_A1,كَبِيرٌ,kabīrun,gross (m.),assets/audio/voice/voc_kabir.ogg,assets/audio/voice/voc_kabir_slow.ogg
+voc_saghir,vocab_A1,صَغِيرٌ,ṣaġīrun,klein (m.),assets/audio/voice/voc_saghir.ogg,assets/audio/voice/voc_saghir_slow.ogg
+voc_jamil,vocab_A1,جَمِيلٌ,ǧamīlun,schoen (m.),assets/audio/voice/voc_jamil.ogg,assets/audio/voice/voc_jamil_slow.ogg
+voc_jadid,vocab_A1,جَدِيدٌ,ǧadīdun,neu (m.),assets/audio/voice/voc_jadid.ogg,assets/audio/voice/voc_jadid_slow.ogg
+voc_qadim,vocab_A1,قَدِيمٌ,qadīmun,"alt (Dinge/Orte, m.)",assets/audio/voice/voc_qadim.ogg,assets/audio/voice/voc_qadim_slow.ogg
+voc_yaktub,vocab_A1,يَكْتُبُ,yaktubu,er schreibt (Wurzel: schreiben),assets/audio/voice/voc_yaktub.ogg,assets/audio/voice/voc_yaktub_slow.ogg
+voc_yaqra,vocab_A1,يَقْرَأُ,yaqraʾu,er liest (Wurzel: lesen),assets/audio/voice/voc_yaqra.ogg,assets/audio/voice/voc_yaqra_slow.ogg
+voc_yafham,vocab_A1,يَفْهَمُ,yafhamu,er versteht (Wurzel: verstehen),assets/audio/voice/voc_yafham.ogg,assets/audio/voice/voc_yafham_slow.ogg
+dlg_karim_1,dialogue_dlg_karim_intro,السَّلَامُ عَلَيْكُمْ! مَرْحَبًا بِكَ فِي مَدِينَةِ الحُرُوفِ.,as-salāmu ʿalaykum! marḥaban bika fī madīnati l-ḥurūf.,Friede sei mit euch! Willkommen in der Stadt der Buchstaben.,assets/audio/voice/dlg_karim_1.ogg,assets/audio/voice/dlg_karim_1_slow.ogg
+dlg_karim_2,dialogue_dlg_karim_intro,انْظُرْ إِلَى البَابِ الكَبِيرِ. حُرُوفُهُ مَفْقُودَةٌ! هَلْ تَعْرِفُ كَلِمَةَ 'Tor' بِالعَرَبِيَّةِ؟,unẓur ilā l-bābi l-kabīr. ḥurūfuhu mafqūda! hal taʿrifu kalimata 'Tor' bi-l-ʿarabiyya?,Schau auf das grosse Tor. Seine Buchstaben sind verschwunden! Kennst du das Wort fuer 'Tor' auf Arabisch?,assets/audio/voice/dlg_karim_2.ogg,assets/audio/voice/dlg_karim_2_slow.ogg
+dlg_karim_3,dialogue_dlg_karim_intro,مُمْتَازٌ! ابْحَثْ عَنِ الحُرُوفِ فِي أَحْيَاءِ المَدِينَةِ ثُمَّ افْتَحِ البَابَ.,mumtāzun! ibḥaṯ ʿani l-ḥurūfi fī aḥyāʾi l-madīnati ṯumma ftaḥi l-bāb.,Ausgezeichnet! Suche die Buchstaben in den Vierteln der Stadt und oeffne dann das Tor.,assets/audio/voice/dlg_karim_3.ogg,assets/audio/voice/dlg_karim_3_slow.ogg
+dlg_layla_1,dialogue_dlg_layla_stand,مَرْحَبًا! مَاذَا تُرِيدُ اليَوْمَ؟,marḥaban! māḏā turīdu l-yawm?,Hallo! Was moechtest du heute?,assets/audio/voice/dlg_layla_1.ogg,assets/audio/voice/dlg_layla_1_slow.ogg
+dlg_layla_2,dialogue_dlg_layla_stand,تَفَضَّلْ! هَذَا المَاءُ وَالخُبْزُ. حَظًّا سَعِيدًا فِي رِحْلَتِكَ!,tafaḍḍal! hāḏā l-māʾu wa-l-ḫubzu. ḥaẓẓan saʿīdan fī riḥlatika!,Bitte sehr! Hier sind Wasser und Brot. Viel Erfolg auf deiner Reise!,assets/audio/voice/dlg_layla_2.ogg,assets/audio/voice/dlg_layla_2_slow.ogg
+dlg_nadia_1,dialogue_dlg_nadia_calligraphy,صَبَاحُ الخَيْرِ! فِي مَجْمُوعَةِ القَارِبِ (ب ت ث) تَتَشَابَهُ الأَشْكَالُ. أَيُّ حَرْفٍ لَهُ نُقْطَةٌ وَاحِدَةٌ تَحْتَهُ؟,ṣabāḥu l-ḫayr! fī maǧmūʿati l-qārib (b t th) tatašābahu l-aškāl. ayyu ḥarfin lahu nuqṭatun wāḥidatun taḥtahu?,Guten Morgen! In der Boots-Gruppe (ب ت ث) aehneln sich die Formen. Welcher Buchstabe hat EINEN Punkt darunter?,assets/audio/voice/dlg_nadia_1.ogg,assets/audio/voice/dlg_nadia_1_slow.ogg
+dlg_nadia_2,dialogue_dlg_nadia_calligraphy,أَحْسَنْتَ! جَرِّبْ كِتَابَةَ الحُرُوفِ عَلَى لَوْحَةِ الكِتَابَةِ مِنْ اليَمِينِ إِلَى اليَسَارِ.,aḥsanta! ǧarrib kitābata l-ḥurūfi ʿalā lawḥati l-kitābati mina l-yamīni ilā l-yasār.,Sehr gut! Probiere das Schreiben der Buchstaben auf der Schreibtafel von rechts nach links aus.,assets/audio/voice/dlg_nadia_2.ogg,assets/audio/voice/dlg_nadia_2_slow.ogg
+dlg_tariq_1,dialogue_dlg_tariq_house,"أَهْلًا يَا صَدِيقِي! عِنْدَ قِرَاءَةِ 'الشَّمْسُ' (die Sonne), هَلْ نَنْطِقُ حَرْفَ اللَّامِ (ل)؟","ahlan yā ṣadīqī! ʿinda qirāʾati 'aš-šamsu', hal nanṭiqu ḥarfa l-lām (ل)?","Hallo mein Freund! Wenn wir 'الشَّمْسُ' (die Sonne) lesen, sprechen wir den Buchstaben Lam (ل) aus?",assets/audio/voice/dlg_tariq_1.ogg,assets/audio/voice/dlg_tariq_1_slow.ogg
+dlg_tariq_2,dialogue_dlg_tariq_house,رَائِعٌ! تَعَلَّمْتَ قَاعِدَةً أَسَاسِيَّةً فِي اللُّغَةِ العَرَبِيَّةِ.,rāʾiʿun! taʿallamta qāʿidatan asāsiyyatan fī l-luġati l-ʿarabiyya.,Grossartig! Du hast eine Grundregel der arabischen Sprache gelernt.,assets/audio/voice/dlg_tariq_2.ogg,assets/audio/voice/dlg_tariq_2_slow.ogg
+dlg_yusuf_1,dialogue_dlg_yusuf_bazaar,مَرْحَبًا فِي السُّوقِ الكَبِيرِ! التُّفَّاحُ أَحْمَرُ، وَثَمَنُهُ خَمْسَةُ دَنَانِيرَ. كَمِ الثَّمَنُ؟,"marḥaban fī s-sūqi l-kabīr! at-tuffāḥu aḥmaru, wa-ṯamanuhu ḫamsatu danānīr. kami ṯ-ṯamanu?","Willkommen im Grossen Basar! Die Aepfel sind rot, und ihr Preis ist fuenf Muenzen. Wie hoch ist der Preis?",assets/audio/voice/dlg_yusuf_1.ogg,assets/audio/voice/dlg_yusuf_1_slow.ogg
+dlg_yusuf_2,dialogue_dlg_yusuf_bazaar,مُمْتَازٌ! تَفَضَّلْ تَمْرًا حُلْوًا هَدِيَّةً لَكَ.,mumtāzun! tafaḍḍal tamran ḥulwan hadiyyatan laka.,Ausgezeichnet! Hier hast du suesse Datteln als Geschenk.,assets/audio/voice/dlg_yusuf_2.ogg,assets/audio/voice/dlg_yusuf_2_slow.ogg
+dlg_salma_1,dialogue_dlg_salma_exam,أَهْلًا بِكَ! هَلْ أَنْتَ مُسْتَعِدٌّ لِاخْتِبَارِ مَدِينَةِ الحُرُوفِ؟ أَيُّ جُمْلَةٍ صَحِيحَةٌ نَحْوِيًّا؟,ahlan bika! hal anta mustaʿiddun li-ḫtibāri madīnati l-ḥurūf? ayyu ǧumlatin ṣaḥīḥatun naḥwiyyan?,Willkommen! Bist du bereit fuer die Pruefung der Stadt der Buchstaben? Welcher Satz ist grammatikalisch richtig?,assets/audio/voice/dlg_salma_1.ogg,assets/audio/voice/dlg_salma_1_slow.ogg
+dlg_salma_2,dialogue_dlg_salma_exam,مَبْرُوكٌ! نَجَحْتَ فِي اخْتِبَارِ مَدِينَةِ الحُرُوفِ. الطَّرِيقُ إِلَى السُّوقِ الكَبِيرِ مَفْتُوحٌ لَكَ!,mabrūkun! naǧaḥta fī ḫtibāri madīnati l-ḥurūf. aṭ-ṭarīqu ilā s-sūqi l-kabīri maftūḥun laka!,Herzlichen Glueckwunsch! Du hast die Pruefung der Stadt der Buchstaben bestanden. Der Weg zum Grossen Basar steht dir offen!,assets/audio/voice/dlg_salma_2.ogg,assets/audio/voice/dlg_salma_2_slow.ogg

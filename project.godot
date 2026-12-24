@@ -18,6 +18,7 @@ ContentDB="*res://scripts/autoload/content_db.gd"
 ProfileManager="*res://scripts/autoload/profile_manager.gd"
 SRSEngine="*res://scripts/learning/srs_engine.gd"
 QuestManager="*res://scripts/autoload/quest_manager.gd"
+AudioManager="*res://scripts/autoload/audio_manager.gd"
 
 [display]
 

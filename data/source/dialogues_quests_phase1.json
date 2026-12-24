@@ -7,7 +7,7 @@
       "npc_name_ar": "الأُسْتَاذُ كَرِيم",
       "region_id": "stadt_der_buchstaben",
       "cefr": "A0",
-      "title_de": "Die verlorenen Buchstaben der Gasse",
+      "title_de": "Die verlorenen Buchstaben der Stadt",
       "entry_node_id": "karim_1",
       "nodes": [
         {
@@ -25,7 +25,7 @@
               "german_hint": "Und mit euch sei Friede! Danke, Herr Lehrer.",
               "transliteration": "wa-ʿalaykumu s-salām! šukran yā ustāḏu.",
               "is_correct": 1,
-              "feedback_de": "Hervorragend! وَعَلَيْكُمُ السَّلَامُ ist die klassische und hoefliche Antwort auf السَّلَامُ عَلَيْكُمْ.",
+              "feedback_de": "Hervorragend! وَعَلَيْكُمُ السَّلَامُ ist die klassische Antwort auf السَّلَامُ عَلَيْكُمْ.",
               "next_node_id": "karim_2",
               "reward_vocab_id": "voc_wa_alaykum"
             },
@@ -35,7 +35,7 @@
               "german_hint": "Nein, danke.",
               "transliteration": "lā, šukran.",
               "is_correct": 0,
-              "feedback_de": "Fast – 'لَا، شُكْرًا' bedeutet 'Nein, danke' und passt eher, wenn du ein Angebot ablehnst. Auf 'السَّلَامُ عَلَيْكُمْ' antwortet man mit 'وَعَلَيْكُمُ السَّلَامُ'.",
+              "feedback_de": "'لَا، شُكْرًا' bedeutet 'Nein, danke'. Auf 'السَّلَامُ عَلَيْكُمْ' antwortet man hoeflich mit 'وَعَلَيْكُمُ السَّلَامُ'.",
               "next_node_id": "karim_1",
               "reward_vocab_id": null
             },
@@ -66,7 +66,7 @@
               "german_hint": "Ja! Tor (bab).",
               "transliteration": "naʿam! bābun.",
               "is_correct": 1,
-              "feedback_de": "Genau richtig! بَابٌ besteht aus Ba (ب) + Alif (ا) + Ba (ب). Sammel die Buchstaben-Tafeln in der Gasse und oeffne das Tor!",
+              "feedback_de": "Genau richtig! بَابٌ besteht aus Ba (ب) + Alif (ا) + Ba (ب). Erkunde alle 6 Viertel der Stadt der Buchstaben!",
               "next_node_id": "karim_3",
               "reward_vocab_id": "voc_bab"
             },
@@ -76,7 +76,7 @@
               "german_hint": "Buch (kitab).",
               "transliteration": "kitābun.",
               "is_correct": 0,
-              "feedback_de": "'كِتَابٌ' bedeutet 'Buch' (Wurzel ك ت ب). Das Wort fuer 'Tor / Tuer' ist kuerzer: بَابٌ (Ba – Alif – Ba).",
+              "feedback_de": "'كِتَابٌ' bedeutet 'Buch' (Wurzel ك ت ب). Das Wort fuer 'Tor / Tuer' ist بَابٌ (Ba – Alif – Ba).",
               "next_node_id": "karim_2",
               "reward_vocab_id": null
             }
@@ -85,9 +85,9 @@
         {
           "id": "karim_3",
           "speaker": "npc",
-          "arabic_vocalized": "مُمْتَازٌ! ابْحَثْ عَنِ الحُرُوفِ السِّتَّةِ فِي الزُّقَاقِ ثُمَّ افْتَحِ البَابَ.",
-          "german_translation": "Ausgezeichnet! Suche die sechs Buchstaben in der Gasse und oeffne dann das Tor.",
-          "transliteration": "mumtāzun! ibḥaṯ ʿani l-ḥurūfi s-sittati fī z-zuqāqi ṯumma ftaḥi l-bāb.",
+          "arabic_vocalized": "مُمْتَازٌ! ابْحَثْ عَنِ الحُرُوفِ فِي أَحْيَاءِ المَدِينَةِ ثُمَّ افْتَحِ البَابَ.",
+          "german_translation": "Ausgezeichnet! Suche die Buchstaben in den Vierteln der Stadt und oeffne dann das Tor.",
+          "transliteration": "mumtāzun! ibḥaṯ ʿani l-ḥurūfi fī aḥyāʾi l-madīnati ṯumma ftaḥi l-bāb.",
           "audio_id": "dlg_karim_3",
           "is_end": 1,
           "options": []
@@ -119,7 +119,7 @@
               "german_hint": "Ich moechte Wasser und Brot, bitte.",
               "transliteration": "urīdu māʾan wa-ḫubzan min faḍliki.",
               "is_correct": 1,
-              "feedback_de": "Super! Du hast auch 'مِنْ فَضْلِكِ' (mit Kasra am Ende) fuer eine weibliche Gespraechspartnerin korrekt genutzt.",
+              "feedback_de": "Super! Du hast auch 'مِنْ فَضْلِكِ' (mit Kasra) fuer eine weibliche Gespraechspartnerin korrekt genutzt.",
               "next_node_id": "layla_2",
               "reward_vocab_id": "voc_urid"
             },
@@ -129,7 +129,7 @@
               "german_hint": "Das ist eine grosse Stadt.",
               "transliteration": "hāḏihi madīnatun kabīrun.",
               "is_correct": 0,
-              "feedback_de": "Zwei kleine Hinweise: Erstens fragt Layla, was du kaufen moechtest ('مَاذَا تُرِيدُ؟'). Zweitens ist 'مَدِينَةٌ' feminin (ة), daher muesste es 'كَبِيرَةٌ' heissen.",
+              "feedback_de": "Layla fragt nach deinem Wunsch ('مَاذَا تُرِيدُ؟'). Ausserdem ist 'مَدِينَةٌ' feminin (ة), daher muesste es 'كَبِيرَةٌ' heissen.",
               "next_node_id": "layla_1",
               "reward_vocab_id": null
             }
@@ -146,6 +146,218 @@
           "options": []
         }
       ]
+    },
+    {
+      "id": "dlg_nadia_calligraphy",
+      "npc_id": "npc_nadia",
+      "npc_name_de": "Kalligrafin Nadia",
+      "npc_name_ar": "الخَطَّاطَةُ نَادِيَة",
+      "region_id": "stadt_der_buchstaben",
+      "cefr": "A0",
+      "title_de": "Geheimnis der Punkte (Nuqta)",
+      "entry_node_id": "nadia_1",
+      "nodes": [
+        {
+          "id": "nadia_1",
+          "speaker": "npc",
+          "arabic_vocalized": "صَبَاحُ الخَيْرِ! فِي مَجْمُوعَةِ القَارِبِ (ب ت ث) تَتَشَابَهُ الأَشْكَالُ. أَيُّ حَرْفٍ لَهُ نُقْطَةٌ وَاحِدَةٌ تَحْتَهُ؟",
+          "german_translation": "Guten Morgen! In der Boots-Gruppe (ب ت ث) aehneln sich die Formen. Welcher Buchstabe hat EINEN Punkt darunter?",
+          "transliteration": "ṣabāḥu l-ḫayr! fī maǧmūʿati l-qārib (b t th) tatašābahu l-aškāl. ayyu ḥarfin lahu nuqṭatun wāḥidatun taḥtahu?",
+          "audio_id": "dlg_nadia_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "nadia_1_opt_a",
+              "arabic_vocalized": "الحَرْفُ بَاء (ب).",
+              "german_hint": "Der Buchstabe Ba (ب).",
+              "transliteration": "al-ḥarfu bāʾ (ب).",
+              "is_correct": 1,
+              "feedback_de": "Genau! Ba (ب) hat genau einen Punkt unten, Ta (ت) zwei Punkte oben und Tha (ث) drei Punkte oben.",
+              "next_node_id": "nadia_2",
+              "reward_vocab_id": "voc_harf"
+            },
+            {
+              "id": "nadia_1_opt_b",
+              "arabic_vocalized": "الحَرْفُ تَاء (ت).",
+              "german_hint": "Der Buchstabe Ta (ت).",
+              "transliteration": "al-ḥarfu tāʾ (ت).",
+              "is_correct": 0,
+              "feedback_de": "Schau genau auf die Punkte: Ta (ت) hat ZWEI Punkte OBEN. Gesucht ist der Buchstabe mit EINEM Punkt UNTEN: ب (Ba).",
+              "next_node_id": "nadia_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "nadia_2",
+          "speaker": "npc",
+          "arabic_vocalized": "أَحْسَنْتَ! جَرِّبْ كِتَابَةَ الحُرُوفِ عَلَى لَوْحَةِ الكِتَابَةِ مِنْ اليَمِينِ إِلَى اليَسَارِ.",
+          "german_translation": "Sehr gut! Probiere das Schreiben der Buchstaben auf der Schreibtafel von rechts nach links aus.",
+          "transliteration": "aḥsanta! ǧarrib kitābata l-ḥurūfi ʿalā lawḥati l-kitābati mina l-yamīni ilā l-yasār.",
+          "audio_id": "dlg_nadia_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_tariq_house",
+      "npc_id": "npc_tariq",
+      "npc_name_de": "Baumeister Tariq",
+      "npc_name_ar": "المُهَنْدِسُ طَارِق",
+      "region_id": "stadt_der_buchstaben",
+      "cefr": "A1",
+      "title_de": "Sonnen- und Mondbuchstaben am Tor",
+      "entry_node_id": "tariq_1",
+      "nodes": [
+        {
+          "id": "tariq_1",
+          "speaker": "npc",
+          "arabic_vocalized": "أَهْلًا يَا صَدِيقِي! عِنْدَ قِرَاءَةِ 'الشَّمْسُ' (die Sonne), هَلْ نَنْطِقُ حَرْفَ اللَّامِ (ل)؟",
+          "german_translation": "Hallo mein Freund! Wenn wir 'الشَّمْسُ' (die Sonne) lesen, sprechen wir den Buchstaben Lam (ل) aus?",
+          "transliteration": "ahlan yā ṣadīqī! ʿinda qirāʾati 'aš-šamsu', hal nanṭiqu ḥarfa l-lām (ل)?",
+          "audio_id": "dlg_tariq_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "tariq_1_opt_a",
+              "arabic_vocalized": "لَا، نَقُولُ أَشَّمْسُ لِأَنَّ الشِّينَ حَرْفٌ شَمْسِيٌّ.",
+              "german_hint": "Nein, wir sagen 'asch-schams', weil Schin ein Sonnenbuchstabe ist.",
+              "transliteration": "lā, naqūlu aš-šamsu li-anna š-šīna ḥarfun šamsiyyun.",
+              "is_correct": 1,
+              "feedback_de": "Perfekt verstanden! Bei Sonnenbuchstaben verschmilzt das ل mit dem folgenden Buchstaben (erkennbar an der Shadda ّ).",
+              "next_node_id": "tariq_2",
+              "reward_vocab_id": "voc_shams"
+            },
+            {
+              "id": "tariq_1_opt_b",
+              "arabic_vocalized": "نَعَمْ، نَقُولُ أَلْشَمْسُ.",
+              "german_hint": "Ja, wir sagen 'al-schams'.",
+              "transliteration": "naʿam, naqūlu al-šamsu.",
+              "is_correct": 0,
+              "feedback_de": "Bei Mondbuchstaben wie القَمَرُ (al-qamar) spricht man das 'l' aus. Bei Sonnenbuchstaben wie الشَّمْسُ verschmilzt es zu 'asch-schams'!",
+              "next_node_id": "tariq_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "tariq_2",
+          "speaker": "npc",
+          "arabic_vocalized": "رَائِعٌ! تَعَلَّمْتَ قَاعِدَةً أَسَاسِيَّةً فِي اللُّغَةِ العَرَبِيَّةِ.",
+          "german_translation": "Grossartig! Du hast eine Grundregel der arabischen Sprache gelernt.",
+          "transliteration": "rāʾiʿun! taʿallamta qāʿidatan asāsiyyatan fī l-luġati l-ʿarabiyya.",
+          "audio_id": "dlg_tariq_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_yusuf_bazaar",
+      "npc_id": "npc_yusuf",
+      "npc_name_de": "Gewuerzhaendler Yusuf",
+      "npc_name_ar": "التَّاجِرُ يُوسُف",
+      "region_id": "der_grosse_basar",
+      "cefr": "A1",
+      "title_de": "Zahlen und Farben am Basar-Eingang",
+      "entry_node_id": "yusuf_1",
+      "nodes": [
+        {
+          "id": "yusuf_1",
+          "speaker": "npc",
+          "arabic_vocalized": "مَرْحَبًا فِي السُّوقِ الكَبِيرِ! التُّفَّاحُ أَحْمَرُ، وَثَمَنُهُ خَمْسَةُ دَنَانِيرَ. كَمِ الثَّمَنُ؟",
+          "german_translation": "Willkommen im Grossen Basar! Die Aepfel sind rot, und ihr Preis ist fuenf Muenzen. Wie hoch ist der Preis?",
+          "transliteration": "marḥaban fī s-sūqi l-kabīr! at-tuffāḥu aḥmaru, wa-ṯamanuhu ḫamsatu danānīr. kami ṯ-ṯamanu?",
+          "audio_id": "dlg_yusuf_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "yusuf_1_opt_a",
+              "arabic_vocalized": "خَمْسَةُ دَنَانِيرَ (5).",
+              "german_hint": "Fuenf Muenzen (5).",
+              "transliteration": "ḫamsatu danānīr.",
+              "is_correct": 1,
+              "feedback_de": "Richtig! خَمْسَةٌ = 5 und أَحْمَرُ = rot. Du bist bereit fuer den Grossen Basar!",
+              "next_node_id": "yusuf_2",
+              "reward_vocab_id": "voc_khamsa"
+            },
+            {
+              "id": "yusuf_1_opt_b",
+              "arabic_vocalized": "ثَلَاثَةُ دَنَانِيرَ (3).",
+              "german_hint": "Drei Muenzen (3).",
+              "transliteration": "ṯalāṯatu danānīr.",
+              "is_correct": 0,
+              "feedback_de": "ثَلَاثَةٌ bedeutet 3. Yusuf sagte 'خَمْسَةُ دَنَانِيرَ' – خَمْسَةٌ ist die Zahl 5!",
+              "next_node_id": "yusuf_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "yusuf_2",
+          "speaker": "npc",
+          "arabic_vocalized": "مُمْتَازٌ! تَفَضَّلْ تَمْرًا حُلْوًا هَدِيَّةً لَكَ.",
+          "german_translation": "Ausgezeichnet! Hier hast du suesse Datteln als Geschenk.",
+          "transliteration": "mumtāzun! tafaḍḍal tamran ḥulwan hadiyyatan laka.",
+          "audio_id": "dlg_yusuf_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_salma_exam",
+      "npc_id": "npc_salma",
+      "npc_name_de": "Gelehrte Salma (Prueferin)",
+      "npc_name_ar": "العَالِمَةُ سَلْمَى",
+      "region_id": "stadt_der_buchstaben",
+      "cefr": "A1",
+      "title_de": "Abschlusspruefung der Stadt der Buchstaben (A1)",
+      "entry_node_id": "salma_1",
+      "nodes": [
+        {
+          "id": "salma_1",
+          "speaker": "npc",
+          "arabic_vocalized": "أَهْلًا بِكَ! هَلْ أَنْتَ مُسْتَعِدٌّ لِاخْتِبَارِ مَدِينَةِ الحُرُوفِ؟ أَيُّ جُمْلَةٍ صَحِيحَةٌ نَحْوِيًّا؟",
+          "german_translation": "Willkommen! Bist du bereit fuer die Pruefung der Stadt der Buchstaben? Welcher Satz ist grammatikalisch richtig?",
+          "transliteration": "ahlan bika! hal anta mustaʿiddun li-ḫtibāri madīnati l-ḥurūf? ayyu ǧumlatin ṣaḥīḥatun naḥwiyyan?",
+          "audio_id": "dlg_salma_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "salma_1_opt_a",
+              "arabic_vocalized": "هَذِهِ مَدِينَةٌ جَمِيلَةٌ.",
+              "german_hint": "Das ist eine schoene Stadt (alles feminin abgestimmt).",
+              "transliteration": "hāḏihi madīnatun ǧamīlatun.",
+              "is_correct": 1,
+              "feedback_de": "Perfekt! هَذِهِ (f.), مَدِينَةٌ (f.) und جَمِيلَةٌ (f.) stimmen vollstaendig im Genus ueberein.",
+              "next_node_id": "salma_2",
+              "reward_vocab_id": "voc_jamil"
+            },
+            {
+              "id": "salma_1_opt_b",
+              "arabic_vocalized": "هَذَا مَدِينَةٌ جَمِيلٌ.",
+              "german_hint": "Das (m.) ist eine Stadt (f.) schoen (m.).",
+              "transliteration": "hāḏā madīnatun ǧamīlun.",
+              "is_correct": 0,
+              "feedback_de": "Achte auf das Ta marbuta (ة) am Ende von مَدِينَةٌ: Weil 'Stadt' feminin ist, muessen auch Demonstrativpronomen (هَذِهِ) und Adjektiv (جَمِيلَةٌ) feminin sein.",
+              "next_node_id": "salma_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "salma_2",
+          "speaker": "npc",
+          "arabic_vocalized": "مَبْرُوكٌ! نَجَحْتَ فِي اخْتِبَارِ مَدِينَةِ الحُرُوفِ. الطَّرِيقُ إِلَى السُّوقِ الكَبِيرِ مَفْتُوحٌ لَكَ!",
+          "german_translation": "Herzlichen Glueckwunsch! Du hast die Pruefung der Stadt der Buchstaben bestanden. Der Weg zum Grossen Basar steht dir offen!",
+          "transliteration": "mabrūkun! naǧaḥta fī ḫtibāri madīnati l-ḥurūf. aṭ-ṭarīqu ilā s-sūqi l-kabīri maftūḥun laka!",
+          "audio_id": "dlg_salma_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
     }
   ],
   "quests": [
@@ -156,43 +368,15 @@
       "quest_type": "main",
       "title_de": "Die Gasse der ersten Buchstaben",
       "title_ar": "زُقَاقُ الحُرُوفِ الأُولَى",
-      "description_kid_de": "Sprich mit Meister Karim, finde die 6 leuchtenden Buchstaben-Tafeln in der Gasse und oeffne das alte Stadttor!",
-      "description_adult_de": "Rekonstruiere die ersten sechs Grundbuchstaben (ا، ب، ت، د، ر، س) inklusive ihrer Verbindungsformen, fuehre deinen ersten Dialog auf Hocharabisch und loese das Inschriften-Raetsel am Tor.",
+      "description_kid_de": "Sprich mit Meister Karim, finde 6 leuchtende Buchstaben-Tafeln und oeffne das erste Stadttor!",
+      "description_adult_de": "Rekonstruiere die ersten sechs Buchstaben, fuehre deinen ersten Hocharabisch-Dialog und loese das Inschriften-Tor بَاب.",
       "reward_xp": 150,
       "reward_coins": 50,
       "steps": [
-        {
-          "id": "q_01_step_1",
-          "step_order": 1,
-          "objective_type": "talk_npc",
-          "target_id": "dlg_karim_intro",
-          "required_count": 1,
-          "description_de": "Sprich mit Meister Karim (الأُسْتَاذُ كَرِيم) am Platz."
-        },
-        {
-          "id": "q_01_step_2",
-          "step_order": 2,
-          "objective_type": "collect_letter",
-          "target_id": "any_alley_letter",
-          "required_count": 6,
-          "description_de": "Entdecke alle 6 Buchstaben-Steintafeln in der Gasse (ا، ب، ت، د، ر، س)."
-        },
-        {
-          "id": "q_01_step_3",
-          "step_order": 3,
-          "objective_type": "write_letter",
-          "target_id": "ba",
-          "required_count": 1,
-          "description_de": "Zeichne den Buchstaben Ba (ب) auf der Schreibtafel von rechts nach links nach."
-        },
-        {
-          "id": "q_01_step_4",
-          "step_order": 4,
-          "objective_type": "open_gate",
-          "target_id": "gate_bab",
-          "required_count": 1,
-          "description_de": "Bilde das Wort بَاب (Tor) am Sprachraetsel-Tor, um den Weg zum Basar zu oeffnen."
-        }
+        {"id":"q_01_step_1","step_order":1,"objective_type":"talk_npc","target_id":"dlg_karim_intro","required_count":1,"description_de":"Sprich mit Meister Karim (الأُسْتَاذُ كَرِيم) am Brunnenplatz."},
+        {"id":"q_01_step_2","step_order":2,"objective_type":"collect_letter","target_id":"any_alley_letter","required_count":6,"description_de":"Entdecke die ersten 6 Buchstaben-Steintafeln in der Stadt."},
+        {"id":"q_01_step_3","step_order":3,"objective_type":"write_letter","target_id":"ba","required_count":1,"description_de":"Zeichne den Buchstaben Ba (ب) auf der Schreibtafel nach."},
+        {"id":"q_01_step_4","step_order":4,"objective_type":"open_gate","target_id":"gate_bab","required_count":1,"description_de":"Bilde das Wort بَاب (Tor) am Sprachraetsel-Tor."}
       ]
     },
     {
@@ -203,18 +387,102 @@
       "title_de": "Erster Einkauf auf Arabisch",
       "title_ar": "الشِّرَاءُ الأَوَّلُ بِالعَرَبِيَّةِ",
       "description_kid_de": "Besuche Haendlerin Layla am Stand und bestelle Wasser und Brot auf Arabisch.",
-      "description_adult_de": "Uebe den Einkaufsdialog (مَاذَا تُرِيدُ؟ / أُرِيدُ ...) und achte auf die geschlechtsabhaengige Hoeflichkeitsformel.",
+      "description_adult_de": "Uebe den Einkaufsdialog (مَاذَا تُرِيدُ؟ / أُرِيدُ ...) inkl. weiblicher Hoeflichkeitsform.",
       "reward_xp": 100,
       "reward_coins": 30,
       "steps": [
-        {
-          "id": "q_02_step_1",
-          "step_order": 1,
-          "objective_type": "talk_npc",
-          "target_id": "dlg_layla_stand",
-          "required_count": 1,
-          "description_de": "Bestelle Wasser und Brot bei Haendlerin Layla."
-        }
+        {"id":"q_02_step_1","step_order":1,"objective_type":"talk_npc","target_id":"dlg_layla_stand","required_count":1,"description_de":"Bestelle Wasser und Brot bei Haendlerin Layla."}
+      ]
+    },
+    {
+      "id": "q_03_dots_secret",
+      "region_id": "stadt_der_buchstaben",
+      "cefr": "A0",
+      "quest_type": "region",
+      "title_de": "Das Geheimnis der Punkte",
+      "title_ar": "سِرُّ النُّقَاطِ",
+      "description_kid_de": "Lerne bei Kalligrafin Nadia den Unterschied zwischen ب, ت und ث und zeichne ت nach!",
+      "description_adult_de": "Meistere die Boots-Gruppe (ب ت ث ن) und ihre diakritischen Punkte (Nuqta).",
+      "reward_xp": 120,
+      "reward_coins": 35,
+      "steps": [
+        {"id":"q_03_step_1","step_order":1,"objective_type":"talk_npc","target_id":"dlg_nadia_calligraphy","required_count":1,"description_de":"Sprich mit Kalligrafin Nadia im Boots-Viertel."},
+        {"id":"q_03_step_2","step_order":2,"objective_type":"write_letter","target_id":"ta","required_count":1,"description_de":"Zeichne den Buchstaben Ta (ت) mit zwei Punkten nach."}
+      ]
+    },
+    {
+      "id": "q_04_full_alphabet",
+      "region_id": "stadt_der_buchstaben",
+      "cefr": "A0",
+      "quest_type": "main",
+      "title_de": "Alle 28 Buchstaben wiederfinden",
+      "title_ar": "اِكْتِشَافُ الحُرُوفِ الثَّمَانِيَةِ وَالعِشْرِينَ",
+      "description_kid_de": "Erkunde alle 6 Viertel der Stadt der Buchstaben und aktiviere alle 28 leuchtenden Steintafeln!",
+      "description_adult_de": "Vervollstaendige das gesamte arabische Alphabet (28 Buchstaben + 4 Verbindungsformen) im Reisekodex.",
+      "reward_xp": 400,
+      "reward_coins": 150,
+      "steps": [
+        {"id":"q_04_step_1","step_order":1,"objective_type":"collect_letter","target_id":"any_alley_letter","required_count":28,"description_de":"Entdecke alle 28 arabischen Buchstaben-Tafeln in Region 1."}
+      ]
+    },
+    {
+      "id": "q_05_sun_moon",
+      "region_id": "stadt_der_buchstaben",
+      "cefr": "A1",
+      "quest_type": "region",
+      "title_de": "Sonne und Mond am Artikel",
+      "title_ar": "الحُرُوفُ الشَّمْسِيَّةُ وَالقَمَرِيَّةُ",
+      "description_kid_de": "Finde mit Baumeister Tariq heraus, warum 'die Sonne' auf Arabisch 'asch-schams' klingt.",
+      "description_adult_de": "Lerne die Assimilationsregel des bestimmten Artikels الـ bei Sonnen- und Mondbuchstaben.",
+      "reward_xp": 130,
+      "reward_coins": 40,
+      "steps": [
+        {"id":"q_05_step_1","step_order":1,"objective_type":"talk_npc","target_id":"dlg_tariq_house","required_count":1,"description_de":"Beantworte Baumeister Tariqs Frage zu الشَّمْسُ."}
+      ]
+    },
+    {
+      "id": "q_06_bazaar_preview",
+      "region_id": "der_grosse_basar",
+      "cefr": "A1",
+      "quest_type": "main",
+      "title_de": "Willkommen im Grossen Basar",
+      "title_ar": "مَرْحَبًا فِي السُّوقِ الكَبِيرِ",
+      "description_kid_de": "Geh durch das geoeffnete Tor zum Basar-Vorplatz und sprich mit Gewuerzhaendler Yusuf!",
+      "description_adult_de": "Wende Zahlen (1-10) und Farben im ersten Handelsgespraech am Eingang zum Grossen Basar an.",
+      "reward_xp": 160,
+      "reward_coins": 60,
+      "steps": [
+        {"id":"q_06_step_1","step_order":1,"objective_type":"talk_npc","target_id":"dlg_yusuf_bazaar","required_count":1,"description_de":"Verstehe Preis und Farbe der Aepfel bei Haendler Yusuf."}
+      ]
+    },
+    {
+      "id": "q_07_second_gate_kitab",
+      "region_id": "stadt_der_buchstaben",
+      "cefr": "A1",
+      "quest_type": "treasure",
+      "title_de": "Das Siegel der Bibliothek",
+      "title_ar": "خَتْمُ المَكْتَبَةِ",
+      "description_kid_de": "Bilde das Wort كِتَاب (Buch) am Bibliotheks-Tor, um den Wissenshof zu oeffnen.",
+      "description_adult_de": "Loese das zweite Wortbildungs-Tor (ك + ت + ا + ب = كِتَاب) im Nordviertel.",
+      "reward_xp": 180,
+      "reward_coins": 70,
+      "steps": [
+        {"id":"q_07_step_1","step_order":1,"objective_type":"open_gate","target_id":"gate_kitab","required_count":1,"description_de":"Oeffne das Bibliotheks-Tor mit dem Wort كِتَاب (Buch)."}
+      ]
+    },
+    {
+      "id": "q_08_city_exam",
+      "region_id": "stadt_der_buchstaben",
+      "cefr": "A1",
+      "quest_type": "exam",
+      "title_de": "Meisterpruefung: Stadt der Buchstaben",
+      "title_ar": "اِخْتِبَارُ مَدِينَةِ الحُرُوفِ",
+      "description_kid_de": "Zeige Gelehrte Salma, was du in der Stadt der Buchstaben gelernt hast!",
+      "description_adult_de": "Abschlusspruefung Region 1 (A1): Korrekte Kongruenz von Demonstrativpronomen, Nomen und Adjektiv.",
+      "reward_xp": 250,
+      "reward_coins": 100,
+      "steps": [
+        {"id":"q_08_step_1","step_order":1,"objective_type":"talk_npc","target_id":"dlg_salma_exam","required_count":1,"description_de":"Bestehe die A1-Pruefung bei Gelehrte Salma."}
       ]
     }
   ]

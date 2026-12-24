@@ -1,3 +1,4 @@
+import csv
 import json
 import re
 import sqlite3
@@ -8,6 +9,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT / "tools"))
 
+import audio_pipeline  # noqa: E402
 import build_content_db  # noqa: E402
 
 
@@ -15,16 +17,18 @@ class TestArabiaContentAndProject(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.stats = build_content_db.build(PROJECT_ROOT)
+        cls.sfx_files = audio_pipeline.generate_default_sfx(PROJECT_ROOT)
+        cls.recording_csv, cls.recording_rows = audio_pipeline.export_recording_script(PROJECT_ROOT)
         cls.db_path = PROJECT_ROOT / "data" / "arabia_content.db"
         cls.bundle_path = PROJECT_ROOT / "data" / "generated" / "content_bundle.json"
 
-    def test_build_outputs_exist(self) -> None:
+    def test_phase2_build_outputs_and_scale(self) -> None:
         self.assertTrue(self.db_path.is_file(), "SQLite-Datenbank fehlt.")
         self.assertTrue(self.bundle_path.is_file(), "Godot-JSON-Bundle fehlt.")
         self.assertEqual(self.stats["letters"], 28)
-        self.assertGreaterEqual(self.stats["vocabulary"], 25)
-        self.assertGreaterEqual(self.stats["dialogues"], 2)
-        self.assertGreaterEqual(self.stats["quests"], 2)
+        self.assertGreaterEqual(self.stats["vocabulary"], 100)
+        self.assertGreaterEqual(self.stats["dialogues"], 6)
+        self.assertGreaterEqual(self.stats["quests"], 8)
 
     def test_sqlite_alphabet_completeness(self) -> None:
         conn = sqlite3.connect(self.db_path)
@@ -40,6 +44,26 @@ class TestArabiaContentAndProject(unittest.TestCase):
             self.assertEqual(non_connectors, {"alif", "dal", "dhal", "ra", "zay", "waw"})
         finally:
             conn.close()
+
+    def test_all_28_letters_placed_in_3d_city(self) -> None:
+        bundle = json.loads(self.bundle_path.read_text(encoding="utf-8"))
+        builder_src = (PROJECT_ROOT / "scripts" / "world" / "letter_alley_builder.gd").read_text(encoding="utf-8")
+        for letter in bundle["letters"]:
+            self.assertIn(
+                f'"{letter["id"]}": Vector3(',
+                builder_src,
+                f"Buchstaben-Tafel fuer {letter['id']} fehlt in der 3D-Szene.",
+            )
+
+    def test_audio_pipeline_outputs(self) -> None:
+        self.assertEqual(len(self.sfx_files), 4)
+        for p in self.sfx_files:
+            self.assertTrue(p.is_file() and p.stat().st_size > 1000)
+        self.assertTrue(self.recording_csv.is_file())
+        self.assertGreaterEqual(self.recording_rows, 140)
+        with self.recording_csv.open("r", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual(len(rows), self.recording_rows)
 
     def test_harakat_stripping(self) -> None:
         self.assertEqual(build_content_db.strip_harakat("بَابٌ"), "باب")
@@ -65,15 +89,12 @@ class TestArabiaContentAndProject(unittest.TestCase):
 
     def test_godot_project_references_exist(self) -> None:
         proj_text = (PROJECT_ROOT / "project.godot").read_text(encoding="utf-8")
-
-        # Pruefe Hauptszene und alle Autoload-Pfade
         res_refs = re.findall(r'res://([A-Za-z0-9_./-]+)', proj_text)
-        self.assertGreater(len(res_refs), 5)
+        self.assertGreater(len(res_refs), 6)
         for rel in res_refs:
             full = PROJECT_ROOT / rel
             self.assertTrue(full.is_file(), f"In project.godot referenzierte Datei fehlt: res://{rel}")
 
-        # Pruefe alle preload("res://...") in allen GDScript-Dateien
         for gd_file in (PROJECT_ROOT / "scripts").rglob("*.gd"):
             text = gd_file.read_text(encoding="utf-8")
             for rel in re.findall(r'preload\("res://([^"]+)"\)', text):

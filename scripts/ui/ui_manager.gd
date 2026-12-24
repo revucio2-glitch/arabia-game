@@ -418,6 +418,7 @@ func _on_dialogue_option_chosen(opt: Dictionary) -> void:
 
 	var fb := String(opt.get("feedback_de", ""))
 	if int(opt.get("is_correct", 0)) == 1:
+		AudioManager.play_sfx("correct")
 		ProfileManager.add_xp(15, "listening")
 		var next_id := String(opt.get("next_node_id", ""))
 		if next_id != "":
@@ -428,6 +429,7 @@ func _on_dialogue_option_chosen(opt: Dictionary) -> void:
 			_close_active_modal()
 	else:
 		# Keine Strafe: Spieler bleibt am Knoten und bekommt die konkrete Erklaerung
+		AudioManager.play_sfx("hint")
 		_render_dialogue_node(fb)
 
 

@@ -43,6 +43,7 @@ func solve_and_open() -> void:
 	if _is_open:
 		return
 	_is_open = true
+	AudioManager.play_sfx("gate_open")
 	ProfileManager.mark_gate_opened(gate_id)
 	QuestManager.record_event("open_gate", gate_id, 1)
 	if blocker_collision:
