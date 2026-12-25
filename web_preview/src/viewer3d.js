@@ -15,7 +15,12 @@
       { key: "hearth", file: "mod_oasis_hearth.glb", ar: "مَوْقِدُ الوَاحَةِ", translit: "mauqid al-wāḥa", de: "Oasen-Kochstelle", cefr: "A2", region: "oase", tris: "620", lore: "Gemauerte Kochstelle mit glühendem Feuerbett und gedrechseltem Kupferkessel." },
       { key: "waystone", file: "mod_fast_travel_waystone.glb", ar: "حَجَرُ السَّفَرِ", translit: "ḥaǧar as-safar", de: "Schnellreise-Wegstein", cefr: "A2", region: "bergdorf", tris: "2.952", lore: "Zellige-verzierter Wegstein mit leuchtendem Kompassring zur Schnellreise zwischen Regionen." },
       { key: "obelisk", file: "mod_master_obelisk.glb", ar: "مِسَلَّةُ الأَسَاتِذَةِ", translit: "misallat al-asātiḏa", de: "Meister-Obelisk", cefr: "C1", region: "zitadelle", tris: "432", lore: "Goldener Obelisk in der Halle der wiederhergestellten Sprache für C1-Meister." },
-      { key: "pillar", file: "mod_star_ruin_pillar.glb", ar: "عَمُودُ النُّجُومِ", translit: "ʿamūd an-nuǧūm", de: "Sternenruinen-Säule", cefr: "B1", region: "schlucht", tris: "2.052", lore: "Kannelierte Sandstein-Säule mit Messing-Kapitellringen aus den antiken Sternenruinen." }
+      { key: "pillar", file: "mod_star_ruin_pillar.glb", ar: "عَمُودُ النُّجُومِ", translit: "ʿamūd an-nuǧūm", de: "Sternenruinen-Säule", cefr: "B1", region: "schlucht", tris: "2.052", lore: "Kannelierte Sandstein-Säule mit Messing-Kapitellringen aus den antiken Sternenruinen." },
+      { key: "falcon", file: "char_falcon_shahin.glb", ar: "صَقْرٌ شَاهِينٌ", translit: "ṣaqr šāhīn", de: "Falke Shahin", cefr: "A0", region: "stadt", tris: "6.420", lore: "Dein treuer Begleiter-Falke mit ausgebreiteten Schwingen, Hakenschnabel & Falknerblock." },
+      { key: "karim", file: "char_scholar_karim.glb", ar: "الأُسْتَاذُ كَرِيم", translit: "al-ustāḏ karīm", de: "Meister Karim", cefr: "A0", region: "stadt", tris: "8.840", lore: "Weiser arabischer Gelehrter mit gewickeltem Turban, Gelehrtenstab & leuchtender Schriftrolle." },
+      { key: "camel", file: "char_arabian_camel.glb", ar: "جَمَلٌ عَرَبِيٌّ", translit: "ǧamal ʿarabī", de: "Wüstenkamel", cefr: "A2", region: "oase", tris: "9.680", lore: "Wüstendromedar mit gewebter Beduinen-Satteldecke, Satteltaschen & Messing-Steigbügeln." },
+      { key: "horse", file: "char_arabian_horse.glb", ar: "حِصَانٌ عَرَبِيٌّ", translit: "ḥiṣān ʿarabī", de: "Arabisches Pferd", cefr: "A2", region: "oase", tris: "10.120", lore: "Edler Araberhengst mit stolz gewölbtem Hals, schwarzer Mähne & königlicher Satteldecke." },
+      { key: "palm", file: "char_date_palm.glb", ar: "نَخْلَةُ الوَاحَةِ", translit: "naḫlat al-wāḥa", de: "Oasen-Dattelpalme", cefr: "A1", region: "oase", tris: "7.850", lore: "Geschwungene Dattelpalme mit 12 gefächerten Wedeln, Rindenringen & goldenen Dattelrispen." }
     ];
 
     const REGION_DEFAULT_3D_MODEL = {
@@ -23,8 +28,8 @@
       basar: "stall",
       karawanserei: "fountain",
       apotheke: "lantern",
-      oase: "hearth",
-      garten: "fountain",
+      oase: "camel",
+      garten: "palm",
       hafen: "dhow",
       bergdorf: "waystone",
       insel: "dhow",
@@ -32,7 +37,7 @@
       wueste: "well",
       schmiede: "lantern",
       palast: "lectern",
-      universitaet: "lectern",
+      universitaet: "karim",
       observatorium: "astrolabe",
       schlucht: "pillar",
       zitadelle: "obelisk",
@@ -141,7 +146,7 @@
       const initialItem = HQ_MODELS_3D.find((m) => m.key === defaultKey) || HQ_MODELS_3D[0];
       const initialNight = Boolean(initialItem.preferNight || state.dayIdx >= 2);
 
-      dialogTitle.textContent = "🧊 3D-Atelier – 16 Blender 4.0.2 HQ-PBR Modelle";
+      dialogTitle.textContent = `🧊 3D-Atelier – ${HQ_MODELS_3D.length} Blender 4.0.2 HQ-PBR Modelle`;
       dialogBody.innerHTML = `
         <div class="viewer3d-wrap">
           <div id="viewer3d-stage" class="viewer3d-stage" aria-label="Interaktiver 3D-WebGL-Viewer. Ziehen zum Drehen, Mausrad oder Pinch zum Zoomen.">
@@ -149,6 +154,7 @@
             <div class="viewer3d-overlay-top">
               <span id="viewer3d-badge" class="pill-chip" style="font-size:11px;pointer-events:none">${initialItem.cefr} · ${initialItem.tris} Tris · PBR</span>
               <div class="row-wrap" style="gap:6px">
+                <button id="btn-3d-walk" type="button" class="gold-btn" style="font-size:11px;padding:4px 9px">🏛️ 3D-Hof begehen</button>
                 <button id="btn-3d-mood" type="button" class="ghost-btn" style="font-size:11px;padding:4px 9px">${initialNight ? "🌙 Nachtlicht" : "☀️ Wüstensonne"}</button>
                 <button id="btn-3d-spin" type="button" class="gold-btn" style="font-size:11px;padding:4px 9px">↻ Auto</button>
                 <button id="btn-3d-reset" type="button" class="ghost-btn" style="font-size:11px;padding:4px 9px">⌖ Reset</button>
@@ -159,7 +165,7 @@
 
           <div id="viewer3d-info" class="viewer3d-info-card"></div>
 
-          <div class="viewer3d-pills" id="viewer3d-pills" role="tablist" aria-label="Alle 16 3D-Modelle">
+          <div class="viewer3d-pills" id="viewer3d-pills" role="tablist" aria-label="Alle 21 3D-Modelle">
             ${HQ_MODELS_3D.map((m) => `
               <button type="button" class="viewer3d-pill ${m.key === initialItem.key ? "active" : ""}" data-mkey="${m.key}" role="tab" aria-selected="${m.key === initialItem.key ? "true" : "false"}">
                 <span>${m.de}</span>
@@ -170,6 +176,8 @@
       `;
 
       openDialogSafe();
+      const btnWalk = document.getElementById("btn-3d-walk");
+      if (btnWalk) btnWalk.addEventListener("click", () => { dialog.close(); openWalk3DWorld(); });
 
       const stageEl = document.getElementById("viewer3d-stage");
       const statusEl = document.getElementById("viewer3d-status");

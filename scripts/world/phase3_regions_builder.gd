@@ -264,15 +264,17 @@ func _spawn_mount(parent: Node3D, mid: String, pos: Vector3, name_de: String, na
 	col.position = Vector3(0, 1.0, 0)
 	mount.add_child(col)
 
-	var body := MeshInstance3D.new()
-	var bm := BoxMesh.new()
-	bm.size = Vector3(0.85, 0.95, 2.1)
-	body.mesh = bm
-	body.position = Vector3(0, 1.25, 0)
-	body.material_override = _pbr(coat_col, 0.85)
-	mount.add_child(body)
+	var model_key := "arabian_camel" if mid == "mount_camel" else "arabian_horse"
+	if ModelKitLoader.try_spawn(mount, model_key, Vector3.ZERO, 0.0, Vector3(0.95, 0.95, 0.95), "MountHQ_%s" % mid) == null:
+		var body := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = Vector3(0.85, 0.95, 2.1)
+		body.mesh = bm
+		body.position = Vector3(0, 1.25, 0)
+		body.material_override = _pbr(coat_col, 0.85)
+		mount.add_child(body)
 
-	_add_sign(mount, Vector3(0, 2.5, 0), "%s\n%s [E]" % [name_ar, name_de])
+	_add_sign(mount, Vector3(0, 2.7, 0), "%s\n%s [E]" % [name_ar, name_de])
 
 
 func _spawn_treasure_chest(parent: Node3D, pos: Vector3) -> void:
@@ -380,16 +382,17 @@ func _spawn_npc(parent: Node3D, node_name: String, pos: Vector3, dlg_id: String,
 	col.position = Vector3(0, 1.0, 0)
 	npc.add_child(col)
 
-	var body := MeshInstance3D.new()
-	var cm := CapsuleMesh.new()
-	cm.radius = 0.35
-	cm.height = 1.55
-	body.mesh = cm
-	body.position = Vector3(0, 0.85, 0)
-	body.material_override = _pbr(robe_col, 0.88)
-	npc.add_child(body)
+	if ModelKitLoader.try_spawn(npc, "scholar_karim", Vector3.ZERO, 0.0, Vector3(0.98, 0.98, 0.98), "ScholarHQ") == null:
+		var body := MeshInstance3D.new()
+		var cm := CapsuleMesh.new()
+		cm.radius = 0.35
+		cm.height = 1.55
+		body.mesh = cm
+		body.position = Vector3(0, 0.85, 0)
+		body.material_override = _pbr(robe_col, 0.88)
+		npc.add_child(body)
 
-	_add_sign(npc, Vector3(0, 2.25, 0), "%s\n%s" % [name_ar, name_de])
+	_add_sign(npc, Vector3(0, 2.4, 0), "%s\n%s" % [name_ar, name_de])
 
 
 func _add_market_stall(parent: Node3D, sname: String, pos: Vector3, awning_mat: Material) -> void:
@@ -407,6 +410,8 @@ func _add_palm(parent: Node3D, pos: Vector3) -> void:
 	var tree := Node3D.new()
 	tree.position = pos
 	parent.add_child(tree)
+	if ModelKitLoader.try_spawn(tree, "date_palm", Vector3.ZERO, float(int(pos.x * 11 + pos.z * 5) % 360), Vector3.ONE, "OasisPalmHQ") != null:
+		return
 	var trunk := MeshInstance3D.new()
 	var cyl := CylinderMesh.new()
 	cyl.top_radius = 0.20

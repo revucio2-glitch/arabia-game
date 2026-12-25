@@ -45,6 +45,9 @@ func set_follow_target(node: Node3D) -> void:
 
 
 func _build_falcon_mesh() -> void:
+	if ModelKitLoader.try_spawn(self, "falcon_shahin", Vector3(0.0, -0.35, 0.0), 180.0, Vector3(0.85, 0.85, 0.85), "FalconShahinHQ") != null:
+		return
+
 	var body_mat := StandardMaterial3D.new()
 	body_mat.albedo_color = Color(0.54, 0.36, 0.20)
 	body_mat.roughness = 0.65

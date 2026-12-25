@@ -741,4 +741,46 @@
       color: #161108; border-color: #f6d482;
     }
 
+    /* Begehbarer Live-WebGL 3D-Hof (v2.0.0) */
+    #walk3d-layer {
+      position: fixed; inset: 0; z-index: 22;
+      background: #141924; touch-action: none;
+    }
+    #walk3d-layer canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+    #walk3d-layer canvas:active { cursor: grabbing; }
+    .walk3d-loading {
+      position: absolute; inset: 0; z-index: 5;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(16, 20, 30, 0.85); color: #f6d482;
+      font-size: 15px; font-weight: 700; backdrop-filter: blur(8px);
+    }
+    .walk3d-topbar {
+      position: absolute; top: max(12px, env(safe-area-inset-top)); left: 12px; right: 12px; z-index: 4;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;
+      pointer-events: none;
+    }
+    .walk3d-chip {
+      pointer-events: auto; cursor: pointer; font-size: 12px; font-weight: 600;
+      padding: 6px 12px; color: #f9f3e3;
+    }
+    .walk3d-prompt {
+      position: absolute; bottom: max(116px, calc(env(safe-area-inset-bottom) + 104px)); left: 50%;
+      transform: translateX(-50%); z-index: 4;
+    }
+    .walk3d-card {
+      position: absolute; bottom: max(110px, calc(env(safe-area-inset-bottom) + 98px)); left: 50%;
+      transform: translateX(-50%); z-index: 6;
+      width: min(92vw, 430px); padding: 14px 16px; border-radius: 18px;
+      background: var(--hud-glass-strong); backdrop-filter: blur(14px);
+      border: 1.5px solid var(--hud-gold-soft);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65);
+    }
+    #hud-bottom { z-index: 26; }
+    body.walk3d-active #center-prompt-wrap,
+    body.walk3d-active #action-cluster { display: none !important; }
+    .hud-icon-btn.active-glow {
+      border-color: #f6d482;
+      box-shadow: 0 0 16px rgba(246, 212, 130, 0.55);
+    }
+
     .hidden { display: none !important; }

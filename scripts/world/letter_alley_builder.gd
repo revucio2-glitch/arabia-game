@@ -231,6 +231,8 @@ func _build_palm_tree(parent: Node3D, pos: Vector3) -> void:
 	var tree := Node3D.new()
 	tree.position = pos
 	parent.add_child(tree)
+	if ModelKitLoader.try_spawn(tree, "date_palm", Vector3.ZERO, float(int(pos.x * 13 + pos.z * 7) % 360), Vector3.ONE, "DatePalmHQ") != null:
+		return
 	var trunk := MeshInstance3D.new()
 	var cyl := CylinderMesh.new()
 	cyl.top_radius = 0.20
@@ -438,18 +440,19 @@ func _create_npc(node_name: String, pos: Vector3, dlg_id: String, name_de: Strin
 	col.position = Vector3(0, 1.0, 0)
 	npc.add_child(col)
 
-	var body := MeshInstance3D.new()
-	var cm := CapsuleMesh.new()
-	cm.radius = 0.35
-	cm.height = 1.55
-	body.mesh = cm
-	body.position = Vector3(0, 0.85, 0)
-	body.material_override = _make_pbr(robe_color, 0.88)
-	npc.add_child(body)
+	if ModelKitLoader.try_spawn(npc, "scholar_karim", Vector3.ZERO, 0.0, Vector3(0.98, 0.98, 0.98), "ScholarHQ") == null:
+		var body := MeshInstance3D.new()
+		var cm := CapsuleMesh.new()
+		cm.radius = 0.35
+		cm.height = 1.55
+		body.mesh = cm
+		body.position = Vector3(0, 0.85, 0)
+		body.material_override = _make_pbr(robe_color, 0.88)
+		npc.add_child(body)
 
 	var label := Label3D.new()
 	label.text = "%s\n%s" % [name_ar, name_de]
-	label.position = Vector3(0, 2.25, 0)
+	label.position = Vector3(0, 2.42, 0)
 	label.font_size = 44
 	label.pixel_size = 0.007
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED

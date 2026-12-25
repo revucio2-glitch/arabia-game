@@ -22,6 +22,11 @@ const CATALOG := {
 	"fast_travel_waystone": "mod_fast_travel_waystone.glb",
 	"master_obelisk": "mod_master_obelisk.glb",
 	"star_ruin_pillar": "mod_star_ruin_pillar.glb",
+	"falcon_shahin": "char_falcon_shahin.glb",
+	"arabian_camel": "char_arabian_camel.glb",
+	"arabian_horse": "char_arabian_horse.glb",
+	"scholar_karim": "char_scholar_karim.glb",
+	"date_palm": "char_date_palm.glb",
 }
 
 static var _cache: Dictionary = {}

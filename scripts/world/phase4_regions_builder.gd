@@ -287,16 +287,17 @@ func _spawn_npc(parent: Node3D, node_name: String, pos: Vector3, dlg_id: String,
 	col.position = Vector3(0, 1.0, 0)
 	npc.add_child(col)
 
-	var body := MeshInstance3D.new()
-	var cm := CapsuleMesh.new()
-	cm.radius = 0.36
-	cm.height = 1.6
-	body.mesh = cm
-	body.position = Vector3(0, 0.85, 0)
-	body.material_override = _pbr(robe_col, 0.82)
-	npc.add_child(body)
+	if ModelKitLoader.try_spawn(npc, "scholar_karim", Vector3.ZERO, 0.0, Vector3(0.98, 0.98, 0.98), "ScholarHQ") == null:
+		var body := MeshInstance3D.new()
+		var cm := CapsuleMesh.new()
+		cm.radius = 0.36
+		cm.height = 1.6
+		body.mesh = cm
+		body.position = Vector3(0, 0.85, 0)
+		body.material_override = _pbr(robe_col, 0.82)
+		npc.add_child(body)
 
-	_add_sign(npc, Vector3(0, 2.35, 0), "%s\n%s" % [name_ar, name_de])
+	_add_sign(npc, Vector3(0, 2.45, 0), "%s\n%s" % [name_ar, name_de])
 
 
 func _add_pillar(parent: Node3D, pos: Vector3, height: float, mat: Material) -> void:

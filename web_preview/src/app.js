@@ -90,6 +90,7 @@
     document.getElementById("btn-action-orb").addEventListener("click", triggerNearestOrWaypoint);
     document.getElementById("btn-open-codex").addEventListener("click", () => openCodexModal("train", "ALL"));
     document.getElementById("btn-open-map").addEventListener("click", () => openWorldMapModal("ALL"));
+    document.getElementById("btn-walk-3d").addEventListener("click", () => openWalk3DWorld());
     document.getElementById("btn-open-3d").addEventListener("click", () => open3DAtelierModal());
     document.getElementById("minimap-wrap").addEventListener("click", () => openWorldMapModal("ALL"));
     document.getElementById("btn-region-pill").addEventListener("click", () => openWorldMapModal("ALL"));
@@ -98,6 +99,7 @@
     document.getElementById("btn-quick-write").addEventListener("click", () => openWritingModal("ba"));
     document.getElementById("btn-daynight").addEventListener("click", () => {
       state.dayIdx = (state.dayIdx + 1) % DAY_PHASES.length;
+      if (typeof syncWalk3DLighting === "function") syncWalk3DLighting();
       showToast(`Tageszeit: ${DAY_PHASES[state.dayIdx].de}`);
       updateUI();
     });
