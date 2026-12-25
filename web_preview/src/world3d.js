@@ -1,9 +1,17 @@
-// ARABIA v2.2.0 – Seamless 4-Zone Walkable 3D Open World + Horse/Camel Riding + 4 Playable 3D Quests & Arabic Compass Radar (100% Offline)
+// ARABIA v2.3.0 – 5-Zone 3D Open World + Furnish Oasis Home + Townhouse Skyline + Living Animations + Spatial WebAudio (100% Offline)
     const WORLD3D_ZONES = [
       { id: "courtyard", short: "Hof", de: "Hof der Buchstaben", ar: "سَاحَةُ الحُرُوفِ", spawn: [0, 1.72, 11.4], yaw: 0.0 },
       { id: "bazaar", short: "Basar", de: "Der Große Basar", ar: "السُّوقُ الكَبِيرُ", spawn: [0, 1.72, -17.5], yaw: 0.0 },
       { id: "oasis", short: "Oase", de: "Oasental & Reitstall", ar: "وَاحَةُ البَيْتِ", spawn: [-22.5, 1.72, 3.5], yaw: 0.65 },
+      { id: "oasis_home", short: "Haus", de: "Dein Oasenhaus", ar: "بَيْتُكَ فِي الوَاحَةِ", spawn: [-31.5, 1.72, 12.2], yaw: Math.PI },
       { id: "harbor", short: "Hafen", de: "Hafen der Seefahrer", ar: "مِينَاءُ البَحَّارَةِ", spawn: [22.0, 1.72, 2.5], yaw: -1.15 }
+    ];
+
+    const OASIS_HOME_FURN_3D = [
+      { id: "furn_carpet", file: "mod_oasis_furniture_set.glb", pos: [-31.5, 0.24, 18.8], rotY: Math.PI, scale: 1.32, price: 30, ar: "مَجْلِسٌ وَسَجَّادَةٌ", translit: "maǧlis wa-saǧǧāda", de: "Arabisches Majlis-Set & Teppich" },
+      { id: "furn_lamp", file: "mod_arabian_lantern.glb", pos: [-27.6, 0.24, 17.0], rotY: 0.4, scale: 0.95, isLantern: true, price: 20, ar: "مِصْبَاحٌ", translit: "miṣbāḥ", de: "Messing-Laterne (warmes Licht)" },
+      { id: "furn_desk", file: "mod_manuscript_lectern.glb", pos: [-35.2, 0.24, 17.6], rotY: Math.PI * 0.5, scale: 1.12, price: 35, ar: "مَكْتَبٌ", translit: "maktab", de: "Gelehrten-Lesepult" },
+      { id: "furn_table", file: "mod_treasure_chest.glb", pos: [-34.8, 0.24, 21.0], rotY: 0.55, scale: 1.15, price: 25, ar: "صُنْدُوقُ البَيْتِ", translit: "ṣundūq al-bayt", de: "Schatztruhe & Zederntisch" }
     ];
 
     const WORLD3D_QUESTS = [
@@ -30,11 +38,11 @@
       { id: "w3d_fountain", zone: "courtyard", file: "mod_caravanserai_fountain.glb", pos: [0, 0, 0], rotY: 0, scale: 1.0, ar: "نَافُورَةٌ", translit: "nāfūra", de: "Karawanserei-Hofbrunnen", lore: "Das plätschernde Herz des Hofes mit türkisen Zellige-Kacheln und Marmor-Lotusschale." },
       { id: "w3d_archway", zone: "courtyard", questId: "w3d_q_gate", file: "mod_sandstone_archway.glb", pos: [0, 0, -13.0], rotY: 0, scale: 1.25, ar: "بَابُ السُّوقِ", translit: "bāb as-sūq", de: "Wort-Tor zum Basar", lore: "Löse das arabische Buchstaben-Rätsel (ب + ا + ب = بَاب), damit sich die goldenen 3D-Tortüren öffnen!" },
       { id: "w3d_astrolabe", zone: "courtyard", file: "mod_brass_astrolabe.glb", pos: [-8.2, 0, -4.4], rotY: Math.PI * 0.25, scale: 1.05, ar: "أَسْطُرْلَابٌ", translit: "asṭurlāb", de: "Messing-Astrolabium", lore: "Astronomisches Meisterwerk zur Bestimmung der Sterne und Himmelsrichtungen." },
-      { id: "w3d_karim", zone: "courtyard", file: "char_scholar_karim.glb", pos: [-2.8, 0, 4.6], rotY: 0.42, scale: 1.05, ar: "الأُسْتَاذُ كَرِيم", translit: "al-ustāḏ karīm", de: "Meister Karim", lore: "'أَهْلًا وَسَهْلًا – Löse alle 4 3D-Quests: Öffne das Wort-Tor, bediene den Basar, finde den Oasen-Schatz und bestehe die Hafen-Prüfung!'" },
+      { id: "w3d_karim", zone: "courtyard", file: "char_scholar_karim.glb", pos: [-2.8, 0, 4.6], rotY: 0.42, scale: 1.05, isNpc: true, ar: "الأُسْتَاذُ كَرِيم", translit: "al-ustāḏ karīm", de: "Meister Karim", lore: "'أَهْلًا وَسَهْلًا – Löse alle 4 3D-Quests und richte dein eigenes Oasenhaus (بَيْتُكَ) mit Majlis-Möbeln ein!'" },
       { id: "w3d_stele_alif", zone: "courtyard", file: "mod_letter_stele.glb", pos: [4.4, 0, -7.8], rotY: -0.25, scale: 0.95, ar: "أَلِف (أ)", translit: "alif", de: "Buchstaben-Stele Alif", lore: "Der erste Buchstabe des arabischen Alphabets – gerade wie ein Sonnenstrahl." },
       { id: "w3d_stele_ba", zone: "courtyard", file: "mod_letter_stele.glb", pos: [-4.4, 0, -7.8], rotY: 0.25, scale: 0.95, ar: "بَاء (ب)", translit: "bāʾ", de: "Buchstaben-Stele Ba", lore: "Ein Boot mit einem Punkt darunter – der Beginn von بَاب (Tor) und بَيْت (Haus)." },
       { id: "w3d_lectern", zone: "courtyard", file: "mod_manuscript_lectern.glb", pos: [8.4, 0, -4.6], rotY: -Math.PI * 0.45, scale: 1.05, ar: "مِنَصَّةُ المَخْطُوطَاتِ", translit: "minaṣṣat al-maḫṭūṭāt", de: "Manuskript-Lesepult", lore: "Hier studieren die Gelehrten wertvolle arabische Handschriften (مَخْطُوطَات)." },
-      { id: "w3d_waystone", zone: "courtyard", file: "mod_fast_travel_waystone.glb", pos: [6.4, 0, 6.2], rotY: -0.4, scale: 1.0, ar: "حَجَرُ السَّفَرِ", translit: "ḥaǧar as-safar", de: "Schnellreise-Wegstein", lore: "Verbindet die 4 3D-Zonen mit einem Klick über die Schnellreise-Leiste oben." },
+      { id: "w3d_waystone", zone: "courtyard", file: "mod_fast_travel_waystone.glb", pos: [6.4, 0, 6.2], rotY: -0.4, scale: 1.0, ar: "حَجَرُ السَّفَرِ", translit: "ḥaǧar as-safar", de: "Schnellreise-Wegstein", lore: "Verbindet alle 5 3D-Zonen (Hof, Basar, Oase, Oasenhaus & Hafen) mit einem Klick." },
 
       // ZONE 2: DER GROSSE BASAR & STERNENWARTE (Norden: z = -16 bis -48)
       { id: "w3d_stall_spice", zone: "bazaar", questId: "w3d_q_bazaar", file: "mod_market_stall.glb", pos: [7.4, 0, -23.0], rotY: -Math.PI * 0.5, scale: 1.05, ar: "دُكَّانُ التَّوَابِلِ", translit: "dukkān at-tawābil", de: "Gewürzstand (Quest!)", lore: "Hör dir 3 arabische Gewürz-Bestellungen an und reiche den Kunden die richtige Schale!" },
@@ -47,14 +55,17 @@
 
       // ZONE 3: OASENTAL & REITSTALL (Westen: x = -18 bis -44)
       { id: "w3d_camel", zone: "oasis", file: "char_arabian_camel.glb", pos: [-26.5, 0, -3.2], rotY: 0.65, scale: 1.0, mountType: "camel", ar: "جَمَلٌ عَرَبِيٌّ", translit: "ǧamal ʿarabī", de: "Wüstenkamel (Reitbar!)", lore: "Das 'Schiff der Wüste' (سَفِينَةُ الصَّحْرَاءِ) – tippe auf 'Aufsitzen', um im 3D-Hof zu reiten!" },
-      { id: "w3d_horse", zone: "oasis", file: "char_arabian_horse.glb", pos: [-26.2, 0, 5.4], rotY: 1.15, scale: 1.02, mountType: "horse", ar: "حِصَانٌ عَرَبِيٌّ", translit: "ḥiṣān ʿarabī", de: "Arabisches Pferd (Reitbar!)", lore: "Blitzschneller Araberhengst – sitze auf und galoppiere durch alle 4 3D-Zonen!" },
+      { id: "w3d_horse", zone: "oasis", file: "char_arabian_horse.glb", pos: [-26.2, 0, 5.4], rotY: 1.15, scale: 1.02, mountType: "horse", ar: "حِصَانٌ عَرَبِيٌّ", translit: "ḥiṣān ʿarabī", de: "Arabisches Pferd (Reitbar!)", lore: "Blitzschneller Araberhengst – sitze auf und galoppiere durch alle 5 3D-Zonen!" },
       { id: "w3d_oasis_well", zone: "oasis", questId: "w3d_q_compass", file: "mod_desert_well.glb", pos: [-34.0, 0, -8.0], rotY: 0.4, scale: 1.15, ar: "البِئْرُ القَدِيمَةُ", translit: "al-biʾr al-qadīma", de: "Oasenbrunnen (Schatz-Quest!)", lore: "Am alten Brunnen wartet eine arabische Kompass-Schatzsuche: Folge شَمَال / جَنُوب / شَرْق / غَرْب zum goldenen Relikt!" },
       { id: "w3d_oasis_hearth", zone: "oasis", file: "mod_oasis_hearth.glb", pos: [-33.5, 0, 8.2], rotY: 0.9, scale: 1.2, ar: "مَوْقِدُ الوَاحَةِ", translit: "mauqid al-wāḥa", de: "Oasen-Kochstelle", lore: "Hier köcheln arabischer Kardamom-Kaffee, Fladenbrot und gewürzter Reis." },
 
-      // ZONE 4: HAFEN DER SEEFAHRER (Osten: x = +18 bis +46)
+      // ZONE 4: DEIN OASENHAUS (Suedwest-Oase: x = -37.5..-25.5, z = 13.7..23.3)
+      { id: "w3d_oasis_home", zone: "oasis_home", isHomeStation: true, file: "mod_arabian_lantern.glb", pos: [-28.2, 0.24, 14.8], rotY: 0.3, scale: 0.88, ar: "بَيْتُكَ فِي الوَاحَةِ", translit: "baytuka fī l-wāḥa", de: "Dein Oasenhaus (Einrichten!)", lore: "Richte deine eigene 3D-Oasenvilla live mit Majlis-Sofa, Messing-Laterne, Lesepult & Schatztruhe ein!" },
+
+      // ZONE 5: HAFEN DER SEEFAHRER (Osten: x = +18 bis +46)
       { id: "w3d_dhow_main", zone: "harbor", file: "mod_dhow_boat.glb", pos: [38.0, 0.02, -2.5], rotY: -0.18, scale: 1.55, isBoat: true, ar: "سَفِينَةُ الدَّاو", translit: "safīnat ad-dāw", de: "Arabische Dhau", lore: "Traditionelles arabisches Handelsschiff mit geschwungenem Zedernrumpf und weißem Lateinsegel." },
       { id: "w3d_dhow_south", zone: "harbor", file: "mod_dhow_boat.glb", pos: [40.0, 0.02, 11.0], rotY: 0.35, scale: 1.35, isBoat: true, ar: "قَارِبُ البَحَّارِ", translit: "qārib al-baḥḥār", de: "Seefahrer-Boot", lore: "Mit Hilfe von Sternen und Astrolabium segelten arabische Kapitäne über den Indischen Ozean." },
-      { id: "w3d_harbor_sailor", zone: "harbor", questId: "w3d_q_harbor", file: "char_scholar_karim.glb", pos: [29.2, 0.44, 1.5], rotY: -1.45, scale: 1.05, ar: "القُبْطَانُ طَارِق", translit: "al-qubṭān ṭāriq", de: "Kapitän Tariq (Quest!)", lore: "Bestehe die 3-teilige Seefahrer- & Sternen-Prüfung direkt vor den Dhau-Segelschiffen!" },
+      { id: "w3d_harbor_sailor", zone: "harbor", questId: "w3d_q_harbor", file: "char_scholar_karim.glb", pos: [29.2, 0.44, 1.5], rotY: -1.45, scale: 1.05, isNpc: true, ar: "القُبْطَانُ طَارِق", translit: "al-qubṭān ṭāriq", de: "Kapitän Tariq (Quest!)", lore: "Bestehe die 3-teilige Seefahrer- & Sternen-Prüfung direkt vor den Dhau-Segelschiffen!" },
       { id: "w3d_harbor_pillar", zone: "harbor", file: "mod_star_ruin_pillar.glb", pos: [31.2, 0.44, -11.5], rotY: 0.0, scale: 1.2, ar: "عَمُودُ المِينَاءِ", translit: "ʿamūd al-mīnāʾ", de: "Hafen-Leuchtsäule", lore: "Antike Sandstein-Säule, die den Schiffen bei Nacht die Einfahrt in den Hafen weist." }
     ];
 
@@ -62,16 +73,25 @@
       { file: "mod_sandstone_archway.glb", pos: [-16.0, 0, 0], rotY: Math.PI * 0.5, scale: 1.2 },
       { file: "mod_sandstone_archway.glb", pos: [16.0, 0, 0], rotY: Math.PI * 0.5, scale: 1.2 },
       { file: "mod_star_ruin_pillar.glb", pos: [9.5, 0, -45.0], rotY: 0.6, scale: 1.15 },
-      { file: "char_date_palm.glb", pos: [-13.0, 0, -11.0], rotY: 0.4, scale: 1.05 },
-      { file: "char_date_palm.glb", pos: [13.0, 0, -11.0], rotY: 2.1, scale: 1.0 },
-      { file: "char_date_palm.glb", pos: [-13.2, 0, 10.5], rotY: 1.2, scale: 0.98 },
-      { file: "char_date_palm.glb", pos: [13.2, 0, 10.5], rotY: 3.4, scale: 1.05 },
-      { file: "char_date_palm.glb", pos: [-37.0, 0, -2.0], rotY: 0.8, scale: 1.15 },
-      { file: "char_date_palm.glb", pos: [-31.0, 0, -13.5], rotY: 2.4, scale: 1.08 },
-      { file: "char_date_palm.glb", pos: [-23.0, 0, 12.0], rotY: 1.9, scale: 1.02 },
-      { file: "char_date_palm.glb", pos: [-40.0, 0, 11.0], rotY: 3.0, scale: 1.12 },
-      { file: "char_date_palm.glb", pos: [24.0, 0, -12.0], rotY: 0.5, scale: 1.0 },
-      { file: "char_date_palm.glb", pos: [24.0, 0, 12.5], rotY: 2.7, scale: 1.06 },
+      // Arabische Stadthaus-Skyline mit Mashrabiya-Erkern rund um Hof, Basar & Oasenhaus
+      { file: "mod_arabian_house.glb", pos: [-20.5, 0, 12.2], rotY: Math.PI * 0.5, scale: 1.15 },
+      { file: "mod_arabian_house.glb", pos: [-10.2, 0, 20.0], rotY: Math.PI, scale: 1.22 },
+      { file: "mod_arabian_house.glb", pos: [10.2, 0, 20.0], rotY: Math.PI, scale: 1.18 },
+      { file: "mod_arabian_house.glb", pos: [-14.8, 0, -27.5], rotY: Math.PI * 0.5, scale: 1.2 },
+      { file: "mod_arabian_house.glb", pos: [14.8, 0, -27.5], rotY: -Math.PI * 0.5, scale: 1.18 },
+      { file: "mod_arabian_house.glb", pos: [-41.8, 0, 18.8], rotY: Math.PI * 0.5, scale: 1.22 },
+      // Dattelpalmen (wiegen sich sanft im Wuestenwind)
+      { file: "char_date_palm.glb", pos: [-13.0, 0, -11.0], rotY: 0.4, scale: 1.05, isPalm: true },
+      { file: "char_date_palm.glb", pos: [13.0, 0, -11.0], rotY: 2.1, scale: 1.0, isPalm: true },
+      { file: "char_date_palm.glb", pos: [-13.2, 0, 10.5], rotY: 1.2, scale: 0.98, isPalm: true },
+      { file: "char_date_palm.glb", pos: [13.2, 0, 10.5], rotY: 3.4, scale: 1.05, isPalm: true },
+      { file: "char_date_palm.glb", pos: [-37.0, 0, -2.0], rotY: 0.8, scale: 1.15, isPalm: true },
+      { file: "char_date_palm.glb", pos: [-31.0, 0, -13.5], rotY: 2.4, scale: 1.08, isPalm: true },
+      { file: "char_date_palm.glb", pos: [-23.0, 0, 11.6], rotY: 1.9, scale: 1.02, isPalm: true },
+      { file: "char_date_palm.glb", pos: [-40.0, 0, 11.0], rotY: 3.0, scale: 1.12, isPalm: true },
+      { file: "char_date_palm.glb", pos: [24.0, 0, -12.0], rotY: 0.5, scale: 1.0, isPalm: true },
+      { file: "char_date_palm.glb", pos: [24.0, 0, 12.5], rotY: 2.7, scale: 1.06, isPalm: true },
+      // Arabische Messing-Laternen
       { file: "mod_arabian_lantern.glb", pos: [-5.5, 0, 2.2], rotY: 0.2, scale: 0.72, isLantern: true },
       { file: "mod_arabian_lantern.glb", pos: [5.5, 0, 2.2], rotY: 1.1, scale: 0.72, isLantern: true },
       { file: "mod_arabian_lantern.glb", pos: [-5.5, 0, -4.8], rotY: 2.0, scale: 0.72, isLantern: true },
@@ -102,8 +122,9 @@
 
     function detectWalk3DZone(x, z) {
       if (z < -13.5) return WORLD3D_ZONES[1];
+      if (x < -21.0 && z > 10.5) return WORLD3D_ZONES[3];
       if (x < -16.2) return WORLD3D_ZONES[2];
-      if (x > 16.2) return WORLD3D_ZONES[3];
+      if (x > 16.2) return WORLD3D_ZONES[4];
       return WORLD3D_ZONES[0];
     }
 
@@ -165,10 +186,106 @@
       if (world3d.stars) world3d.stars.visible = m.stars;
     }
 
+    // 100% Offline Spatial WebAudio 3D Soundscape (Brunnen, Meer, Schritte/Galopp, Hijaz-Oud)
+    function createSpatialAudio3D() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      let ctx = null, fountainGain = null, seaGain = null, enabled = false, wavePhase = 0;
+
+      function ensureCtx() {
+        if (ctx) return ctx;
+        ctx = new AC();
+        // Rauschpuffer fuer Wasser & Wellen
+        const sr = ctx.sampleRate;
+        const buf = ctx.createBuffer(1, sr * 2, sr);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+
+        // 1. Hofbrunnen-Plaetschern (Bandpass 1400 Hz)
+        const fSrc = ctx.createBufferSource();
+        fSrc.buffer = buf; fSrc.loop = true;
+        const fFilt = ctx.createBiquadFilter();
+        fFilt.type = "bandpass"; fFilt.frequency.value = 1450; fFilt.Q.value = 1.6;
+        fountainGain = ctx.createGain(); fountainGain.gain.value = 0;
+        fSrc.connect(fFilt).connect(fountainGain).connect(ctx.destination);
+        fSrc.start();
+
+        // 2. Arabisches Meeresrauschen am Hafen (Lowpass 360 Hz)
+        const sSrc = ctx.createBufferSource();
+        sSrc.buffer = buf; sSrc.loop = true;
+        const sFilt = ctx.createBiquadFilter();
+        sFilt.type = "lowpass"; sFilt.frequency.value = 380;
+        seaGain = ctx.createGain(); seaGain.gain.value = 0;
+        sSrc.connect(sFilt).connect(seaGain).connect(ctx.destination);
+        sSrc.start();
+        return ctx;
+      }
+
+      return {
+        isEnabled() { return enabled; },
+        toggle() {
+          enabled = !enabled;
+          if (enabled) {
+            const c = ensureCtx();
+            if (c.state === "suspended") c.resume().catch(() => {});
+          } else if (ctx && fountainGain && seaGain) {
+            fountainGain.gain.setTargetAtTime(0, ctx.currentTime, 0.08);
+            seaGain.gain.setTargetAtTime(0, ctx.currentTime, 0.08);
+          }
+          return enabled;
+        },
+        updateSpatial(px, pz, dt) {
+          if (!enabled || !ctx || !fountainGain || !seaGain) return;
+          wavePhase += dt * 0.9;
+          const distF = Math.hypot(px, pz);
+          const fVol = Math.max(0, 1 - distF / 18.0) * 0.11;
+          const distSea = Math.max(0, 34.0 - px);
+          const waveMod = 0.72 + Math.sin(wavePhase) * 0.28;
+          const sVol = Math.max(0, 1 - distSea / 24.0) * 0.15 * waveMod;
+          fountainGain.gain.setTargetAtTime(fVol, ctx.currentTime, 0.12);
+          seaGain.gain.setTargetAtTime(sVol, ctx.currentTime, 0.18);
+        },
+        playStep(isMounted) {
+          if (!enabled || !ctx || ctx.state !== "running") return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = isMounted ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(isMounted ? 185 : 120, now);
+          osc.frequency.exponentialRampToValueAtTime(isMounted ? 68 : 48, now + (isMounted ? 0.065 : 0.045));
+          g.gain.setValueAtTime(isMounted ? 0.095 : 0.04, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + (isMounted ? 0.075 : 0.055));
+          osc.connect(g).connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.08);
+        },
+        playOudChime() {
+          if (!enabled || !ctx || ctx.state !== "running") return;
+          // Hijaz-Skala Arpeggio (D4, Eb4, F#4, G4, A4, D5)
+          const freqs = [293.66, 311.13, 369.99, 392.0, 440.0, 587.33];
+          freqs.forEach((f, idx) => {
+            const t = ctx.currentTime + idx * 0.085;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(f, t);
+            g.gain.setValueAtTime(0.09, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
+            osc.connect(g).connect(ctx.destination);
+            osc.start(t); osc.stop(t + 0.38);
+          });
+        },
+        dispose() {
+          enabled = false;
+          if (ctx) { try { ctx.close(); } catch (_) {} ctx = null; }
+        }
+      };
+    }
+
     function closeWalk3DWorld() {
       if (!world3d) return;
       world3d.active = false;
       if (world3d.rafId) cancelAnimationFrame(world3d.rafId);
+      if (world3d.audio3d) world3d.audio3d.dispose();
       if (world3d.onResize) window.removeEventListener("resize", world3d.onResize);
       if (world3d.onKeyDown) window.removeEventListener("keydown", world3d.onKeyDown);
       if (world3d.onKeyUp) window.removeEventListener("keyup", world3d.onKeyUp);
@@ -206,7 +323,7 @@
       layer.id = "walk3d-layer";
       layer.innerHTML = `
         <div id="walk3d-loading" class="walk3d-loading">
-          <span>🏛️ Lade 4 verbundene 3D-Zonen &amp; Quests …</span>
+          <span>🏛️ Lade 5 verbundene 3D-Zonen, Oasenhaus &amp; Skyline …</span>
         </div>
         <div class="walk3d-topbar">
           <button id="btn-walk3d-exit" type="button" class="glass-pill walk3d-chip">← 2D</button>
@@ -216,11 +333,13 @@
           <div class="row-wrap" style="gap:4px">
             ${WORLD3D_ZONES.map((z) => `<button type="button" class="glass-pill walk3d-chip walk3d-zbtn ${z.id === startZone.id ? "active" : ""}" data-zid="${z.id}">${z.short}</button>`).join("")}
           </div>
+          <button id="btn-walk3d-furnish" type="button" class="glass-pill walk3d-chip" style="color:#a7f3c8;border-color:rgba(130,235,175,0.5)">🏠 Möbel ${OASIS_HOME_FURN_3D.filter((f) => state.placedFurniture.has(f.id)).length}/${OASIS_HOME_FURN_3D.length}</button>
           <button id="btn-walk3d-quests" type="button" class="glass-pill walk3d-chip" style="color:#ffe48f;border-color:rgba(246,212,130,0.55)">📜 Quests ${count3DQuestsDone()}/4</button>
+          <button id="btn-walk3d-audio" type="button" class="glass-pill walk3d-chip">🔇 3D-Ton</button>
           <button id="btn-walk3d-day" type="button" class="glass-pill walk3d-chip">☀️ Licht</button>
           <button id="btn-walk3d-ride" type="button" class="glass-pill walk3d-chip hidden" style="color:#ffe48f;border-color:#f6d482">🐎 Absteigen (R)</button>
           <span id="walk3d-count" class="glass-pill walk3d-chip" style="pointer-events:none">✦ ${countWalk3DDiscoveries()}/${WORLD3D_PROPS.length}</span>
-          <button id="btn-walk3d-atelier" type="button" class="glass-pill walk3d-chip">🧊 21</button>
+          <button id="btn-walk3d-atelier" type="button" class="glass-pill walk3d-chip">🧊 23</button>
         </div>
         <div id="walk3d-compass-clue" class="glass-pill walk3d-compass-clue hidden"></div>
         <canvas id="walk3d-radar" class="walk3d-radar" width="96" height="96" aria-label="Arabischer 3D-Kompass-Radar"></canvas>
@@ -234,7 +353,9 @@
       const loadingEl = layer.querySelector("#walk3d-loading");
       const zonePill = layer.querySelector("#walk3d-zone-pill");
       const countPill = layer.querySelector("#walk3d-count");
+      const furnishBtn = layer.querySelector("#btn-walk3d-furnish");
       const questsBtn = layer.querySelector("#btn-walk3d-quests");
+      const audioBtn = layer.querySelector("#btn-walk3d-audio");
       const rideBtn = layer.querySelector("#btn-walk3d-ride");
       const clueEl = layer.querySelector("#walk3d-compass-clue");
       const radarCanvas = layer.querySelector("#walk3d-radar");
@@ -243,6 +364,18 @@
       const promptWrap = layer.querySelector("#walk3d-prompt");
       const promptBtn = layer.querySelector("#btn-walk3d-inspect");
       const cardEl = layer.querySelector("#walk3d-card");
+
+      const audio3d = createSpatialAudio3D();
+      if (audioBtn) {
+        audioBtn.addEventListener("click", () => {
+          if (!audio3d) return;
+          const on = audio3d.toggle();
+          audioBtn.textContent = on ? "🔊 3D-Ton" : "🔇 3D-Ton";
+          audioBtn.style.borderColor = on ? "rgba(130,235,175,0.75)" : "";
+          audioBtn.style.color = on ? "#a7f3c8" : "";
+          showToast(on ? "🔊 Spatial 3D-Ton aktiv (Brunnen, Wellen & Hufschlag)" : "🔇 3D-Ton stummgeschaltet");
+        });
+      }
 
       layer.querySelector("#btn-walk3d-exit").addEventListener("click", closeWalk3DWorld);
       layer.querySelector("#btn-walk3d-day").addEventListener("click", () => {
@@ -278,8 +411,8 @@
         sun.position.set(22, 32, 18);
         sun.castShadow = true;
         sun.shadow.mapSize.set(1024, 1024);
-        sun.shadow.camera.left = -48; sun.shadow.camera.right = 48;
-        sun.shadow.camera.top = 48; sun.shadow.camera.bottom = -48;
+        sun.shadow.camera.left = -52; sun.shadow.camera.right = 52;
+        sun.shadow.camera.top = 52; sun.shadow.camera.bottom = -52;
         sun.shadow.bias = -0.0006;
         scene.add(sun);
 
@@ -302,20 +435,20 @@
         // Boden, Oasenwiese, Lagune, Kai & Arabisches Meer
         const floorTex = createSandstoneFloorTexture(THREE);
         const floor = new THREE.Mesh(
-          new THREE.PlaneGeometry(140, 140),
+          new THREE.PlaneGeometry(150, 150),
           new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.88, metalness: 0.02 })
         );
         floor.rotation.x = -Math.PI / 2;
-        floor.position.set(0, 0, -14);
+        floor.position.set(0, 0, -10);
         floor.receiveShadow = true;
         scene.add(floor);
 
         const oasisGrass = new THREE.Mesh(
-          new THREE.CircleGeometry(15.5, 36),
+          new THREE.CircleGeometry(18.5, 36),
           new THREE.MeshStandardMaterial({ color: 0x4b773c, roughness: 0.92 })
         );
         oasisGrass.rotation.x = -Math.PI / 2;
-        oasisGrass.position.set(-31.0, 0.02, 0.5);
+        oasisGrass.position.set(-31.5, 0.02, 5.5);
         oasisGrass.receiveShadow = true;
         scene.add(oasisGrass);
 
@@ -326,6 +459,54 @@
         oasisLagoon.rotation.x = -Math.PI / 2;
         oasisLagoon.position.set(-35.5, 0.05, 0.2);
         scene.add(oasisLagoon);
+
+        // ZONE 4: Begehbare 3D-Oasenvilla (بَيْتُكَ فِي الوَاحَةِ) mit Pergola & Zellige-Fries!
+        const villaFloorMat = new THREE.MeshStandardMaterial({ color: 0xdfd0b2, roughness: 0.78 });
+        const villaWallMat = new THREE.MeshStandardMaterial({ color: 0xd4b990, roughness: 0.88 });
+        const villaZelligeMat = new THREE.MeshStandardMaterial({ color: 0x1e8f96, roughness: 0.32, metalness: 0.18 });
+        const villaWoodMat = new THREE.MeshStandardMaterial({ color: 0x5c361e, roughness: 0.76 });
+
+        const villaPad = new THREE.Mesh(new THREE.BoxGeometry(12.6, 0.24, 9.8), villaFloorMat);
+        villaPad.position.set(-31.5, 0.12, 18.6);
+        villaPad.receiveShadow = true;
+        scene.add(villaPad);
+
+        const villaTrim = new THREE.Mesh(new THREE.BoxGeometry(12.8, 0.14, 10.0), villaZelligeMat);
+        villaTrim.position.set(-31.5, 0.07, 18.6);
+        scene.add(villaTrim);
+
+        // Rueck-, West- und Ostwand der offenen Oasenvilla (Norden offen zur Oase!)
+        [
+          [-31.5, 1.95, 23.3, 12.6, 3.5, 0.45],
+          [-37.6, 1.95, 18.6, 0.45, 3.5, 9.8],
+          [-25.4, 1.95, 18.6, 0.45, 3.5, 9.8]
+        ].forEach(([x, y, z, w, h, d]) => {
+          const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), villaWallMat);
+          m.position.set(x, y, z);
+          m.castShadow = true;
+          m.receiveShadow = true;
+          scene.add(m);
+        });
+        // Tuerkises Zellige-Friesband oben an den Villa-Waenden
+        const friezeS = new THREE.Mesh(new THREE.BoxGeometry(12.7, 0.26, 0.52), villaZelligeMat);
+        friezeS.position.set(-31.5, 3.58, 23.3);
+        scene.add(friezeS);
+        // 4 Zedernholz-Saeulen + Pergola-Balken ueber dem offenen Wohnraum
+        [-37.3, -33.4, -29.6, -25.7].forEach((px) => {
+          const post = new THREE.Mesh(new THREE.BoxGeometry(0.28, 3.6, 0.28), villaWoodMat);
+          post.position.set(px, 1.92, 13.9);
+          post.castShadow = true;
+          scene.add(post);
+        });
+        const frontBeam = new THREE.Mesh(new THREE.BoxGeometry(12.6, 0.26, 0.28), villaWoodMat);
+        frontBeam.position.set(-31.5, 3.72, 13.9);
+        scene.add(frontBeam);
+        for (let bz = 14.8; bz <= 22.4; bz += 1.52) {
+          const slat = new THREE.Mesh(new THREE.BoxGeometry(12.2, 0.14, 0.16), villaWoodMat);
+          slat.position.set(-31.5, 3.74, bz);
+          slat.castShadow = true;
+          scene.add(slat);
+        }
 
         const quay = new THREE.Mesh(
           new THREE.BoxGeometry(12.5, 0.44, 34.0),
@@ -359,6 +540,25 @@
           m.receiveShadow = true;
           scene.add(m);
         });
+
+        // LEBENDIGE 3D-BRUNNEN-WASSERTROPFEN (96 funkelnde Partikel im Hofbrunnen)
+        const DROP_COUNT = 96;
+        const dropPos = new Float32Array(DROP_COUNT * 3);
+        const dropVel = [];
+        for (let i = 0; i < DROP_COUNT; i++) {
+          const ang = (i % 8) * (Math.PI * 0.25) + (Math.random() - 0.5) * 0.22;
+          const spd = 0.58 + Math.random() * 0.45;
+          const life = Math.random();
+          dropVel.push({ vx: Math.cos(ang) * spd, vy: 1.9 + Math.random() * 0.9, vz: Math.sin(ang) * spd, life });
+          dropPos[i * 3] = 0; dropPos[i * 3 + 1] = 1.9; dropPos[i * 3 + 2] = 0;
+        }
+        const dropGeo = new THREE.BufferGeometry();
+        dropGeo.setAttribute("position", new THREE.BufferAttribute(dropPos, 3));
+        const fountainDrops = new THREE.Points(
+          dropGeo,
+          new THREE.PointsMaterial({ color: 0xbcf6ff, size: 0.14, transparent: true, opacity: 0.88 })
+        );
+        scene.add(fountainDrops);
 
         // QUEST 1: Echte animierte 3D-Tortueren im Nordbogen (بَاب)!
         const gateDoorMat = new THREE.MeshStandardMaterial({
@@ -426,10 +626,15 @@
         const interactables = [];
         const lanternLights = [];
         const boats = [];
+        const palms = [];
+        const livingNpcs = [];
         const mountRecords = {};
+        const spawnedFurniture = new Set();
         const loadedFiles = new Map();
 
-        function spawnGlb(file, pos, rotY, scale, meta = null, isLantern = false) {
+        function spawnGlb(file, pos, rotY, scale, meta = null, opts = {}) {
+          const isLantern = Boolean(opts && opts.isLantern);
+          const isPalm = Boolean(opts && opts.isPalm);
           const onReady = (srcScene) => {
             if (!world3d || !world3d.active) return;
             const inst = srcScene.clone(true);
@@ -445,13 +650,17 @@
             });
             scene.add(inst);
             if (meta) {
-              const rec = { meta, root: inst, pos: new THREE.Vector3(pos[0], pos[1], pos[2]) };
+              const rec = { meta, root: inst, pos: new THREE.Vector3(pos[0], pos[1], pos[2]), baseScale: scale, baseRotY: rotY };
               interactables.push(rec);
               if (meta.isBoat) boats.push({ root: inst, baseY: pos[1], phase: pos[2] * 0.3 });
               if (meta.mountType) mountRecords[meta.mountType] = rec;
+              if (meta.isNpc) livingNpcs.push(rec);
+            }
+            if (isPalm) {
+              palms.push({ root: inst, phase: pos[0] * 0.37 + pos[2] * 0.23 });
             }
             if (isLantern) {
-              const pl = new THREE.PointLight(0xffb44a, 0.8, 14.0, 1.5);
+              const pl = new THREE.PointLight(0xffb44a, 0.9, 14.0, 1.5);
               pl.position.set(pos[0], pos[1] + 1.4, pos[2]);
               scene.add(pl);
               lanternLights.push(pl);
@@ -470,8 +679,27 @@
           prom.then(onReady).catch(() => {});
         }
 
-        WORLD3D_PROPS.forEach((p) => spawnGlb(p.file, p.pos, p.rotY, p.scale, p));
-        WORLD3D_DECO.forEach((d) => spawnGlb(d.file, d.pos, d.rotY, d.scale, null, Boolean(d.isLantern)));
+        function spawnOasisFurniture3D(fItem) {
+          if (!fItem || spawnedFurniture.has(fItem.id)) return;
+          spawnedFurniture.add(fItem.id);
+          spawnGlb(fItem.file, fItem.pos, fItem.rotY, fItem.scale, {
+            id: `w3d_furn_${fItem.id}`,
+            zone: "oasis_home",
+            isHomeStation: true,
+            file: fItem.file,
+            ar: fItem.ar,
+            translit: fItem.translit,
+            de: fItem.de,
+            lore: "Dein eigenes 3D-Möbelstück im Oasenhaus (بَيْتُكَ فِي الوَاحَةِ)!"
+          }, { isLantern: Boolean(fItem.isLantern) });
+        }
+
+        WORLD3D_PROPS.forEach((p) => spawnGlb(p.file, p.pos, p.rotY, p.scale, p, { isLantern: Boolean(p.isHomeStation) }));
+        WORLD3D_DECO.forEach((d) => spawnGlb(d.file, d.pos, d.rotY, d.scale, null, { isLantern: Boolean(d.isLantern), isPalm: Boolean(d.isPalm) }));
+        // Bereits gekaufte Oasenhaus-Moebel direkt in 3D laden!
+        OASIS_HOME_FURN_3D.forEach((f) => {
+          if (state.placedFurniture.has(f.id)) spawnOasisFurniture3D(f);
+        });
 
         // Kreisender Falke Shahin
         const falconPivot = new THREE.Group();
@@ -504,6 +732,7 @@
         let activeZoneId = startZone.id;
         let activeMount = null;
         let rideBob = 0;
+        let lastStepPhase = 0;
         let sailCelebrateT = 0;
         const wKeys = new Set();
 
@@ -512,6 +741,71 @@
           questsBtn.textContent = `📜 Quests ${done}/4`;
           WORLD3D_QUESTS.forEach((q) => {
             if (questBeacons[q.id]) questBeacons[q.id].visible = !is3DQuestDone(q.id);
+          });
+        }
+
+        function refreshFurnishHUD() {
+          if (!furnishBtn) return;
+          const owned = OASIS_HOME_FURN_3D.filter((f) => state.placedFurniture.has(f.id)).length;
+          furnishBtn.textContent = `🏠 Möbel ${owned}/${OASIS_HOME_FURN_3D.length}`;
+        }
+
+        function open3DFurnishCard() {
+          const ownedCount = OASIS_HOME_FURN_3D.filter((f) => state.placedFurniture.has(f.id)).length;
+          cardEl.innerHTML = `
+            <div class="row-between" style="margin-bottom:6px">
+              <div style="font-size:14px;font-weight:700;color:#f6d482">🏡 Oasenhaus einrichten (${ownedCount}/${OASIS_HOME_FURN_3D.length}) · 🪙 ${state.coins}</div>
+              <button id="btn-w3d-fclose" type="button" class="ghost-btn" style="font-size:11px;padding:4px 9px">✕</button>
+            </div>
+            <p style="margin:0 0 8px;font-size:12px;color:#d6ccb5">Kaufe arabische 3D-Möbel – sie erscheinen sofort live in deiner Oasenvilla (<span class="ar-text" lang="ar" dir="rtl">بَيْتُكَ</span>)!</p>
+            <div class="stack-sm">
+              ${OASIS_HOME_FURN_3D.map((f) => {
+                const placed = state.placedFurniture.has(f.id);
+                return `
+                  <div class="row-between" style="padding:7px 9px;border-radius:11px;background:rgba(255,248,230,0.06);border:1px solid ${placed ? "rgba(120,235,165,0.45)" : "rgba(229,190,109,0.28)"}">
+                    <div>
+                      <div style="font-size:12px;font-weight:700;color:${placed ? "#9ff2bf" : "#fbf5e6"}">${placed ? "✓" : "✦"} ${f.de}</div>
+                      <div style="font-size:11px;color:#cbbda2"><span class="ar-text" lang="ar" dir="rtl">${f.ar}</span> (${f.translit})</div>
+                    </div>
+                    <button type="button" class="${placed ? "ghost-btn" : "gold-btn"} w3d-fbuy" data-fid="${f.id}" style="font-size:11px;padding:5px 10px">${placed ? "🔊 Hören" : `🪙 ${f.price}`}</button>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `;
+          cardEl.classList.remove("hidden");
+          cardEl.querySelector("#btn-w3d-fclose").addEventListener("click", () => cardEl.classList.add("hidden"));
+          cardEl.querySelectorAll(".w3d-fbuy").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const f = OASIS_HOME_FURN_3D.find((item) => item.id === btn.dataset.fid);
+              if (!f) return;
+              if (state.placedFurniture.has(f.id)) {
+                speakArabic(f.ar);
+                return;
+              }
+              if (state.coins < f.price) {
+                showToast(`Du brauchst ${f.price} Münzen (aktuell ${state.coins}) – löse 3D-Quests für mehr Münzen!`);
+                return;
+              }
+              state.coins -= f.price;
+              state.placedFurniture.add(f.id);
+              state.xp += 35;
+              spawnOasisFurniture3D(f);
+              if (audio3d) audio3d.playOudChime();
+              speakArabic(f.ar);
+              persistSave();
+              updateUI();
+              refreshFurnishHUD();
+              showToast(`🏡 ${f.de} live in deinem 3D-Oasenhaus platziert! (+35 XP)`);
+              open3DFurnishCard();
+            });
+          });
+        }
+
+        if (furnishBtn) {
+          furnishBtn.addEventListener("click", () => {
+            if (activeZoneId !== "oasis_home") teleportToZone("oasis_home");
+            open3DFurnishCard();
           });
         }
 
@@ -524,6 +818,7 @@
             gateTargetOpen = 1.0;
           }
           state.solvedMinigames.add(qid);
+          if (audio3d) audio3d.playOudChime();
           if (!already) {
             state.xp += q.rewardXp;
             state.coins += q.rewardCoins;
@@ -785,13 +1080,16 @@
             showToast(`+10 XP · +5 Münzen (${meta.de} entdeckt!)`);
           }
           speakArabic(meta.ar);
+          const homeBtnHtml = meta.isHomeStation
+            ? `<button id="btn-w3d-openhome" type="button" class="gold-btn" style="font-size:12px;padding:6px 12px">🏠 Oasenhaus einrichten</button>`
+            : "";
           const mountBtnHtml = meta.mountType
             ? `<button id="btn-w3d-mount" type="button" class="gold-btn" style="font-size:12px;padding:6px 12px">${meta.mountType === "camel" ? "🐪 Aufsitzen & Reiten" : "🐎 Aufsitzen & Galoppieren"}</button>`
             : "";
           const questBtnHtml = meta.questId
             ? `<button id="btn-w3d-startq" type="button" class="gold-btn" style="font-size:12px;padding:6px 12px">${is3DQuestDone(meta.questId) ? "↻ 3D-Quest wiederholen" : "✦ 3D-Quest starten"}</button>`
             : "";
-          const primaryAction = Boolean(meta.mountType || meta.questId);
+          const primaryAction = Boolean(meta.mountType || meta.questId || meta.isHomeStation);
           cardEl.innerHTML = `
             <div class="row-between" style="gap:8px">
               <div>
@@ -803,6 +1101,7 @@
             <div style="font-size:14px;font-weight:700;color:#fbf5e6;margin-top:2px">${meta.de}</div>
             <p style="margin:5px 0 8px;font-size:12px;color:#d6ccb5;line-height:1.4">${meta.lore}</p>
             <div class="row-wrap" style="gap:6px">
+              ${homeBtnHtml}
               ${questBtnHtml}
               ${mountBtnHtml}
               <button id="btn-w3d-speak" type="button" class="${primaryAction ? "ghost-btn" : "gold-btn"}" style="font-size:12px;padding:6px 12px">🔊 Anhören</button>
@@ -812,6 +1111,8 @@
           cardEl.classList.remove("hidden");
           cardEl.querySelector("#btn-w3d-card-close").addEventListener("click", () => cardEl.classList.add("hidden"));
           cardEl.querySelector("#btn-w3d-speak").addEventListener("click", () => speakArabic(meta.ar));
+          const hBtn = cardEl.querySelector("#btn-w3d-openhome");
+          if (hBtn) hBtn.addEventListener("click", open3DFurnishCard);
           const qBtn = cardEl.querySelector("#btn-w3d-startq");
           if (qBtn) qBtn.addEventListener("click", () => start3DQuest(meta.questId));
           const mBtn = cardEl.querySelector("#btn-w3d-mount");
@@ -842,11 +1143,14 @@
           ctx.rotate(yaw);
 
           const scale = 0.85;
-          // Oase (gruen) & Meer (tuerkis) auf dem Radar
+          // Oase (gruen), Oasenhaus (gold-braun) & Meer (tuerkis) auf dem Radar
           ctx.fillStyle = "rgba(75, 130, 65, 0.42)";
           ctx.beginPath();
-          ctx.arc((-31.0 - playerPos.x) * scale, (0.5 - playerPos.z) * scale, 13 * scale, 0, Math.PI * 2);
+          ctx.arc((-31.5 - playerPos.x) * scale, (5.5 - playerPos.z) * scale, 15.5 * scale, 0, Math.PI * 2);
           ctx.fill();
+
+          ctx.fillStyle = "rgba(235, 192, 115, 0.75)";
+          ctx.fillRect((-37.6 - playerPos.x) * scale, (13.7 - playerPos.z) * scale, 12.2 * scale, 9.8 * scale);
 
           ctx.fillStyle = "rgba(25, 150, 180, 0.45)";
           ctx.fillRect((33.0 - playerPos.x) * scale, (-50 - playerPos.z) * scale, 40, 110);
@@ -867,7 +1171,7 @@
             ctx.beginPath(); ctx.arc(rx, rz, pulse, 0, Math.PI * 2); ctx.fill();
           }
 
-          // Arabische Himmelsrichtungen am Rand (ش = Nord, ج = Sued, شـر = Ost, غ = West)
+          // Arabische Himmelsrichtungen am Rand (ش = Nord, ج = Sued, ق = Ost, غ = West)
           ctx.fillStyle = "#f6d482";
           ctx.font = "bold 11px sans-serif";
           ctx.textAlign = "center"; ctx.textBaseline = "middle";
@@ -952,8 +1256,8 @@
         window.addEventListener("resize", onResize);
 
         world3d = {
-          active: true, layer, renderer, scene, camera, hemi, sun, lanternLights, stars,
-          rafId: 0, onResize, onKeyDown, onKeyUp, teleportToZone, toggleMount, start3DQuest
+          active: true, layer, renderer, scene, camera, hemi, sun, lanternLights, stars, audio3d,
+          rafId: 0, onResize, onKeyDown, onKeyUp, teleportToZone, toggleMount, start3DQuest, open3DFurnishCard
         };
         syncWalk3DLighting();
 
@@ -980,7 +1284,8 @@
             const dx = (-sinY * fwd + cosY * strafe) * speed;
             const dz = (-cosY * fwd - sinY * strafe) * speed;
             const nx = Math.max(-42.5, Math.min(31.8, playerPos.x + dx));
-            const nz = Math.max(-44.0, Math.min(13.8, playerPos.z + dz));
+            const maxZ = (nx < -25.8 && nx > -37.2) ? 22.0 : 13.8;
+            const nz = Math.max(-44.0, Math.min(maxZ, playerPos.z + dz));
             const clearFountain = Math.hypot(nx, nz) > 2.65;
             const clearLagoon = Math.hypot(nx + 35.5, nz - 0.2) > 6.6;
             // Geschlossenes Nord-Tor blockiert sanft, bis بَاب geloest wurde!
@@ -990,7 +1295,27 @@
               playerPos.z = nz;
             }
             rideBob += dt * (activeMount ? 9.5 : 7.0);
+            const stepPhase = Math.floor(rideBob / Math.PI);
+            if (stepPhase !== lastStepPhase) {
+              lastStepPhase = stepPhase;
+              if (audio3d) audio3d.playStep(Boolean(activeMount));
+            }
           }
+
+          if (audio3d) audio3d.updateSpatial(playerPos.x, playerPos.z, dt);
+
+          // Funkelnde 3D-Brunnen-Wassertropfen animieren
+          const dArr = dropGeo.attributes.position.array;
+          for (let i = 0; i < DROP_COUNT; i++) {
+            const v = dropVel[i];
+            v.life += dt * 0.92;
+            if (v.life >= 1.0) v.life -= 1.0;
+            const t = v.life;
+            dArr[i * 3] = v.vx * t * 1.35;
+            dArr[i * 3 + 1] = Math.max(0.72, 1.92 + v.vy * t - 3.9 * t * t);
+            dArr[i * 3 + 2] = v.vz * t * 1.35;
+          }
+          dropGeo.attributes.position.needsUpdate = true;
 
           // Sanfte 3D-Tor-Oeffnungsanimation
           if (Math.abs(gateTargetOpen - gateOpenAmount) > 0.002) {
@@ -1020,13 +1345,44 @@
             ring.position.y = 4.2 + Math.sin(now * 0.003 + idx) * 0.22;
           });
 
-          // Aktives Reittier gleitet mit
-          const baseEyeY = activeMount === "camel" ? 2.95 : (activeMount === "horse" ? 2.65 : 1.72);
+          // Lebendige Dattelpalmen im Wuestenwind
+          const breezeT = now * 0.0012;
+          for (const p of palms) {
+            p.root.rotation.z = Math.sin(breezeT + p.phase) * 0.026;
+            p.root.rotation.x = Math.cos(breezeT * 0.78 + p.phase) * 0.018;
+          }
+
+          // Lebendige NPCs (sanftes Atmen + drehen sich zum Spieler)
+          for (const npc of livingNpcs) {
+            const breathe = 1.0 + Math.sin(now * 0.0024 + npc.pos.x) * 0.014;
+            npc.root.scale.set(npc.baseScale, npc.baseScale * breathe, npc.baseScale);
+            const dNpc = Math.hypot(playerPos.x - npc.pos.x, playerPos.z - npc.pos.z);
+            if (dNpc < 8.5) {
+              const targetRot = Math.atan2(playerPos.x - npc.pos.x, playerPos.z - npc.pos.z);
+              let diff = targetRot - npc.root.rotation.y;
+              while (diff > Math.PI) diff -= Math.PI * 2;
+              while (diff < -Math.PI) diff += Math.PI * 2;
+              npc.root.rotation.y += diff * Math.min(1.0, dt * 3.5);
+            }
+          }
+
+          // Sanft atmende Reittiere im Stand
+          Object.entries(mountRecords).forEach(([mKey, mRec]) => {
+            if (activeMount === mKey) return;
+            const br = 1.0 + Math.sin(now * 0.0022 + (mKey === "horse" ? 1.5 : 0)) * 0.012;
+            mRec.root.scale.set(mRec.baseScale, mRec.baseScale * br, mRec.baseScale);
+          });
+
+          // Aktives Reittier gleitet mit + sanfte Villa-Terrassenhoehe
+          const onVilla = playerPos.x < -25.4 && playerPos.x > -37.6 && playerPos.z > 13.7 && playerPos.z < 23.3;
+          const onQuay = playerPos.x > 20.2 && playerPos.z > -16.5 && playerPos.z < 17.5;
+          const floorLift = onQuay ? 0.44 : (onVilla ? 0.24 : 0.0);
+          const baseEyeY = (activeMount === "camel" ? 2.95 : (activeMount === "horse" ? 2.65 : 1.72)) + floorLift;
           const bobOffset = isMoving ? Math.sin(rideBob) * (activeMount ? 0.09 : 0.035) : 0.0;
           if (activeMount && mountRecords[activeMount]) {
             const mRec = mountRecords[activeMount];
             const sinY = Math.sin(yaw), cosY = Math.cos(yaw);
-            mRec.root.position.set(playerPos.x - sinY * 0.55, Math.max(0, bobOffset * 0.5), playerPos.z - cosY * 0.55);
+            mRec.root.position.set(playerPos.x - sinY * 0.55, floorLift + Math.max(0, bobOffset * 0.5), playerPos.z - cosY * 0.55);
             mRec.root.rotation.y = yaw;
             mRec.pos.copy(mRec.root.position);
           }
@@ -1062,9 +1418,11 @@
           }
           nearestMeta = best;
           if (best && cardEl.classList.contains("hidden")) {
-            promptBtn.textContent = best.questId
-              ? `[E] ✦ ${best.ar} · ${best.de}`
-              : (best.mountType ? `[E/R] ${best.ar} · ${best.de}` : `[E] ${best.ar} · ${best.de}`);
+            promptBtn.textContent = best.isHomeStation
+              ? `[E] 🏠 ${best.ar} · ${best.de}`
+              : (best.questId
+                ? `[E] ✦ ${best.ar} · ${best.de}`
+                : (best.mountType ? `[E/R] ${best.ar} · ${best.de}` : `[E] ${best.ar} · ${best.de}`));
             promptWrap.classList.remove("hidden");
           } else {
             promptWrap.classList.add("hidden");

@@ -231,16 +231,28 @@ func _spawn_furniture_spot(parent: Node3D, furn_id: String, pos: Vector3) -> voi
 	ring.material_override = _mat_gold
 	spot.add_child(ring)
 
-	# Platziertes Moebel-Mesh (wird sichtbar nach Kauf)
+	# Platziertes Moebel-Mesh (wird sichtbar nach Kauf) – HQ Blender PBR Modelle
 	var mesh_root := Node3D.new()
-	var box := MeshInstance3D.new()
-	var bm := BoxMesh.new()
-	bm.size = Vector3(2.0, 0.12, 2.4) if furn_id == "furn_carpet" else Vector3(1.5, 0.9, 1.1)
-	box.mesh = bm
-	box.position = Vector3(0, bm.size.y * 0.5, 0)
-	var col_hex := String(fdata.get("color_hex", "#704224"))
-	box.material_override = _pbr(Color.from_string(col_hex, Color(0.5, 0.3, 0.2)), 0.75)
-	mesh_root.add_child(box)
+	var spawned_hq: Node3D = null
+	match furn_id:
+		"furn_carpet", "furn_table", "furn_chair":
+			spawned_hq = ModelKitLoader.try_spawn(mesh_root, "oasis_furniture_set", Vector3.ZERO, 0.0, Vector3(0.68, 0.68, 0.68), "MajlisHQ_%s" % furn_id)
+		"furn_lamp":
+			spawned_hq = ModelKitLoader.try_spawn(mesh_root, "arabian_lantern", Vector3(0.0, 0.25, 0.0), 0.0, Vector3(0.95, 0.95, 0.95), "LampHQ")
+		"furn_desk":
+			spawned_hq = ModelKitLoader.try_spawn(mesh_root, "manuscript_lectern", Vector3.ZERO, 0.0, Vector3(0.95, 0.95, 0.95), "DeskHQ")
+		"furn_bed":
+			spawned_hq = ModelKitLoader.try_spawn(mesh_root, "treasure_chest", Vector3.ZERO, 0.0, Vector3(0.95, 0.95, 0.95), "ChestHQ")
+
+	if spawned_hq == null:
+		var box := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = Vector3(2.0, 0.12, 2.4) if furn_id == "furn_carpet" else Vector3(1.5, 0.9, 1.1)
+		box.mesh = bm
+		box.position = Vector3(0, bm.size.y * 0.5, 0)
+		var col_hex := String(fdata.get("color_hex", "#704224"))
+		box.material_override = _pbr(Color.from_string(col_hex, Color(0.5, 0.3, 0.2)), 0.75)
+		mesh_root.add_child(box)
 	spot.add_child(mesh_root)
 
 	_add_sign(spot, Vector3(0, 1.85, 0), "%s\n%s" % [fdata.get("name_ar", ""), fdata.get("name_de", furn_id)])

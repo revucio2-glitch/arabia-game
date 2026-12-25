@@ -193,6 +193,19 @@ func _build_city_architecture() -> void:
 	]:
 		_build_palm_tree(world_root, palm_pos)
 
+	# Arabische Stadthaeuser mit Mashrabiya-Erkern entlang der Stadtmauer (Skyline)
+	var house_placements := [
+		[Vector3(-34.0, 0.0, 22.0), 90.0],
+		[Vector3(-34.0, 0.0, -4.0), 90.0],
+		[Vector3(34.0, 0.0, 20.0), -90.0],
+		[Vector3(34.0, 0.0, -4.0), -90.0],
+		[Vector3(-24.0, 0.0, -42.0), 0.0],
+		[Vector3(24.0, 0.0, -42.0), 0.0],
+	]
+	for idx in range(house_placements.size()):
+		var hp: Array = house_placements[idx]
+		ModelKitLoader.try_spawn(world_root, "arabian_house", hp[0], float(hp[1]), Vector3(1.15, 1.15, 1.15), "TownhouseHQ_%d" % idx)
+
 	# Bezirks-Orientierungsschilder (Arabisch + Deutsch)
 	_add_district_sign(world_root, Vector3(0, 4.2, 24), "حَيُّ الحُرُوفِ الأُولَى\nBezirk 1: Grundbuchstaben & Hafen-Gasse")
 	_add_district_sign(world_root, Vector3(-22, 4.0, 8), "حَيُّ القَارِبِ\nBezirk 2: Kalligrafie-Hof (ب ت ث ن)")

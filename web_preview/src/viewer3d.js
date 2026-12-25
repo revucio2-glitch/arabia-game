@@ -20,7 +20,9 @@
       { key: "karim", file: "char_scholar_karim.glb", ar: "الأُسْتَاذُ كَرِيم", translit: "al-ustāḏ karīm", de: "Meister Karim", cefr: "A0", region: "stadt", tris: "8.840", lore: "Weiser arabischer Gelehrter mit gewickeltem Turban, Gelehrtenstab & leuchtender Schriftrolle." },
       { key: "camel", file: "char_arabian_camel.glb", ar: "جَمَلٌ عَرَبِيٌّ", translit: "ǧamal ʿarabī", de: "Wüstenkamel", cefr: "A2", region: "oase", tris: "9.680", lore: "Wüstendromedar mit gewebter Beduinen-Satteldecke, Satteltaschen & Messing-Steigbügeln." },
       { key: "horse", file: "char_arabian_horse.glb", ar: "حِصَانٌ عَرَبِيٌّ", translit: "ḥiṣān ʿarabī", de: "Arabisches Pferd", cefr: "A2", region: "oase", tris: "10.120", lore: "Edler Araberhengst mit stolz gewölbtem Hals, schwarzer Mähne & königlicher Satteldecke." },
-      { key: "palm", file: "char_date_palm.glb", ar: "نَخْلَةُ الوَاحَةِ", translit: "naḫlat al-wāḥa", de: "Oasen-Dattelpalme", cefr: "A1", region: "oase", tris: "7.850", lore: "Geschwungene Dattelpalme mit 12 gefächerten Wedeln, Rindenringen & goldenen Dattelrispen." }
+      { key: "palm", file: "char_date_palm.glb", ar: "نَخْلَةُ الوَاحَةِ", translit: "naḫlat al-wāḥa", de: "Oasen-Dattelpalme", cefr: "A1", region: "oase", tris: "7.850", lore: "Geschwungene Dattelpalme mit 12 gefächerten Wedeln, Rindenringen & goldenen Dattelrispen." },
+      { key: "house", file: "mod_arabian_house.glb", ar: "بَيْتٌ عَرَبِيٌّ", translit: "bayt ʿarabī", de: "Arabisches Stadthaus", cefr: "A1", region: "stadt", tris: "6.840", lore: "Zweistöckiges Sandstein-Stadthaus mit geschnitztem Mashrabiya-Holzerker, Zellige-Fries, Messing-Laterne & Dachterrasse." },
+      { key: "majlis", file: "mod_oasis_furniture_set.glb", ar: "مَجْلِسُ الوَاحَةِ", translit: "maǧlis al-wāḥa", de: "Arabisches Majlis-Set", cefr: "A2", region: "oase", tris: "5.420", lore: "Gemütliche Oasen-Sitzgruppe mit rotem Kelim-Teppich, Zedernholz-Sofa, türkisen Kissen, Zellige-Teetisch & goldener Kaffeekanne (Dallah)." }
     ];
 
     const REGION_DEFAULT_3D_MODEL = {
@@ -165,7 +167,7 @@
 
           <div id="viewer3d-info" class="viewer3d-info-card"></div>
 
-          <div class="viewer3d-pills" id="viewer3d-pills" role="tablist" aria-label="Alle 21 3D-Modelle">
+          <div class="viewer3d-pills" id="viewer3d-pills" role="tablist" aria-label="Alle 23 3D-Modelle">
             ${HQ_MODELS_3D.map((m) => `
               <button type="button" class="viewer3d-pill ${m.key === initialItem.key ? "active" : ""}" data-mkey="${m.key}" role="tab" aria-selected="${m.key === initialItem.key ? "true" : "false"}">
                 <span>${m.de}</span>

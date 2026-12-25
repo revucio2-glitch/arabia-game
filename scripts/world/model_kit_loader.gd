@@ -1,6 +1,6 @@
 class_name ModelKitLoader
 extends RefCounted
-## Zentraler Offline-Loader fuer alle 16 HQ-PBR Blender-4.x-Modelle (.glb) unter res://assets/models/.
+## Zentraler Offline-Loader fuer alle 23 HQ-PBR Blender-4.x-Modelle (.glb) unter res://assets/models/.
 ## Cached geladene PackedScenes im Speicher und liefert null, falls ein Asset fehlt (Fallback-Schutz).
 
 const MODELS_BASE_PATH := "res://assets/models/"
@@ -27,6 +27,8 @@ const CATALOG := {
 	"arabian_horse": "char_arabian_horse.glb",
 	"scholar_karim": "char_scholar_karim.glb",
 	"date_palm": "char_date_palm.glb",
+	"arabian_house": "mod_arabian_house.glb",
+	"oasis_furniture_set": "mod_oasis_furniture_set.glb",
 }
 
 static var _cache: Dictionary = {}
