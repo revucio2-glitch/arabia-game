@@ -10701,6 +10701,942 @@
       "grammar_note_de": "",
       "audio_id": "voc_v15_manhaj",
       "arabic_unvocalized": "منهج"
+    },
+    {
+      "id": "voc_v16_saqr",
+      "cefr": "A2",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Natur",
+      "arabic_vocalized": "صَقْرٌ",
+      "german": "Falke",
+      "transliteration": "ṣaqrun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ص ق ر",
+      "plural_ar": "صُقُورٌ",
+      "example_ar_vocalized": "يُحَلِّقُ الصَّقْرُ الذَّهَبِيُّ فَوْقَ المَدِينَةِ.",
+      "example_de": "Der goldene Falke kreist ueber der Stadt.",
+      "grammar_note_de": "Dein treuer Begleiter Shahin (شَاهِينٌ) in allen 18 Regionen!",
+      "audio_id": "voc_v16_saqr",
+      "arabic_unvocalized": "صقر"
+    },
+    {
+      "id": "voc_v16_khan",
+      "cefr": "A2",
+      "region_id": "karawanserei",
+      "category": "Reisen",
+      "arabic_vocalized": "خَانٌ",
+      "german": "Karawanserei / Gasthof",
+      "transliteration": "ḫānun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "",
+      "plural_ar": "خَانَاتٌ",
+      "example_ar_vocalized": "تَسْتَرِيحُ القَافِلَةُ فِي الخَانِ القَدِيمِ.",
+      "example_de": "Die Karawane ruht sich in der alten Karawanserei aus.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v16_khan",
+      "arabic_unvocalized": "خان"
+    },
+    {
+      "id": "voc_v16_qafila",
+      "cefr": "A2",
+      "region_id": "karawanserei",
+      "category": "Reisen",
+      "arabic_vocalized": "قَافِلَةٌ",
+      "german": "Karawane",
+      "transliteration": "qāfilatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ق ف ل",
+      "plural_ar": "قَوَافِلُ",
+      "example_ar_vocalized": "وَصَلَتِ القَافِلَةُ مُحَمَّلَةً بِالحَرِيرِ وَالتَّوَابِلِ.",
+      "example_de": "Die Karawane traf beladen mit Seide und Gewuerzen ein.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v16_qafila",
+      "arabic_unvocalized": "قافلة"
+    },
+    {
+      "id": "voc_v16_sadaqa",
+      "cefr": "A2",
+      "region_id": "karawanserei",
+      "category": "Alltag",
+      "arabic_vocalized": "رَاحَةٌ",
+      "german": "Ruhe / Erholung",
+      "transliteration": "rāḥatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ر و ح",
+      "plural_ar": "",
+      "example_ar_vocalized": "بَعْدَ السَّفَرِ الطَّوِيلِ نَحْتَاجُ إِلَى الرَّاحَةِ.",
+      "example_de": "Nach langer Reise brauchen wir Erholung.",
+      "grammar_note_de": "Wortfamilie ر و ح (اِسْتَرَاحَ sich ausruhen).",
+      "audio_id": "voc_v16_sadaqa",
+      "arabic_unvocalized": "راحة"
+    },
+    {
+      "id": "voc_v16_haqiba",
+      "cefr": "A1",
+      "region_id": "karawanserei",
+      "category": "Reisen",
+      "arabic_vocalized": "حَقِيبَةٌ",
+      "german": "Reisetasche / Koffer",
+      "transliteration": "ḥaqībatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ح ق ب",
+      "plural_ar": "حَقَائِبُ",
+      "example_ar_vocalized": "حَمَلَ المُسَافِرُ حَقِيبَتَهُ وَبَدَأَ الرِّحْلَةَ.",
+      "example_de": "Der Reisende nahm seine Tasche und begann die Reise.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v16_haqiba",
+      "arabic_unvocalized": "حقيبة"
+    },
+    {
+      "id": "voc_v16_attar",
+      "cefr": "A2",
+      "region_id": "gewuerz_apotheke",
+      "category": "Berufe",
+      "arabic_vocalized": "عَطَّارٌ",
+      "german": "Kraeuterhaendler / Apotheker",
+      "transliteration": "ʿaṭṭārun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ع ط ر",
+      "plural_ar": "عَطَّارُونَ",
+      "example_ar_vocalized": "يَخْلِطُ العَطَّارُ الأَعْشَابَ العَطِرَةَ.",
+      "example_de": "Der Kraeuterhaendler mischt duftende Kraeuter.",
+      "grammar_note_de": "Wortfamilie ع ط ر (عِطْرٌ Duft/Parfuem).",
+      "audio_id": "voc_v16_attar",
+      "arabic_unvocalized": "عطار"
+    },
+    {
+      "id": "voc_v16_itr",
+      "cefr": "A2",
+      "region_id": "gewuerz_apotheke",
+      "category": "Alltag",
+      "arabic_vocalized": "عِطْرٌ",
+      "german": "Duft / Parfuem",
+      "transliteration": "ʿiṭrun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ع ط ر",
+      "plural_ar": "عُطُورٌ",
+      "example_ar_vocalized": "عِطْرُ اليَاسَمِينِ يَمْلَأُ الدُّكَّانَ.",
+      "example_de": "Der Duft von Jasmin fuellt den Laden.",
+      "grammar_note_de": "Wortfamilie ع ط ر (عَطَّارٌ Apotheker).",
+      "audio_id": "voc_v16_itr",
+      "arabic_unvocalized": "عطر"
+    },
+    {
+      "id": "voc_v16_qarura",
+      "cefr": "A2",
+      "region_id": "gewuerz_apotheke",
+      "category": "Alltag",
+      "arabic_vocalized": "قَارُورَةٌ",
+      "german": "Glasflasche / Flakon",
+      "transliteration": "qārūratun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ق ر ر",
+      "plural_ar": "قَوَارِيرُ",
+      "example_ar_vocalized": "فِي القَارُورَةِ الزَّرْقَاءِ زَيْتُ النَّعْنَاعِ.",
+      "example_de": "In der blauen Flasche ist Minzoel.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v16_qarura",
+      "arabic_unvocalized": "قارورة"
+    },
+    {
+      "id": "voc_v16_hawan",
+      "cefr": "B1",
+      "region_id": "gewuerz_apotheke",
+      "category": "Handwerk",
+      "arabic_vocalized": "هَاوُنٌ",
+      "german": "Moerser",
+      "transliteration": "hāwunun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "",
+      "plural_ar": "هَوَاوِينُ",
+      "example_ar_vocalized": "تَطْحَنُ زَيْنَبُ الهَالَ فِي الهَاوُنِ النُّحَاسِيِّ.",
+      "example_de": "Zainab zerreibt Kardamom im Kupfermoerser.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v16_hawan",
+      "arabic_unvocalized": "هاون"
+    },
+    {
+      "id": "voc_v16_wasfa",
+      "cefr": "A2",
+      "region_id": "gewuerz_apotheke",
+      "category": "Gesundheit",
+      "arabic_vocalized": "وَصْفَةٌ",
+      "german": "Rezept / Heilrezept",
+      "transliteration": "waṣfatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "و ص ف",
+      "plural_ar": "وَصَفَاتٌ",
+      "example_ar_vocalized": "كَتَبَتِ العَطَّارَةُ وَصْفَةً مِنْ العَسَلِ وَالزَّنْجَبِيلِ.",
+      "example_de": "Die Apothekerin schrieb ein Rezept aus Honig und Ingwer.",
+      "grammar_note_de": "Wortfamilie و ص ف (وَصَفَ beschreiben).",
+      "audio_id": "voc_v16_wasfa",
+      "arabic_unvocalized": "وصفة"
+    },
+    {
+      "id": "voc_v16_yasamin",
+      "cefr": "A2",
+      "region_id": "garten_der_granataepfel",
+      "category": "Natur",
+      "arabic_vocalized": "يَاسَمِينٌ",
+      "german": "Jasmin",
+      "transliteration": "yāsamīnun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "",
+      "plural_ar": "",
+      "example_ar_vocalized": "أَزْهَارُ اليَاسَمِينِ بَيْضَاءُ وَعَطِرَةٌ.",
+      "example_de": "Jasminblueten sind weiss und duftend.",
+      "grammar_note_de": "Direktes Lehnwort im Deutschen ('Jasmin').",
+      "audio_id": "voc_v16_yasamin",
+      "arabic_unvocalized": "ياسمين"
+    },
+    {
+      "id": "voc_v16_bustan",
+      "cefr": "A2",
+      "region_id": "garten_der_granataepfel",
+      "category": "Natur",
+      "arabic_vocalized": "بُسْتَانٌ",
+      "german": "Obstgarten / Hain",
+      "transliteration": "bustānun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "",
+      "plural_ar": "بَسَاتِينُ",
+      "example_ar_vocalized": "تُثْمِرُ أَشْجَارُ الرُّمَّانِ فِي البُسْتَانِ.",
+      "example_de": "Die Granatapfelbaeume tragen Fruechte im Garten.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v16_bustan",
+      "arabic_unvocalized": "بستان"
+    },
+    {
+      "id": "voc_v16_zahra",
+      "cefr": "A1",
+      "region_id": "garten_der_granataepfel",
+      "category": "Natur",
+      "arabic_vocalized": "زَهْرَةٌ",
+      "german": "Bluete / Blume",
+      "transliteration": "zahratun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ز ه ر",
+      "plural_ar": "أَزْهَارٌ",
+      "example_ar_vocalized": "تَتَفَتَّحُ الزَّهْرَةُ فِي الرَّبِيعِ.",
+      "example_de": "Die Blume blueht im Fruehling.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v16_zahra",
+      "arabic_unvocalized": "زهرة"
+    },
+    {
+      "id": "voc_v16_ghusn",
+      "cefr": "B1",
+      "region_id": "garten_der_granataepfel",
+      "category": "Natur",
+      "arabic_vocalized": "غُصْنٌ",
+      "german": "Zweig / Ast",
+      "transliteration": "ġuṣnun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "غ ص ن",
+      "plural_ar": "أَغْصَانٌ",
+      "example_ar_vocalized": "وَقَفَ العُصْفُورُ عَلَى غُصْنِ الشَّجَرَةِ.",
+      "example_de": "Der Vogel sass auf dem Zweig des Baumes.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v16_ghusn",
+      "arabic_unvocalized": "غصن"
+    },
+    {
+      "id": "voc_v16_qanat",
+      "cefr": "B1",
+      "region_id": "garten_der_granataepfel",
+      "category": "Architektur",
+      "arabic_vocalized": "قَنَاةٌ",
+      "german": "Wasserkanal / Rinne",
+      "transliteration": "qanātun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ق ن و",
+      "plural_ar": "قَنَوَاتٌ",
+      "example_ar_vocalized": "يَجْرِي المَاءُ الصَّافِي فِي القَنَاةِ الفَيْرُوزِيَّةِ.",
+      "example_de": "Das klare Wasser fliesst in der tuerkisen Rinne.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v16_qanat",
+      "arabic_unvocalized": "قناة"
+    },
+    {
+      "id": "voc_v16_qarya",
+      "cefr": "A1",
+      "region_id": "bergdorf_der_wolken",
+      "category": "Geografie",
+      "arabic_vocalized": "قَرْيَةٌ",
+      "german": "Dorf",
+      "transliteration": "qaryatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ق ر ي",
+      "plural_ar": "قُرًى",
+      "example_ar_vocalized": "تَقَعُ القَرْيَةُ الجَبَلِيَّةُ فَوْقَ السَّحَابِ.",
+      "example_de": "Das Bergdorf liegt ueber den Wolken.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v16_qarya",
+      "arabic_unvocalized": "قرية"
+    },
+    {
+      "id": "voc_v16_qimma",
+      "cefr": "A2",
+      "region_id": "bergdorf_der_wolken",
+      "category": "Geografie",
+      "arabic_vocalized": "قِمَّةٌ",
+      "german": "Gipfel / Spitze",
+      "transliteration": "qimmatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ق م م",
+      "plural_ar": "قِمَمٌ",
+      "example_ar_vocalized": "المَنْظَرُ مِنْ قِمَّةِ الجَبَلِ خَلَّابٌ.",
+      "example_de": "Die Aussicht vom Berggipfel ist atemberaubend.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v16_qimma",
+      "arabic_unvocalized": "قمة"
+    },
+    {
+      "id": "voc_v16_dabab",
+      "cefr": "B1",
+      "region_id": "bergdorf_der_wolken",
+      "category": "Wetter",
+      "arabic_vocalized": "ضَبَابٌ",
+      "german": "Nebel",
+      "transliteration": "ḍabābun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ض ب ب",
+      "plural_ar": "",
+      "example_ar_vocalized": "يَمْلَأُ الضَّبَابُ الصَّبَاحِيُّ الوَادِيَ.",
+      "example_de": "Der Morgennebel fuellt das Tal.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v16_dabab",
+      "arabic_unvocalized": "ضباب"
+    },
+    {
+      "id": "voc_v16_wadi",
+      "cefr": "A2",
+      "region_id": "bergdorf_der_wolken",
+      "category": "Geografie",
+      "arabic_vocalized": "وَادٍ",
+      "german": "Tal / Wadi",
+      "transliteration": "wādin",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "و د ي",
+      "plural_ar": "أَوْدِيَةٌ",
+      "example_ar_vocalized": "يَجْرِي نَهْرٌ صَغِيرٌ فِي الوَادِي الأَخْضَرِ.",
+      "example_de": "Ein kleiner Fluss fliesst durch das gruene Tal.",
+      "grammar_note_de": "Bestimmt: الوَادِي.",
+      "audio_id": "voc_v16_wadi",
+      "arabic_unvocalized": "واد"
+    },
+    {
+      "id": "voc_v16_hajar",
+      "cefr": "A1",
+      "region_id": "bergdorf_der_wolken",
+      "category": "Natur",
+      "arabic_vocalized": "حَجَرٌ",
+      "german": "Stein",
+      "transliteration": "ḥaǧarun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ح ج ر",
+      "plural_ar": "أَحْجَارٌ",
+      "example_ar_vocalized": "بُنِيَتْ بُيُوتُ القَرْيَةِ مِنَ الحَجَرِ الطَّبِيعِيِّ.",
+      "example_de": "Die Haeuser des Dorfes wurden aus Naturstein gebaut.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v16_hajar",
+      "arabic_unvocalized": "حجر"
+    },
+    {
+      "id": "voc_v16_ghawas",
+      "cefr": "B1",
+      "region_id": "perlen_insel",
+      "category": "Berufe",
+      "arabic_vocalized": "غَوَّاصٌ",
+      "german": "Taucher / Perlentaucher",
+      "transliteration": "ġawwāṣun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "غ و ص",
+      "plural_ar": "غَوَّاصُونَ",
+      "example_ar_vocalized": "يَغُوصُ الغَوَّاصُ فِي البَحْرِ الصَّافِي.",
+      "example_de": "Der Taucher taucht im klaren Meer.",
+      "grammar_note_de": "Berufsmuster فَعَّال aus غ و ص (tauchen).",
+      "audio_id": "voc_v16_ghawas",
+      "arabic_unvocalized": "غواص"
+    },
+    {
+      "id": "voc_v16_mahar",
+      "cefr": "B1",
+      "region_id": "perlen_insel",
+      "category": "Natur",
+      "arabic_vocalized": "مَحَارٌ",
+      "german": "Muschel / Auster",
+      "transliteration": "maḥārun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ح و ر",
+      "plural_ar": "",
+      "example_ar_vocalized": "تَخْتَبِئُ اللُّؤْلُؤَةُ دَاخِلَ المَحَارِ.",
+      "example_de": "Die Perle verbirgt sich in der Muschel.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v16_mahar",
+      "arabic_unvocalized": "محار"
+    },
+    {
+      "id": "voc_v16_qarib",
+      "cefr": "A2",
+      "region_id": "perlen_insel",
+      "category": "Seefahrt",
+      "arabic_vocalized": "قَارِبٌ",
+      "german": "Ruderboot / kleines Boot",
+      "transliteration": "qāribun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ق ر ب",
+      "plural_ar": "قَوَارِبُ",
+      "example_ar_vocalized": "يَسْتَرِيحُ القَارِبُ الخَشَبِيُّ عَلَى الرَّمْلِ الأَبْيَضِ.",
+      "example_de": "Das Holzboot ruht auf dem weissen Sand.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v16_qarib",
+      "arabic_unvocalized": "قارب"
+    },
+    {
+      "id": "voc_v16_raml",
+      "cefr": "A1",
+      "region_id": "perlen_insel",
+      "category": "Natur",
+      "arabic_vocalized": "رَمْلٌ",
+      "german": "Sand",
+      "transliteration": "ramlun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ر م ل",
+      "plural_ar": "رِمَالٌ",
+      "example_ar_vocalized": "الرَّمْلُ دَافِئٌ تَحْتَ الشَّمْسِ.",
+      "example_de": "Der Sand ist warm unter der Sonne.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v16_raml",
+      "arabic_unvocalized": "رمل"
+    },
+    {
+      "id": "voc_v16_buhayra",
+      "cefr": "A2",
+      "region_id": "spiegel_salzsee",
+      "category": "Geografie",
+      "arabic_vocalized": "بُحَيْرَةٌ",
+      "german": "See",
+      "transliteration": "buḥayratun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ب ح ر",
+      "plural_ar": "بُحَيْرَاتٌ",
+      "example_ar_vocalized": "تَعْكِسُ البُحَيْرَةُ السَّمَاءَ كَالمِرْآةِ.",
+      "example_de": "Der See spiegelt den Himmel wie ein Spiegel.",
+      "grammar_note_de": "Verkleinerungsform von بَحْرٌ (Meer -> kleiner See).",
+      "audio_id": "voc_v16_buhayra",
+      "arabic_unvocalized": "بحيرة"
+    },
+    {
+      "id": "voc_v16_milh",
+      "cefr": "A1",
+      "region_id": "spiegel_salzsee",
+      "category": "Natur",
+      "arabic_vocalized": "مِلْحٌ",
+      "german": "Salz",
+      "transliteration": "milḥun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "م ل ح",
+      "plural_ar": "أَمْلَاحٌ",
+      "example_ar_vocalized": "تَتَلَأْلَأُ بَلُّورَاتُ المِلْحِ عِنْدَ الغُرُوبِ.",
+      "example_de": "Die Salzkristalle funkeln bei Sonnenuntergang.",
+      "grammar_note_de": "Wortfamilie م ل ح (مِلَاحَةٌ Seefahrt, مَالِحٌ salzig).",
+      "audio_id": "voc_v16_milh",
+      "arabic_unvocalized": "ملح"
+    },
+    {
+      "id": "voc_v16_mirat",
+      "cefr": "A2",
+      "region_id": "spiegel_salzsee",
+      "category": "Alltag",
+      "arabic_vocalized": "مِرْآةٌ",
+      "german": "Spiegel",
+      "transliteration": "mirʾātun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ر أ ي",
+      "plural_ar": "مَرَايَا",
+      "example_ar_vocalized": "المَاءُ الهَادِئُ مِرْآةُ السَّمَاءِ.",
+      "example_de": "Das ruhige Wasser ist ein Spiegel des Himmels.",
+      "grammar_note_de": "Werkzeugnomen (مِفْعَلَة) aus ر أ ي (sehen).",
+      "audio_id": "voc_v16_mirat",
+      "arabic_unvocalized": "مرآة"
+    },
+    {
+      "id": "voc_v16_khayma",
+      "cefr": "A1",
+      "region_id": "spiegel_salzsee",
+      "category": "Reisen",
+      "arabic_vocalized": "خَيْمَةٌ",
+      "german": "Zelt",
+      "transliteration": "ḫaymatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "خ ي م",
+      "plural_ar": "خِيَامٌ",
+      "example_ar_vocalized": "شَرِبْنَا الشَّايَ الدَّافِئَ فِي خَيْمَةِ البَدْوِ.",
+      "example_de": "Wir tranken warmen Tee im Zelt der Nomaden.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v16_khayma",
+      "arabic_unvocalized": "خيمة"
+    },
+    {
+      "id": "voc_v16_warsha",
+      "cefr": "B1",
+      "region_id": "kupferschmiede",
+      "category": "Handwerk",
+      "arabic_vocalized": "وَرْشَةٌ",
+      "german": "Werkstatt / Atelier",
+      "transliteration": "waršatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "",
+      "plural_ar": "وَرَشَاتٌ",
+      "example_ar_vocalized": "فِي وَرْشَةِ النُّحَاسِ يَصْنَعُ دَاوُدُ فَوَانِيسَ مُنَقَّشَةً.",
+      "example_de": "In der Kupferwerkstatt fertigt Dawud gravierte Laternen.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v16_warsha",
+      "arabic_unvocalized": "ورشة"
+    },
+    {
+      "id": "voc_v16_mitraqa",
+      "cefr": "B1",
+      "region_id": "kupferschmiede",
+      "category": "Handwerk",
+      "arabic_vocalized": "مِطْرَقَةٌ",
+      "german": "Hammer",
+      "transliteration": "miṭraqatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ط ر ق",
+      "plural_ar": "مَطَارِقُ",
+      "example_ar_vocalized": "يَطْرُقُ الحِرَفِيُّ النُّحَاسَ بِالمِطْرَقَةِ.",
+      "example_de": "Der Handwerker formt das Kupfer mit dem Hammer.",
+      "grammar_note_de": "Werkzeugnomen (مِفْعَلَة) aus ط ر ق (klopfen/schlagen).",
+      "audio_id": "voc_v16_mitraqa",
+      "arabic_unvocalized": "مطرقة"
+    },
+    {
+      "id": "voc_v16_nar",
+      "cefr": "A1",
+      "region_id": "kupferschmiede",
+      "category": "Natur",
+      "arabic_vocalized": "نَارٌ",
+      "german": "Feuer / Glut",
+      "transliteration": "nārun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ن و ر",
+      "plural_ar": "نِيرَانٌ",
+      "example_ar_vocalized": "تَتَوَهَّجُ النَّارُ فِي المَوْقِدِ.",
+      "example_de": "Das Feuer glueht in der Esse.",
+      "grammar_note_de": "Wortfamilie ن و ر (نُورٌ Licht, مَنَارَةٌ Leuchtturm).",
+      "audio_id": "voc_v16_nar",
+      "arabic_unvocalized": "نار"
+    },
+    {
+      "id": "voc_v16_hirafi",
+      "cefr": "B1",
+      "region_id": "kupferschmiede",
+      "category": "Berufe",
+      "arabic_vocalized": "حِرَفِيٌّ",
+      "german": "Kunsthandwerker",
+      "transliteration": "ḥirafiyyun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ح ر ف",
+      "plural_ar": "حِرَفِيُّونَ",
+      "example_ar_vocalized": "الحِرَفِيُّ المَاهِرُ يُتْقِنُ عَمَلَهُ بِصَبْرٍ.",
+      "example_de": "Der geschickte Handwerker meistert seine Arbeit mit Geduld.",
+      "grammar_note_de": "Wortfamilie ح ر ف (حِرْفَةٌ Handwerk).",
+      "audio_id": "voc_v16_hirafi",
+      "arabic_unvocalized": "حرفي"
+    },
+    {
+      "id": "voc_v16_siniyya",
+      "cefr": "B1",
+      "region_id": "kupferschmiede",
+      "category": "Handwerk",
+      "arabic_vocalized": "صِينِيَّةٌ",
+      "german": "Tablett (z. B. Kupfertablett)",
+      "transliteration": "ṣīniyyatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "",
+      "plural_ar": "صَوَانٍ",
+      "example_ar_vocalized": "نُقِشَتِ الصِّينِيَّةُ النُّحَاسِيَّةُ بِزَخَارِفَ هَنْدَسِيَّةٍ.",
+      "example_de": "Das Kupfertablett wurde mit geometrischen Ornamenten graviert.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v16_siniyya",
+      "arabic_unvocalized": "صينية"
+    },
+    {
+      "id": "voc_v16_jamia",
+      "cefr": "A2",
+      "region_id": "alte_universitaet",
+      "category": "Bildung",
+      "arabic_vocalized": "جَامِعَةٌ",
+      "german": "Universitaet",
+      "transliteration": "ǧāmiʿatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ج م ع",
+      "plural_ar": "جَامِعَاتٌ",
+      "example_ar_vocalized": "تُعَدُّ جَامِعَةُ القَرَوِيِّينَ أَقْدَمَ جَامِعَةٍ فِي العَالَمِ.",
+      "example_de": "Die Universitaet al-Qarawiyyin gilt als die aelteste Universitaet der Welt.",
+      "grammar_note_de": "Wortfamilie ج م ع (جَمَعَ sammeln, مَجْمُوعَةٌ Gruppe).",
+      "audio_id": "voc_v16_jamia",
+      "arabic_unvocalized": "جامعة"
+    },
+    {
+      "id": "voc_v16_ustadh",
+      "cefr": "A1",
+      "region_id": "alte_universitaet",
+      "category": "Berufe",
+      "arabic_vocalized": "أُسْتَاذَةٌ",
+      "german": "Professorin / Lehrerin",
+      "transliteration": "ustāḏatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "",
+      "plural_ar": "أُسْتَاذَاتٌ",
+      "example_ar_vocalized": "تُدَرِّسُ الأُسْتَاذَةُ فَاطِمَةُ التَّارِيخَ وَالأَدَبَ.",
+      "example_de": "Professorin Fatima lehrt Geschichte und Literatur.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v16_ustadh",
+      "arabic_unvocalized": "أستاذة"
+    },
+    {
+      "id": "voc_v16_bahth",
+      "cefr": "B2",
+      "region_id": "alte_universitaet",
+      "category": "Bildung",
+      "arabic_vocalized": "بَحْثٌ",
+      "german": "Forschung / Untersuchung",
+      "transliteration": "baḥṯun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ب ح ث",
+      "plural_ar": "أَبْحَاثٌ",
+      "example_ar_vocalized": "يَشْغَلُ البَحْثُ العِلْمِيُّ مَكَانَةً رَفِيعَةً فِي الجَامِعَةِ.",
+      "example_de": "Wissenschaftliche Forschung nimmt einen hohen Rang an der Universitaet ein.",
+      "grammar_note_de": "Wortfamilie ب ح ث (بَاحِثٌ Forscher).",
+      "audio_id": "voc_v16_bahth",
+      "arabic_unvocalized": "بحث"
+    },
+    {
+      "id": "voc_v16_shahada",
+      "cefr": "B1",
+      "region_id": "alte_universitaet",
+      "category": "Bildung",
+      "arabic_vocalized": "شَهَادَةٌ",
+      "german": "Urkunde / Diplom / Zeugnis",
+      "transliteration": "šahādatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ش ه د",
+      "plural_ar": "شَهَادَاتٌ",
+      "example_ar_vocalized": "حَصَلَ الطَّالِبُ عَلَى شَهَادَةِ الإِتْقَانِ.",
+      "example_de": "Der Student erhielt das Meisterschafts-Diplom.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v16_shahada",
+      "arabic_unvocalized": "شهادة"
+    },
+    {
+      "id": "voc_v16_fasaifisa",
+      "cefr": "B2",
+      "region_id": "alte_universitaet",
+      "category": "Kunst",
+      "arabic_vocalized": "فُسَيْفِسَاءُ",
+      "german": "Mosaik / Zellige-Kacheln",
+      "transliteration": "fusayfisāʾu",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "",
+      "plural_ar": "",
+      "example_ar_vocalized": "تُزَيِّنُ الفُسَيْفِسَاءُ الزَّرْقَاءُ أَعْمِدَةَ الجَامِعَةِ.",
+      "example_de": "Blaues Mosaik schmueckt die Saeulen der Universitaet.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v16_fasaifisa",
+      "arabic_unvocalized": "فسيفساء"
+    },
+    {
+      "id": "voc_v16_naqsh",
+      "cefr": "B2",
+      "region_id": "rote_felsschlucht",
+      "category": "Geschichte",
+      "arabic_vocalized": "نَقْشٌ",
+      "german": "Inschrift / Gravur",
+      "transliteration": "naqšun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ن ق ش",
+      "plural_ar": "نُقُوشٌ",
+      "example_ar_vocalized": "يَدْرُسُ عَالِمُ الآثَارِ نَقْشًا قَدِيمًا عَلَى الصَّخْرِ.",
+      "example_de": "Der Archaeologe untersucht eine alte Inschrift im Fels.",
+      "grammar_note_de": "Wortfamilie ن ق ش (مَنْقُوشٌ eingraviert).",
+      "audio_id": "voc_v16_naqsh",
+      "arabic_unvocalized": "نقش"
+    },
+    {
+      "id": "voc_v16_wajiha",
+      "cefr": "B2",
+      "region_id": "rote_felsschlucht",
+      "category": "Architektur",
+      "arabic_vocalized": "وَاجِهَةٌ",
+      "german": "Fassade / Vorderseite",
+      "transliteration": "wāǧihatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "و ج ه",
+      "plural_ar": "وَاجِهَاتٌ",
+      "example_ar_vocalized": "نُحِتَتِ الوَاجِهَةُ المَهِيبَةُ فِي الصَّخْرِ الأَحْمَرِ.",
+      "example_de": "Die majestuetische Fassade wurde in den roten Fels gemeisselt.",
+      "grammar_note_de": "Wortfamilie و ج ه (وَجْهٌ Gesicht, اِتِّجَاهٌ Richtung).",
+      "audio_id": "voc_v16_wajiha",
+      "arabic_unvocalized": "واجهة"
+    },
+    {
+      "id": "voc_v16_tarikh",
+      "cefr": "A2",
+      "region_id": "rote_felsschlucht",
+      "category": "Geschichte",
+      "arabic_vocalized": "تَارِيخٌ",
+      "german": "Geschichte / Datum",
+      "transliteration": "tārīḫun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "أ ر خ",
+      "plural_ar": "تَوَارِيخُ",
+      "example_ar_vocalized": "تَرْوِي هَذِهِ الصُّخُورُ تَارِيخَ أَلْفَيْ عَامٍ.",
+      "example_de": "Diese Felsen erzaehlen die Geschichte von zweitausend Jahren.",
+      "grammar_note_de": "Wortfamilie أ ر خ (مُؤَرِّخٌ Historiker).",
+      "audio_id": "voc_v16_tarikh",
+      "arabic_unvocalized": "تاريخ"
+    },
+    {
+      "id": "voc_v16_nahata",
+      "cefr": "B2",
+      "region_id": "rote_felsschlucht",
+      "category": "Kunst",
+      "arabic_vocalized": "نَحَتَ",
+      "german": "meisseln / in Stein hauen",
+      "transliteration": "naḥata",
+      "part_of_speech": "verb",
+      "gender": "none",
+      "root_ar": "ن ح ت",
+      "plural_ar": "",
+      "example_ar_vocalized": "نَحَتَ القُدَمَاءُ مَدِينَةً كَامِلَةً فِي الصَّخْرِ.",
+      "example_de": "Die Alten meisselten eine ganze Stadt in den Fels.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v16_nahata",
+      "arabic_unvocalized": "نحت"
+    },
+    {
+      "id": "voc_v16_sahab",
+      "cefr": "A2",
+      "region_id": "himmelsbruecke",
+      "category": "Wetter",
+      "arabic_vocalized": "سَحَابٌ",
+      "german": "Wolken / Wolkendecke",
+      "transliteration": "saḥābun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "س ح ب",
+      "plural_ar": "سُحُبٌ",
+      "example_ar_vocalized": "يَمْتَدُّ الجِسْرُ الحَجَرِيُّ فَوْقَ بَحْرٍ مِنَ السَّحَابِ.",
+      "example_de": "Die steinerne Bruecke erstreckt sich ueber ein Wolkenmeer.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v16_sahab",
+      "arabic_unvocalized": "سحاب"
+    },
+    {
+      "id": "voc_v16_raya",
+      "cefr": "B2",
+      "region_id": "himmelsbruecke",
+      "category": "Kultur",
+      "arabic_vocalized": "رَايَةٌ",
+      "german": "Banner / Flagge",
+      "transliteration": "rāyatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ر ي ي",
+      "plural_ar": "رَايَاتٌ",
+      "example_ar_vocalized": "تُرَفْرِفُ الرَّايَاتُ الذَّهَبِيَّةُ فِي نَسِيمِ القِمَّةِ.",
+      "example_de": "Die goldenen Banner flattern in der Gipfelbrise.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v16_raya",
+      "arabic_unvocalized": "راية"
+    },
+    {
+      "id": "voc_v16_hikma",
+      "cefr": "B2",
+      "region_id": "himmelsbruecke",
+      "category": "Philosophie",
+      "arabic_vocalized": "حِكْمَةٌ",
+      "german": "Weisheit",
+      "transliteration": "ḥikmatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ح ك م",
+      "plural_ar": "حِكَمٌ",
+      "example_ar_vocalized": "الحِكْمَةُ هِيَ وَضْعُ الكَلِمَةِ المُناسِبَةِ فِي مَكَانِهَا.",
+      "example_de": "Weisheit ist es, das passende Wort an den rechten Platz zu setzen.",
+      "grammar_note_de": "Wortfamilie ح ك م (حَكِيمٌ weise).",
+      "audio_id": "voc_v16_hikma",
+      "arabic_unvocalized": "حكمة"
+    },
+    {
+      "id": "voc_v16_tawasul",
+      "cefr": "B2",
+      "region_id": "himmelsbruecke",
+      "category": "Gesellschaft",
+      "arabic_vocalized": "تَوَاصُلٌ",
+      "german": "Kommunikation / Verbindung",
+      "transliteration": "tawāṣulun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "و ص ل",
+      "plural_ar": "",
+      "example_ar_vocalized": "اللُّغَةُ جِسْرُ التَّوَاصُلِ بَيْنَ القُلُوبِ.",
+      "example_de": "Sprache ist die Bruecke der Verbindung zwischen den Herzen.",
+      "grammar_note_de": "Masdar Stamm VI der Wurzel و ص ل (verbinden/ankommen).",
+      "audio_id": "voc_v16_tawasul",
+      "arabic_unvocalized": "تواصل"
+    },
+    {
+      "id": "voc_v16_nutq",
+      "cefr": "B1",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Bildung",
+      "arabic_vocalized": "نُطْقٌ",
+      "german": "Aussprache",
+      "transliteration": "nuṭqun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ن ط ق",
+      "plural_ar": "",
+      "example_ar_vocalized": "التَّدْرِيبُ اليَوْمِيُّ يُحَسِّنُ النُّطْقَ بِوُضُوحٍ.",
+      "example_de": "Taegliches Training verbessert die Aussprache deutlich.",
+      "grammar_note_de": "Wortfamilie ن ط ق (مَنْطِقٌ Logik).",
+      "audio_id": "voc_v16_nutq",
+      "arabic_unvocalized": "نطق"
+    },
+    {
+      "id": "voc_v16_silsila",
+      "cefr": "B1",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Alltag",
+      "arabic_vocalized": "سِلْسِلَةٌ",
+      "german": "Kette / Serie / Streak",
+      "transliteration": "silsilatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "س ل س ل",
+      "plural_ar": "سَلَاسِلُ",
+      "example_ar_vocalized": "حَافِظْ عَلَى سِلْسِلَةِ الأَيَّامِ فِي التَّعَلُّمِ!",
+      "example_de": "Halte deine Tages-Serie (Streak) beim Lernen aufrecht!",
+      "grammar_note_de": "",
+      "audio_id": "voc_v16_silsila",
+      "arabic_unvocalized": "سلسلة"
+    },
+    {
+      "id": "voc_v16_muhima",
+      "cefr": "B1",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Alltag",
+      "arabic_vocalized": "مُهِمَّةٌ",
+      "german": "Mission / Aufgabe / Quest",
+      "transliteration": "muhimmatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ه م م",
+      "plural_ar": "مَهَامٌّ",
+      "example_ar_vocalized": "أَنْجَزْتُ المُهِمَّةَ اليَوْمِيَّةَ بِنَجَاحٍ.",
+      "example_de": "Ich habe die Tagesmission erfolgreich abgeschlossen.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v16_muhima",
+      "arabic_unvocalized": "مهمة"
+    },
+    {
+      "id": "voc_v16_rafiq",
+      "cefr": "B1",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Alltag",
+      "arabic_vocalized": "رَفِيقٌ",
+      "german": "Begleiter / Gefaehrte",
+      "transliteration": "rafīqun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ر ف ق",
+      "plural_ar": "رُفَقَاءُ",
+      "example_ar_vocalized": "الصَّقْرُ شَاهِينُ رَفِيقُكَ الوَفِيُّ فِي السَّفَرِ.",
+      "example_de": "Der Falke Shahin ist dein treuer Begleiter auf der Reise.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v16_rafiq",
+      "arabic_unvocalized": "رفيق"
+    },
+    {
+      "id": "voc_v16_afaaq",
+      "cefr": "C1",
+      "region_id": "himmelsbruecke",
+      "category": "Philosophie",
+      "arabic_vocalized": "رُؤْيَةٌ",
+      "german": "Vision / Weitblick",
+      "transliteration": "ruʾyatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ر أ ي",
+      "plural_ar": "رُؤًى",
+      "example_ar_vocalized": "مِنْ فَوْقِ الجِسْرِ تَتَّسِعُ الرُّؤْيَةُ إِلَى أَبْعَدِ الأُفُقِ.",
+      "example_de": "Von der Bruecke aus weitet sich der Blick bis zum fernsten Horizont.",
+      "grammar_note_de": "Wortfamilie ر أ ي (رَأَى sehen, مِرْآةٌ Spiegel).",
+      "audio_id": "voc_v16_afaaq",
+      "arabic_unvocalized": "رؤية"
+    },
+    {
+      "id": "voc_v16_balagha",
+      "cefr": "C1",
+      "region_id": "alte_universitaet",
+      "category": "Bildung",
+      "arabic_vocalized": "بَلَاغَةٌ",
+      "german": "Rhetorik / Sprachkunst",
+      "transliteration": "balāġatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ب ل غ",
+      "plural_ar": "",
+      "example_ar_vocalized": "البَلَاغَةُ العَرَبِيَّةُ تَجْمَعُ بَيْنَ الوُضُوحِ وَالجَمَالِ.",
+      "example_de": "Die arabische Rhetorik vereint Klarheit und Schoenheit.",
+      "grammar_note_de": "Wortfamilie ب ل غ (بَلَغَ erreichen).",
+      "audio_id": "voc_v16_balagha",
+      "arabic_unvocalized": "بلاغة"
     }
   ],
   "word_families": [
@@ -10729,12 +11665,30 @@
       ]
     },
     {
+      "root_ar": "ب ح ر",
+      "vocab_ids": [
+        "voc_bahr",
+        "voc_v15_bahhar",
+        "voc_v15_abhar",
+        "voc_v16_buhayra"
+      ]
+    },
+    {
       "root_ar": "ج م ل",
       "vocab_ids": [
         "voc_jamal",
         "voc_jamil",
         "voc_exp_jumla",
         "voc_v12_jumla"
+      ]
+    },
+    {
+      "root_ar": "ح ك م",
+      "vocab_ids": [
+        "voc_b2_hikma",
+        "voc_exp_hakim",
+        "voc_exp_hukm",
+        "voc_v16_hikma"
       ]
     },
     {
@@ -10792,11 +11746,28 @@
       ]
     },
     {
-      "root_ar": "ب ح ر",
+      "root_ar": "ن ط ق",
       "vocab_ids": [
-        "voc_bahr",
-        "voc_v15_bahhar",
-        "voc_v15_abhar"
+        "voc_exp_nutq",
+        "voc_v12_mantiq",
+        "voc_v12_nutq",
+        "voc_v16_nutq"
+      ]
+    },
+    {
+      "root_ar": "أ ر خ",
+      "vocab_ids": [
+        "voc_b2_tarikh",
+        "voc_v12_muarrikh",
+        "voc_v16_tarikh"
+      ]
+    },
+    {
+      "root_ar": "ب ل غ",
+      "vocab_ids": [
+        "voc_c1_balagha",
+        "voc_v12_balagha",
+        "voc_v16_balagha"
       ]
     },
     {
@@ -10824,14 +11795,6 @@
       ]
     },
     {
-      "root_ar": "ح ك م",
-      "vocab_ids": [
-        "voc_b2_hikma",
-        "voc_exp_hakim",
-        "voc_exp_hukm"
-      ]
-    },
-    {
       "root_ar": "خ م س",
       "vocab_ids": [
         "voc_khamsa",
@@ -10845,6 +11808,22 @@
         "voc_b1_dalil",
         "voc_v12_dalil",
         "voc_v15_dalil"
+      ]
+    },
+    {
+      "root_ar": "ر أ ي",
+      "vocab_ids": [
+        "voc_b2_ray",
+        "voc_v16_mirat",
+        "voc_v16_afaaq"
+      ]
+    },
+    {
+      "root_ar": "ر و ح",
+      "vocab_ids": [
+        "voc_b1_rih",
+        "voc_v12_rih",
+        "voc_v16_sadaqa"
       ]
     },
     {
@@ -10877,6 +11856,14 @@
         "voc_sharq",
         "voc_v12_shuruq",
         "voc_v15_shuruq"
+      ]
+    },
+    {
+      "root_ar": "ص ق ر",
+      "vocab_ids": [
+        "voc_b1_saqr",
+        "voc_v12_saqr",
+        "voc_v16_saqr"
       ]
     },
     {
@@ -10944,11 +11931,19 @@
       ]
     },
     {
-      "root_ar": "ن ط ق",
+      "root_ar": "م ل ح",
       "vocab_ids": [
-        "voc_exp_nutq",
-        "voc_v12_mantiq",
-        "voc_v12_nutq"
+        "voc_milh",
+        "voc_v15_milaha",
+        "voc_v16_milh"
+      ]
+    },
+    {
+      "root_ar": "ن و ر",
+      "vocab_ids": [
+        "voc_exp_nur",
+        "voc_v12_manara",
+        "voc_v16_nar"
       ]
     },
     {
@@ -10984,6 +11979,22 @@
       ]
     },
     {
+      "root_ar": "و ص ف",
+      "vocab_ids": [
+        "voc_a2_wasfa",
+        "voc_v12_sifa",
+        "voc_v16_wasfa"
+      ]
+    },
+    {
+      "root_ar": "و ص ل",
+      "vocab_ids": [
+        "voc_b2_tawasala",
+        "voc_exp_tawasul",
+        "voc_v16_tawasul"
+      ]
+    },
+    {
       "root_ar": "أ ث ر",
       "vocab_ids": [
         "voc_b1_athar",
@@ -10995,13 +12006,6 @@
       "vocab_ids": [
         "voc_akh",
         "voc_ukht"
-      ]
-    },
-    {
-      "root_ar": "أ ر خ",
-      "vocab_ids": [
-        "voc_b2_tarikh",
-        "voc_v12_muarrikh"
       ]
     },
     {
@@ -11026,17 +12030,17 @@
       ]
     },
     {
+      "root_ar": "ب ح ث",
+      "vocab_ids": [
+        "voc_exp_bahth",
+        "voc_v16_bahth"
+      ]
+    },
+    {
       "root_ar": "ب د ع",
       "vocab_ids": [
         "voc_exp_ibdaa",
         "voc_v12_ibda"
-      ]
-    },
-    {
-      "root_ar": "ب ل غ",
-      "vocab_ids": [
-        "voc_c1_balagha",
-        "voc_v12_balagha"
       ]
     },
     {
@@ -11103,6 +12107,20 @@
       ]
     },
     {
+      "root_ar": "ج م ع",
+      "vocab_ids": [
+        "voc_exp_jumaa",
+        "voc_v16_jamia"
+      ]
+    },
+    {
+      "root_ar": "ح ر ف",
+      "vocab_ids": [
+        "voc_harf",
+        "voc_v16_hirafi"
+      ]
+    },
+    {
       "root_ar": "ح ر م",
       "vocab_ids": [
         "voc_exp_ihtiram",
@@ -11121,6 +12139,13 @@
       "vocab_ids": [
         "voc_v12_hall",
         "voc_v12_tahlil"
+      ]
+    },
+    {
+      "root_ar": "ح و ر",
+      "vocab_ids": [
+        "voc_c1_hiwar",
+        "voc_v16_mahar"
       ]
     },
     {
@@ -11173,10 +12198,10 @@
       ]
     },
     {
-      "root_ar": "ر و ح",
+      "root_ar": "ر م ل",
       "vocab_ids": [
-        "voc_b1_rih",
-        "voc_v12_rih"
+        "voc_b1_raml",
+        "voc_v16_raml"
       ]
     },
     {
@@ -11236,6 +12261,13 @@
       ]
     },
     {
+      "root_ar": "ش ه د",
+      "vocab_ids": [
+        "voc_c1_shahada",
+        "voc_v16_shahada"
+      ]
+    },
+    {
       "root_ar": "ص ب ح",
       "vocab_ids": [
         "voc_sabah_alkhayr",
@@ -11257,10 +12289,10 @@
       ]
     },
     {
-      "root_ar": "ص ق ر",
+      "root_ar": "ط ر ق",
       "vocab_ids": [
-        "voc_b1_saqr",
-        "voc_v12_saqr"
+        "voc_tariq",
+        "voc_v16_mitraqa"
       ]
     },
     {
@@ -11282,6 +12314,13 @@
       "vocab_ids": [
         "voc_ashara",
         "voc_a2_ishrun"
+      ]
+    },
+    {
+      "root_ar": "ع ط ر",
+      "vocab_ids": [
+        "voc_v16_attar",
+        "voc_v16_itr"
       ]
     },
     {
@@ -11341,6 +12380,13 @@
       ]
     },
     {
+      "root_ar": "ق ف ل",
+      "vocab_ids": [
+        "voc_b1_qafila",
+        "voc_v16_qafila"
+      ]
+    },
+    {
       "root_ar": "ق م س",
       "vocab_ids": [
         "voc_exp_qamus",
@@ -11362,24 +12408,10 @@
       ]
     },
     {
-      "root_ar": "م ل ح",
-      "vocab_ids": [
-        "voc_milh",
-        "voc_v15_milaha"
-      ]
-    },
-    {
       "root_ar": "ن خ ل",
       "vocab_ids": [
         "voc_exp_nakhla",
         "voc_v15_nakhla"
-      ]
-    },
-    {
-      "root_ar": "ن و ر",
-      "vocab_ids": [
-        "voc_exp_nur",
-        "voc_v12_manara"
       ]
     },
     {
@@ -11390,17 +12422,17 @@
       ]
     },
     {
-      "root_ar": "و ص ف",
+      "root_ar": "و ج ه",
       "vocab_ids": [
-        "voc_a2_wasfa",
-        "voc_v12_sifa"
+        "voc_b1_ittajih",
+        "voc_v16_wajiha"
       ]
     },
     {
-      "root_ar": "و ص ل",
+      "root_ar": "و د ي",
       "vocab_ids": [
-        "voc_b2_tawasala",
-        "voc_exp_tawasul"
+        "voc_v12_wadi",
+        "voc_v16_wadi"
       ]
     },
     {
@@ -12543,6 +13575,536 @@
           "options": []
         }
       ]
+    },
+    {
+      "id": "dlg_bilal_caravanserai",
+      "npc_id": "npc_bilal",
+      "npc_name_de": "Gastwirt Bilal (Karawanserei)",
+      "npc_name_ar": "صَاحِبُ الخَانِ بِلَال",
+      "region_id": "karawanserei",
+      "cefr": "A1",
+      "title_de": "Rast in der Karawanserei",
+      "entry_node_id": "v16_bilal_1",
+      "nodes": [
+        {
+          "id": "v16_bilal_1",
+          "speaker": "npc",
+          "arabic_vocalized": "أَهْلًا بِالمُسَافِرِ فِي خَانِ القَافِلَةِ! هَلْ تَبْحَثُ عَنِ الرَّاحَةِ بَعْدَ السَّفَرِ؟",
+          "german_translation": "Willkommen, Reisender, in der Karawanserei! Suchst du Ruhe nach der Reise?",
+          "transliteration": "ahlan bi-l-musāfiri fī ḫāni l-qāfila! hal tabḥaṯu ʿani r-rāḥati baʿda s-safar?",
+          "audio_id": "dlg_v16_bilal_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "v16_bilal_1_a",
+              "arabic_vocalized": "نَعَمْ، شُكْرًا! أَحْتَاجُ إِلَى الرَّاحَةِ وَالمَاءِ.",
+              "german_hint": "Ja, danke! Ich brauche Ruhe und Wasser.",
+              "transliteration": "naʿam, šukran! aḥtāǧu ilā r-rāḥati wa-l-māʾ.",
+              "is_correct": 1,
+              "feedback_de": "Wunderbar! الرَّاحَةُ (Ruhe) und السَّفَرُ (Reise) gehoeren zu den ersten Reisephrasen.",
+              "next_node_id": "v16_bilal_2",
+              "reward_vocab_id": "voc_v16_khan"
+            },
+            {
+              "id": "v16_bilal_1_b",
+              "arabic_vocalized": "لَا، أَنَا مَنَارَةٌ فِي البَحْرِ.",
+              "german_hint": "Nein, ich bin ein Leuchtturm im Meer.",
+              "transliteration": "lā, anā manāratun fī l-baḥr.",
+              "is_correct": 0,
+              "feedback_de": "Bilal lacht herzlich! Sag lieber: أَحْتَاجُ إِلَى الرَّاحَةِ (Ich brauche Ruhe).",
+              "next_node_id": "v16_bilal_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "v16_bilal_2",
+          "speaker": "npc",
+          "arabic_vocalized": "تَفَضَّلْ! المَاءُ البَارِدُ عِنْدَ النَّافُورَةِ وَجِمَالُ القَافِلَةِ تَسْتَرِيحُ بِأَمَانٍ.",
+          "german_translation": "Bitte sehr! Das kuehle Wasser ist am Brunnen und die Kamele der Karawane ruhen sicher.",
+          "transliteration": "tafaḍḍal! al-māʾu l-bāridu ʿinda n-nāfūrati wa-ǧimālu l-qāfilati tastarīḥu bi-amān.",
+          "audio_id": "dlg_v16_bilal_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_zainab_apothecary",
+      "npc_id": "npc_zainab",
+      "npc_name_de": "Kraeuterkundige Zainab (Apotheke)",
+      "npc_name_ar": "العَطَّارَةُ زَيْنَب",
+      "region_id": "gewuerz_apotheke",
+      "cefr": "A2",
+      "title_de": "Kraeuter & Heilmittel",
+      "entry_node_id": "v16_zainab_1",
+      "nodes": [
+        {
+          "id": "v16_zainab_1",
+          "speaker": "npc",
+          "arabic_vocalized": "مَرْحَبًا فِي دُكَّانِ العَطَّارِ! أُعِدُّ وَصْفَةً طَبِيعِيَّةً. مَاذَا نَطْحَنُ بِالهَاوُنِ لِإِعْدَادِ العِطْرِ وَالشَّايِ؟",
+          "german_translation": "Willkommen in der Kraeuter-Apotheke! Ich bereite ein Naturrezept vor. Was zerreiben wir im Moerser fuer Duft und Tee?",
+          "transliteration": "marḥaban fī dukkāni l-ʿaṭṭār! uʿiddu waṣfatan ṭabīʿiyya. māḏā naṭḥanu bi-l-hāwuni li-iʿdādi l-ʿiṭri wa-š-šāy?",
+          "audio_id": "dlg_v16_zainab_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "v16_zainab_1_a",
+              "arabic_vocalized": "نَطْحَنُ الأَعْشَابَ وَالهَالَ وَالقِرْفَةَ!",
+              "german_hint": "Wir zerreiben Kraeuter, Kardamom und Zimt!",
+              "transliteration": "naṭḥanu l-aʿšāba wa-l-hāla wa-l-qirfa!",
+              "is_correct": 1,
+              "feedback_de": "Genau richtig! الأَعْشَابُ (Kraeuter), الهَالُ (Kardamom) und القِرْفَةُ (Zimt) sind die Schaetze jeder arabischen Apotheke.",
+              "next_node_id": "v16_zainab_2",
+              "reward_vocab_id": "voc_v16_wasfa"
+            },
+            {
+              "id": "v16_zainab_1_b",
+              "arabic_vocalized": "نَطْحَنُ المِرْسَاةَ وَالحَجَرَ!",
+              "german_hint": "Wir zerreiben den Anker und den Stein!",
+              "transliteration": "naṭḥanu l-mirsāta wa-l-ḥaǧar!",
+              "is_correct": 0,
+              "feedback_de": "Damit geht der Kupfermoerser kaputt! Waehle الأَعْشَابَ (Kraeuter) und Gewuerze.",
+              "next_node_id": "v16_zainab_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "v16_zainab_2",
+          "speaker": "npc",
+          "arabic_vocalized": "أَحْسَنْتَ! خُذْ هَذِهِ القَارُورَةَ العَطِرَةَ لِرِحْلَتِكَ.",
+          "german_translation": "Gut gemacht! Nimm dieses duftende Flaeschchen fuer deine Reise.",
+          "transliteration": "aḥsanta! ḫuḏ hāḏihi l-qārūrata l-ʿaṭirata li-riḥlatik.",
+          "audio_id": "dlg_v16_zainab_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_yasmin_garden",
+      "npc_id": "npc_yasmin",
+      "npc_name_de": "Gaertnerin Yasmin (Garten)",
+      "npc_name_ar": "البُسْتَانِيَّةُ يَاسَمِين",
+      "region_id": "garten_der_granataepfel",
+      "cefr": "A2",
+      "title_de": "Blueten & Fruechte im Garten",
+      "entry_node_id": "v16_yasmin_1",
+      "nodes": [
+        {
+          "id": "v16_yasmin_1",
+          "speaker": "npc",
+          "arabic_vocalized": "صَبَاحُ الوَرْدِ! اُنْظُرْ إِلَى بُسْتَانِ الرُّمَّانِ. مَا لَوْنُ أَزْهَارِ اليَاسَمِينِ بِجَانِبِي؟",
+          "german_translation": "Guten Rosenmorgen! Schau dir den Granatapfelgarten an. Welche Farbe haben die Jasminblueten neben mir?",
+          "transliteration": "ṣabāḥu l-ward! unẓur ilā bustāni r-rummān. mā lawnu azhāri l-yāsamīni bi-ǧānibī?",
+          "audio_id": "dlg_v16_yasmin_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "v16_yasmin_1_a",
+              "arabic_vocalized": "أَزْهَارُ اليَاسَمِينِ بَيْضَاءُ وَعَطِرَةٌ.",
+              "german_hint": "Die Jasminblueten sind weiss und duftend.",
+              "transliteration": "azhāru l-yāsamīni bayḍāʾu wa-ʿaṭira.",
+              "is_correct": 1,
+              "feedback_de": "Perfekt! Weil أَزْهَارٌ ein nicht-menschlicher Plural ist, stehen die Adjektive im Femininum Singular: بَيْضَاءُ وَعَطِرَةٌ.",
+              "next_node_id": "v16_yasmin_2",
+              "reward_vocab_id": "voc_v16_yasamin"
+            },
+            {
+              "id": "v16_yasmin_1_b",
+              "arabic_vocalized": "أَزْهَارُ اليَاسَمِينِ سَوْدَاءُ وَمَالِحَةٌ.",
+              "german_hint": "Die Jasminblueten sind schwarz und salzig.",
+              "transliteration": "azhāru l-yāsamīni sawdāʾu wa-māliḥa.",
+              "is_correct": 0,
+              "feedback_de": "Schau genau neben Yasmin: Die Jasminblueten sind schneeweiss (بَيْضَاءُ)!",
+              "next_node_id": "v16_yasmin_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "v16_yasmin_2",
+          "speaker": "npc",
+          "arabic_vocalized": "رَائِعٌ! اِسْتَمْتِعْ بِصَوْتِ القَنَاةِ وَظِلِّ الأَشْجَارِ.",
+          "german_translation": "Wunderbar! Geniesse das Plaetschern des Kanals und den Schatten der Baeume.",
+          "transliteration": "rāʾiʿun! istamtiʿ bi-ṣawti l-qanāti wa-ẓilli l-ašǧār.",
+          "audio_id": "dlg_v16_yasmin_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_omar_mountain",
+      "npc_id": "npc_omar",
+      "npc_name_de": "Bergaeltester Omar (Bergdorf)",
+      "npc_name_ar": "شَيْخُ الجَبَلِ عُمَر",
+      "region_id": "bergdorf_der_wolken",
+      "cefr": "A2",
+      "title_de": "Ueber den Wolken im Bergdorf",
+      "entry_node_id": "v16_omar_1",
+      "nodes": [
+        {
+          "id": "v16_omar_1",
+          "speaker": "npc",
+          "arabic_vocalized": "السَّلَامُ عَلَيْكُمْ فِي قَرْيَةِ الجَبَلِ! مَاذَا يَمْلَأُ الوَادِيَ العَمِيقَ تَحْتَنَا هَذَا الصَّبَاحَ؟",
+          "german_translation": "Friede sei mit dir im Bergdorf! Was fuellt das tiefe Tal unter uns heute Morgen?",
+          "transliteration": "as-salāmu ʿalaykum fī qaryati l-ǧabal! māḏā yamlaʾu l-wādiya l-ʿamīqa taḥtanā hāḏā ṣ-ṣabāḥ?",
+          "audio_id": "dlg_v16_omar_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "v16_omar_1_a",
+              "arabic_vocalized": "الضَّبَابُ الصَّبَاحِيُّ وَالنَّسِيمُ البَارِدُ.",
+              "german_hint": "Der Morgennebel und die kuehle Brise.",
+              "transliteration": "aḍ-ḍabābu ṣ-ṣabāḥiyyu wa-n-nasīmu l-bārid.",
+              "is_correct": 1,
+              "feedback_de": "Ausgezeichnet! الضَّبَابُ (Nebel) und الوَادِي (Tal) passen perfekt zur Bergwelt.",
+              "next_node_id": "v16_omar_2",
+              "reward_vocab_id": "voc_v16_dabab"
+            },
+            {
+              "id": "v16_omar_1_b",
+              "arabic_vocalized": "الأَسْمَاكُ وَالمَرْجَانُ الأَحْمَرُ.",
+              "german_hint": "Fische und rote Korallen.",
+              "transliteration": "al-asmāku wa-l-marǧānu l-aḥmar.",
+              "is_correct": 0,
+              "feedback_de": "Korallen findest du auf der Perlen-Insel! Hier oben in den Bergen siehst du الضَّبَابَ (Nebel).",
+              "next_node_id": "v16_omar_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "v16_omar_2",
+          "speaker": "npc",
+          "arabic_vocalized": "بُورِكْتَ! مِنْ قِمَّةِ الجَبَلِ تَرَى كُلَّ المَمْلَكَةِ.",
+          "german_translation": "Gesegnet seist du! Vom Berggipfel aus siehst du das ganze Koenigreich.",
+          "transliteration": "būrikta! min qimmati l-ǧabali tarā kulla l-mamlaka.",
+          "audio_id": "dlg_v16_omar_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_rashid_island",
+      "npc_id": "npc_rashid",
+      "npc_name_de": "Perlentaucher Rashid (Insel)",
+      "npc_name_ar": "الغَوَّاصُ رَاشِد",
+      "region_id": "perlen_insel",
+      "cefr": "B1",
+      "title_de": "Schaetze der Perlen-Insel",
+      "entry_node_id": "v16_rashid_1",
+      "nodes": [
+        {
+          "id": "v16_rashid_1",
+          "speaker": "npc",
+          "arabic_vocalized": "أَهْلًا بِكَ عَلَى جَزِيرَةِ اللُّؤْلُؤِ! أَيْنَ نَجِدُ اللُّؤْلُؤَ الثَّمِينَ تَحْتَ المَاءِ؟",
+          "german_translation": "Willkommen auf der Perlen-Insel! Wo finden wir die kostbaren Perlen unter Wasser?",
+          "transliteration": "ahlan bika ʿalā ǧazīrati l-luʾluʾ! ayna naǧidu l-luʾluʾa ṯ-ṯamīna taḥta l-māʾ?",
+          "audio_id": "dlg_v16_rashid_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "v16_rashid_1_a",
+              "arabic_vocalized": "نَجِدُ اللُّؤْلُؤَ دَاخِلَ المَحَارِ بَيْنَ المَرْجَانِ.",
+              "german_hint": "Wir finden Perlen in den Muscheln zwischen den Korallen.",
+              "transliteration": "naǧidu l-luʾluʾa dāḫila l-maḥāri bayna l-marǧān.",
+              "is_correct": 1,
+              "feedback_de": "Richtig! المَحَارُ (Muscheln) und المَرْجَانُ (Korallen) sind klassisches Golf- & Meeresvokabular.",
+              "next_node_id": "v16_rashid_2",
+              "reward_vocab_id": "voc_v16_mahar"
+            },
+            {
+              "id": "v16_rashid_1_b",
+              "arabic_vocalized": "نَجِدُ اللُّؤْلُؤَ فَوْقَ أَغْصَانِ النَّخْلَةِ.",
+              "german_hint": "Wir finden Perlen oben auf den Zweigen der Palme.",
+              "transliteration": "naǧidu l-luʾluʾa fawqa aġṣāni n-naḫla.",
+              "is_correct": 0,
+              "feedback_de": "Auf der Palme wachsen Datteln (تَمْرٌ)! Perlen wachsen دَاخِلَ المَحَارِ (in den Muscheln).",
+              "next_node_id": "v16_rashid_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "v16_rashid_2",
+          "speaker": "npc",
+          "arabic_vocalized": "مُمْتَازٌ! البَحْرُ يَمْنَحُ كُنُوزَهُ لِمَنْ يَحْتَرِمُ الطَّبِيعَةَ.",
+          "german_translation": "Ausgezeichnet! Das Meer schenkt seine Schaetze dem, der die Natur achtet.",
+          "transliteration": "mumtāzun! al-baḥru yamnaḥu kunūzahu li-man yaḥtarimu ṭ-ṭabīʿa.",
+          "audio_id": "dlg_v16_rashid_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_layth_saltlake",
+      "npc_id": "npc_layth",
+      "npc_name_de": "Nomadenfuehrer Layth (Salzsee)",
+      "npc_name_ar": "الدَّلِيلُ لَيْث",
+      "region_id": "spiegel_salzsee",
+      "cefr": "B1",
+      "title_de": "Der Spiegel der Wueste",
+      "entry_node_id": "v16_layth_1",
+      "nodes": [
+        {
+          "id": "v16_layth_1",
+          "speaker": "npc",
+          "arabic_vocalized": "مَسَاءُ الخَيْرِ عِنْدَ بُحَيْرَةِ المِلْحِ! لِمَاذَا يُسَمِّي البَدْوُ هَذِهِ البُحَيْرَةَ 'مِرْآةَ السَّمَاءِ'؟",
+          "german_translation": "Guten Abend am Salzsee! Warum nennen die Nomaden diesen See 'Spiegel des Himmels'?",
+          "transliteration": "masāʾu l-ḫayri ʿinda buḥayrati l-milḥ! li-māḏā yusammī l-badwu hāḏihi l-buḥayrata 'mirʾāta s-samāʾ'?",
+          "audio_id": "dlg_v16_layth_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "v16_layth_1_a",
+              "arabic_vocalized": "لِأَنَّ المَاءَ الهَادِئَ يَعْكِسُ السَّمَاءَ وَالغُرُوبَ بِوُضُوحٍ.",
+              "german_hint": "Weil das ruhige Wasser Himmel und Sonnenuntergang klar spiegelt.",
+              "transliteration": "li-anna l-māʾa l-hādiʾa yaʿkisu s-samāʾa wa-l-ġurūba bi-wuḍūḥ.",
+              "is_correct": 1,
+              "feedback_de": "Schoen begruendet mit لِأَنَّ (weil)! Beachte: مِرْآةٌ (Spiegel) kommt von der Wurzel ر أ ي (sehen).",
+              "next_node_id": "v16_layth_2",
+              "reward_vocab_id": "voc_v16_mirat"
+            },
+            {
+              "id": "v16_layth_1_b",
+              "arabic_vocalized": "لِأَنَّ السَّمَاءَ تَسْقُطُ فِي الخَيْمَةِ.",
+              "german_hint": "Weil der Himmel ins Zelt faellt.",
+              "transliteration": "li-anna s-samāʾa tasquṭu fī l-ḫayma.",
+              "is_correct": 0,
+              "feedback_de": "Schau auf die Wasseroberflaeche: Das ruhige Wasser spiegelt (يَعْكِسُ) den Himmel!",
+              "next_node_id": "v16_layth_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "v16_layth_2",
+          "speaker": "npc",
+          "arabic_vocalized": "صَحِيحٌ! تَفَضَّلْ إِلَى الخَيْمَةِ لِشُرْبِ الشَّايِ السَّاخِنِ.",
+          "german_translation": "Richtig! Komm ins Zelt auf einen heissen Tee.",
+          "transliteration": "ṣaḥīḥun! tafaḍḍal ilā l-ḫaymati li-šurbi š-šāyi s-sāḫin.",
+          "audio_id": "dlg_v16_layth_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_dawud_smithy",
+      "npc_id": "npc_dawud",
+      "npc_name_de": "Meisterschmied Dawud (Werkstatt)",
+      "npc_name_ar": "الحِرَفِيُّ دَاوُد",
+      "region_id": "kupferschmiede",
+      "cefr": "B1",
+      "title_de": "Werkzeugnamen im Arabischen (مِفْعَلَة)",
+      "entry_node_id": "v16_dawud_1",
+      "nodes": [
+        {
+          "id": "v16_dawud_1",
+          "speaker": "npc",
+          "arabic_vocalized": "أَهْلًا فِي وَرْشَةِ النُّحَاسِ! الفِعْلُ طَرَقَ يَعْنِي 'klopfen/schmieden'. مَا اسْمُ الأَدَاةِ مِنَ الجَذْرِ (ط ر ق)؟",
+          "german_translation": "Willkommen in der Kupferschmiede! Das Verb طَرَقَ bedeutet 'klopfen/schmieden'. Wie heisst das Werkzeug aus der Wurzel (ط ر ق)?",
+          "transliteration": "ahlan fī waršati n-nuḥās! al-fiʿlu ṭaraqa taʿnī 'schmieden'. mā smu l-adāti mina l-ǧaḏri (ṭ-r-q)?",
+          "audio_id": "dlg_v16_dawud_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "v16_dawud_1_a",
+              "arabic_vocalized": "مِطْرَقَةٌ — أَدَاةُ الطَّرْقِ (Hammer).",
+              "german_hint": "مِطْرَقَةٌ (Hammer – Werkzeugmuster مِفْعَلَة).",
+              "transliteration": "miṭraqatun — adātu ṭ-ṭarq.",
+              "is_correct": 1,
+              "feedback_de": "Genial! Das Muster مِفْعَل / مِفْعَلَة bildet im Arabischen Werkzeuge: فَتَحَ -> مِفْتَاحٌ (Schluessel), طَرَقَ -> مِطْرَقَةٌ (Hammer)!",
+              "next_node_id": "v16_dawud_2",
+              "reward_vocab_id": "voc_v16_mitraqa"
+            },
+            {
+              "id": "v16_dawud_1_b",
+              "arabic_vocalized": "مَكْتَبَةٌ — مَكَانُ الكُتُبِ.",
+              "german_hint": "Bibliothek (Ortsmuster مَفْعَلَة).",
+              "transliteration": "maktabatun — makānu l-kutub.",
+              "is_correct": 0,
+              "feedback_de": "مَكْتَبَةٌ (Bibliothek) stammt von ك ت ب. Aus ط ر ق wird das Werkzeug مِطْرَقَةٌ (Hammer)!",
+              "next_node_id": "v16_dawud_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "v16_dawud_2",
+          "speaker": "npc",
+          "arabic_vocalized": "أَتْقَنْتَ سِرَّ الأَوْزَانِ! هَذَا الفَانُوسُ يَحْمِلُ نُورَ المَعْرِفَةِ.",
+          "german_translation": "Du hast das Geheimnis der Wortmuster gemeistert! Diese Laterne traegt das Licht des Wissens.",
+          "transliteration": "atqanta sirra l-awzān! hāḏā l-fānūsu yaḥmilu nūra l-maʿrifa.",
+          "audio_id": "dlg_v16_dawud_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_fatima_university",
+      "npc_id": "npc_fatima",
+      "npc_name_de": "Professorin Fatima (Universitaet)",
+      "npc_name_ar": "الأُسْتَاذَةُ فَاطِمَة",
+      "region_id": "alte_universitaet",
+      "cefr": "B2",
+      "title_de": "Die aelteste Universitaet der Welt",
+      "entry_node_id": "v16_fatima_1",
+      "nodes": [
+        {
+          "id": "v16_fatima_1",
+          "speaker": "npc",
+          "arabic_vocalized": "أَهْلًا بِطَالِبِ العِلْمِ فِي الجَامِعَةِ! الكَلِمَةُ جَامِعَةٌ تَأْتِي مِنَ الجَذْرِ (ج م ع). مَاذَا يَعْنِي هَذَا الجَذْرُ؟",
+          "german_translation": "Willkommen, Wissenssuchender, an der Universitaet! Das Wort جَامِعَةٌ stammt aus der Wurzel (ج م ع). Was bedeutet diese Wurzel?",
+          "transliteration": "ahlan bi-ṭālibi l-ʿilmi fī l-ǧāmiʿa! al-kalimatu ǧāmiʿatun taʾtī mina l-ǧaḏri (ǧ-m-ʿ). māḏā yaʿnī hāḏā l-ǧaḏr?",
+          "audio_id": "dlg_v16_fatima_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "v16_fatima_1_a",
+              "arabic_vocalized": "يَعْنِي 'versammeln / vereinen' — مَكَانٌ يَجْمَعُ العُلُومَ وَالطُّلَّابَ.",
+              "german_hint": "Es bedeutet 'versammeln/vereinen' – ein Ort, der Wissenschaften und Lernende vereint.",
+              "transliteration": "yaʿnī 'versammeln' — makānun yaǧmaʿu l-ʿulūma wa-ṭ-ṭullāb.",
+              "is_correct": 1,
+              "feedback_de": "Hervorragend! ج م ع vereint eine riesige Familie: جَامِعَةٌ (Universitaet), جُمْعَةٌ (Freitag/Versammlungstag), مَجْمُوعَةٌ (Gruppe)!",
+              "next_node_id": "v16_fatima_2",
+              "reward_vocab_id": "voc_v16_jamia"
+            },
+            {
+              "id": "v16_fatima_1_b",
+              "arabic_vocalized": "يَعْنِي 'schlafen / schweigen'.",
+              "german_hint": "Es bedeutet 'schlafen / schweigen'.",
+              "transliteration": "yaʿnī 'schlafen'.",
+              "is_correct": 0,
+              "feedback_de": "Denk an جَمَعَ (sammeln): Eine جَامِعَةٌ (Universitaet) versammelt Wissen und Lernende!",
+              "next_node_id": "v16_fatima_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "v16_fatima_2",
+          "speaker": "npc",
+          "arabic_vocalized": "مُمْتَازٌ! البَحْثُ وَالبَلَاغَةُ يُنِيرَانِ طَرِيقَكَ نَحْوَ الإِتْقَانِ.",
+          "german_translation": "Ausgezeichnet! Forschung und Rhetorik erleuchten deinen Weg zur Meisterschaft.",
+          "transliteration": "mumtāzun! al-baḥṯu wa-l-balāġatu yunīrāni ṭarīqaka naḥwa l-itqān.",
+          "audio_id": "dlg_v16_fatima_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_khalid_canyon",
+      "npc_id": "npc_khalid",
+      "npc_name_de": "Archaeologe Khalid (Felsschlucht)",
+      "npc_name_ar": "عَالِمُ الآثَارِ خَالِد",
+      "region_id": "rote_felsschlucht",
+      "cefr": "B2",
+      "title_de": "Passivformen in alten Felsinschriften",
+      "entry_node_id": "v16_khalid_1",
+      "nodes": [
+        {
+          "id": "v16_khalid_1",
+          "speaker": "npc",
+          "arabic_vocalized": "مَرْحَبًا فِي وَادِي الصُّخُورِ الحَمْرَاءِ! اِقْرَأْ هَذِهِ الجُمْلَةَ: 'نُحِتَتِ الوَاجِهَةُ فِي الصَّخْرِ'. لِمَاذَا بَدَأَ الفِعْلُ بِضَمَّةٍ (نُـ) وَكَسْرَةٍ (ـحِـ)؟",
+          "german_translation": "Willkommen in der Roten Felsschlucht! Lies diesen Satz: 'نُحِتَتِ الوَاجِهَةُ فِي الصَّخْرِ'. Warum beginnt das Verb mit Damma (u) und Kasra (i)?",
+          "transliteration": "marḥaban fī wādī ṣ-ṣuḫūri l-ḥamrāʾ! iqraʾ: 'nuḥitati l-wāǧihatu fī ṣ-ṣaḫr'. li-māḏā badaʾa l-fiʿlu bi-ḍammatin wa-kasra?",
+          "audio_id": "dlg_v16_khalid_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "v16_khalid_1_a",
+              "arabic_vocalized": "لِأَنَّهُ المَبْنِيُّ لِلْمَجْهُولِ (Passiv): 'Die Fassade wurde gemeisselt'.",
+              "german_hint": "Weil es das arabische Passiv (u-i-Muster) ist: 'wurde gemeisselt'.",
+              "transliteration": "li-annahu l-mabniyyu li-l-maǧhūl (Passiv).",
+              "is_correct": 1,
+              "feedback_de": "Brillant erkannt! Im Arabischen verwandelt das Vokalmuster u-i ein Verb ins Passiv: نَحَتَ (meisselte) -> نُحِتَ (wurde gemeisselt)!",
+              "next_node_id": "v16_khalid_2",
+              "reward_vocab_id": "voc_v16_naqsh"
+            },
+            {
+              "id": "v16_khalid_1_b",
+              "arabic_vocalized": "لِأَنَّهُ اِسْمُ لَوْنٍ أَحْمَرَ.",
+              "german_hint": "Weil es der Name der Farbe Rot ist.",
+              "transliteration": "li-annahu smu lawnin aḥmar.",
+              "is_correct": 0,
+              "feedback_de": "Das u-i-Muster (فُعِلَ) markiert das Passiv (المَبْنِيُّ لِلْمَجْهُولِ): نَحَتَ -> نُحِتَتْ (wurde gemeisselt)!",
+              "next_node_id": "v16_khalid_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "v16_khalid_2",
+          "speaker": "npc",
+          "arabic_vocalized": "عَظِيمٌ! التَّارِيخُ يَحْيَا حِينَ نَفْهَمُ لُغَةَ النُّقُوشِ.",
+          "german_translation": "Grossartig! Geschichte wird lebendig, wenn wir die Sprache der Inschriften verstehen.",
+          "transliteration": "ʿaẓīmun! at-tārīḫu yaḥyā ḥīna nafhamu luġata n-nuqūš.",
+          "audio_id": "dlg_v16_khalid_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_sulayman_skybridge",
+      "npc_id": "npc_sulayman",
+      "npc_name_de": "Grosschronist Sulayman (Himmelsbruecke)",
+      "npc_name_ar": "المُؤَرِّخُ سُلَيْمَان",
+      "region_id": "himmelsbruecke",
+      "cefr": "C1",
+      "title_de": "Bruecke der Sprachen ueber den Wolken",
+      "entry_node_id": "v16_sulayman_1",
+      "nodes": [
+        {
+          "id": "v16_sulayman_1",
+          "speaker": "npc",
+          "arabic_vocalized": "مَرْحَبًا فَوْقَ جِسْرِ السَّحَابِ! بَعْدَ ثَمَانِيَ عَشْرَةَ مِنْطَقَةً: مَا أَعْمَقُ مَعْنًى لِتَعَلُّمِ لُغَةٍ جَدِيدَةٍ؟",
+          "german_translation": "Willkommen auf der Himmelsbruecke! Nach achtzehn Regionen: Was ist der tiefste Sinn, eine neue Sprache zu lernen?",
+          "transliteration": "marḥaban fawqa ǧisri s-saḥāb! baʿda ṯamāniya ʿašrata minṭaqatan: mā aʿmaqu maʿnan li-taʿallumi luġatin ǧadīda?",
+          "audio_id": "dlg_v16_sulayman_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "v16_sulayman_1_a",
+              "arabic_vocalized": "اللُّغَةُ جِسْرُ التَّوَاصُلِ وَالحِكْمَةِ وَالسَّلَامِ بَيْنَ الحَضَارَاتِ.",
+              "german_hint": "Sprache ist eine Bruecke der Verbindung, Weisheit und des Friedens zwischen Kulturen.",
+              "transliteration": "al-luġatu ǧisru t-tawāṣuli wa-l-ḥikmati wa-s-salāmi bayna l-ḥaḍārāt.",
+              "is_correct": 1,
+              "feedback_de": "Wundervolles C1-Hocharabisch! التَّوَاصُلُ (Verbindung), الحِكْمَةُ (Weisheit) und السَّلَامُ (Frieden) kroenen deine Reise durch alle 18 Welten!",
+              "next_node_id": "v16_sulayman_2",
+              "reward_vocab_id": "voc_v16_tawasul"
+            },
+            {
+              "id": "v16_sulayman_1_b",
+              "arabic_vocalized": "اللُّغَةُ مَجْمُوعَةُ أَحْجَارٍ صَامِتَةٍ فَقَطْ.",
+              "german_hint": "Sprache ist nur eine Sammlung stummer Steine.",
+              "transliteration": "al-luġatu maǧmūʿatu aḥǧārin ṣāmitatin faqaṭ.",
+              "is_correct": 0,
+              "feedback_de": "Jedes Wort, das du gelernt hast, baut eine Bruecke (جِسْرُ التَّوَاصُلِ) zwischen Menschen!",
+              "next_node_id": "v16_sulayman_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "v16_sulayman_2",
+          "speaker": "npc",
+          "arabic_vocalized": "مَبْرُوكٌ يَا سَفِيرَ اللُّغَةِ العَرَبِيَّةِ! رُؤْيَتُكَ تَتَّسِعُ إِلَى مَا وَرَاءَ السَّحَابِ.",
+          "german_translation": "Herzlichen Glueckwunsch, Botschafter der arabischen Sprache! Dein Weitblick reicht ueber die Wolken hinaus.",
+          "transliteration": "mabrūkun yā safīra l-luġati l-ʿarabiyya! ruʾyatuka tattasiʿu ilā mā warāʾa s-saḥāb.",
+          "audio_id": "dlg_v16_sulayman_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
     }
   ],
   "quests": [
@@ -13167,6 +14729,226 @@
           "target_id": "gate_najm",
           "required_count": 1,
           "description_de": "Oeffne das Tor نَجْم im Sternen-Observatorium."
+        }
+      ]
+    },
+    {
+      "id": "q_25_caravanserai",
+      "region_id": "karawanserei",
+      "cefr": "A1",
+      "quest_type": "region",
+      "title_de": "Rast in der Karawanserei",
+      "title_ar": "اِسْتِرَاحَةُ القَافِلَةِ",
+      "description_kid_de": "Sprich mit Gastwirt Bilal im Hof der Karawanserei und oeffne das Reise-Tor سَفَر!",
+      "description_adult_de": "Uebe Reise-Grundvokabular bei Gastwirt Bilal und entsiegle Tor سَفَر.",
+      "reward_xp": 140,
+      "reward_coins": 50,
+      "steps": [
+        {
+          "id": "q_25_s1",
+          "step_order": 1,
+          "objective_type": "talk_npc",
+          "target_id": "dlg_bilal_caravanserai",
+          "required_count": 1,
+          "description_de": "Sprich mit Gastwirt Bilal in der Karawanserei."
+        }
+      ]
+    },
+    {
+      "id": "q_26_apothecary",
+      "region_id": "gewuerz_apotheke",
+      "cefr": "A2",
+      "quest_type": "region",
+      "title_de": "Geheimnis der Gewuerz-Apotheke",
+      "title_ar": "أَسْرَارُ العَطَّارِ",
+      "description_kid_de": "Besuche Kraeuterkundige Zainab und lerne Kraeuter- und Heilwoerter!",
+      "description_adult_de": "Entdecke Duft-, Kraeuter- und Gesundheitsvokabular bei Zainab.",
+      "reward_xp": 160,
+      "reward_coins": 55,
+      "steps": [
+        {
+          "id": "q_26_s1",
+          "step_order": 1,
+          "objective_type": "talk_npc",
+          "target_id": "dlg_zainab_apothecary",
+          "required_count": 1,
+          "description_de": "Hilf Zainab in der Gewuerz-Apotheke."
+        }
+      ]
+    },
+    {
+      "id": "q_27_garden",
+      "region_id": "garten_der_granataepfel",
+      "cefr": "A2",
+      "quest_type": "region",
+      "title_de": "Der Garten der Granataepfel",
+      "title_ar": "حَدِيقَةُ الرُّمَّانِ",
+      "description_kid_de": "Entdecke Blueten, Fruechte und Farben bei Gaertnerin Yasmin!",
+      "description_adult_de": "Trainiere Adjektivkongruenz bei nicht-menschlichen Pluralen im Garten.",
+      "reward_xp": 165,
+      "reward_coins": 60,
+      "steps": [
+        {
+          "id": "q_27_s1",
+          "step_order": 1,
+          "objective_type": "talk_npc",
+          "target_id": "dlg_yasmin_garden",
+          "required_count": 1,
+          "description_de": "Sprich mit Gaertnerin Yasmin."
+        }
+      ]
+    },
+    {
+      "id": "q_28_mountain",
+      "region_id": "bergdorf_der_wolken",
+      "cefr": "A2",
+      "quest_type": "region",
+      "title_de": "Das Bergdorf der Wolken",
+      "title_ar": "قَرْيَةُ الجَبَلِ",
+      "description_kid_de": "Besuche Bergaeltesten Omar hoch ueber den nebligen Taelern!",
+      "description_adult_de": "Lerne Natur-, Berg- und Wettervokabular im Wolken-Bergdorf.",
+      "reward_xp": 175,
+      "reward_coins": 65,
+      "steps": [
+        {
+          "id": "q_28_s1",
+          "step_order": 1,
+          "objective_type": "talk_npc",
+          "target_id": "dlg_omar_mountain",
+          "required_count": 1,
+          "description_de": "Sprich mit Bergaeltestem Omar."
+        }
+      ]
+    },
+    {
+      "id": "q_29_island",
+      "region_id": "perlen_insel",
+      "cefr": "B1",
+      "quest_type": "region",
+      "title_de": "Die Perlen-Insel",
+      "title_ar": "جَزِيرَةُ اللُّؤْلُؤِ",
+      "description_kid_de": "Finde mit Perlentaucher Rashid heraus, wo die Perlen wachsen!",
+      "description_adult_de": "Vertiefe Meeres- und Naturvokabular auf der Perlen-Insel.",
+      "reward_xp": 195,
+      "reward_coins": 75,
+      "steps": [
+        {
+          "id": "q_29_s1",
+          "step_order": 1,
+          "objective_type": "talk_npc",
+          "target_id": "dlg_rashid_island",
+          "required_count": 1,
+          "description_de": "Sprich mit Perlentaucher Rashid."
+        }
+      ]
+    },
+    {
+      "id": "q_30_saltlake",
+      "region_id": "spiegel_salzsee",
+      "cefr": "B1",
+      "quest_type": "region",
+      "title_de": "Der Spiegel-Salzsee",
+      "title_ar": "بُحَيْرَةُ المِلْحِ",
+      "description_kid_de": "Erforsche mit Nomadenfuehrer Layth das Geheimnis der Spiegel-Oase!",
+      "description_adult_de": "Uebe Begruendungssaetze mit لِأَنَّ am Spiegel-Salzsee.",
+      "reward_xp": 205,
+      "reward_coins": 80,
+      "steps": [
+        {
+          "id": "q_30_s1",
+          "step_order": 1,
+          "objective_type": "talk_npc",
+          "target_id": "dlg_layth_saltlake",
+          "required_count": 1,
+          "description_de": "Sprich mit Nomadenfuehrer Layth."
+        }
+      ]
+    },
+    {
+      "id": "q_31_smithy",
+      "region_id": "kupferschmiede",
+      "cefr": "B1",
+      "quest_type": "region",
+      "title_de": "Meisterwerk der Kupferschmiede",
+      "title_ar": "وَرْشَةُ النُّحَاسِ",
+      "description_kid_de": "Lerne bei Meisterschmied Dawud, wie arabische Werkzeugnamen entstehen!",
+      "description_adult_de": "Meistere das Werkzeug-Wortmuster مِفْعَلَة bei Meisterschmied Dawud.",
+      "reward_xp": 220,
+      "reward_coins": 85,
+      "steps": [
+        {
+          "id": "q_31_s1",
+          "step_order": 1,
+          "objective_type": "talk_npc",
+          "target_id": "dlg_dawud_smithy",
+          "required_count": 1,
+          "description_de": "Loese Dawuds Wortmuster-Aufgabe."
+        }
+      ]
+    },
+    {
+      "id": "q_32_university",
+      "region_id": "alte_universitaet",
+      "cefr": "B2",
+      "quest_type": "region",
+      "title_de": "Die Alte Universitaet",
+      "title_ar": "جَامِعَةُ القَرَوِيِّينَ",
+      "description_kid_de": "Entschluessele mit Professorin Fatima die Wortwurzel von Universitaet (ج م ع)!",
+      "description_adult_de": "Analysiere die Wurzel ج م ع und akademisches Arabisch an der Alten Universitaet.",
+      "reward_xp": 250,
+      "reward_coins": 95,
+      "steps": [
+        {
+          "id": "q_32_s1",
+          "step_order": 1,
+          "objective_type": "talk_npc",
+          "target_id": "dlg_fatima_university",
+          "required_count": 1,
+          "description_de": "Sprich mit Professorin Fatima."
+        }
+      ]
+    },
+    {
+      "id": "q_33_canyon",
+      "region_id": "rote_felsschlucht",
+      "cefr": "B2",
+      "quest_type": "region",
+      "title_de": "Inschriften der Roten Felsschlucht",
+      "title_ar": "وَادِي الصُّخُورِ الحَمْرَاءِ",
+      "description_kid_de": "Entziffere mit Archaeologe Khalid alte Passiv-Inschriften im roten Fels!",
+      "description_adult_de": "Erkenne das arabische Passiv (u-i-Vokalisierung) in historischen Inschriften.",
+      "reward_xp": 270,
+      "reward_coins": 105,
+      "steps": [
+        {
+          "id": "q_33_s1",
+          "step_order": 1,
+          "objective_type": "talk_npc",
+          "target_id": "dlg_khalid_canyon",
+          "required_count": 1,
+          "description_de": "Sprich mit Archaeologe Khalid."
+        }
+      ]
+    },
+    {
+      "id": "q_34_skybridge",
+      "region_id": "himmelsbruecke",
+      "cefr": "C1",
+      "quest_type": "exam",
+      "title_de": "Die Himmelsbruecke der Weisen",
+      "title_ar": "جِسْرُ السَّحَابِ",
+      "description_kid_de": "Tritt ueber den Wolken vor Grosschronist Sulayman und oeffne das Friedens-Tor سَلَام!",
+      "description_adult_de": "C1-Abschlussgespraech ueber Sprache als Bruecke der Kulturen auf der Himmelsbruecke.",
+      "reward_xp": 350,
+      "reward_coins": 150,
+      "steps": [
+        {
+          "id": "q_34_s1",
+          "step_order": 1,
+          "objective_type": "talk_npc",
+          "target_id": "dlg_sulayman_skybridge",
+          "required_count": 1,
+          "description_de": "Sprich mit Grosschronist Sulayman auf der Himmelsbruecke."
         }
       ]
     }

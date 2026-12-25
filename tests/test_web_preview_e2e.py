@@ -319,9 +319,13 @@ class TestWebEditionPlaywrightE2E(unittest.TestCase):
     def test_v15_harbor_observatory_hotspots_and_minigames(self) -> None:
         ctx, page, errors = self._new_page(1280, 720)
         try:
-            # 1. Weltkarte zeigt alle 8 Regionen mit echten Thumbnails
+            # 1. Weltkarte zeigt alle 18 Regionen mit echten Thumbnails & CEFR-Filtern
             page.click("#btn-open-map")
-            self.assertEqual(page.locator("#dialog-body .map-card").count(), 8)
+            self.assertEqual(page.locator("#dialog-body .map-card").count(), 18)
+            page.locator(".map-flt[data-grp='C1']").click()
+            self.assertEqual(page.locator("#dialog-body .map-card").count(), 4)
+            page.locator(".map-flt[data-grp='ALL']").click()
+            self.assertEqual(page.locator("#dialog-body .map-card").count(), 18)
             page.keyboard.press("Escape")
 
             # 2. In-Scene Wortschatz-Hotspot entdecken (+15 XP)
@@ -340,7 +344,7 @@ class TestWebEditionPlaywrightE2E(unittest.TestCase):
 
             # 4. Hafen der Seefahrer: Szene, Kapitaen Tariq, Kompass-Navigation & Tor بَحْر
             self._switch_region(page, "hafen")
-            page.wait_for_function("() => SCENE_IMAGES.hafen.complete && SCENE_IMAGES.hafen.naturalWidth >= 1000", timeout=8000)
+            page.wait_for_function("() => getSceneImage('hafen').complete && getSceneImage('hafen').naturalWidth >= 1000", timeout=8000)
             self._trigger_local_action(page, "Kapitaen Tariq")
             page.locator("#dlg-opts button", has_text="Anker").click()
             page.locator("#dlg-opts button", has_text="Weiter erkunden").click()
@@ -360,7 +364,7 @@ class TestWebEditionPlaywrightE2E(unittest.TestCase):
 
             # 5. Sternen-Observatorium: Szene, Sternenmeister Jabir, Astrolabium & Tor نَجْم
             self._switch_region(page, "observatorium")
-            page.wait_for_function("() => SCENE_IMAGES.observatorium.complete && SCENE_IMAGES.observatorium.naturalWidth >= 1000", timeout=8000)
+            page.wait_for_function("() => getSceneImage('observatorium').complete && getSceneImage('observatorium').naturalWidth >= 1000", timeout=8000)
             self._trigger_local_action(page, "Sternenmeister Jabir")
             page.locator("#dlg-opts button", has_text="Al-Jabr").click()
             page.locator("#dlg-opts button", has_text="Weiter erkunden").click()
@@ -378,13 +382,45 @@ class TestWebEditionPlaywrightE2E(unittest.TestCase):
             page.click("#g-chk")
             self.assertTrue(page.evaluate("() => state.openGates.has('gate_najm')"))
 
-            # 6. Hijaz-Oud Ambient Audio Toggle ohne Fehler
+            # 6. Alle 10 neuen v1.6.0-Regionen per On-Demand-Loader verifizieren + Himmelsbruecke spielen
+            for rid in ("karawanserei", "apotheke", "garten", "bergdorf", "insel", "salzsee", "schmiede", "universitaet", "schlucht", "himmelsbruecke"):
+                page.evaluate(f"() => switchRegion('{rid}')")
+                page.wait_for_function(
+                    f"() => {{ const im = getSceneImage('{rid}'); return Boolean(im && im.complete && im.naturalWidth >= 1000); }}",
+                    timeout=8000,
+                )
+            self._trigger_local_action(page, "Grosschronist Sulayman")
+            page.locator("#dlg-opts button", has_text="Bruecke").click()
+            page.locator("#dlg-opts button", has_text="Weiter erkunden").click()
+            self.assertTrue(page.evaluate("() => state.solvedDialogs.has('dlg_sulayman_skybridge')"))
+
+            self._trigger_local_action(page, "Tor:")
+            for ch in ("س", "ل", "ا", "م"):
+                page.locator("#g-tiles button", has_text=ch).first.click()
+            page.click("#g-chk")
+            self.assertTrue(page.evaluate("() => state.openGates.has('gate_salam')"))
+
+            # 7. Begleiter-Falke Shahin, Tages-Quests & Aussprache-Trainer
+            page.click("#btn-falcon")
+            self.assertIn("Shahin", page.text_content("#scene-card"))
+            page.click("#fl-speak")
+            page.click("#pr-done")
+            page.click("#pr-next")
+            page.click("#pr-done")
+            self.assertTrue(page.evaluate("() => state.dailyClaimed.has('dq_speak')"))
+            page.keyboard.press("Escape")
+
+            page.click("#btn-streak")
+            self.assertIn("Lern-Streak", page.text_content("#dialog-body"))
+            page.keyboard.press("Escape")
+
+            # 8. Hijaz-Oud Ambient Audio Toggle ohne Fehler
             page.click("#btn-ambient")
             self.assertTrue(page.evaluate("() => state.ambientOn"))
             page.click("#btn-ambient")
             self.assertFalse(page.evaluate("() => state.ambientOn"))
 
-            self.assertEqual(errors, [], f"v1.5.0 Browser-Fehler: {errors}")
+            self.assertEqual(errors, [], f"v1.6.0 Browser-Fehler: {errors}")
         finally:
             ctx.close()
 

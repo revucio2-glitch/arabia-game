@@ -12,7 +12,11 @@ import base64
 import json
 from pathlib import Path
 
-SCENE_KEYS = ("stadt", "basar", "oase", "wueste", "palast", "zitadelle", "hafen", "observatorium")
+SCENE_KEYS = (
+    "stadt", "basar", "karawanserei", "apotheke", "oase", "garten",
+    "hafen", "bergdorf", "insel", "salzsee", "wueste", "schmiede",
+    "palast", "universitaet", "observatorium", "schlucht", "zitadelle", "himmelsbruecke",
+)
 
 
 def build_web_edition(

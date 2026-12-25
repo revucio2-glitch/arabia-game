@@ -102,10 +102,10 @@ class TestSRSAndExpandedSystems(unittest.TestCase):
 
         bundle = json.loads(BUNDLE_PATH.read_text(encoding="utf-8"))
         self.assertEqual(len(bundle["letters"]), 28)
-        self.assertGreaterEqual(len(bundle["vocabulary"]), 500)
-        self.assertGreaterEqual(len(bundle["word_families"]), 90)
-        self.assertGreaterEqual(len(bundle["dialogues"]), 20)
-        self.assertGreaterEqual(len(bundle["quests"]), 24)
+        self.assertGreaterEqual(len(bundle["vocabulary"]), 550)
+        self.assertGreaterEqual(len(bundle["word_families"]), 100)
+        self.assertGreaterEqual(len(bundle["dialogues"]), 30)
+        self.assertGreaterEqual(len(bundle["quests"]), 34)
         self.assertEqual(len(bundle["recipes"]), 6)
         self.assertEqual(len(bundle["furniture"]), 6)
         self.assertEqual(len(bundle["library_stories"]), 10)
@@ -137,7 +137,14 @@ class TestSRSAndExpandedSystems(unittest.TestCase):
         self.assertIn("openSceneBargain", html)
         self.assertIn("openSceneCompass", html)
         self.assertIn("openSceneAstrolabe", html)
-        for region in ("stadt", "basar", "oase", "hafen", "wueste", "palast", "observatorium", "zitadelle"):
+        self.assertIn("openSceneFalcon", html)
+        self.assertIn("openDailyModal", html)
+        self.assertIn("openPronunciationModal", html)
+        for region in (
+            "stadt", "basar", "karawanserei", "apotheke", "oase", "garten",
+            "hafen", "bergdorf", "insel", "salzsee", "wueste", "schmiede",
+            "palast", "universitaet", "observatorium", "schlucht", "zitadelle", "himmelsbruecke",
+        ):
             scene_file = PROJECT_ROOT / "web_preview" / "scenes" / f"{region}.jpg"
             self.assertTrue(scene_file.exists(), f"Fehlende 3D-Szene: {scene_file}")
             self.assertGreater(scene_file.stat().st_size, 50_000)
