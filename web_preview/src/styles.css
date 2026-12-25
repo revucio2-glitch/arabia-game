@@ -763,6 +763,10 @@
       pointer-events: auto; cursor: pointer; font-size: 12px; font-weight: 600;
       padding: 6px 12px; color: #f9f3e3;
     }
+    .walk3d-zbtn.active {
+      background: linear-gradient(135deg, #d8a23d, #b57b1c);
+      color: #161108; border-color: #f6d482;
+    }
     .walk3d-prompt {
       position: absolute; bottom: max(116px, calc(env(safe-area-inset-bottom) + 104px)); left: 50%;
       transform: translateX(-50%); z-index: 4;
@@ -778,6 +782,7 @@
     #hud-bottom { z-index: 26; }
     body.walk3d-active #center-prompt-wrap,
     body.walk3d-active #action-cluster { display: none !important; }
+    body.walk3d-active #toast-banner { top: max(66px, calc(env(safe-area-inset-top) + 58px)); }
     .hud-icon-btn.active-glow {
       border-color: #f6d482;
       box-shadow: 0 0 16px rgba(246, 212, 130, 0.55);
