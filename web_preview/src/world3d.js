@@ -1,24 +1,43 @@
-// ARABIA v2.1.0 – Seamless 4-Zone Walkable 3D Open World + Horse/Camel Riding (Three.js + 21 Blender 4.0.2 HQ GLBs, 100% Offline)
+// ARABIA v2.2.0 – Seamless 4-Zone Walkable 3D Open World + Horse/Camel Riding + 4 Playable 3D Quests & Arabic Compass Radar (100% Offline)
     const WORLD3D_ZONES = [
       { id: "courtyard", short: "Hof", de: "Hof der Buchstaben", ar: "سَاحَةُ الحُرُوفِ", spawn: [0, 1.72, 11.4], yaw: 0.0 },
-      { id: "bazaar", short: "Basar", de: "Der Große Basar", ar: "السُّوقُ الكَبِيرُ", spawn: [0, 1.72, -16.5], yaw: 0.0 },
+      { id: "bazaar", short: "Basar", de: "Der Große Basar", ar: "السُّوقُ الكَبِيرُ", spawn: [0, 1.72, -17.5], yaw: 0.0 },
       { id: "oasis", short: "Oase", de: "Oasental & Reitstall", ar: "وَاحَةُ البَيْتِ", spawn: [-22.5, 1.72, 3.5], yaw: 0.65 },
       { id: "harbor", short: "Hafen", de: "Hafen der Seefahrer", ar: "مِينَاءُ البَحَّارَةِ", spawn: [22.0, 1.72, 2.5], yaw: -1.15 }
+    ];
+
+    const WORLD3D_QUESTS = [
+      { id: "w3d_q_gate", zone: "courtyard", title_de: "Tor der Buchstaben öffnen", title_ar: "اِفْتَحْ بَابَ السُّوقِ", rewardXp: 35, rewardCoins: 20, targetPos: [0, 0, -13.0] },
+      { id: "w3d_q_bazaar", zone: "bazaar", title_de: "Gewürz-Bestellung im Basar", title_ar: "طَلَبُ التَّوَابِلِ", rewardXp: 40, rewardCoins: 25, targetPos: [7.4, 0, -23.0] },
+      { id: "w3d_q_compass", zone: "oasis", title_de: "Kompass-Schatzsuche", title_ar: "كَنْزُ البُوصَلَةِ", rewardXp: 45, rewardCoins: 30, targetPos: [-34.0, 0, -8.0] },
+      { id: "w3d_q_harbor", zone: "harbor", title_de: "Seefahrer-Prüfung am Hafen", title_ar: "اِخْتِبَارُ البَحَّارَةِ", rewardXp: 45, rewardCoins: 30, targetPos: [29.2, 0.44, 1.5] }
+    ];
+
+    const BAZAAR_ORDERS_3D = [
+      { ar: "زَعْفَرَانٌ", translit: "zaʿfarān", de: "Safran (goldenes Gewürz)", opts: ["Safran", "Minze", "Salz", "Brot"], ans: "Safran" },
+      { ar: "نَعْنَاعٌ", translit: "naʿnāʿ", de: "Frische Minze", opts: ["Kaffee", "Minze", "Zimt", "Honig"], ans: "Minze" },
+      { ar: "قَهْوَةٌ عَرَبِيَّةٌ", translit: "qahwa ʿarabiyya", de: "Arabischer Kaffee", opts: ["Arabischer Kaffee", "Olivenöl", "Wasser", "Datteln"], ans: "Arabischer Kaffee" }
+    ];
+
+    const HARBOR_QUIZ_3D = [
+      { ar: "البَحْرُ هَادِئٌ اليَوْمَ", translit: "al-baḥru hādiʾun al-yaum", prompt: "Was meldet Kapitän Tariq über das Wetter?", opts: ["Das Meer ist heute ruhig", "Der Sturm kommt aus Norden", "Die Wüste ist sehr heiß", "Das Tor ist geschlossen"], ans: "Das Meer ist heute ruhig" },
+      { ar: "سَفِينَةٌ", translit: "safīna", prompt: "Welches Wort bezeichnet das große Segelschiff (Dhau)?", opts: ["سَفِينَةٌ (Schiff)", "بِئْرٌ (Brunnen)", "حِصَانٌ (Pferd)", "كِتَابٌ (Buch)"], ans: "سَفِينَةٌ (Schiff)" },
+      { ar: "نَجْمُ الشَّمَالِ", translit: "naǧmu š-šamāl", prompt: "Woran orientieren sich die Seefahrer bei Nacht?", opts: ["Nordstern (نَجْمُ الشَّمَالِ)", "Wüstenbrunnen", "Marktstand", "Oasen-Palme"], ans: "Nordstern (نَجْمُ الشَّمَالِ)" }
     ];
 
     const WORLD3D_PROPS = [
       // ZONE 1: HOF DER BUCHSTABEN (Mitte)
       { id: "w3d_fountain", zone: "courtyard", file: "mod_caravanserai_fountain.glb", pos: [0, 0, 0], rotY: 0, scale: 1.0, ar: "نَافُورَةٌ", translit: "nāfūra", de: "Karawanserei-Hofbrunnen", lore: "Das plätschernde Herz des Hofes mit türkisen Zellige-Kacheln und Marmor-Lotusschale." },
-      { id: "w3d_archway", zone: "courtyard", file: "mod_sandstone_archway.glb", pos: [0, 0, -13.0], rotY: 0, scale: 1.25, ar: "قَوْسٌ حَجَرِيٌّ", translit: "qaws ḥaǧarī", de: "Tor zum Großen Basar", lore: "Geh einfach hindurch nach Norden, um direkt den Großen Basar (السُّوقُ الكَبِيرُ) zu betreten!" },
+      { id: "w3d_archway", zone: "courtyard", questId: "w3d_q_gate", file: "mod_sandstone_archway.glb", pos: [0, 0, -13.0], rotY: 0, scale: 1.25, ar: "بَابُ السُّوقِ", translit: "bāb as-sūq", de: "Wort-Tor zum Basar", lore: "Löse das arabische Buchstaben-Rätsel (ب + ا + ب = بَاب), damit sich die goldenen 3D-Tortüren öffnen!" },
       { id: "w3d_astrolabe", zone: "courtyard", file: "mod_brass_astrolabe.glb", pos: [-8.2, 0, -4.4], rotY: Math.PI * 0.25, scale: 1.05, ar: "أَسْطُرْلَابٌ", translit: "asṭurlāb", de: "Messing-Astrolabium", lore: "Astronomisches Meisterwerk zur Bestimmung der Sterne und Himmelsrichtungen." },
-      { id: "w3d_karim", zone: "courtyard", file: "char_scholar_karim.glb", pos: [-2.8, 0, 4.6], rotY: 0.42, scale: 1.05, ar: "الأُسْتَاذُ كَرِيم", translit: "al-ustāḏ karīm", de: "Meister Karim", lore: "'أَهْلًا وَسَهْلًا – Erkunde alle 4 3D-Zonen: Basar im Norden, Oase mit Reittieren im Westen, Hafen im Osten!'" },
+      { id: "w3d_karim", zone: "courtyard", file: "char_scholar_karim.glb", pos: [-2.8, 0, 4.6], rotY: 0.42, scale: 1.05, ar: "الأُسْتَاذُ كَرِيم", translit: "al-ustāḏ karīm", de: "Meister Karim", lore: "'أَهْلًا وَسَهْلًا – Löse alle 4 3D-Quests: Öffne das Wort-Tor, bediene den Basar, finde den Oasen-Schatz und bestehe die Hafen-Prüfung!'" },
       { id: "w3d_stele_alif", zone: "courtyard", file: "mod_letter_stele.glb", pos: [4.4, 0, -7.8], rotY: -0.25, scale: 0.95, ar: "أَلِف (أ)", translit: "alif", de: "Buchstaben-Stele Alif", lore: "Der erste Buchstabe des arabischen Alphabets – gerade wie ein Sonnenstrahl." },
       { id: "w3d_stele_ba", zone: "courtyard", file: "mod_letter_stele.glb", pos: [-4.4, 0, -7.8], rotY: 0.25, scale: 0.95, ar: "بَاء (ب)", translit: "bāʾ", de: "Buchstaben-Stele Ba", lore: "Ein Boot mit einem Punkt darunter – der Beginn von بَاب (Tor) und بَيْت (Haus)." },
       { id: "w3d_lectern", zone: "courtyard", file: "mod_manuscript_lectern.glb", pos: [8.4, 0, -4.6], rotY: -Math.PI * 0.45, scale: 1.05, ar: "مِنَصَّةُ المَخْطُوطَاتِ", translit: "minaṣṣat al-maḫṭūṭāt", de: "Manuskript-Lesepult", lore: "Hier studieren die Gelehrten wertvolle arabische Handschriften (مَخْطُوطَات)." },
       { id: "w3d_waystone", zone: "courtyard", file: "mod_fast_travel_waystone.glb", pos: [6.4, 0, 6.2], rotY: -0.4, scale: 1.0, ar: "حَجَرُ السَّفَرِ", translit: "ḥaǧar as-safar", de: "Schnellreise-Wegstein", lore: "Verbindet die 4 3D-Zonen mit einem Klick über die Schnellreise-Leiste oben." },
 
       // ZONE 2: DER GROSSE BASAR & STERNENWARTE (Norden: z = -16 bis -48)
-      { id: "w3d_stall_spice", zone: "bazaar", file: "mod_market_stall.glb", pos: [7.4, 0, -23.0], rotY: -Math.PI * 0.5, scale: 1.05, ar: "دُكَّانُ التَّوَابِلِ", translit: "dukkān at-tawābil", de: "Gewürzstand im Basar", lore: "Safran (زَعْفَرَان), Sumach, Kurkuma und frische Minze duften über den gesamten Basar." },
+      { id: "w3d_stall_spice", zone: "bazaar", questId: "w3d_q_bazaar", file: "mod_market_stall.glb", pos: [7.4, 0, -23.0], rotY: -Math.PI * 0.5, scale: 1.05, ar: "دُكَّانُ التَّوَابِلِ", translit: "dukkān at-tawābil", de: "Gewürzstand (Quest!)", lore: "Hör dir 3 arabische Gewürz-Bestellungen an und reiche den Kunden die richtige Schale!" },
       { id: "w3d_stall_silk", zone: "bazaar", file: "mod_market_stall.glb", pos: [-7.4, 0, -23.0], rotY: Math.PI * 0.5, scale: 1.05, ar: "دُكَّانُ الحَرِيرِ", translit: "dukkān al-ḥarīr", de: "Seiden- & Teppichstand", lore: "Handgewebte Karawanenteppiche und rot-goldene Stoffe aus Damaskus und Fès." },
       { id: "w3d_stall_pottery", zone: "bazaar", file: "mod_market_stall.glb", pos: [7.4, 0, -32.0], rotY: -Math.PI * 0.5, scale: 1.05, ar: "دُكَّانُ الفَخَّارِ", translit: "dukkān al-faḫḫār", de: "Töpfer- & Amphorenstand", lore: "Gebrannte Terrakotta-Amphoren und gehämmerte Messingschalen für die Karawanen." },
       { id: "w3d_bazaar_chest", zone: "bazaar", file: "mod_treasure_chest.glb", pos: [-7.2, 0, -32.0], rotY: Math.PI * 0.35, scale: 1.15, ar: "صُنْدُوقُ الكَنْزِ", translit: "ṣundūq al-kanz", de: "Basar-Schatztruhe", lore: "Mit Messing beschlagene Zedernholz-Truhe voller Goldmünzen und Gewürz-Gewichte." },
@@ -29,23 +48,20 @@
       // ZONE 3: OASENTAL & REITSTALL (Westen: x = -18 bis -44)
       { id: "w3d_camel", zone: "oasis", file: "char_arabian_camel.glb", pos: [-26.5, 0, -3.2], rotY: 0.65, scale: 1.0, mountType: "camel", ar: "جَمَلٌ عَرَبِيٌّ", translit: "ǧamal ʿarabī", de: "Wüstenkamel (Reitbar!)", lore: "Das 'Schiff der Wüste' (سَفِينَةُ الصَّحْرَاءِ) – tippe auf 'Aufsitzen', um im 3D-Hof zu reiten!" },
       { id: "w3d_horse", zone: "oasis", file: "char_arabian_horse.glb", pos: [-26.2, 0, 5.4], rotY: 1.15, scale: 1.02, mountType: "horse", ar: "حِصَانٌ عَرَبِيٌّ", translit: "ḥiṣān ʿarabī", de: "Arabisches Pferd (Reitbar!)", lore: "Blitzschneller Araberhengst – sitze auf und galoppiere durch alle 4 3D-Zonen!" },
-      { id: "w3d_oasis_well", zone: "oasis", file: "mod_desert_well.glb", pos: [-34.0, 0, -8.0], rotY: 0.4, scale: 1.15, ar: "البِئْرُ القَدِيمَةُ", translit: "al-biʾr al-qadīma", de: "Alter Oasenbrunnen", lore: "Kühles Quellwasser aus der Tiefe der Wüste für Reisende, Pferde und Kamele." },
+      { id: "w3d_oasis_well", zone: "oasis", questId: "w3d_q_compass", file: "mod_desert_well.glb", pos: [-34.0, 0, -8.0], rotY: 0.4, scale: 1.15, ar: "البِئْرُ القَدِيمَةُ", translit: "al-biʾr al-qadīma", de: "Oasenbrunnen (Schatz-Quest!)", lore: "Am alten Brunnen wartet eine arabische Kompass-Schatzsuche: Folge شَمَال / جَنُوب / شَرْق / غَرْب zum goldenen Relikt!" },
       { id: "w3d_oasis_hearth", zone: "oasis", file: "mod_oasis_hearth.glb", pos: [-33.5, 0, 8.2], rotY: 0.9, scale: 1.2, ar: "مَوْقِدُ الوَاحَةِ", translit: "mauqid al-wāḥa", de: "Oasen-Kochstelle", lore: "Hier köcheln arabischer Kardamom-Kaffee, Fladenbrot und gewürzter Reis." },
 
       // ZONE 4: HAFEN DER SEEFAHRER (Osten: x = +18 bis +46)
       { id: "w3d_dhow_main", zone: "harbor", file: "mod_dhow_boat.glb", pos: [38.0, 0.02, -2.5], rotY: -0.18, scale: 1.55, isBoat: true, ar: "سَفِينَةُ الدَّاو", translit: "safīnat ad-dāw", de: "Arabische Dhau", lore: "Traditionelles arabisches Handelsschiff mit geschwungenem Zedernrumpf und weißem Lateinsegel." },
       { id: "w3d_dhow_south", zone: "harbor", file: "mod_dhow_boat.glb", pos: [40.0, 0.02, 11.0], rotY: 0.35, scale: 1.35, isBoat: true, ar: "قَارِبُ البَحَّارِ", translit: "qārib al-baḥḥār", de: "Seefahrer-Boot", lore: "Mit Hilfe von Sternen und Astrolabium segelten arabische Kapitäne über den Indischen Ozean." },
-      { id: "w3d_harbor_sailor", zone: "harbor", file: "char_scholar_karim.glb", pos: [29.2, 0.44, 1.5], rotY: -1.45, scale: 1.05, ar: "القُبْطَانُ طَارِق", translit: "al-qubṭān ṭāriq", de: "Kapitän am Hafen", lore: "'البَحْرُ هَادِئٌ اليَوْم – Das Meer ist heute ruhig! Schau dir unsere Dhau-Segelschiffe an.'" },
+      { id: "w3d_harbor_sailor", zone: "harbor", questId: "w3d_q_harbor", file: "char_scholar_karim.glb", pos: [29.2, 0.44, 1.5], rotY: -1.45, scale: 1.05, ar: "القُبْطَانُ طَارِق", translit: "al-qubṭān ṭāriq", de: "Kapitän Tariq (Quest!)", lore: "Bestehe die 3-teilige Seefahrer- & Sternen-Prüfung direkt vor den Dhau-Segelschiffen!" },
       { id: "w3d_harbor_pillar", zone: "harbor", file: "mod_star_ruin_pillar.glb", pos: [31.2, 0.44, -11.5], rotY: 0.0, scale: 1.2, ar: "عَمُودُ المِينَاءِ", translit: "ʿamūd al-mīnāʾ", de: "Hafen-Leuchtsäule", lore: "Antike Sandstein-Säule, die den Schiffen bei Nacht die Einfahrt in den Hafen weist." }
     ];
 
     const WORLD3D_DECO = [
-      // Hof-Torboegen West (zur Oase) & Ost (zum Hafen)
       { file: "mod_sandstone_archway.glb", pos: [-16.0, 0, 0], rotY: Math.PI * 0.5, scale: 1.2 },
       { file: "mod_sandstone_archway.glb", pos: [16.0, 0, 0], rotY: Math.PI * 0.5, scale: 1.2 },
-      // Sternenruinen-Saeulen im Norden
       { file: "mod_star_ruin_pillar.glb", pos: [9.5, 0, -45.0], rotY: 0.6, scale: 1.15 },
-      // Oasen- & Hof-Palmen
       { file: "char_date_palm.glb", pos: [-13.0, 0, -11.0], rotY: 0.4, scale: 1.05 },
       { file: "char_date_palm.glb", pos: [13.0, 0, -11.0], rotY: 2.1, scale: 1.0 },
       { file: "char_date_palm.glb", pos: [-13.2, 0, 10.5], rotY: 1.2, scale: 0.98 },
@@ -56,7 +72,6 @@
       { file: "char_date_palm.glb", pos: [-40.0, 0, 11.0], rotY: 3.0, scale: 1.12 },
       { file: "char_date_palm.glb", pos: [24.0, 0, -12.0], rotY: 0.5, scale: 1.0 },
       { file: "char_date_palm.glb", pos: [24.0, 0, 12.5], rotY: 2.7, scale: 1.06 },
-      // Leuchtende Arabische Laternen in allen 4 Zonen
       { file: "mod_arabian_lantern.glb", pos: [-5.5, 0, 2.2], rotY: 0.2, scale: 0.72, isLantern: true },
       { file: "mod_arabian_lantern.glb", pos: [5.5, 0, 2.2], rotY: 1.1, scale: 0.72, isLantern: true },
       { file: "mod_arabian_lantern.glb", pos: [-5.5, 0, -4.8], rotY: 2.0, scale: 0.72, isLantern: true },
@@ -76,11 +91,20 @@
       return Boolean(world3d && world3d.active);
     }
 
+    function is3DQuestDone(qid) {
+      if (qid === "w3d_q_gate") return state.openGates.has("gate_bab") || state.solvedMinigames.has(qid);
+      return state.solvedMinigames.has(qid);
+    }
+
+    function count3DQuestsDone() {
+      return WORLD3D_QUESTS.filter((q) => is3DQuestDone(q.id)).length;
+    }
+
     function detectWalk3DZone(x, z) {
-      if (z < -13.5) return WORLD3D_ZONES[1]; // Basar
-      if (x < -16.2) return WORLD3D_ZONES[2]; // Oasental
-      if (x > 16.2) return WORLD3D_ZONES[3];  // Hafen
-      return WORLD3D_ZONES[0];                // Hof der Buchstaben
+      if (z < -13.5) return WORLD3D_ZONES[1];
+      if (x < -16.2) return WORLD3D_ZONES[2];
+      if (x > 16.2) return WORLD3D_ZONES[3];
+      return WORLD3D_ZONES[0];
     }
 
     function countWalk3DDiscoveries() {
@@ -182,7 +206,7 @@
       layer.id = "walk3d-layer";
       layer.innerHTML = `
         <div id="walk3d-loading" class="walk3d-loading">
-          <span>🏛️ Lade 4 verbundene 3D-Zonen von ARABIA …</span>
+          <span>🏛️ Lade 4 verbundene 3D-Zonen &amp; Quests …</span>
         </div>
         <div class="walk3d-topbar">
           <button id="btn-walk3d-exit" type="button" class="glass-pill walk3d-chip">← 2D</button>
@@ -192,11 +216,14 @@
           <div class="row-wrap" style="gap:4px">
             ${WORLD3D_ZONES.map((z) => `<button type="button" class="glass-pill walk3d-chip walk3d-zbtn ${z.id === startZone.id ? "active" : ""}" data-zid="${z.id}">${z.short}</button>`).join("")}
           </div>
+          <button id="btn-walk3d-quests" type="button" class="glass-pill walk3d-chip" style="color:#ffe48f;border-color:rgba(246,212,130,0.55)">📜 Quests ${count3DQuestsDone()}/4</button>
           <button id="btn-walk3d-day" type="button" class="glass-pill walk3d-chip">☀️ Licht</button>
           <button id="btn-walk3d-ride" type="button" class="glass-pill walk3d-chip hidden" style="color:#ffe48f;border-color:#f6d482">🐎 Absteigen (R)</button>
           <span id="walk3d-count" class="glass-pill walk3d-chip" style="pointer-events:none">✦ ${countWalk3DDiscoveries()}/${WORLD3D_PROPS.length}</span>
           <button id="btn-walk3d-atelier" type="button" class="glass-pill walk3d-chip">🧊 21</button>
         </div>
+        <div id="walk3d-compass-clue" class="glass-pill walk3d-compass-clue hidden"></div>
+        <canvas id="walk3d-radar" class="walk3d-radar" width="96" height="96" aria-label="Arabischer 3D-Kompass-Radar"></canvas>
         <div id="walk3d-prompt" class="walk3d-prompt hidden">
           <button id="btn-walk3d-inspect" type="button" class="gold-btn" style="padding:8px 16px;font-size:13px;border-radius:999px"></button>
         </div>
@@ -207,7 +234,11 @@
       const loadingEl = layer.querySelector("#walk3d-loading");
       const zonePill = layer.querySelector("#walk3d-zone-pill");
       const countPill = layer.querySelector("#walk3d-count");
+      const questsBtn = layer.querySelector("#btn-walk3d-quests");
       const rideBtn = layer.querySelector("#btn-walk3d-ride");
+      const clueEl = layer.querySelector("#walk3d-compass-clue");
+      const radarCanvas = layer.querySelector("#walk3d-radar");
+      const radarCtx = radarCanvas.getContext("2d");
       const zBtns = Array.from(layer.querySelectorAll(".walk3d-zbtn"));
       const promptWrap = layer.querySelector("#walk3d-prompt");
       const promptBtn = layer.querySelector("#btn-walk3d-inspect");
@@ -252,7 +283,7 @@
         sun.shadow.bias = -0.0006;
         scene.add(sun);
 
-        // 400 funkelnde Sterne fuer Sternennacht-Atmosphaere
+        // 400 funkelnde Sterne fuer Sternennacht
         const starPositions = new Float32Array(400 * 3);
         for (let i = 0; i < 400; i++) {
           const theta = Math.random() * Math.PI * 2;
@@ -268,7 +299,7 @@
         stars.visible = false;
         scene.add(stars);
 
-        // Weiter Sandstein- & Wuestenboden fuer alle 4 verbundenen Zonen
+        // Boden, Oasenwiese, Lagune, Kai & Arabisches Meer
         const floorTex = createSandstoneFloorTexture(THREE);
         const floor = new THREE.Mesh(
           new THREE.PlaneGeometry(140, 140),
@@ -279,7 +310,6 @@
         floor.receiveShadow = true;
         scene.add(floor);
 
-        // ZONE 3: Gruene Oasenwiese & tuerkise Oasen-Lagune (Westen)
         const oasisGrass = new THREE.Mesh(
           new THREE.CircleGeometry(15.5, 36),
           new THREE.MeshStandardMaterial({ color: 0x4b773c, roughness: 0.92 })
@@ -297,7 +327,6 @@
         oasisLagoon.position.set(-35.5, 0.05, 0.2);
         scene.add(oasisLagoon);
 
-        // ZONE 4: Hoelzerner Hafen-Kai & schimmerndes Arabisches Meer (Osten)
         const quay = new THREE.Mesh(
           new THREE.BoxGeometry(12.5, 0.44, 34.0),
           new THREE.MeshStandardMaterial({ color: 0x7c5434, roughness: 0.82 })
@@ -314,9 +343,9 @@
         seaMesh.position.set(59.6, 0.05, -10.0);
         scene.add(seaMesh);
 
-        // Offene niedrige Hofmauern mit Durchgaengen nach Nord (Basar), West (Oase) & Ost (Hafen)
+        // Niedrige Hofmauern mit Durchgaengen
         const wallMat = new THREE.MeshStandardMaterial({ color: 0xc9a87c, roughness: 0.9 });
-        const wallSegs = [
+        [
           [-9.5, 1.4, -13.0, 12.0, 2.8, 1.0],
           [9.5, 1.4, -13.0, 12.0, 2.8, 1.0],
           [-16.0, 1.4, -8.5, 1.0, 2.8, 9.0],
@@ -324,12 +353,73 @@
           [16.0, 1.4, -8.5, 1.0, 2.8, 9.0],
           [16.0, 1.4, 8.5, 1.0, 2.8, 9.0],
           [0, 1.4, 15.5, 32.0, 2.8, 1.0]
-        ];
-        wallSegs.forEach(([x, y, z, w, h, d]) => {
+        ].forEach(([x, y, z, w, h, d]) => {
           const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallMat);
           m.position.set(x, y, z);
           m.receiveShadow = true;
           scene.add(m);
+        });
+
+        // QUEST 1: Echte animierte 3D-Tortueren im Nordbogen (بَاب)!
+        const gateDoorMat = new THREE.MeshStandardMaterial({
+          color: 0x1a486e, emissive: 0x1e6b8a, emissiveIntensity: 0.55,
+          roughness: 0.35, metalness: 0.45
+        });
+        const gateTrimMat = new THREE.MeshStandardMaterial({
+          color: 0xe6b84c, emissive: 0xb67a16, emissiveIntensity: 0.45,
+          roughness: 0.25, metalness: 0.85
+        });
+        const gateHingeL = new THREE.Group();
+        gateHingeL.position.set(-1.95, 0, -13.0);
+        const leafL = new THREE.Mesh(new THREE.BoxGeometry(1.9, 4.3, 0.22), gateDoorMat);
+        leafL.position.set(0.95, 2.15, 0);
+        const trimL = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.18, 0.28), gateTrimMat);
+        trimL.position.set(0.95, 2.35, 0);
+        gateHingeL.add(leafL, trimL);
+        scene.add(gateHingeL);
+
+        const gateHingeR = new THREE.Group();
+        gateHingeR.position.set(1.95, 0, -13.0);
+        const leafR = new THREE.Mesh(new THREE.BoxGeometry(1.9, 4.3, 0.22), gateDoorMat);
+        leafR.position.set(-0.95, 2.15, 0);
+        const trimR = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.18, 0.28), gateTrimMat);
+        trimR.position.set(-0.95, 2.35, 0);
+        gateHingeR.add(leafR, trimR);
+        scene.add(gateHingeR);
+
+        let gateOpenAmount = is3DQuestDone("w3d_q_gate") ? 1.0 : 0.0;
+        let gateTargetOpen = gateOpenAmount;
+
+        // QUEST 3: Leuchtendes 3D-Kompass-Relikt + goldene Lichtsaeule (spawnt wenn Schatzsuche aktiv!)
+        const relicPos = new THREE.Vector3(-23.0, 0, -13.5);
+        const relicGroup = new THREE.Group();
+        relicGroup.position.copy(relicPos);
+        const relicCrystal = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.68, 0),
+          new THREE.MeshStandardMaterial({ color: 0xffd562, emissive: 0xffa822, emissiveIntensity: 1.4, metalness: 0.85, roughness: 0.15 })
+        );
+        relicCrystal.position.y = 1.65;
+        const relicBeam = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.18, 0.72, 16.0, 16, 1, true),
+          new THREE.MeshBasicMaterial({ color: 0xffd870, transparent: true, opacity: 0.28, side: THREE.DoubleSide })
+        );
+        relicBeam.position.y = 8.0;
+        const relicLight = new THREE.PointLight(0xffbe42, 3.2, 14.0);
+        relicLight.position.y = 2.0;
+        relicGroup.add(relicCrystal, relicBeam, relicLight);
+        relicGroup.visible = false;
+        scene.add(relicGroup);
+        let compassHuntActive = false;
+
+        // Schwebende goldene Quest-Markierungsringe ueber offenen Quest-Stationen
+        const questBeacons = {};
+        const beaconMat = new THREE.MeshStandardMaterial({ color: 0xffd562, emissive: 0xffaa22, emissiveIntensity: 1.1, metalness: 0.7, roughness: 0.25 });
+        WORLD3D_QUESTS.forEach((q) => {
+          const ring = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.07, 10, 24), beaconMat);
+          ring.position.set(q.targetPos[0], 4.2, q.targetPos[2]);
+          ring.visible = !is3DQuestDone(q.id);
+          scene.add(ring);
+          questBeacons[q.id] = ring;
         });
 
         const loader = new GLTFLoader();
@@ -383,7 +473,7 @@
         WORLD3D_PROPS.forEach((p) => spawnGlb(p.file, p.pos, p.rotY, p.scale, p));
         WORLD3D_DECO.forEach((d) => spawnGlb(d.file, d.pos, d.rotY, d.scale, null, Boolean(d.isLantern)));
 
-        // Kreisender 3D-Begleiter-Falke Shahin ueber dem Hof (ohne Holzsockel!)
+        // Kreisender Falke Shahin
         const falconPivot = new THREE.Group();
         falconPivot.position.set(0, 7.2, -5.0);
         scene.add(falconPivot);
@@ -412,9 +502,45 @@
         let pitch = -0.05;
         let nearestMeta = null;
         let activeZoneId = startZone.id;
-        let activeMount = null; // null | "horse" | "camel"
+        let activeMount = null;
         let rideBob = 0;
+        let sailCelebrateT = 0;
         const wKeys = new Set();
+
+        function refreshQuestHUD() {
+          const done = count3DQuestsDone();
+          questsBtn.textContent = `📜 Quests ${done}/4`;
+          WORLD3D_QUESTS.forEach((q) => {
+            if (questBeacons[q.id]) questBeacons[q.id].visible = !is3DQuestDone(q.id);
+          });
+        }
+
+        function complete3DQuest(qid) {
+          const q = WORLD3D_QUESTS.find((item) => item.id === qid);
+          if (!q) return;
+          const already = is3DQuestDone(qid);
+          if (qid === "w3d_q_gate") {
+            state.openGates.add("gate_bab");
+            gateTargetOpen = 1.0;
+          }
+          state.solvedMinigames.add(qid);
+          if (!already) {
+            state.xp += q.rewardXp;
+            state.coins += q.rewardCoins;
+            // Meister-Bonus beim Abschluss aller 4 3D-Quests!
+            if (count3DQuestsDone() === WORLD3D_QUESTS.length && !state.solvedMinigames.has("w3d_master_bonus")) {
+              state.solvedMinigames.add("w3d_master_bonus");
+              state.xp += 100;
+              state.coins += 50;
+              showToast(`🏆 ALLE 4 3D-QUESTS GELÖST! +${q.rewardXp + 100} XP · +${q.rewardCoins + 50} Münzen!`);
+            } else {
+              showToast(`✓ 3D-Quest gelöst: ${q.title_de} (+${q.rewardXp} XP, +${q.rewardCoins} Münzen)`);
+            }
+            persistSave();
+            updateUI();
+          }
+          refreshQuestHUD();
+        }
 
         function teleportToZone(zid) {
           const z = WORLD3D_ZONES.find((item) => item.id === zid);
@@ -428,15 +554,208 @@
 
         zBtns.forEach((b) => b.addEventListener("click", () => teleportToZone(b.dataset.zid)));
 
+        function openQuestTrackerCard() {
+          const done = count3DQuestsDone();
+          cardEl.innerHTML = `
+            <div class="row-between" style="margin-bottom:6px">
+              <div style="font-size:14px;font-weight:700;color:#f6d482">📜 3D-Abenteuer-Quests (${done}/4)</div>
+              <button id="btn-w3d-qclose" type="button" class="ghost-btn" style="font-size:11px;padding:4px 9px">✕</button>
+            </div>
+            <div class="stack-sm">
+              ${WORLD3D_QUESTS.map((q) => {
+                const ok = is3DQuestDone(q.id);
+                const z = WORLD3D_ZONES.find((item) => item.id === q.zone);
+                return `
+                  <div class="row-between" style="padding:7px 9px;border-radius:11px;background:rgba(255,248,230,0.06);border:1px solid ${ok ? "rgba(120,235,165,0.45)" : "rgba(229,190,109,0.28)"}">
+                    <div>
+                      <div style="font-size:12px;font-weight:700;color:${ok ? "#9ff2bf" : "#fbf5e6"}">${ok ? "✓" : "✦"} ${q.title_de}</div>
+                      <div style="font-size:11px;color:#cbbda2"><span class="ar-text" lang="ar" dir="rtl">${q.title_ar}</span> · +${q.rewardXp} XP</div>
+                    </div>
+                    <button type="button" class="${ok ? "ghost-btn" : "gold-btn"} w3d-qjump" data-zid="${q.zone}" data-qid="${q.id}" style="font-size:11px;padding:5px 10px">${ok ? z.short : "Starten"}</button>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `;
+          cardEl.classList.remove("hidden");
+          cardEl.querySelector("#btn-w3d-qclose").addEventListener("click", () => cardEl.classList.add("hidden"));
+          cardEl.querySelectorAll(".w3d-qjump").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              teleportToZone(btn.dataset.zid);
+              start3DQuest(btn.dataset.qid);
+            });
+          });
+        }
+
+        questsBtn.addEventListener("click", openQuestTrackerCard);
+
+        // --- QUEST 1: 3D-Wort-Tor بَاب ---
+        function open3DGateQuest() {
+          const target = ["ب", "ا", "ب"];
+          const tiles = ["ب", "ا", "ب", "ت", "س", "د"];
+          let picked = [];
+          function renderGate() {
+            const word = picked.map((i) => tiles[i]).join("");
+            cardEl.innerHTML = `
+              <div class="row-between">
+                <div style="font-size:14px;font-weight:700;color:#f6d482">🚪 3D-Wort-Tor öffnen: „Tor“ (بَاب)</div>
+                <button id="btn-w3d-c" type="button" class="ghost-btn" style="font-size:11px;padding:4px 9px">✕</button>
+              </div>
+              <p style="margin:4px 0 8px;font-size:12px;color:#d6ccb5">Tippe die 3 arabischen Buchstaben von rechts nach links (RTL): <strong>ب + ا + ب</strong></p>
+              <div class="gate-slot-box" style="margin-bottom:8px">
+                <span class="ar-text" style="font-size:28px;color:#ffe69b;letter-spacing:2px" lang="ar" dir="rtl">${word || "ـ ـ ـ"}</span>
+              </div>
+              <div class="row-center" style="gap:8px;margin-bottom:8px">
+                ${tiles.map((ch, idx) => `<button type="button" class="gold-btn w3d-gtile" data-idx="${idx}" ${picked.includes(idx) ? "disabled style='opacity:0.35'" : ""} style="min-width:44px;font-size:20px;padding:6px 10px"><span class="ar-text" lang="ar">${ch}</span></button>`).join("")}
+              </div>
+              <div class="row-between">
+                <button id="btn-w3d-ghear" type="button" class="ghost-btn" style="font-size:11px;padding:5px 10px">🔊 بَاب anhören</button>
+                <button id="btn-w3d-greset" type="button" class="ghost-btn" style="font-size:11px;padding:5px 10px">↺ Zurücksetzen</button>
+              </div>
+            `;
+            cardEl.classList.remove("hidden");
+            cardEl.querySelector("#btn-w3d-c").addEventListener("click", () => cardEl.classList.add("hidden"));
+            cardEl.querySelector("#btn-w3d-ghear").addEventListener("click", () => speakArabic("بَابٌ"));
+            cardEl.querySelector("#btn-w3d-greset").addEventListener("click", () => { picked = []; renderGate(); });
+            cardEl.querySelectorAll(".w3d-gtile").forEach((b) => {
+              b.addEventListener("click", () => {
+                const i = Number(b.dataset.idx);
+                if (picked.includes(i) || picked.length >= 3) return;
+                picked.push(i);
+                const cur = picked.map((k) => tiles[k]);
+                if (cur.length === 3) {
+                  if (cur.join("") === target.join("")) {
+                    speakArabic("بَابٌ");
+                    complete3DQuest("w3d_q_gate");
+                    cardEl.classList.add("hidden");
+                  } else {
+                    showToast("Fast! بَاب beginnt mit ب, dann ا (langes a), dann ب.");
+                    picked = [];
+                    renderGate();
+                  }
+                } else {
+                  renderGate();
+                }
+              });
+            });
+          }
+          speakArabic("بَابٌ");
+          renderGate();
+        }
+
+        // --- QUEST 2: Basar Gewuerz-Bestellung ---
+        function open3DBazaarQuest() {
+          let step = 0;
+          function renderOrder() {
+            const ord = BAZAAR_ORDERS_3D[step];
+            speakArabic(ord.ar);
+            cardEl.innerHTML = `
+              <div class="row-between">
+                <div style="font-size:14px;font-weight:700;color:#f6d482">🌿 Basar-Bestellung (${step + 1}/${BAZAAR_ORDERS_3D.length})</div>
+                <button id="btn-w3d-c" type="button" class="ghost-btn" style="font-size:11px;padding:4px 9px">✕</button>
+              </div>
+              <div style="text-align:center;margin:6px 0">
+                <div class="ar-text" style="font-size:28px;color:#ffe69b;font-weight:700" lang="ar" dir="rtl">${ord.ar}</div>
+                <div style="font-size:12px;color:#cbbda2">${ord.translit}</div>
+              </div>
+              <div class="grid-2" style="margin-bottom:8px">
+                ${ord.opts.map((o) => `<button type="button" class="ghost-btn w3d-bopt" data-opt="${o}" style="padding:8px;font-size:12px">${o}</button>`).join("")}
+              </div>
+              <button id="btn-w3d-bhear" type="button" class="gold-btn" style="width:100%;font-size:12px;padding:6px">🔊 Bestellung wiederholen</button>
+            `;
+            cardEl.classList.remove("hidden");
+            cardEl.querySelector("#btn-w3d-c").addEventListener("click", () => cardEl.classList.add("hidden"));
+            cardEl.querySelector("#btn-w3d-bhear").addEventListener("click", () => speakArabic(ord.ar));
+            cardEl.querySelectorAll(".w3d-bopt").forEach((b) => {
+              b.addEventListener("click", () => {
+                if (b.dataset.opt === ord.ans) {
+                  step++;
+                  if (step >= BAZAAR_ORDERS_3D.length) {
+                    complete3DQuest("w3d_q_bazaar");
+                    cardEl.classList.add("hidden");
+                  } else {
+                    showToast(`✓ Richtig: ${ord.de}!`);
+                    renderOrder();
+                  }
+                } else {
+                  showToast(`Nicht ganz – hör genau auf „${ord.translit}“!`);
+                  speakArabic(ord.ar);
+                }
+              });
+            });
+          }
+          renderOrder();
+        }
+
+        // --- QUEST 3: Arabische 3D-Kompass-Schatzsuche ---
+        function start3DCompassQuest() {
+          compassHuntActive = true;
+          relicGroup.visible = true;
+          cardEl.classList.add("hidden");
+          clueEl.innerHTML = `🧭 Schatzsuche: Folge dem Kompass nach <strong style="color:#ffe48f">شَمَال-شَرْق (Nordost)</strong> zur goldenen Lichtsäule!`;
+          clueEl.classList.remove("hidden");
+          speakArabic("شَمَالٌ");
+          showToast("🧭 Goldene 3D-Lichtsäule erschienen – reite oder laufe nach Nordost (شَمَال-شَرْق)!");
+        }
+
+        // --- QUEST 4: Kapitaen Tariqs Seefahrer-Pruefung ---
+        function open3DHarborQuest() {
+          let step = 0;
+          function renderQuiz() {
+            const q = HARBOR_QUIZ_3D[step];
+            speakArabic(q.ar);
+            cardEl.innerHTML = `
+              <div class="row-between">
+                <div style="font-size:14px;font-weight:700;color:#f6d482">⛵ Seefahrer-Prüfung (${step + 1}/${HARBOR_QUIZ_3D.length})</div>
+                <button id="btn-w3d-c" type="button" class="ghost-btn" style="font-size:11px;padding:4px 9px">✕</button>
+              </div>
+              <div style="margin:6px 0;text-align:center">
+                <div class="ar-text" style="font-size:23px;color:#ffe69b;font-weight:700" lang="ar" dir="rtl">${q.ar}</div>
+                <div style="font-size:11px;color:#cbbda2">${q.translit}</div>
+                <div style="font-size:12px;color:#f4ebd4;margin-top:4px">${q.prompt}</div>
+              </div>
+              <div class="stack-sm">
+                ${q.opts.map((o) => `<button type="button" class="ghost-btn w3d-hopt" data-opt="${o}" style="padding:7px 10px;font-size:12px;text-align:left">${o}</button>`).join("")}
+              </div>
+            `;
+            cardEl.classList.remove("hidden");
+            cardEl.querySelector("#btn-w3d-c").addEventListener("click", () => cardEl.classList.add("hidden"));
+            cardEl.querySelectorAll(".w3d-hopt").forEach((b) => {
+              b.addEventListener("click", () => {
+                if (b.dataset.opt === q.ans) {
+                  step++;
+                  if (step >= HARBOR_QUIZ_3D.length) {
+                    sailCelebrateT = 4.0;
+                    complete3DQuest("w3d_q_harbor");
+                    cardEl.classList.add("hidden");
+                  } else {
+                    showToast("✓ Ahoi! Korrekte Navigation!");
+                    renderQuiz();
+                  }
+                } else {
+                  showToast("Versuch es nochmal – lies das arabische Schlüsselwort oben!");
+                  speakArabic(q.ar);
+                }
+              });
+            });
+          }
+          renderQuiz();
+        }
+
+        function start3DQuest(qid) {
+          if (qid === "w3d_q_gate") open3DGateQuest();
+          else if (qid === "w3d_q_bazaar") open3DBazaarQuest();
+          else if (qid === "w3d_q_compass") start3DCompassQuest();
+          else if (qid === "w3d_q_harbor") open3DHarborQuest();
+        }
+
         function toggleMount(mType) {
           if (activeMount) {
             const prev = activeMount;
             activeMount = null;
             playerPos.y = 1.72;
             const rec = mountRecords[prev];
-            if (rec) {
-              rec.pos.copy(rec.root.position);
-            }
+            if (rec) rec.pos.copy(rec.root.position);
             rideBtn.classList.add("hidden");
             showToast(prev === "camel" ? "Vom Kamel abgestiegen" : "Vom Araberpferd abgestiegen");
             return;
@@ -469,6 +788,10 @@
           const mountBtnHtml = meta.mountType
             ? `<button id="btn-w3d-mount" type="button" class="gold-btn" style="font-size:12px;padding:6px 12px">${meta.mountType === "camel" ? "🐪 Aufsitzen & Reiten" : "🐎 Aufsitzen & Galoppieren"}</button>`
             : "";
+          const questBtnHtml = meta.questId
+            ? `<button id="btn-w3d-startq" type="button" class="gold-btn" style="font-size:12px;padding:6px 12px">${is3DQuestDone(meta.questId) ? "↻ 3D-Quest wiederholen" : "✦ 3D-Quest starten"}</button>`
+            : "";
+          const primaryAction = Boolean(meta.mountType || meta.questId);
           cardEl.innerHTML = `
             <div class="row-between" style="gap:8px">
               <div>
@@ -480,14 +803,17 @@
             <div style="font-size:14px;font-weight:700;color:#fbf5e6;margin-top:2px">${meta.de}</div>
             <p style="margin:5px 0 8px;font-size:12px;color:#d6ccb5;line-height:1.4">${meta.lore}</p>
             <div class="row-wrap" style="gap:6px">
+              ${questBtnHtml}
               ${mountBtnHtml}
-              <button id="btn-w3d-speak" type="button" class="${meta.mountType ? "ghost-btn" : "gold-btn"}" style="font-size:12px;padding:6px 12px">🔊 Anhören</button>
+              <button id="btn-w3d-speak" type="button" class="${primaryAction ? "ghost-btn" : "gold-btn"}" style="font-size:12px;padding:6px 12px">🔊 Anhören</button>
               <button id="btn-w3d-inspect360" type="button" class="ghost-btn" style="font-size:12px;padding:6px 12px">🧊 360°-Inspektor</button>
             </div>
           `;
           cardEl.classList.remove("hidden");
           cardEl.querySelector("#btn-w3d-card-close").addEventListener("click", () => cardEl.classList.add("hidden"));
           cardEl.querySelector("#btn-w3d-speak").addEventListener("click", () => speakArabic(meta.ar));
+          const qBtn = cardEl.querySelector("#btn-w3d-startq");
+          if (qBtn) qBtn.addEventListener("click", () => start3DQuest(meta.questId));
           const mBtn = cardEl.querySelector("#btn-w3d-mount");
           if (mBtn) mBtn.addEventListener("click", () => toggleMount(meta.mountType));
           cardEl.querySelector("#btn-w3d-inspect360").addEventListener("click", () => {
@@ -498,7 +824,71 @@
 
         promptBtn.addEventListener("click", () => { if (nearestMeta) open3DPropCard(nearestMeta); });
 
-        // Maus-/Touch-Umschauen + direktes Antippen von 3D-Modellen per Raycaster
+        // Arabischer 3D-Kompass & Mini-Radar
+        function draw3DRadar(nowMs) {
+          const ctx = radarCtx;
+          const W = 96, R = 44, cx = 48, cy = 48;
+          ctx.clearRect(0, 0, W, W);
+          ctx.save();
+          ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(16, 20, 32, 0.78)";
+          ctx.fill();
+          ctx.lineWidth = 2; ctx.strokeStyle = "rgba(229, 190, 109, 0.65)";
+          ctx.stroke();
+          ctx.clip();
+
+          // Welt relativ zum Spieler, gedreht nach Blickrichtung
+          ctx.translate(cx, cy);
+          ctx.rotate(yaw);
+
+          const scale = 0.85;
+          // Oase (gruen) & Meer (tuerkis) auf dem Radar
+          ctx.fillStyle = "rgba(75, 130, 65, 0.42)";
+          ctx.beginPath();
+          ctx.arc((-31.0 - playerPos.x) * scale, (0.5 - playerPos.z) * scale, 13 * scale, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "rgba(25, 150, 180, 0.45)";
+          ctx.fillRect((33.0 - playerPos.x) * scale, (-50 - playerPos.z) * scale, 40, 110);
+
+          // Offene Quest-Punkte (gold) & aktives Kompass-Relikt (pulsierend tuerkis)
+          WORLD3D_QUESTS.forEach((q) => {
+            if (is3DQuestDone(q.id)) return;
+            const qx = (q.targetPos[0] - playerPos.x) * scale;
+            const qz = (q.targetPos[2] - playerPos.z) * scale;
+            ctx.fillStyle = "#ffd662";
+            ctx.beginPath(); ctx.arc(qx, qz, 3.6, 0, Math.PI * 2); ctx.fill();
+          });
+          if (compassHuntActive) {
+            const rx = (relicPos.x - playerPos.x) * scale;
+            const rz = (relicPos.z - playerPos.z) * scale;
+            const pulse = 4.2 + Math.sin(nowMs * 0.008) * 1.5;
+            ctx.fillStyle = "#54f2e8";
+            ctx.beginPath(); ctx.arc(rx, rz, pulse, 0, Math.PI * 2); ctx.fill();
+          }
+
+          // Arabische Himmelsrichtungen am Rand (ش = Nord, ج = Sued, شـر = Ost, غ = West)
+          ctx.fillStyle = "#f6d482";
+          ctx.font = "bold 11px sans-serif";
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText("ش", 0, -R + 10);
+          ctx.fillStyle = "rgba(246, 232, 200, 0.72)";
+          ctx.fillText("ج", 0, R - 10);
+          ctx.fillText("ق", R - 10, 0);
+          ctx.fillText("غ", -R + 10, 0);
+          ctx.restore();
+
+          // Spieler-Pfeil in der Mitte (zeigt immer nach oben = Blickrichtung)
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - 6);
+          ctx.lineTo(cx - 4.5, cy + 4.5);
+          ctx.lineTo(cx + 4.5, cy + 4.5);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Maus-/Touch-Umschauen + direktes Antippen von 3D-Modellen
         const raycaster = new THREE.Raycaster();
         let lookDrag = false, lx = 0, ly = 0, moveSum = 0;
         renderer.domElement.addEventListener("pointerdown", (e) => {
@@ -536,7 +926,11 @@
 
         const onKeyDown = (e) => {
           if (!world3d || !world3d.active || dialog.open) return;
-          if (e.code === "Escape") { closeWalk3DWorld(); return; }
+          if (e.code === "Escape") {
+            if (!cardEl.classList.contains("hidden")) { cardEl.classList.add("hidden"); return; }
+            closeWalk3DWorld();
+            return;
+          }
           if (e.code === "KeyR") {
             if (activeMount) toggleMount(null);
             else if (nearestMeta && nearestMeta.mountType) toggleMount(nearestMeta.mountType);
@@ -559,7 +953,7 @@
 
         world3d = {
           active: true, layer, renderer, scene, camera, hemi, sun, lanternLights, stars,
-          rafId: 0, onResize, onKeyDown, onKeyUp, teleportToZone, toggleMount
+          rafId: 0, onResize, onKeyDown, onKeyUp, teleportToZone, toggleMount, start3DQuest
         };
         syncWalk3DLighting();
 
@@ -585,26 +979,53 @@
             const sinY = Math.sin(yaw), cosY = Math.cos(yaw);
             const dx = (-sinY * fwd + cosY * strafe) * speed;
             const dz = (-cosY * fwd - sinY * strafe) * speed;
-            // Offene 4-Zonen-Grenzen (West-Oase -44 bis Ost-Hafenkai +32, Nord-Observatorium -46 bis Sued +14)
             const nx = Math.max(-42.5, Math.min(31.8, playerPos.x + dx));
             const nz = Math.max(-44.0, Math.min(13.8, playerPos.z + dz));
-            // Brunnen- & Oasenlagunen-Kollision
             const clearFountain = Math.hypot(nx, nz) > 2.65;
             const clearLagoon = Math.hypot(nx + 35.5, nz - 0.2) > 6.6;
-            if (clearFountain && clearLagoon) {
+            // Geschlossenes Nord-Tor blockiert sanft, bis بَاب geloest wurde!
+            const blockedByGate = gateOpenAmount < 0.7 && Math.abs(nx) < 2.2 && playerPos.z > -12.4 && nz <= -12.2;
+            if (clearFountain && clearLagoon && !blockedByGate) {
               playerPos.x = nx;
               playerPos.z = nz;
             }
             rideBob += dt * (activeMount ? 9.5 : 7.0);
           }
 
-          // Aktives Reittier gleitet direkt unter dem Spieler mit
+          // Sanfte 3D-Tor-Oeffnungsanimation
+          if (Math.abs(gateTargetOpen - gateOpenAmount) > 0.002) {
+            gateOpenAmount += (gateTargetOpen - gateOpenAmount) * Math.min(1.0, dt * 3.2);
+          }
+          gateHingeL.rotation.y = -gateOpenAmount * (Math.PI * 0.56);
+          gateHingeR.rotation.y = gateOpenAmount * (Math.PI * 0.56);
+
+          // Kompass-Schatzsuche: Entfernung pruefen & Relikt einsammeln!
+          if (compassHuntActive) {
+            relicCrystal.rotation.y += dt * 1.8;
+            relicCrystal.position.y = 1.65 + Math.sin(now * 0.004) * 0.25;
+            const distRelic = Math.hypot(playerPos.x - relicPos.x, playerPos.z - relicPos.z);
+            if (distRelic < 3.4) {
+              compassHuntActive = false;
+              relicGroup.visible = false;
+              clueEl.classList.add("hidden");
+              speakArabic("مُمْتَازٌ");
+              complete3DQuest("w3d_q_compass");
+            }
+          }
+
+          // Schwebende Quest-Ringe sanft drehen
+          Object.values(questBeacons).forEach((ring, idx) => {
+            if (!ring.visible) return;
+            ring.rotation.y = now * 0.0018 + idx;
+            ring.position.y = 4.2 + Math.sin(now * 0.003 + idx) * 0.22;
+          });
+
+          // Aktives Reittier gleitet mit
           const baseEyeY = activeMount === "camel" ? 2.95 : (activeMount === "horse" ? 2.65 : 1.72);
           const bobOffset = isMoving ? Math.sin(rideBob) * (activeMount ? 0.09 : 0.035) : 0.0;
           if (activeMount && mountRecords[activeMount]) {
             const mRec = mountRecords[activeMount];
             const sinY = Math.sin(yaw), cosY = Math.cos(yaw);
-            // Positioniere Pferd/Kamel leicht vor & unter der Kamera, damit Kopf & Hals im Blickfeld sind
             mRec.root.position.set(playerPos.x - sinY * 0.55, Math.max(0, bobOffset * 0.5), playerPos.z - cosY * 0.55);
             mRec.root.rotation.y = yaw;
             mRec.pos.copy(mRec.root.position);
@@ -615,16 +1036,17 @@
           camera.rotation.y = yaw;
           camera.rotation.x = pitch;
 
-          // Lebendige Welt-Animationen: Falke kreist + Dhau-Schiffe schaukeln sanft auf den Wellen
+          // Falke + schaukelnde Dhau-Boote
           falconPivot.rotation.y += dt * 0.36;
           falconPivot.position.y = 7.2 + Math.sin(now * 0.002) * 0.4;
+          if (sailCelebrateT > 0) sailCelebrateT = Math.max(0, sailCelebrateT - dt);
           const tSec = now * 0.0014;
+          const boost = sailCelebrateT > 0 ? 2.4 : 1.0;
           for (const b of boats) {
-            b.root.position.y = b.baseY + Math.sin(tSec + b.phase) * 0.12;
-            b.root.rotation.z = Math.sin(tSec * 0.8 + b.phase) * 0.035;
+            b.root.position.y = b.baseY + Math.sin(tSec * boost + b.phase) * 0.12 * boost;
+            b.root.rotation.z = Math.sin(tSec * 0.8 * boost + b.phase) * 0.035 * boost;
           }
 
-          // Live-Zonen-Erkennung aktualisieren
           const curZone = detectWalk3DZone(playerPos.x, playerPos.z);
           if (curZone.id !== activeZoneId) {
             activeZoneId = curZone.id;
@@ -632,7 +1054,6 @@
             zBtns.forEach((b) => b.classList.toggle("active", b.dataset.zid === activeZoneId));
           }
 
-          // Naechstes interaktives 3D-Objekt ermitteln
           let best = null, bestD = 4.8;
           for (const it of interactables) {
             if (activeMount && it.meta.mountType === activeMount) continue;
@@ -641,14 +1062,15 @@
           }
           nearestMeta = best;
           if (best && cardEl.classList.contains("hidden")) {
-            promptBtn.textContent = best.mountType
-              ? `[E/R] ${best.ar} · ${best.de}`
-              : `[E] ${best.ar} · ${best.de}`;
+            promptBtn.textContent = best.questId
+              ? `[E] ✦ ${best.ar} · ${best.de}`
+              : (best.mountType ? `[E/R] ${best.ar} · ${best.de}` : `[E] ${best.ar} · ${best.de}`);
             promptWrap.classList.remove("hidden");
           } else {
             promptWrap.classList.add("hidden");
           }
 
+          draw3DRadar(now);
           renderer.render(scene, camera);
         }
         world3d.rafId = requestAnimationFrame(step3D);
