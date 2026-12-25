@@ -35,10 +35,12 @@ class TestWebEditionPlaywrightE2E(unittest.TestCase):
             if msg.type == "error"
             else None,
         )
-        page.route(
-            "https://**/*",
-            lambda route: route.fulfill(status=200, content_type="application/javascript", body=""),
-        )
+        def _block_external(route):
+            errors.append(f"EXTERNAL_REQUEST: {route.request.url}")
+            route.abort()
+
+        page.route("https://**/*", _block_external)
+        page.route("http://**/*", _block_external)
         page.goto(WEB_INDEX.as_uri(), wait_until="domcontentloaded")
         page.wait_for_timeout(200)
         return context, page, errors
@@ -421,6 +423,90 @@ class TestWebEditionPlaywrightE2E(unittest.TestCase):
             self.assertFalse(page.evaluate("() => state.ambientOn"))
 
             self.assertEqual(errors, [], f"v1.6.0 Browser-Fehler: {errors}")
+        finally:
+            ctx.close()
+
+    def test_v161_regression_offline_leselupe_xp_reset_and_undo(self) -> None:
+        ctx, page, errors = self._new_page(1280, 800)
+        try:
+            # 1. Bibliothek Leselupe schaltet auch im Entdecker-Modus wirklich zwischen An/Aus um
+            page.click("#btn-open-codex")
+            page.click("#t-lib")
+            self.assertIn("An", page.text_content("#lib-lens"))
+            txt_vocal = page.locator("#dialog-body .card-box p.ar-text").text_content()
+            page.click("#lib-lens")
+            self.assertIn("Aus", page.text_content("#lib-lens"))
+            txt_unvocal = page.locator("#dialog-body .card-box p.ar-text").text_content()
+            self.assertNotEqual(txt_vocal, txt_unvocal, "Leselupe hat Harakat nicht umgeschaltet!")
+            page.keyboard.press("Escape")
+
+            # 2. Dialog-Replay darf KEINE unendlichen XP farmen
+            self._trigger_local_action(page, "Meister Karim")
+            page.locator("#dlg-opts button", has_text="Und mit euch sei Friede").click()
+            page.locator("#dlg-opts button", has_text="Tor (bab)").click()
+            page.locator("#dlg-opts button", has_text="Weiter erkunden").click()
+            xp_after_first = page.evaluate("() => state.xp")
+            self._trigger_local_action(page, "Meister Karim")
+            page.locator("#dlg-opts button", has_text="Und mit euch sei Friede").click()
+            page.locator("#dlg-opts button", has_text="Tor (bab)").click()
+            page.locator("#dlg-opts button", has_text="Weiter erkunden").click()
+            self.assertEqual(page.evaluate("() => state.xp"), xp_after_first, "Dialog-Replay vergab erneut XP!")
+
+            # 3. Tor-Raetsel Rueckgaengig (⌫) + Max-Laenge + keine ueberfluessigen doppelten Medaillons
+            self._trigger_local_action(page, "Tor:")
+            page.locator("#g-tiles button", has_text="ب").first.click()
+            page.locator("#g-tiles button", has_text="ت").first.click()
+            self.assertEqual(page.evaluate("() => state.activeGateWord.join('')"), "بت")
+            page.click("#g-back")
+            self.assertEqual(page.evaluate("() => state.activeGateWord.join('')"), "ب")
+            page.locator("#g-tiles button", has_text="ا").first.click()
+            page.locator("#g-tiles button", has_text="ب").first.click()
+            page.click("#g-chk")
+            self.assertTrue(page.evaluate("() => state.openGates.has('gate_bab')"))
+
+            # 4. Satzbau Rueckgaengig (⌫) & genutzte Kacheln werden deaktiviert
+            page.click("#btn-open-codex")
+            page.click("#t-sent")
+            page.locator("#sent-tiles button", has_text="الكِتَابُ").click()
+            self.assertTrue(page.locator("#sent-tiles button", has_text="الكِتَابُ").is_disabled())
+            page.click("#sent-back")
+            self.assertFalse(page.locator("#sent-tiles button", has_text="الكِتَابُ").is_disabled())
+            page.keyboard.press("Escape")
+
+            # 5. Kalender-Streak Logik (gestern -> +1, vor 5 Tagen -> 1, heute -> unveraendert)
+            streak_tests = page.evaluate("""() => {
+                const mkDate = (delta) => {
+                    const d = new Date(Date.now() + delta * 86400000);
+                    return d.toISOString().slice(0, 10);
+                };
+                const base = { format: 'arabia-save-v1', xp: 100, coins: 50, streakDays: 4, dailyProgress: {discover:1, dialogue:0, speak:0} };
+                applySaveObject({ ...base, dailyDate: mkDate(-1) });
+                const afterYest = state.streakDays;
+                applySaveObject({ ...base, dailyDate: mkDate(-5) });
+                const afterOld = state.streakDays;
+                applySaveObject({ ...base, dailyDate: TODAY_ISO });
+                const afterSame = state.streakDays;
+                return { afterYest, afterOld, afterSame };
+            }""")
+            self.assertEqual(streak_tests["afterYest"], 5)
+            self.assertEqual(streak_tests["afterOld"], 1)
+            self.assertEqual(streak_tests["afterSame"], 4)
+
+            # 6. Vollstaendiges Zuruecksetzen (inkl. Streak, DailyProgress, Modus & Harakat)
+            page.evaluate("() => { state.streakDays = 7; state.dailyProgress.discover = 2; state.mode = 'scholar'; state.harakat = 'off'; }")
+            page.click("#btn-open-codex")
+            page.locator(".codex-tab", has_text="Profil").click()
+            page.click("#btn-reset-save")
+            page.click("#btn-reset-save")
+            reset_state = page.evaluate("() => ({ xp: state.xp, streak: state.streakDays, dp: state.dailyProgress, mode: state.mode, harakat: state.harakat })")
+            self.assertEqual(reset_state["xp"], 0)
+            self.assertEqual(reset_state["streak"], 1)
+            self.assertEqual(reset_state["dp"]["discover"], 0)
+            self.assertEqual(reset_state["mode"], "explorer")
+            self.assertEqual(reset_state["harakat"], "full")
+            page.keyboard.press("Escape")
+
+            self.assertEqual(errors, [], f"v1.6.1 Regression-Fehler (inkl. Offline-Pruefung): {errors}")
         finally:
             ctx.close()
 

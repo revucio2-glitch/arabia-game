@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ARABIA – Die verlorene Sprache | 3D Open-World Abenteuer</title>
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     :root {
       --hud-glass: rgba(15, 19, 28, 0.72);
@@ -571,6 +570,100 @@
     }
     .ghost-btn:hover { background: rgba(229, 190, 109, 0.18); }
 
+    /* Reine Offline-Utility- & Komponenten-Klassen (kein externes CSS-Framework noetig) */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .key-pill {
+      padding: 2px 6px; border-radius: 6px; background: rgba(229, 190, 109, 0.22);
+      color: #f5d589; font-size: 12px; font-family: ui-monospace, SFMono-Regular, monospace;
+    }
+    .pill-chip {
+      padding: 5px 11px; border-radius: 9999px; font-size: 12px;
+      border: 1px solid rgba(229, 190, 109, 0.30);
+      background: rgba(255, 248, 230, 0.06); color: var(--hud-text);
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .pill-chip:hover { border-color: #e5be6d; background: rgba(229, 190, 109, 0.16); }
+    .pill-chip.active {
+      background: #e5be6d; color: #1c1306; border-color: #fae1a5; font-weight: 700;
+    }
+    .card-box {
+      padding: 12px 14px; border-radius: 16px;
+      background: rgba(255, 248, 230, 0.06);
+      border: 1px solid rgba(229, 190, 109, 0.26);
+    }
+    .card-ok {
+      padding: 12px 14px; border-radius: 14px;
+      background: rgba(92, 224, 141, 0.16);
+      border: 1px solid #5ce08d; color: #d8ffe7;
+      font-size: 13px; font-weight: 600; text-align: center;
+    }
+    .codex-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    }
+    @media (min-width: 560px) {
+      .codex-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .alpha-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    }
+    @media (min-width: 560px) {
+      .alpha-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .tile-btn {
+      padding: 11px 12px; border-radius: 14px;
+      background: rgba(255, 248, 230, 0.06);
+      border: 1px solid rgba(229, 190, 109, 0.30);
+      color: var(--hud-text); text-align: left; cursor: pointer;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    .tile-btn:hover { border-color: #e5be6d; background: rgba(229, 190, 109, 0.15); }
+    .tile-btn.done { background: rgba(92, 224, 141, 0.14); border-color: #5ce08d; }
+    .badge-card {
+      padding: 8px 10px; border-radius: 12px; font-size: 12px;
+      background: rgba(255, 248, 230, 0.04);
+      border: 1px solid rgba(229, 190, 109, 0.22);
+    }
+    .badge-card.earned {
+      background: rgba(229, 190, 109, 0.18); border-color: #e5be6d; color: #fff6dc; font-weight: 600;
+    }
+    .dark-input, .dark-select {
+      padding: 6px 10px; border-radius: 10px; font-size: 12px;
+      background: rgba(255, 248, 230, 0.09); color: var(--hud-text);
+      border: 1px solid rgba(229, 190, 109, 0.35);
+    }
+    .dark-input { min-width: 150px; flex: 1; max-width: 240px; }
+    .dark-select option { background: #161c2a; color: #f9f3e3; }
+    .h-scroll-row {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px;
+    }
+    .scroll-box {
+      display: flex; flex-direction: column; gap: 7px;
+      max-height: 48dvh; overflow-y: auto;
+    }
+    .divider-top {
+      padding-top: 10px; border-top: 1px solid rgba(229, 190, 109, 0.22);
+    }
+    .divider-bottom {
+      padding-bottom: 9px; border-bottom: 1px solid rgba(229, 190, 109, 0.22);
+    }
+    .write-board {
+      width: 100%; max-width: 440px; margin: 0 auto; display: block;
+      border-radius: 16px; border: 2px solid #e5be6d;
+    }
+    .btn-used { opacity: 0.42; pointer-events: none; }
+
+    /* Kompaktes Querformat-Handy (z.B. 844x390): Karte kollidiert nicht mit Top-HUD */
+    @media (max-height: 460px) {
+      #minimap-wrap { width: 70px; height: 70px; }
+      #scene-task-layer { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+      #scene-card { max-height: 76dvh; padding: 10px 14px; }
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -632,9 +725,9 @@
     <!-- Schwebende Aktions-Pille unten mittig (Design 4) -->
     <div id="center-prompt-wrap" class="hidden">
       <button id="btn-world-interact" type="button">
-        <span class="px-1.5 py-0.5 rounded bg-[rgba(229,190,109,0.2)] text-[#f5d589] text-xs font-mono">E</span>
-        <span id="prompt-ar" class="ar-text text-base text-[#f6d482]" lang="ar" dir="rtl">اِقْرَأْ</span>
-        <span class="text-[#c9bfa9]">·</span>
+        <span class="key-pill">E</span>
+        <span id="prompt-ar" class="ar-text" style="font-size:16px;color:#f6d482" lang="ar" dir="rtl">اِقْرَأْ</span>
+        <span style="color:#c9bfa9">·</span>
         <span id="prompt-de" class="truncate">Untersuchen</span>
       </button>
     </div>
@@ -867,7 +960,7 @@
         defaultPan: 0.50,
         npcs: ["dlg_layth_saltlake"],
         letterIds: [],
-        gate: { id: "gate_milh", word: "ملح", vow: "مِلْح", de: "Salz", tiles: ["م", "ل", "ح", "ب", "ح", "ر"] },
+        gate: { id: "gate_milh", word: "ملح", vow: "مِلْح", de: "Salz", tiles: ["م", "ل", "ح", "ب", "ص", "ر"] },
         hotspots: [
           { id: "hs_salz_khayma", nx: 0.16, ny: 0.56, vocabId: "voc_v16_khayma", ar: "خَيْمَةٌ", de: "Nomadenzelt" },
           { id: "hs_salz_milh", nx: 0.44, ny: 0.73, vocabId: "voc_v16_milh", ar: "مِلْحٌ", de: "Salz" },
@@ -907,7 +1000,7 @@
         defaultPan: 0.50,
         npcs: ["dlg_dawud_smithy"],
         letterIds: [],
-        gate: { id: "gate_nur", word: "نور", vow: "نُور", de: "Licht", tiles: ["ن", "و", "ر", "ف", "ن", "س"] },
+        gate: { id: "gate_nur", word: "نور", vow: "نُور", de: "Licht", tiles: ["ن", "و", "ر", "ف", "ح", "س"] },
         hotspots: [
           { id: "hs_sch_nar", nx: 0.16, ny: 0.62, vocabId: "voc_v16_nar", ar: "نَارٌ", de: "Glut / Feuer" },
           { id: "hs_sch_siniyya", nx: 0.84, ny: 0.18, vocabId: "voc_v16_siniyya", ar: "صِينِيَّةٌ", de: "Kupfertablett" },
@@ -1062,7 +1155,15 @@
     const LETTERS_BY_ID = Object.fromEntries(DATA.letters.map((l) => [l.id, l]));
     const DLG_BY_ID = Object.fromEntries(DATA.dialogues.map((d) => [d.id, d]));
     const VOCAB_BY_ID = Object.fromEntries(DATA.vocabulary.map((v) => [v.id, v]));
+    const TOTAL_HOTSPOTS = Object.values(REGIONS).reduce((sum, r) => sum + (r.hotspots ? r.hotspots.length : 0), 0);
     const TODAY_ISO = new Date().toISOString().slice(0, 10);
+
+    function daysBetweenIso(prevIso, currIso) {
+      if (typeof prevIso !== "string" || typeof currIso !== "string") return NaN;
+      const a = Date.parse(prevIso + "T00:00:00Z"), b = Date.parse(currIso + "T00:00:00Z");
+      if (!Number.isFinite(a) || !Number.isFinite(b)) return NaN;
+      return Math.round((b - a) / 86400000);
+    }
 
     const state = {
       regionId: "stadt",
@@ -1078,6 +1179,7 @@
       discovered: new Set(),
       written: new Set(),
       solvedDialogs: new Set(),
+      answeredDlgNodes: new Set(),
       openGates: new Set(),
       cookedRecipes: new Set(),
       placedFurniture: new Set(),
@@ -1134,25 +1236,28 @@
       state.coins = Math.floor(coins);
       state.mode = s.mode === "scholar" ? "scholar" : "explorer";
       state.harakat = s.harakat === "off" ? "off" : "full";
-      if (Number.isFinite(Number(s.streakDays)) && Number(s.streakDays) >= 1) {
-        state.streakDays = Math.floor(Number(s.streakDays));
-      }
-      if (typeof s.dailyDate === "string" && s.dailyDate === TODAY_ISO && s.dailyProgress) {
+      const savedStreak = (Number.isFinite(Number(s.streakDays)) && Number(s.streakDays) >= 1) ? Math.floor(Number(s.streakDays)) : 1;
+      const deltaDays = daysBetweenIso(s.dailyDate, TODAY_ISO);
+      let sameDay = false;
+      if (deltaDays === 0 && s.dailyProgress && typeof s.dailyProgress === "object") {
+        sameDay = true;
+        state.streakDays = savedStreak;
         state.dailyDate = TODAY_ISO;
         state.dailyProgress = {
           discover: Math.max(0, Number(s.dailyProgress.discover) || 0),
           dialogue: Math.max(0, Number(s.dailyProgress.dialogue) || 0),
           speak: Math.max(0, Number(s.dailyProgress.speak) || 0)
         };
-      } else if (typeof s.dailyDate === "string" && s.dailyDate !== TODAY_ISO) {
-        state.streakDays += 1;
+      } else {
+        state.streakDays = deltaDays === 1 ? savedStreak + 1 : 1;
         state.dailyDate = TODAY_ISO;
         state.dailyProgress = { discover: 0, dialogue: 0, speak: 0 };
       }
       SET_KEYS.forEach((k) => {
         state[k] = new Set(Array.isArray(s[k]) ? s[k].filter((x) => typeof x === "string") : []);
       });
-      if (state.dailyDate !== s.dailyDate) state.dailyClaimed.clear();
+      state.answeredDlgNodes.clear();
+      if (!sameDay) state.dailyClaimed.clear();
       return { ok: true };
     }
 
@@ -1181,17 +1286,23 @@
     const fmtAr = (txt) => state.harakat === "full" ? txt : String(txt).replace(HARAKAT_RE, "");
 
     let audioCtx = null;
+    function ensureAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
     function playChime(freqs) {
       try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const now = audioCtx.currentTime;
+        const ctxA = ensureAudioCtx();
+        const now = ctxA.currentTime;
         freqs.forEach((f, idx) => {
-          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          const osc = ctxA.createOscillator(), gain = ctxA.createGain();
           osc.type = "sine"; osc.frequency.value = f;
           gain.gain.setValueAtTime(0.001, now + idx * 0.08);
           gain.gain.exponentialRampToValueAtTime(0.09, now + idx * 0.08 + 0.02);
           gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.22);
-          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.connect(gain); gain.connect(ctxA.destination);
           osc.start(now + idx * 0.08); osc.stop(now + idx * 0.08 + 0.24);
         });
       } catch (_) {}
@@ -1618,22 +1729,25 @@
       const w1 = ctx.measureText(arLine).width;
       ctx.font = "500 11px system-ui, sans-serif";
       const w2 = ctx.measureText(deLine).width;
-      const bw = Math.max(96, Math.max(w1, w2) + 26), bh = 48;
+      const W = window.innerWidth;
+      const bw = Math.min(W - 16, Math.max(96, Math.max(w1, w2) + 26)), bh = 48;
+      const bx = Math.max(bw / 2 + 8, Math.min(W - bw / 2 - 8, sx));
+      const tipX = Math.max(bx - bw / 2 + 12, Math.min(bx + bw / 2 - 12, sx));
       ctx.fillStyle = "rgba(14, 18, 28, 0.78)";
-      ctx.beginPath(); ctx.roundRect(sx - bw / 2, sy - bh / 2, bw, bh, 12); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(bx - bw / 2, sy - bh / 2, bw, bh, 12); ctx.fill();
       ctx.strokeStyle = highlight ? "rgba(246, 206, 114, 0.92)" : "rgba(229, 190, 109, 0.48)";
       ctx.lineWidth = highlight ? 1.8 : 1.2; ctx.stroke();
       // Kleiner Sprechblasen-Zeiger nach unten (Design 1!)
       ctx.fillStyle = "rgba(14, 18, 28, 0.78)";
       ctx.beginPath();
-      ctx.moveTo(sx - 6, sy + bh / 2); ctx.lineTo(sx + 6, sy + bh / 2); ctx.lineTo(sx, sy + bh / 2 + 7);
+      ctx.moveTo(tipX - 6, sy + bh / 2); ctx.lineTo(tipX + 6, sy + bh / 2); ctx.lineTo(tipX, sy + bh / 2 + 7);
       ctx.closePath(); ctx.fill();
       ctx.fillStyle = arCol; ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.font = '700 16px "Noto Naskh Arabic", serif';
-      ctx.fillText(arLine, sx, sy - 8);
+      ctx.fillText(arLine, bx, sy - 8, bw - 14);
       ctx.fillStyle = "#ded5c0"; ctx.font = "500 11px system-ui, sans-serif";
-      ctx.fillText(deLine, sx, sy + 12);
-      if (highlight) drawQuestDiamond(sx, sy - bh / 2 - 14, 8);
+      ctx.fillText(deLine, bx, sy + 12, bw - 14);
+      if (highlight) drawQuestDiamond(bx, sy - bh / 2 - 14, 8);
       ctx.restore();
     }
 
@@ -1659,6 +1773,13 @@
     const dialogBody = document.getElementById("dialog-body");
     const sceneLayer = document.getElementById("scene-task-layer");
     const sceneCard = document.getElementById("scene-card");
+    let activeRecognition = null;
+    function stopSpeechRecognition() {
+      if (activeRecognition) {
+        try { activeRecognition.abort(); } catch (_) {}
+        activeRecognition = null;
+      }
+    }
 
     if (!("closedBy" in HTMLDialogElement.prototype)) {
       let pressedOutside = false;
@@ -1666,8 +1787,8 @@
       dialog.addEventListener("pointerdown", (e) => { pressedOutside = isOut(e); });
       dialog.addEventListener("pointerup", (e) => { if (pressedOutside && isOut(e)) dialog.close(); });
     }
-    dialog.addEventListener("close", () => { dialog.returnValue = ""; state.keys.clear(); resetJoystick(); });
-    window.addEventListener("blur", () => { state.keys.clear(); resetJoystick(); });
+    dialog.addEventListener("close", () => { stopSpeechRecognition(); dialog.returnValue = ""; state.keys.clear(); resetJoystick(); });
+    window.addEventListener("blur", () => { state.keys.clear(); resetJoystick(); dragging = false; });
 
     function openDialogSafe() {
       closeSceneTask();
@@ -1920,7 +2041,9 @@
     ];
 
     function openPronunciationModal(idx, fb) {
+      stopSpeechRecognition();
       const item = PRONOUNCE_ITEMS[idx % PRONOUNCE_ITEMS.length];
+      const alreadyDone = state.spokenWords.has(item.id);
       const hasSR = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
       dialogTitle.textContent = `Aussprache-Trainer · تَدْرِيبُ النُّطْقِ (${(idx % PRONOUNCE_ITEMS.length) + 1}/${PRONOUNCE_ITEMS.length})`;
       dialogBody.innerHTML = `
@@ -1937,40 +2060,53 @@
         </div>
         <div id="pr-fb" class="fb-pill">${fb || "Hoere erst langsam zu, sprich dann laut nach und pruefe deine Aussprache!"}</div>
         <div class="row-between">
-          <button id="pr-done" type="button" class="gold-btn" style="font-size:12px;flex:1">✓ Laut nachgesprochen (+20 XP)</button>
+          <button id="pr-done" type="button" class="gold-btn" style="font-size:12px;flex:1">${alreadyDone ? "✓ Nochmal geuebt" : "✓ Laut nachgesprochen (+20 XP)"}</button>
           <button id="pr-next" type="button" class="ghost-btn" style="font-size:12px">Naechstes Wort →</button>
         </div>`;
       document.getElementById("pr-fast").addEventListener("click", () => speakArabic(item.ar, false));
       document.getElementById("pr-slow").addEventListener("click", () => speakArabic(item.ar, true));
       document.getElementById("pr-next").addEventListener("click", () => openPronunciationModal(idx + 1, ""));
-      const rewardSpeak = (msg) => {
+      const rewardSpeak = (firstMsg, repeatMsg) => {
         const first = !state.spokenWords.has(item.id);
         state.spokenWords.add(item.id);
         if (first) state.xp += 20;
         playChime([587.33, 880, 1046.5]);
         recordDaily("speak", 1);
-        openPronunciationModal(idx, msg);
+        openPronunciationModal(idx, first ? firstMsg : repeatMsg);
       };
-      document.getElementById("pr-done").addEventListener("click", () => rewardSpeak("✦ Stark geuebt! Taegliches Laut-Sprechen verankert die arabischen Laute im Muskelgedaechtnis (+20 XP)."));
+      document.getElementById("pr-done").addEventListener("click", () => rewardSpeak(
+        "✦ Stark geuebt! Taegliches Laut-Sprechen verankert die arabischen Laute im Muskelgedaechtnis (+20 XP).",
+        "✦ Stark wiederholt! Deine Aussprache wird immer sicherer."
+      ));
       document.getElementById("pr-mic")?.addEventListener("click", () => {
         try {
+          stopSpeechRecognition();
           const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
           const rec = new SR();
+          activeRecognition = rec;
           rec.lang = "ar-SA"; rec.interimResults = false; rec.maxAlternatives = 1;
-          document.getElementById("pr-fb").textContent = "🎙️ Ich hoere zu... Sprich jetzt auf Arabisch!";
+          const fbEl = document.getElementById("pr-fb");
+          if (fbEl) fbEl.textContent = "🎙️ Ich hoere zu... Sprich jetzt auf Arabisch!";
           rec.onresult = (ev) => {
+            if (activeRecognition !== rec) return;
+            activeRecognition = null;
             const said = ev.results?.[0]?.[0]?.transcript || "";
             const normTarget = item.ar.replace(HARAKAT_RE, "").replace(/\s+/g, "");
             const normSaid = said.replace(HARAKAT_RE, "").replace(/\s+/g, "");
             if (normSaid && (normTarget.includes(normSaid.slice(0, 3)) || normSaid.includes(normTarget.slice(0, 3)))) {
-              rewardSpeak(`✦ Erkannt: „${said}“ — Wunderbare Aussprache! (+20 XP)`);
+              rewardSpeak(`✦ Erkannt: „${said}“ — Wunderbare Aussprache! (+20 XP)`, `✦ Erkannt: „${said}“ — Sehr sauber wiederholt!`);
             } else {
-              document.getElementById("pr-fb").textContent = `Erkannt: „${said || "..."}“ — Hoere nochmal langsam (🐢) und versuche es erneut!`;
+              const el = document.getElementById("pr-fb");
+              if (el) el.textContent = `Erkannt: „${said || "..."}“ — Hoere nochmal langsam (🐢) und versuche es erneut!`;
             }
           };
           rec.onerror = () => {
-            document.getElementById("pr-fb").textContent = "Mikrofon nicht verfuegbar — nutze einfach den Offline-Button „Laut nachgesprochen“!";
+            if (activeRecognition !== rec) return;
+            activeRecognition = null;
+            const el = document.getElementById("pr-fb");
+            if (el) el.textContent = "Mikrofon nicht verfuegbar — nutze einfach den Offline-Button „Laut nachgesprochen“!";
           };
+          rec.onend = () => { if (activeRecognition === rec) activeRecognition = null; };
           rec.start();
         } catch (_) {}
       });
@@ -2009,8 +2145,8 @@
           showToast("Karawanenschatz! +85 Muenzen, +80 XP");
           persistSave(); updateUI();
         } else showToast("Schatz bereits geborgen");
-      } else if (id === "sp_library") openLibraryModal(DATA.library_stories[0].id, false, false, "");
-      else if (id === "sp_library_c1") openLibraryModal("story_c1_charter_citadel", false, false, "");
+      } else if (id === "sp_library") openLibraryModal(DATA.library_stories[0].id, null, false, "");
+      else if (id === "sp_library_c1") openLibraryModal("story_c1_charter_citadel", null, false, "");
     }
 
     function updateUI() {
@@ -2049,7 +2185,7 @@
       openSceneTask("hotspot", `
         <div class="row-between">
           <div>
-            <div style="font-size:11px;color:#7de8a8;font-weight:700;letter-spacing:0.05em">✦ WELT-ENTDECKUNG (${state.foundHotspots.size}/54)</div>
+            <div style="font-size:11px;color:#7de8a8;font-weight:700;letter-spacing:0.05em">✦ WELT-ENTDECKUNG (${state.foundHotspots.size}/${TOTAL_HOTSPOTS})</div>
             <div style="display:flex;align-items:baseline;gap:10px;margin-top:2px">
               <span class="ar-text" style="font-size:28px;font-weight:700;color:#fff6dc" lang="ar" dir="rtl">${fmtAr(vocab ? vocab.arabic_vocalized : hs.ar)}</span>
               <span style="font-size:15px;font-weight:700;color:#f3cf7a">${vocab ? vocab.german : hs.de}</span>
@@ -2313,7 +2449,9 @@
       document.getElementById("dlg-spk").addEventListener("click", () => speakArabic(node.arabic_vocalized, false));
       const ow = document.getElementById("dlg-opts");
       if (!node.options.length || node.is_end) {
+        let justSolved = false;
         if (!state.solvedDialogs.has(dlgId)) {
+          justSolved = true;
           state.solvedDialogs.add(dlgId); state.xp += 45; state.coins += 20;
           const obj = getRegionObjects().find((o) => o.id === "dlg_" + dlgId);
           if (obj) spawnAnchorBurst(obj.nx, obj.ny, "+45 XP · +20 🪙", "#8cf5b8");
@@ -2321,7 +2459,7 @@
         }
         const b = document.createElement("button");
         b.type = "button"; b.className = "gold-btn"; b.style.width = "100%"; b.style.fontSize = "13px";
-        b.textContent = "Weiter erkunden (+45 XP)";
+        b.textContent = justSolved ? "Weiter erkunden (+45 XP)" : "Weiter erkunden";
         b.addEventListener("click", closeSceneTask);
         ow.appendChild(b);
       } else {
@@ -2331,7 +2469,12 @@
           b.innerHTML = `<span class="ar-text" style="font-size:18px;font-weight:700;color:#fff6dc" lang="ar" dir="rtl">${fmtAr(opt.arabic_vocalized)}</span><span style="font-size:12px;color:#d6ccb6">${opt.german_hint}</span>`;
           b.addEventListener("click", () => {
             if (opt.is_correct) {
-              playChime([587.33, 880]); state.xp += 20; persistSave(); updateUI();
+              playChime([587.33, 880]);
+              const nodeKey = `${dlgId}:${nid}`;
+              if (!state.solvedDialogs.has(dlgId) && !state.answeredDlgNodes.has(nodeKey)) {
+                state.answeredDlgNodes.add(nodeKey);
+                state.xp += 20; persistSave(); updateUI();
+              }
               openSceneDialogue(dlgId, opt.next_node_id, opt.feedback_de);
             } else {
               playChime([440, 392]);
@@ -2346,6 +2489,7 @@
     function openSceneGate(gate, assembled, fb) {
       state.activeGateWord = assembled;
       const word = assembled.join("");
+      const maxLen = Array.from(gate.word).length + 3;
       openSceneTask("gate", `
         <div class="row-between">
           <div style="font-size:13px;font-weight:700;color:#f3cf7a">✦ Tor-Siegel: Bilde „${gate.de}“</div>
@@ -2357,6 +2501,7 @@
         <div id="g-tiles" class="row-center"></div>
         ${fb ? `<div class="fb-pill">${fb}</div>` : ""}
         <div class="row-between">
+          <button id="g-back" type="button" class="ghost-btn" style="font-size:12px" aria-label="Letzten Buchstaben loeschen" title="Letzten Buchstaben loeschen">⌫</button>
           <button id="g-clr" type="button" class="ghost-btn" style="font-size:12px">Leeren</button>
           <button id="g-chk" type="button" class="gold-btn" style="font-size:13px;flex:1">Tor oeffnen</button>
         </div>
@@ -2367,9 +2512,13 @@
         const b = document.createElement("button");
         b.type = "button"; b.className = "stone-medallion ar-text";
         b.setAttribute("lang", "ar"); b.setAttribute("dir", "rtl"); b.textContent = ch;
-        b.addEventListener("click", () => openSceneGate(gate, [...assembled, ch], ""));
+        b.addEventListener("click", () => {
+          if (assembled.length >= maxLen) return;
+          openSceneGate(gate, [...assembled, ch], "");
+        });
         tw.appendChild(b);
       });
+      document.getElementById("g-back").addEventListener("click", () => openSceneGate(gate, assembled.slice(0, -1), ""));
       document.getElementById("g-clr").addEventListener("click", () => openSceneGate(gate, [], ""));
       document.getElementById("g-chk").addEventListener("click", () => {
         if (word === gate.word) {
@@ -2388,23 +2537,23 @@
       });
     }
 
-    function openSceneCooking(recId, stepIdx, fb) {
+    function openSceneCooking(recId, stepIdx, fb, justEarned = false) {
       const rec = DATA.recipes.find((r) => r.id === recId) || DATA.recipes[0];
       const done = stepIdx >= rec.steps.length;
       const step = done ? null : rec.steps[stepIdx];
       openSceneTask("cooking", `
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <div class="font-bold text-sm text-[#f6d482]">🫖 ${rec.name_de} <span class="ar-text text-base ml-1" lang="ar" dir="rtl">${fmtAr(rec.name_ar)}</span></div>
-          <button id="sc-close" type="button" class="ghost-btn text-xs">✕</button>
+        <div class="row-between">
+          <div style="font-weight:700;font-size:14px;color:#f6d482">🫖 ${rec.name_de} <span class="ar-text" style="font-size:17px;margin-left:4px" lang="ar" dir="rtl">${fmtAr(rec.name_ar)}</span></div>
+          <button id="sc-close" type="button" class="ghost-btn" style="font-size:12px">✕</button>
         </div>
-        <div class="flex gap-1.5 overflow-x-auto pb-2 mb-2">${DATA.recipes.map((r) => `<button data-rid="${r.id}" type="button" class="rec-pick shrink-0 px-2.5 py-1 rounded-full text-[11px] border ${r.id === rec.id ? "bg-[#e5be6d] text-[#1c1306] border-[#fae1a5] font-bold" : "bg-[rgba(255,248,230,0.06)] border-[rgba(229,190,109,0.28)]"}">${state.cookedRecipes.has(r.id) ? "✓ " : ""}${r.name_de}</button>`).join("")}</div>
-        ${done ? `<div class="p-3 rounded-xl bg-[rgba(92,224,141,0.16)] border border-[#5ce08d] text-xs font-semibold text-center">Wunderbar gekocht! (+${rec.reward_xp} XP)</div>` : `
-          <div class="text-center py-2 mb-2 rounded-xl bg-[rgba(255,248,230,0.06)]">
-            <div class="text-[11px] text-[#c9bfa9]">Schritt ${stepIdx + 1}/${rec.steps.length}</div>
-            <div class="ar-text text-xl font-bold text-[#fff6dc]" lang="ar" dir="rtl">${fmtAr(step.instruction_ar)}</div>
+        <div class="h-scroll-row">${DATA.recipes.map((r) => `<button data-rid="${r.id}" type="button" class="rec-pick pill-chip ${r.id === rec.id ? "active" : ""}">${state.cookedRecipes.has(r.id) ? "✓ " : ""}${r.name_de}</button>`).join("")}</div>
+        ${done ? `<div class="card-ok">Wunderbar gekocht!${justEarned ? ` (+${rec.reward_xp} XP)` : " (Meisterhaft wiederholt!)"}</div>` : `
+          <div class="card-box" style="text-align:center;padding:10px 12px">
+            <div style="font-size:11px;color:#c9bfa9">Schritt ${stepIdx + 1}/${rec.steps.length}</div>
+            <div class="ar-text" style="font-size:21px;font-weight:700;color:#fff6dc;margin-top:2px" lang="ar" dir="rtl">${fmtAr(step.instruction_ar)}</div>
           </div>
-          ${fb ? `<div class="mb-2 px-3 py-1 rounded-lg bg-[rgba(229,190,109,0.18)] text-xs">${fb}</div>` : ""}
-          <div id="cook-choices" class="space-y-1.5"></div>`}
+          ${fb ? `<div class="fb-pill">${fb}</div>` : ""}
+          <div id="cook-choices" class="stack-sm"></div>`}
       `);
       document.getElementById("sc-close").addEventListener("click", closeSceneTask);
       document.querySelectorAll(".rec-pick").forEach((b) => b.addEventListener("click", () => openSceneCooking(b.dataset.rid, 0, "")));
@@ -2413,15 +2562,17 @@
         step.choices.forEach((c) => {
           const b = document.createElement("button");
           b.type = "button"; b.className = "choice-btn";
-          b.innerHTML = `<span class="ar-text text-lg font-bold" lang="ar" dir="rtl">${fmtAr(c.label_ar)}</span><span class="text-xs text-[#d6ccb6]">${c.label_de}</span>`;
+          b.innerHTML = `<span class="ar-text" style="font-size:18px;font-weight:700;color:#fff6dc" lang="ar" dir="rtl">${fmtAr(c.label_ar)}</span><span style="font-size:12px;color:#d6ccb6">${c.label_de}</span>`;
           b.addEventListener("click", () => {
             if (c.id === step.expected_action) {
               playChime([587.33, 880]);
+              let earned = false;
               if (stepIdx + 1 >= rec.steps.length && !state.cookedRecipes.has(rec.id)) {
+                earned = true;
                 state.cookedRecipes.add(rec.id); state.xp += rec.reward_xp; state.coins += 25;
                 persistSave(); updateUI();
               }
-              openSceneCooking(rec.id, stepIdx + 1, "Richtig!");
+              openSceneCooking(rec.id, stepIdx + 1, "Richtig!", earned);
             } else {
               playChime([440, 392]);
               openSceneCooking(rec.id, stepIdx, step.wrong_feedback_de);
@@ -2434,11 +2585,11 @@
 
     function openSceneHouse() {
       openSceneTask("house", `
-        <div class="flex items-center justify-between gap-2 mb-2.5">
-          <div class="font-bold text-sm text-[#f6d482]">🏡 Dein Oasenhaus · 🪙 ${state.coins}</div>
-          <button id="sc-close" type="button" class="ghost-btn text-xs">✕</button>
+        <div class="row-between">
+          <div style="font-weight:700;font-size:14px;color:#f6d482">🏡 Dein Oasenhaus · 🪙 ${state.coins}</div>
+          <button id="sc-close" type="button" class="ghost-btn" style="font-size:12px">✕</button>
         </div>
-        <div id="furn-grid" class="grid grid-cols-2 gap-2"></div>
+        <div id="furn-grid" class="grid-2"></div>
       `);
       document.getElementById("sc-close").addEventListener("click", closeSceneTask);
       const fg = document.getElementById("furn-grid");
@@ -2446,8 +2597,8 @@
         const placed = state.placedFurniture.has(f.id);
         const b = document.createElement("button");
         b.type = "button";
-        b.className = `p-2.5 rounded-xl border text-left ${placed ? "bg-[rgba(92,224,141,0.14)] border-[#5ce08d]" : "bg-[rgba(255,248,230,0.06)] border-[rgba(229,190,109,0.3)] hover:border-[#e5be6d]"}`;
-        b.innerHTML = `<div class="ar-text text-lg font-bold text-[#fff6dc]" lang="ar" dir="rtl">${fmtAr(f.name_ar)}</div><div class="text-xs font-medium">${f.name_de}</div><div class="text-[11px] text-[#f3cf7a] mt-0.5">${placed ? "✓ Platziert" : `🪙 ${f.price_coins}`}</div>`;
+        b.className = `tile-btn ${placed ? "done" : ""}`;
+        b.innerHTML = `<div class="ar-text" style="font-size:18px;font-weight:700;color:#fff6dc" lang="ar" dir="rtl">${fmtAr(f.name_ar)}</div><div style="font-size:12px;font-weight:600">${f.name_de}</div><div style="font-size:11px;color:#f3cf7a;margin-top:2px">${placed ? "✓ Platziert" : `🪙 ${f.price_coins}`}</div>`;
         b.addEventListener("click", () => {
           if (placed) { speakArabic(f.name_ar); return; }
           if (state.coins >= f.price_coins) {
@@ -2530,17 +2681,17 @@
       const L = LETTERS_BY_ID[letterId] || DATA.letters[1];
       dialogTitle.textContent = `RTL-Schreibtafel: ${L.name_de} (${L.form_isolated})`;
       dialogBody.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span class="text-[#d6ccb6]">Starte am <strong>gruenen Punkt</strong> (rechts → links).</span>
-          <select id="wr-sel" class="px-2.5 py-1 rounded-lg bg-[rgba(255,248,230,0.08)] border border-[rgba(229,190,109,0.35)] text-xs">
+        <div class="row-between" style="flex-wrap:wrap;font-size:12px">
+          <span style="color:#d6ccb6">Starte am <strong>gruenen Punkt</strong> (rechts → links).</span>
+          <select id="wr-sel" class="dark-select">
             ${DATA.letters.map((x) => `<option value="${x.id}" ${x.id === L.id ? "selected" : ""}>${x.order_index}. ${x.name_de} (${x.form_isolated})</option>`).join("")}
           </select>
         </div>
-        <canvas id="write-canvas" width="420" height="240" class="w-full max-w-[440px] mx-auto block rounded-2xl border-2 border-[#e5be6d]"></canvas>
-        <div id="wr-fb" class="text-xs text-center text-[#f3cf7a] min-h-[18px]">Zeichne den Buchstaben nach.</div>
-        <div class="flex justify-center gap-2">
-          <button id="wr-clr" type="button" class="ghost-btn text-xs">Neu</button>
-          <button id="wr-eval" type="button" class="gold-btn text-xs">Pruefen</button>
+        <canvas id="write-canvas" width="420" height="240" class="write-board"></canvas>
+        <div id="wr-fb" style="font-size:12px;text-align:center;color:#f3cf7a;min-height:18px">Zeichne den Buchstaben nach.</div>
+        <div class="row-center">
+          <button id="wr-clr" type="button" class="ghost-btn" style="font-size:12px">Neu</button>
+          <button id="wr-eval" type="button" class="gold-btn" style="font-size:12px">Pruefen</button>
         </div>`;
       document.getElementById("wr-sel").addEventListener("change", (e) => openWritingModal(e.target.value));
       const wc = document.getElementById("write-canvas"), wctx = wc.getContext("2d");
@@ -2565,9 +2716,11 @@
         const r = wc.getBoundingClientRect();
         return [Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), Math.max(0, Math.min(1, (e.clientY - r.top) / r.height))];
       };
+      const finishStroke = () => { if (cur) { strokes.push(cur); cur = null; redraw(); } };
       wc.addEventListener("pointerdown", (e) => { wc.setPointerCapture(e.pointerId); cur = [npos(e)]; redraw(); });
       wc.addEventListener("pointermove", (e) => { if (!cur) return; cur.push(npos(e)); redraw(); });
-      wc.addEventListener("pointerup", () => { if (cur) { strokes.push(cur); cur = null; redraw(); } });
+      wc.addEventListener("pointerup", finishStroke);
+      wc.addEventListener("pointercancel", finishStroke);
       document.getElementById("wr-clr").addEventListener("click", () => { strokes = []; cur = null; redraw(); });
       document.getElementById("wr-eval").addEventListener("click", () => {
         const fb = document.getElementById("wr-fb");
@@ -2596,33 +2749,33 @@
       openDialogSafe();
     }
 
-    function openLibraryModal(storyId, lensOn, showDe, fb) {
+    function openLibraryModal(storyId, lensOn = null, showDe = false, fb = "") {
       const st = DATA.library_stories.find((s) => s.id === storyId) || DATA.library_stories[0];
-      const vocal = !(st.cefr === "B2" || st.cefr === "C1") || lensOn || state.mode === "explorer";
+      const vocal = lensOn === null ? (!(st.cefr === "B2" || st.cefr === "C1") || state.mode === "explorer") : Boolean(lensOn);
       dialogTitle.textContent = `Bibliothek [${st.cefr}]: ${st.title_de}`;
       dialogBody.innerHTML = `
-        <div class="flex flex-wrap gap-1.5">${DATA.library_stories.map((s) => `<button data-sid="${s.id}" type="button" class="st-pick px-2.5 py-1 rounded-full text-xs border ${s.id === st.id ? "bg-[#e5be6d] text-[#1c1306] border-[#fae1a5] font-bold" : "bg-[rgba(255,248,230,0.06)] border-[rgba(229,190,109,0.28)]"}">${state.restoredStories.has(s.id) ? "✓ " : ""}[${s.cefr}] ${s.title_de}</button>`).join("")}</div>
-        <div class="flex flex-wrap gap-2 text-xs">
-          <button id="lib-lens" type="button" class="ghost-btn text-xs">Leselupe: ${vocal ? "An" : "Aus"}</button>
-          <button id="lib-de" type="button" class="ghost-btn text-xs">${showDe ? "Deutsch aus" : "Deutsch an"}</button>
-          <button id="lib-spk" type="button" class="ghost-btn text-xs">🔊 Vorlesen</button>
+        <div class="row-wrap">${DATA.library_stories.map((s) => `<button data-sid="${s.id}" type="button" class="st-pick pill-chip ${s.id === st.id ? "active" : ""}">${state.restoredStories.has(s.id) ? "✓ " : ""}[${s.cefr}] ${s.title_de}</button>`).join("")}</div>
+        <div class="row-wrap">
+          <button id="lib-lens" type="button" class="ghost-btn" style="font-size:12px">Leselupe: ${vocal ? "An" : "Aus"}</button>
+          <button id="lib-de" type="button" class="ghost-btn" style="font-size:12px">${showDe ? "Deutsch aus" : "Deutsch an"}</button>
+          <button id="lib-spk" type="button" class="ghost-btn" style="font-size:12px">🔊 Vorlesen</button>
         </div>
-        <div class="p-3.5 rounded-2xl bg-[rgba(255,248,230,0.06)] border border-[rgba(229,190,109,0.28)] space-y-2">
-          <p class="ar-text text-xl text-[#fff8e4]" lang="ar" dir="rtl">${vocal ? st.text_ar_vocalized : st.text_ar_unvocalized}</p>
-          ${showDe ? `<p class="text-xs text-[#d6ccb6] border-t border-[rgba(229,190,109,0.2)] pt-2">${st.translation_de}</p>` : ""}
+        <div class="card-box stack-sm">
+          <p class="ar-text" style="font-size:21px;color:#fff8e4;margin:0" lang="ar" dir="rtl">${vocal ? st.text_ar_vocalized : st.text_ar_unvocalized}</p>
+          ${showDe ? `<p class="divider-top" style="font-size:12px;color:#d6ccb6;margin:0">${st.translation_de}</p>` : ""}
         </div>
-        <p class="text-xs font-semibold text-[#f3cf7a]">${st.restoration_question_de}</p>
-        ${fb ? `<div class="p-2.5 rounded-xl bg-[rgba(229,190,109,0.16)] border border-[#e5be6d] text-xs">${fb}</div>` : ""}
-        <div id="lib-choices" class="space-y-2"></div>`;
-      document.querySelectorAll(".st-pick").forEach((b) => b.addEventListener("click", () => openLibraryModal(b.dataset.sid, false, false, "")));
-      document.getElementById("lib-lens").addEventListener("click", () => openLibraryModal(st.id, !lensOn, showDe, fb));
-      document.getElementById("lib-de").addEventListener("click", () => openLibraryModal(st.id, lensOn, !showDe, fb));
+        <p style="font-size:12px;font-weight:600;color:#f3cf7a;margin:0">${st.restoration_question_de}</p>
+        ${fb ? `<div class="fb-pill">${fb}</div>` : ""}
+        <div id="lib-choices" class="stack-sm"></div>`;
+      document.querySelectorAll(".st-pick").forEach((b) => b.addEventListener("click", () => openLibraryModal(b.dataset.sid, null, false, "")));
+      document.getElementById("lib-lens").addEventListener("click", () => openLibraryModal(st.id, !vocal, showDe, fb));
+      document.getElementById("lib-de").addEventListener("click", () => openLibraryModal(st.id, vocal, !showDe, fb));
       document.getElementById("lib-spk").addEventListener("click", () => speakArabic(st.text_ar_vocalized, false));
       const lc = document.getElementById("lib-choices");
       st.choices.forEach((c) => {
         const b = document.createElement("button");
         b.type = "button"; b.className = "choice-btn";
-        b.innerHTML = `<span class="ar-text text-lg font-bold" lang="ar" dir="rtl">${c.ar}</span><span class="text-xs text-[#d6ccb6]">${c.de}</span>`;
+        b.innerHTML = `<span class="ar-text" style="font-size:18px;font-weight:700;color:#fff6dc" lang="ar" dir="rtl">${c.ar}</span><span style="font-size:12px;color:#d6ccb6">${c.de}</span>`;
         b.addEventListener("click", () => {
           if (c.is_correct) {
             playChime([523.25, 659.25, 783.99, 1046.5]);
@@ -2630,10 +2783,10 @@
               state.restoredStories.add(st.id); state.xp += st.reward_xp; state.coins += 30;
               persistSave(); updateUI();
             }
-            openLibraryModal(st.id, lensOn, true, "Restauriert! " + c.feedback_de);
+            openLibraryModal(st.id, vocal, true, "Restauriert! " + c.feedback_de);
           } else {
             playChime([440, 392]);
-            openLibraryModal(st.id, lensOn, showDe, "Hinweis: " + c.feedback_de);
+            openLibraryModal(st.id, vocal, showDe, "Hinweis: " + c.feedback_de);
           }
         });
         lc.appendChild(b);
@@ -2652,18 +2805,18 @@
       const quizOpts = [targetForm, ...distractors].sort();
       dialogTitle.textContent = `Verben (تَصْرِيف) [${vb.cefr}]: ${vb.german}`;
       dialogBody.innerHTML = `
-        <div class="flex flex-wrap gap-1.5 text-xs">${verbs.map((x, i) => `<button data-vidx="${i}" type="button" class="v-pick px-2.5 py-1 rounded-full border ${i === (verbIdx % verbs.length) ? "bg-[#e5be6d] text-[#1c1306] border-[#fae1a5] font-bold" : "bg-[rgba(255,248,230,0.06)] border-[rgba(229,190,109,0.28)]"}">${state.solvedVerbs.has(x.id) ? "✓ " : ""}${x.german}</button>`).join("")}</div>
-        <div class="flex flex-wrap justify-between items-center gap-2 p-2.5 rounded-xl bg-[rgba(255,248,230,0.06)] text-xs">
-          <span><strong>${vb.form}</strong> · Wurzel <span class="ar-text text-base font-bold text-[#f6d482]" lang="ar" dir="rtl">${vb.root_ar}</span></span>
-          <button id="v-tense" type="button" class="gold-btn text-xs">${tense === "present" ? "Praesens (المُضَارِع)" : "Vergangenheit (المَاضِي)"}</button>
+        <div class="row-wrap">${verbs.map((x, i) => `<button data-vidx="${i}" type="button" class="v-pick pill-chip ${i === (verbIdx % verbs.length) ? "active" : ""}">${state.solvedVerbs.has(x.id) ? "✓ " : ""}${x.german}</button>`).join("")}</div>
+        <div class="card-box row-between" style="flex-wrap:wrap;padding:10px 12px;font-size:12px">
+          <span><strong>${vb.form}</strong> · Wurzel <span class="ar-text" style="font-size:16px;font-weight:700;color:#f6d482" lang="ar" dir="rtl">${vb.root_ar}</span></span>
+          <button id="v-tense" type="button" class="gold-btn" style="font-size:12px">${tense === "present" ? "Praesens (المُضَارِع)" : "Vergangenheit (المَاضِي)"}</button>
         </div>
-        <div class="grid grid-cols-3 gap-1.5 text-xs">
-          ${pronouns.map((pr) => `<button type="button" data-say="${forms[pr]}" class="v-say p-2 rounded-xl bg-[rgba(255,248,230,0.05)] border border-[rgba(229,190,109,0.24)] text-center"><div class="text-[#c9bfa9] text-[11px]">${pronLabels[pr]}</div><div class="ar-text text-lg font-bold text-[#fff6dc]" lang="ar" dir="rtl">${fmtAr(forms[pr])}</div></button>`).join("")}
+        <div class="grid-3">
+          ${pronouns.map((pr) => `<button type="button" data-say="${forms[pr]}" class="v-say tile-btn" style="text-align:center;padding:8px"><div style="color:#c9bfa9;font-size:11px">${pronLabels[pr]}</div><div class="ar-text" style="font-size:18px;font-weight:700;color:#fff6dc" lang="ar" dir="rtl">${fmtAr(forms[pr])}</div></button>`).join("")}
         </div>
-        <div class="p-3 rounded-xl bg-[rgba(255,248,230,0.06)] space-y-2 text-xs">
-          <div class="font-semibold text-[#f3cf7a]">Quiz fuer <span class="ar-text text-base" lang="ar" dir="rtl">${fmtAr(quizPron)}</span> (${pronLabels[quizPron]}):</div>
-          <div id="verb-quiz-opts" class="grid grid-cols-2 gap-2"></div>
-          ${fb ? `<div id="verb-fb" class="p-2 rounded-lg bg-[rgba(229,190,109,0.16)] border border-[#e5be6d]">${fb}</div>` : ""}
+        <div class="card-box stack-sm" style="font-size:12px">
+          <div style="font-weight:600;color:#f3cf7a">Quiz fuer <span class="ar-text" style="font-size:16px" lang="ar" dir="rtl">${fmtAr(quizPron)}</span> (${pronLabels[quizPron]}):</div>
+          <div id="verb-quiz-opts" class="grid-2"></div>
+          ${fb ? `<div id="verb-fb" class="fb-pill">${fb}</div>` : ""}
         </div>`;
       document.querySelectorAll(".v-pick").forEach((b) => b.addEventListener("click", () => openVerbModal(Number(b.dataset.vidx), tense, "نَحْنُ", "")));
       document.getElementById("v-tense").addEventListener("click", () => openVerbModal(verbIdx, tense === "present" ? "past" : "present", quizPron, ""));
@@ -2671,7 +2824,8 @@
       const qwrap = document.getElementById("verb-quiz-opts");
       quizOpts.forEach((opt) => {
         const b = document.createElement("button");
-        b.type = "button"; b.className = "choice-btn justify-center ar-text text-lg font-bold";
+        b.type = "button"; b.className = "choice-btn ar-text";
+        b.style.justifyContent = "center"; b.style.fontSize = "19px"; b.style.fontWeight = "700";
         b.setAttribute("lang", "ar"); b.setAttribute("dir", "rtl"); b.textContent = fmtAr(opt);
         b.addEventListener("click", () => {
           if (opt === targetForm) {
@@ -2705,23 +2859,24 @@
       const choices = [item, ...distractors].sort((a, b) => a.id.localeCompare(b.id));
       dialogTitle.textContent = `Hoer-Diktat (الإِمْلَاءُ) · Serie ${state.dictationStreak}`;
       dialogBody.innerHTML = `
-        <div class="p-4 rounded-2xl bg-[rgba(255,248,230,0.06)] text-center space-y-2">
-          <div class="text-lg font-bold text-[#fff6dc]">${item.german}</div>
-          ${showHint ? `<div class="text-xs font-mono text-[#f3cf7a]">${item.transliteration}</div>` : ""}
-          <div class="flex justify-center gap-2">
-            <button id="dict-play" type="button" class="gold-btn text-xs">🔊 Hoeren</button>
-            <button id="dict-hint" type="button" class="ghost-btn text-xs">Lautschrift</button>
+        <div class="card-box stack-sm" style="text-align:center">
+          <div style="font-size:18px;font-weight:700;color:#fff6dc">${item.german}</div>
+          ${showHint ? `<div style="font-size:12px;font-family:monospace;color:#f3cf7a">${item.transliteration}</div>` : ""}
+          <div class="row-center">
+            <button id="dict-play" type="button" class="gold-btn" style="font-size:12px">🔊 Hoeren</button>
+            <button id="dict-hint" type="button" class="ghost-btn" style="font-size:12px">Lautschrift</button>
           </div>
         </div>
-        ${fb ? `<div id="dict-fb" class="p-2.5 rounded-xl bg-[rgba(229,190,109,0.16)] border border-[#e5be6d] text-xs">${fb}</div>` : ""}
-        <div id="dict-choices" class="grid grid-cols-2 gap-2"></div>`;
+        ${fb ? `<div id="dict-fb" class="fb-pill">${fb}</div>` : ""}
+        <div id="dict-choices" class="grid-2"></div>`;
       document.getElementById("dict-play").addEventListener("click", () => speakArabic(item.arabic_vocalized, false));
       document.getElementById("dict-hint").addEventListener("click", () => openDictationModal(idx, true, fb));
       const dc = document.getElementById("dict-choices");
       choices.forEach((ch) => {
         const b = document.createElement("button");
         b.type = "button"; b.dataset.vid = ch.id;
-        b.className = "choice-btn justify-center ar-text text-2xl font-bold py-3";
+        b.className = "choice-btn ar-text";
+        b.style.justifyContent = "center"; b.style.fontSize = "23px"; b.style.fontWeight = "700"; b.style.padding = "12px";
         b.setAttribute("lang", "ar"); b.setAttribute("dir", "rtl"); b.textContent = fmtAr(ch.arabic_vocalized);
         b.addEventListener("click", () => {
           if (ch.id === item.id) {
@@ -2744,26 +2899,35 @@
       const p = SENTENCE_PUZZLES[idx % SENTENCE_PUZZLES.length];
       dialogTitle.textContent = `Satzbau [${p.cefr}]`;
       dialogBody.innerHTML = `
-        <div class="flex gap-1.5 flex-wrap text-xs">${SENTENCE_PUZZLES.map((x, i) => `<button data-sidx="${i}" type="button" class="s-pick px-2.5 py-1 rounded-full border ${i === (idx % SENTENCE_PUZZLES.length) ? "bg-[#e5be6d] text-[#1c1306] border-[#fae1a5] font-bold" : "bg-[rgba(255,248,230,0.06)] border-[rgba(229,190,109,0.28)]"}">${state.solvedSentences.has(x.id) ? "✓ " : ""}${x.cefr}</button>`).join("")}</div>
-        <div class="p-3 rounded-2xl bg-[rgba(255,248,230,0.06)] space-y-2 text-center">
-          <div class="text-sm font-semibold">${p.de}</div>
-          <div id="sent-preview" class="ar-text text-2xl font-bold text-[#f6d482] min-h-[36px]" lang="ar" dir="rtl">${built.length ? fmtAr(built.join(" ")) : "…"}</div>
+        <div class="row-wrap">${SENTENCE_PUZZLES.map((x, i) => `<button data-sidx="${i}" type="button" class="s-pick pill-chip ${i === (idx % SENTENCE_PUZZLES.length) ? "active" : ""}">${state.solvedSentences.has(x.id) ? "✓ " : ""}${x.cefr}</button>`).join("")}</div>
+        <div class="card-box stack-sm" style="text-align:center">
+          <div style="font-size:14px;font-weight:600">${p.de}</div>
+          <div id="sent-preview" class="ar-text" style="font-size:24px;font-weight:700;color:#f6d482;min-height:36px" lang="ar" dir="rtl">${built.length ? fmtAr(built.join(" ")) : "…"}</div>
         </div>
-        <div id="sent-tiles" class="flex flex-wrap justify-center gap-2"></div>
-        ${fb ? `<div id="sent-fb" class="p-2.5 rounded-xl bg-[rgba(229,190,109,0.16)] border border-[#e5be6d] text-xs">${fb}</div>` : ""}
-        <div class="flex justify-between gap-2">
-          <button id="sent-clr" type="button" class="ghost-btn text-xs">Leeren</button>
-          <button id="sent-chk" type="button" class="gold-btn text-xs flex-1">Pruefen</button>
+        <div id="sent-tiles" class="row-center"></div>
+        ${fb ? `<div id="sent-fb" class="fb-pill">${fb}</div>` : ""}
+        <div class="row-between">
+          <button id="sent-back" type="button" class="ghost-btn" style="font-size:12px" aria-label="Letztes Wort entfernen" title="Letztes Wort entfernen">⌫</button>
+          <button id="sent-clr" type="button" class="ghost-btn" style="font-size:12px">Leeren</button>
+          <button id="sent-chk" type="button" class="gold-btn" style="font-size:12px;flex:1">Pruefen</button>
         </div>`;
       document.querySelectorAll(".s-pick").forEach((b) => b.addEventListener("click", () => openSentenceModal(Number(b.dataset.sidx), [], "")));
       const tw = document.getElementById("sent-tiles");
+      const usedCounts = {};
+      built.forEach((w) => { usedCounts[w] = (usedCounts[w] || 0) + 1; });
+      const seenCounts = {};
       p.tiles.forEach((word) => {
+        seenCounts[word] = (seenCounts[word] || 0) + 1;
+        const isUsed = seenCounts[word] <= (usedCounts[word] || 0);
         const b = document.createElement("button");
-        b.type = "button"; b.className = "ghost-btn ar-text text-xl font-bold";
+        b.type = "button"; b.className = `ghost-btn ar-text ${isUsed ? "btn-used" : ""}`;
+        b.style.fontSize = "20px"; b.style.fontWeight = "700";
+        b.disabled = isUsed;
         b.setAttribute("lang", "ar"); b.setAttribute("dir", "rtl"); b.textContent = fmtAr(word);
         b.addEventListener("click", () => openSentenceModal(idx, [...built, word], ""));
         tw.appendChild(b);
       });
+      document.getElementById("sent-back").addEventListener("click", () => openSentenceModal(idx, built.slice(0, -1), ""));
       document.getElementById("sent-clr").addEventListener("click", () => openSentenceModal(idx, [], ""));
       document.getElementById("sent-chk").addEventListener("click", () => {
         if (built.join(" ") === p.expected.join(" ")) {
@@ -2783,15 +2947,15 @@
     function openContrastModal() {
       dialogTitle.textContent = "Kontrast-Hoeren (Minimalpaare)";
       dialogBody.innerHTML = DATA.contrast_pairs.map((p) => `
-        <div class="p-3 rounded-2xl bg-[rgba(255,248,230,0.06)] border border-[rgba(229,190,109,0.24)] space-y-1.5 text-xs">
-          <div class="font-semibold text-[#f3cf7a]">[${p.cefr}] ${p.title_de}</div>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" data-ar="${p.word_a.ar}" class="c-spk p-2 rounded-xl bg-[rgba(255,248,230,0.06)] border border-[rgba(229,190,109,0.28)] text-center">
-              <div class="ar-text text-2xl font-bold" lang="ar" dir="rtl">${p.word_a.ar}</div>
+        <div class="card-box stack-sm" style="font-size:12px">
+          <div style="font-weight:600;color:#f3cf7a">[${p.cefr}] ${p.title_de}</div>
+          <div class="grid-2">
+            <button type="button" data-ar="${p.word_a.ar}" class="c-spk tile-btn" style="text-align:center">
+              <div class="ar-text" style="font-size:24px;font-weight:700;color:#fff6dc" lang="ar" dir="rtl">${p.word_a.ar}</div>
               <div>${p.word_a.de}</div>
             </button>
-            <button type="button" data-ar="${p.word_b.ar}" class="c-spk p-2 rounded-xl bg-[rgba(255,248,230,0.06)] border border-[rgba(229,190,109,0.28)] text-center">
-              <div class="ar-text text-2xl font-bold" lang="ar" dir="rtl">${p.word_b.ar}</div>
+            <button type="button" data-ar="${p.word_b.ar}" class="c-spk tile-btn" style="text-align:center">
+              <div class="ar-text" style="font-size:24px;font-weight:700;color:#fff6dc" lang="ar" dir="rtl">${p.word_b.ar}</div>
               <div>${p.word_b.de}</div>
             </button>
           </div>
@@ -2804,16 +2968,16 @@
       const pool = DATA.vocabulary.slice(0, 40), item = pool[idx % pool.length];
       dialogTitle.textContent = `Offline-SRS (${(idx % pool.length) + 1}/${pool.length})`;
       dialogBody.innerHTML = `
-        <div class="p-5 rounded-2xl bg-[rgba(255,248,230,0.06)] text-center space-y-2">
-          <div class="ar-text text-4xl font-bold text-[#f6d482]" lang="ar" dir="rtl">${fmtAr(item.arabic_vocalized)}</div>
-          <div class="text-xs text-[#c9bfa9]">${item.transliteration}</div>
-          ${revealed ? `<div class="pt-2 border-t border-[rgba(229,190,109,0.25)]"><div class="text-base font-bold">${item.german}</div></div>` : ""}
+        <div class="card-box stack-sm" style="text-align:center;padding:20px 14px">
+          <div class="ar-text" style="font-size:36px;font-weight:700;color:#f6d482" lang="ar" dir="rtl">${fmtAr(item.arabic_vocalized)}</div>
+          <div style="font-size:12px;color:#c9bfa9">${item.transliteration}</div>
+          ${revealed ? `<div class="divider-top"><div style="font-size:16px;font-weight:700">${item.german}</div></div>` : ""}
         </div>
-        <div class="flex flex-wrap justify-center gap-2">
-          ${!revealed ? `<button id="srs-rev" type="button" class="gold-btn text-xs">Aufdecken</button>` : `
-            <button data-g="1" type="button" class="srs-rate ghost-btn text-xs">Nochmal</button>
-            <button data-g="3" type="button" class="srs-rate gold-btn text-xs">Gut (+10 XP)</button>
-            <button data-g="4" type="button" class="srs-rate gold-btn text-xs">Leicht (+15 XP)</button>`}
+        <div class="row-center">
+          ${!revealed ? `<button id="srs-rev" type="button" class="gold-btn" style="font-size:12px">Aufdecken</button>` : `
+            <button data-g="1" type="button" class="srs-rate ghost-btn" style="font-size:12px">Nochmal</button>
+            <button data-g="3" type="button" class="srs-rate gold-btn" style="font-size:12px">Gut (+10 XP)</button>
+            <button data-g="4" type="button" class="srs-rate gold-btn" style="font-size:12px">Leicht (+15 XP)</button>`}
         </div>`;
       if (!revealed) {
         document.getElementById("srs-rev").addEventListener("click", () => { speakArabic(item.arabic_vocalized); openSRSQuizModal(idx, true); });
@@ -2839,43 +3003,43 @@
       let content = "";
       if (tab === "train") {
         content = `
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
-            <button id="t-verbs" type="button" class="p-3 rounded-2xl bg-[rgba(255,248,230,0.06)] border border-[rgba(229,190,109,0.3)] hover:border-[#e5be6d] text-left"><div class="ar-text text-lg text-[#f6d482]" lang="ar" dir="rtl">تَصْرِيف</div><div class="font-bold">Verben (10)</div></button>
-            <button id="t-dict" type="button" class="p-3 rounded-2xl bg-[rgba(255,248,230,0.06)] border border-[rgba(229,190,109,0.3)] hover:border-[#e5be6d] text-left"><div class="ar-text text-lg text-[#f6d482]" lang="ar" dir="rtl">إِمْلَاء</div><div class="font-bold">Hoer-Diktat</div></button>
-            <button id="t-sent" type="button" class="p-3 rounded-2xl bg-[rgba(255,248,230,0.06)] border border-[rgba(229,190,109,0.3)] hover:border-[#e5be6d] text-left"><div class="ar-text text-lg text-[#f6d482]" lang="ar" dir="rtl">جُمْلَة</div><div class="font-bold">Satzbau</div></button>
-            <button id="t-contrast" type="button" class="p-3 rounded-2xl bg-[rgba(255,248,230,0.06)] border border-[rgba(229,190,109,0.3)] hover:border-[#e5be6d] text-left"><div class="ar-text text-lg text-[#f6d482]" lang="ar" dir="rtl">ق / ك</div><div class="font-bold">Kontrast-Hoeren</div></button>
-            <button id="t-lib" type="button" class="p-3 rounded-2xl bg-[rgba(255,248,230,0.06)] border border-[rgba(229,190,109,0.3)] hover:border-[#e5be6d] text-left"><div class="ar-text text-lg text-[#f6d482]" lang="ar" dir="rtl">مَكْتَبَة</div><div class="font-bold">Bibliothek (10)</div></button>
-            <button id="t-srs" type="button" class="p-3 rounded-2xl bg-[rgba(255,248,230,0.06)] border border-[rgba(229,190,109,0.3)] hover:border-[#e5be6d] text-left"><div class="ar-text text-lg text-[#f6d482]" lang="ar" dir="rtl">تَكْرَار</div><div class="font-bold">Offline-SRS</div></button>
-            <button id="t-pronounce" type="button" class="p-3 rounded-2xl bg-[rgba(255,248,230,0.06)] border border-[rgba(229,190,109,0.3)] hover:border-[#e5be6d] text-left"><div class="ar-text text-lg text-[#f6d482]" lang="ar" dir="rtl">نُطْق</div><div class="font-bold">Aussprache</div></button>
-            <button id="t-daily" type="button" class="p-3 rounded-2xl bg-[rgba(255,248,230,0.06)] border border-[rgba(229,190,109,0.3)] hover:border-[#e5be6d] text-left"><div class="ar-text text-lg text-[#f6d482]" lang="ar" dir="rtl">مُهِمَّة</div><div class="font-bold">Tages-Quests 🔥</div></button>
+          <div class="codex-grid" style="font-size:12px">
+            <button id="t-verbs" type="button" class="tile-btn"><div class="ar-text" style="font-size:18px;color:#f6d482" lang="ar" dir="rtl">تَصْرِيف</div><div style="font-weight:700">Verben (10)</div></button>
+            <button id="t-dict" type="button" class="tile-btn"><div class="ar-text" style="font-size:18px;color:#f6d482" lang="ar" dir="rtl">إِمْلَاء</div><div style="font-weight:700">Hoer-Diktat</div></button>
+            <button id="t-sent" type="button" class="tile-btn"><div class="ar-text" style="font-size:18px;color:#f6d482" lang="ar" dir="rtl">جُمْلَة</div><div style="font-weight:700">Satzbau</div></button>
+            <button id="t-contrast" type="button" class="tile-btn"><div class="ar-text" style="font-size:18px;color:#f6d482" lang="ar" dir="rtl">ق / ك</div><div style="font-weight:700">Kontrast-Hoeren</div></button>
+            <button id="t-lib" type="button" class="tile-btn"><div class="ar-text" style="font-size:18px;color:#f6d482" lang="ar" dir="rtl">مَكْتَبَة</div><div style="font-weight:700">Bibliothek (10)</div></button>
+            <button id="t-srs" type="button" class="tile-btn"><div class="ar-text" style="font-size:18px;color:#f6d482" lang="ar" dir="rtl">تَكْرَار</div><div style="font-weight:700">Offline-SRS</div></button>
+            <button id="t-pronounce" type="button" class="tile-btn"><div class="ar-text" style="font-size:18px;color:#f6d482" lang="ar" dir="rtl">نُطْق</div><div style="font-weight:700">Aussprache</div></button>
+            <button id="t-daily" type="button" class="tile-btn"><div class="ar-text" style="font-size:18px;color:#f6d482" lang="ar" dir="rtl">مُهِمَّة</div><div style="font-weight:700">Tages-Quests 🔥</div></button>
           </div>
-          <div class="flex flex-wrap gap-2 pt-2 border-t border-[rgba(229,190,109,0.22)] text-xs">
-            <button id="btn-mode" type="button" class="ghost-btn text-xs">Modus: ${state.mode === "explorer" ? "Entdecker (Kind)" : "Gelehrter (Erw.)"}</button>
-            <button id="btn-harakat" type="button" class="ghost-btn text-xs">Harakat: ${state.harakat === "full" ? "Voll" : "Aus"}</button>
+          <div class="row-wrap divider-top">
+            <button id="btn-mode" type="button" class="ghost-btn" style="font-size:12px">Modus: ${state.mode === "explorer" ? "Entdecker (Kind)" : "Gelehrter (Erw.)"}</button>
+            <button id="btn-harakat" type="button" class="ghost-btn" style="font-size:12px">Harakat: ${state.harakat === "full" ? "Voll" : "Aus"}</button>
           </div>`;
       } else if (tab === "alphabet") {
-        content = `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${DATA.letters.map((L) => `
-          <button data-wr="${L.id}" type="button" class="codex-wr p-2 rounded-xl bg-[rgba(255,248,230,0.06)] border border-[rgba(229,190,109,0.24)] hover:border-[#e5be6d] text-left text-xs">
-            <div class="flex justify-between items-center"><strong>${L.name_de}</strong><span class="ar-text text-xl font-bold text-[#f6d482]" lang="ar" dir="rtl">${L.form_isolated}</span></div>
-            <div class="ar-text text-xs text-[#c9bfa9]" lang="ar" dir="rtl">${L.form_isolated} · ${L.form_initial} · ${L.form_medial} · ${L.form_final}</div>
+        content = `<div class="alpha-grid">${DATA.letters.map((L) => `
+          <button data-wr="${L.id}" type="button" class="codex-wr tile-btn" style="padding:8px 10px;font-size:12px">
+            <div class="row-between"><strong>${L.name_de}</strong><span class="ar-text" style="font-size:20px;font-weight:700;color:#f6d482" lang="ar" dir="rtl">${L.form_isolated}</span></div>
+            <div class="ar-text" style="font-size:12px;color:#c9bfa9" lang="ar" dir="rtl">${L.form_isolated} · ${L.form_initial} · ${L.form_medial} · ${L.form_final}</div>
           </button>`).join("")}</div>`;
       } else if (tab === "vocab") {
         const list = cefrFilter === "ALL" ? DATA.vocabulary : DATA.vocabulary.filter((v) => v.cefr === cefrFilter);
         content = `
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div class="flex flex-wrap gap-1">${["ALL", "A0", "A1", "A2", "B1", "B2", "C1"].map((c) => `<button data-cefr="${c}" type="button" class="cefr-btn px-2 py-1 rounded-full border ${c === cefrFilter ? "bg-[#e5be6d] text-[#1c1306] border-[#fae1a5] font-bold" : "bg-[rgba(255,248,230,0.06)] border-[rgba(229,190,109,0.28)]"}">${c}</button>`).join("")}</div>
-            <input id="vocab-search" type="search" placeholder="Suchen (DE / AR)..." aria-label="Wortschatz durchsuchen" class="px-2.5 py-1 rounded-lg bg-[rgba(255,248,230,0.08)] border border-[rgba(229,190,109,0.3)] text-xs min-w-[160px]" />
+          <div class="row-between" style="flex-wrap:wrap">
+            <div class="row-wrap">${["ALL", "A0", "A1", "A2", "B1", "B2", "C1"].map((c) => `<button data-cefr="${c}" type="button" class="cefr-btn pill-chip ${c === cefrFilter ? "active" : ""}" style="padding:4px 9px;font-size:11px">${c}</button>`).join("")}</div>
+            <input id="vocab-search" type="search" placeholder="Suchen (DE / AR)..." aria-label="Wortschatz durchsuchen" class="dark-input" />
           </div>
-          <div id="vocab-list-wrap" class="space-y-1.5 max-h-[48dvh] overflow-y-auto">${list.slice(0, 120).map((v) => `
-            <div class="p-2 rounded-xl bg-[rgba(255,248,230,0.05)] border border-[rgba(229,190,109,0.2)] flex justify-between items-center gap-2 text-xs">
-              <div><span class="font-mono text-[11px] text-[#f3cf7a] mr-1.5">${v.cefr}</span><strong>${v.german}</strong></div>
-              <div class="ar-text text-lg font-bold" lang="ar" dir="rtl">${fmtAr(v.arabic_vocalized)}</div>
+          <div id="vocab-list-wrap" class="scroll-box">${list.slice(0, 120).map((v) => `
+            <div class="card-box row-between" style="padding:8px 10px;border-radius:12px;font-size:12px">
+              <div><span style="font-family:monospace;font-size:11px;color:#f3cf7a;margin-right:6px">${v.cefr}</span><strong>${v.german}</strong></div>
+              <div class="ar-text" style="font-size:18px;font-weight:700" lang="ar" dir="rtl">${fmtAr(v.arabic_vocalized)}</div>
             </div>`).join("")}</div>`;
       } else if (tab === "roots") {
-        content = `<div class="space-y-2 max-h-[52dvh] overflow-y-auto">${DATA.word_families.map((wf) => `
-          <div class="p-2.5 rounded-xl bg-[rgba(255,248,230,0.05)] border border-[rgba(229,190,109,0.22)] text-xs space-y-1">
-            <div class="font-semibold text-[#f3cf7a]">Wurzel <span class="ar-text text-base mx-1" lang="ar" dir="rtl">${wf.root_ar}</span></div>
-            <div class="flex flex-wrap gap-1.5">${wf.vocab_ids.map((vid) => { const v = VOCAB_BY_ID[vid]; return v ? `<span class="px-2 py-0.5 rounded-lg bg-[rgba(229,190,109,0.14)]"><span class="ar-text font-bold" lang="ar" dir="rtl">${fmtAr(v.arabic_vocalized)}</span> (${v.german})</span>` : ""; }).join("")}</div>
+        content = `<div class="scroll-box" style="max-height:52dvh">${DATA.word_families.map((wf) => `
+          <div class="card-box stack-sm" style="padding:10px 12px;border-radius:12px;font-size:12px">
+            <div style="font-weight:600;color:#f3cf7a">Wurzel <span class="ar-text" style="font-size:16px;margin:0 4px" lang="ar" dir="rtl">${wf.root_ar}</span></div>
+            <div class="row-wrap">${wf.vocab_ids.map((vid) => { const v = VOCAB_BY_ID[vid]; return v ? `<span style="padding:3px 8px;border-radius:8px;background:rgba(229,190,109,0.14)"><span class="ar-text" style="font-weight:700" lang="ar" dir="rtl">${fmtAr(v.arabic_vocalized)}</span> (${v.german})</span>` : ""; }).join("")}</div>
           </div>`).join("")}</div>`;
       } else {
         const badges = [
@@ -2897,20 +3061,20 @@
           ["C1-Meister", state.solvedDialogs.has("dlg_hakima_final_exam")]
         ];
         content = `
-          <div class="grid grid-cols-2 gap-1.5 text-xs">${badges.map(([n, ok]) => `<div class="p-2 rounded-xl border ${ok ? "bg-[rgba(229,190,109,0.18)] border-[#e5be6d]" : "bg-[rgba(255,248,230,0.04)] border-[rgba(229,190,109,0.2)]"}">${ok ? "★ " : "○ "}${n}</div>`).join("")}</div>
-          <div class="pt-3 border-t border-[rgba(229,190,109,0.22)] flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span id="save-status-note" class="text-[#c9bfa9]">100 % offline gespeichert</span>
-            <div class="flex flex-wrap gap-2">
-              <button id="btn-export-save" type="button" class="gold-btn text-xs">Backup (.arabia-save)</button>
-              <button id="btn-import-save" type="button" class="ghost-btn text-xs">Importieren</button>
+          <div class="grid-2">${badges.map(([n, ok]) => `<div class="badge-card ${ok ? "earned" : ""}">${ok ? "★ " : "○ "}${n}</div>`).join("")}</div>
+          <div class="row-between divider-top" style="flex-wrap:wrap;font-size:12px">
+            <span id="save-status-note" style="color:#c9bfa9">100 % offline gespeichert</span>
+            <div class="row-wrap">
+              <button id="btn-export-save" type="button" class="gold-btn" style="font-size:12px">Backup (.arabia-save)</button>
+              <button id="btn-import-save" type="button" class="ghost-btn" style="font-size:12px">Importieren</button>
               <input id="input-import-save" type="file" accept=".arabia-save,.json" class="hidden" />
-              <button id="btn-reset-save" type="button" class="ghost-btn text-xs">${confirmReset ? "Wirklich loeschen?" : "Zuruecksetzen"}</button>
+              <button id="btn-reset-save" type="button" class="ghost-btn" style="font-size:12px">${confirmReset ? "Wirklich loeschen?" : "Zuruecksetzen"}</button>
             </div>
           </div>`;
       }
       dialogBody.innerHTML = `
-        <div class="flex flex-wrap gap-1.5 pb-2 border-b border-[rgba(229,190,109,0.22)] text-xs">
-          ${tabs.map(([id, label]) => `<button data-tab="${id}" type="button" class="codex-tab px-3 py-1.5 rounded-full border ${id === tab ? "bg-[#e5be6d] text-[#1c1306] border-[#fae1a5] font-bold" : "bg-[rgba(255,248,230,0.06)] border-[rgba(229,190,109,0.28)]"}">${label}</button>`).join("")}
+        <div class="row-wrap divider-bottom">
+          ${tabs.map(([id, label]) => `<button data-tab="${id}" type="button" class="codex-tab pill-chip ${id === tab ? "active" : ""}">${label}</button>`).join("")}
         </div>
         ${content}`;
 
@@ -2921,7 +3085,7 @@
       document.getElementById("t-dict")?.addEventListener("click", () => openDictationModal(0, false, ""));
       document.getElementById("t-sent")?.addEventListener("click", () => openSentenceModal(0, [], ""));
       document.getElementById("t-contrast")?.addEventListener("click", () => openContrastModal());
-      document.getElementById("t-lib")?.addEventListener("click", () => openLibraryModal(DATA.library_stories[0].id, false, false, ""));
+      document.getElementById("t-lib")?.addEventListener("click", () => openLibraryModal(DATA.library_stories[0].id, null, false, ""));
       document.getElementById("t-srs")?.addEventListener("click", () => openSRSQuizModal(0, false));
       document.getElementById("t-pronounce")?.addEventListener("click", () => openPronunciationModal(0, ""));
       document.getElementById("t-daily")?.addEventListener("click", openDailyModal);
@@ -2940,14 +3104,14 @@
           const wrapEl = document.getElementById("vocab-list-wrap");
           if (filtered.length) {
             wrapEl.innerHTML = filtered.slice(0, 120).map((v) => `
-              <div class="p-2 rounded-xl bg-[rgba(255,248,230,0.05)] border border-[rgba(229,190,109,0.2)] flex justify-between items-center gap-2 text-xs">
-                <div><span class="font-mono text-[11px] text-[#f3cf7a] mr-1.5">${v.cefr}</span><strong>${v.german}</strong></div>
-                <div class="ar-text text-lg font-bold" lang="ar" dir="rtl">${fmtAr(v.arabic_vocalized)}</div>
+              <div class="card-box row-between" style="padding:8px 10px;border-radius:12px;font-size:12px">
+                <div><span style="font-family:monospace;font-size:11px;color:#f3cf7a;margin-right:6px">${v.cefr}</span><strong>${v.german}</strong></div>
+                <div class="ar-text" style="font-size:18px;font-weight:700" lang="ar" dir="rtl">${fmtAr(v.arabic_vocalized)}</div>
               </div>`).join("");
           } else {
             wrapEl.textContent = "";
             const p = document.createElement("p");
-            p.className = "text-xs text-[#c9bfa9] p-2";
+            p.style.cssText = "font-size:12px;color:#c9bfa9;padding:8px;margin:0";
             p.textContent = `Keine Treffer fuer '${q}'.`;
             wrapEl.appendChild(p);
           }
@@ -2978,6 +3142,10 @@
       document.getElementById("btn-reset-save")?.addEventListener("click", () => {
         if (!confirmReset) { openCodexModal("achievements", cefrFilter, true); return; }
         state.xp = 0; state.coins = 45; state.mounted = null; state.dictationStreak = 0;
+        state.streakDays = 1; state.dailyDate = TODAY_ISO;
+        state.dailyProgress = { discover: 0, dialogue: 0, speak: 0 };
+        state.mode = "explorer"; state.harakat = "full"; state.gateAnims = {};
+        state.answeredDlgNodes.clear();
         SET_KEYS.forEach((k) => state[k].clear());
         try { localStorage.removeItem(SAVE_KEY); } catch (_) {}
         updateUI(); showToast("Speicherstand zurueckgesetzt");
@@ -3017,13 +3185,18 @@
     joyZone.addEventListener("pointerup", (e) => { if (e.pointerId === joyPointerId) resetJoystick(); });
     joyZone.addEventListener("pointercancel", resetJoystick);
 
-    let dragging = false, lastX = 0, draggedDist = 0;
-    canvas.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; draggedDist = 0; canvas.setPointerCapture(e.pointerId); });
+    let dragging = false, lastX = 0, lastY = 0, draggedDist = 0;
+    canvas.addEventListener("pointerdown", (e) => {
+      if (dialog.open) return;
+      dragging = true; lastX = e.clientX; lastY = e.clientY; draggedDist = 0;
+      canvas.setPointerCapture(e.pointerId);
+    });
     canvas.addEventListener("pointermove", (e) => {
       if (!dragging) return;
-      const dx = e.clientX - lastX;
-      lastX = e.clientX;
-      draggedDist += Math.abs(dx);
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      draggedDist += Math.hypot(dx, dy);
+      if (state.activeSceneTask) return;
       state.cam.targetPanX = null;
       const span = Math.max(360, window.innerWidth * 0.9);
       state.cam.panX = Math.max(0.0, Math.min(1.0, state.cam.panX - dx / span));
@@ -3035,14 +3208,19 @@
       state.cam.targetZoom = null;
       state.cam.zoom = Math.max(1.04, Math.min(1.42, state.cam.zoom - Math.sign(e.deltaY) * 0.05));
     }, { passive: false });
+    canvas.addEventListener("pointercancel", () => { dragging = false; });
     canvas.addEventListener("pointerup", (e) => {
       if (!dragging) return; dragging = false;
       if (draggedDist < 9) {
+        if (state.activeSceneTask) { closeSceneTask(); return; }
         const r = canvas.getBoundingClientRect(), cx = e.clientX - r.left, cy = e.clientY - r.top;
-        for (const hit of state.clickableScreenItems) {
-          if (Math.hypot(hit.x - cx, hit.y - cy) <= hit.radius) { triggerAction(hit.id); return; }
+        let bestHit = null, bestDist = Infinity;
+        for (let i = state.clickableScreenItems.length - 1; i >= 0; i--) {
+          const hit = state.clickableScreenItems[i];
+          const d = Math.hypot(hit.x - cx, hit.y - cy);
+          if (d <= hit.radius && d < bestDist) { bestDist = d; bestHit = hit; }
         }
-        if (state.activeSceneTask) closeSceneTask();
+        if (bestHit) { triggerAction(bestHit.id); return; }
       }
     });
 
@@ -3051,14 +3229,14 @@
     const HIJAZ_NOTES = [146.83, 155.56, 185.00, 196.00, 220.00, 233.08, 277.18, 293.66];
     function playOudPluck(freq) {
       try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+        const ctxA = ensureAudioCtx();
+        const now = ctxA.currentTime;
+        const osc = ctxA.createOscillator(), g = ctxA.createGain();
         osc.type = "triangle"; osc.frequency.setValueAtTime(freq, now);
         g.gain.setValueAtTime(0.001, now);
         g.gain.linearRampToValueAtTime(0.045, now + 0.04);
         g.gain.exponentialRampToValueAtTime(0.0008, now + 1.9);
-        osc.connect(g); g.connect(audioCtx.destination);
+        osc.connect(g); g.connect(ctxA.destination);
         osc.start(now); osc.stop(now + 2.0);
       } catch (_) {}
     }
