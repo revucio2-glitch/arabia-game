@@ -70,16 +70,21 @@ func _build_palace_of_knowledge() -> void:
 	_spawn_lectern(root, "story_b1_caravan_compass", Vector3(-26, 0, -218))
 	_spawn_lectern(root, "story_b2_observatory", Vector3(-26, 0, -228))
 
-	# OSTFLUEGEL: OBSERVATORIUM (Kuppelhalle + Astronomin Dr. Samira)
+	# Zeremonielle arabische Dhau im Palast-Wasserkanal (HQ Blender Modell)
+	ModelKitLoader.try_spawn(root, "dhow_boat", Vector3(0, 0.08, -214), 0.0, Vector3(0.95, 0.95, 0.95), "PalaceDhowHQ")
+
+	# OSTFLUEGEL: OBSERVATORIUM (HQ Kuppelhalle + Messing-Astrolabium + Astronomin Dr. Samira)
 	_add_box(root, "ObservatoryBase", Vector3(26, 0.35, -214), Vector3(16, 0.7, 16), _mat_sandstone)
-	var dome := MeshInstance3D.new()
-	var sph := SphereMesh.new()
-	sph.radius = 6.2
-	sph.height = 6.2
-	dome.mesh = sph
-	dome.position = Vector3(26, 6.2, -214)
-	dome.material_override = _mat_gold
-	root.add_child(dome)
+	if ModelKitLoader.try_spawn(root, "observatory_dome", Vector3(26, 0.7, -214), 0.0, Vector3(1.65, 1.65, 1.65), "ObservatoryDomeHQ") == null:
+		var dome := MeshInstance3D.new()
+		var sph := SphereMesh.new()
+		sph.radius = 6.2
+		sph.height = 6.2
+		dome.mesh = sph
+		dome.position = Vector3(26, 6.2, -214)
+		dome.material_override = _mat_gold
+		root.add_child(dome)
+	ModelKitLoader.try_spawn(root, "brass_astrolabe", Vector3(23.5, 0.7, -210.5), -35.0, Vector3(1.15, 1.15, 1.15), "ObservatoryAstrolabeHQ")
 	_add_sign(root, Vector3(26, 4.5, -205), "المَرْصَدُ الفَلَكِيُّ\nObservatorium der Partizipien")
 	_spawn_npc(root, "NPC_Samira", Vector3(21.0, 0.7, -212.0), "dlg_samira_observatory", "Astronomin Dr. Samira", "العَالِمَةُ سَمِيرَة", Color(0.26, 0.20, 0.48))
 
@@ -100,6 +105,9 @@ func _build_kingdom_of_masters() -> void:
 	_add_box(root, "CitadelWallWest", Vector3(-50, 4.0, -296), Vector3(2.5, 8.0, 84), _mat_sandstone_dark)
 	_add_box(root, "CitadelWallEast", Vector3(50, 4.0, -296), Vector3(2.5, 8.0, 84), _mat_sandstone_dark)
 
+	# Monumentaler Wolkenbruecken-Bogen am Zitadellen-Zugang
+	ModelKitLoader.try_spawn(root, "sky_bridge_arch", Vector3(0, 0.0, -274), 0.0, Vector3(1.35, 1.35, 1.35), "CitadelSkyBridgeHQ")
+
 	_add_sign(root, Vector3(0, 5.2, -264), "مَمْلَكَةُ الأَسَاتِذَةِ\nRegion 5: Das Koenigreich der Meister (B2–C1)")
 
 	# WESTHOF: RATSVERSAMMLUNG & DEBATTENHOF (Ratsherr Ibrahim)
@@ -115,13 +123,14 @@ func _build_kingdom_of_masters() -> void:
 
 	# NORD-ZENTRUM: HALLE DER WIEDERHERGESTELLTEN SPRACHE (Grossmeisterin Al-Hakima)
 	_add_box(root, "MasterDias", Vector3(0, 0.4, -322), Vector3(18, 0.8, 16), _mat_lapis)
-	var obelisk := MeshInstance3D.new()
-	var om := BoxMesh.new()
-	om.size = Vector3(1.6, 8.5, 1.6)
-	obelisk.mesh = om
-	obelisk.position = Vector3(0, 4.8, -328)
-	obelisk.material_override = _mat_gold
-	root.add_child(obelisk)
+	if ModelKitLoader.try_spawn(root, "master_obelisk", Vector3(0, 0.8, -328), 0.0, Vector3(1.45, 1.45, 1.45), "MasterObeliskHQ") == null:
+		var obelisk := MeshInstance3D.new()
+		var om := BoxMesh.new()
+		om.size = Vector3(1.6, 8.5, 1.6)
+		obelisk.mesh = om
+		obelisk.position = Vector3(0, 4.8, -328)
+		obelisk.material_override = _mat_gold
+		root.add_child(obelisk)
 
 	var master_light := OmniLight3D.new()
 	master_light.position = Vector3(0, 6.2, -325)
@@ -165,17 +174,18 @@ func _spawn_world_waystones() -> void:
 		col.position = Vector3(0, 1.0, 0)
 		st.add_child(col)
 
-		var stone_mesh := MeshInstance3D.new()
-		var cyl := CylinderMesh.new()
-		cyl.top_radius = 0.25
-		cyl.bottom_radius = 0.55
-		cyl.height = 2.2
-		stone_mesh.mesh = cyl
-		stone_mesh.position = Vector3(0, 1.1, 0)
-		stone_mesh.material_override = _mat_lapis
-		st.add_child(stone_mesh)
+		if ModelKitLoader.try_spawn(st, "fast_travel_waystone", Vector3.ZERO, 0.0, Vector3(1.15, 1.15, 1.15), "WaystoneHQ") == null:
+			var stone_mesh := MeshInstance3D.new()
+			var cyl := CylinderMesh.new()
+			cyl.top_radius = 0.25
+			cyl.bottom_radius = 0.55
+			cyl.height = 2.2
+			stone_mesh.mesh = cyl
+			stone_mesh.position = Vector3(0, 1.1, 0)
+			stone_mesh.material_override = _mat_lapis
+			st.add_child(stone_mesh)
 
-		_add_sign(st, Vector3(0, 2.6, 0), "حَجَرُ السَّفَرِ\nWegstein: %s [E]" % s["de"])
+		_add_sign(st, Vector3(0, 2.9, 0), "حَجَرُ السَّفَرِ\nWegstein: %s [E]" % s["de"])
 
 
 func _spawn_lectern(parent: Node3D, story_id: String, pos: Vector3) -> void:
@@ -193,9 +203,10 @@ func _spawn_lectern(parent: Node3D, story_id: String, pos: Vector3) -> void:
 	col.position = Vector3(0, 1.0, 0)
 	lec.add_child(col)
 
-	_add_box(lec, "Stand", Vector3(0, 0.55, 0), Vector3(0.9, 1.1, 0.7), _mat_wood)
-	_add_box(lec, "Scroll", Vector3(0, 1.18, 0), Vector3(0.8, 0.10, 0.6), _mat_gold)
-	_add_sign(lec, Vector3(0, 2.1, 0), "[%s] %s\n%s [E]" % [
+	if ModelKitLoader.try_spawn(lec, "manuscript_lectern", Vector3.ZERO, 90.0, Vector3(1.1, 1.1, 1.1), "LecternHQ") == null:
+		_add_box(lec, "Stand", Vector3(0, 0.55, 0), Vector3(0.9, 1.1, 0.7), _mat_wood)
+		_add_box(lec, "Scroll", Vector3(0, 1.18, 0), Vector3(0.8, 0.10, 0.6), _mat_gold)
+	_add_sign(lec, Vector3(0, 2.2, 0), "[%s] %s\n%s [E]" % [
 		st_data.get("cefr", ""),
 		st_data.get("title_ar", ""),
 		st_data.get("title_de", story_id),

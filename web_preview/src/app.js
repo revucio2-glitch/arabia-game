@@ -90,6 +90,7 @@
     document.getElementById("btn-action-orb").addEventListener("click", triggerNearestOrWaypoint);
     document.getElementById("btn-open-codex").addEventListener("click", () => openCodexModal("train", "ALL"));
     document.getElementById("btn-open-map").addEventListener("click", () => openWorldMapModal("ALL"));
+    document.getElementById("btn-open-3d").addEventListener("click", () => open3DAtelierModal());
     document.getElementById("minimap-wrap").addEventListener("click", () => openWorldMapModal("ALL"));
     document.getElementById("btn-region-pill").addEventListener("click", () => openWorldMapModal("ALL"));
     document.getElementById("btn-streak").addEventListener("click", openDailyModal);

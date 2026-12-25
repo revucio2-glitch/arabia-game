@@ -31,6 +31,7 @@ JS_MODULES = (
     "renderer.js",
     "minigames.js",
     "codex.js",
+    "viewer3d.js",
     "app.js",
 )
 

@@ -62,23 +62,24 @@ func build_lanterns() -> void:
 		pole.material_override = pole_mat
 		root.add_child(pole)
 
-		var glass := MeshInstance3D.new()
-		var glass_mesh := BoxMesh.new()
-		glass_mesh.size = Vector3(0.36, 0.48, 0.36)
-		glass.mesh = glass_mesh
-		glass.position = Vector3(0.0, 3.35, 0.0)
-		glass.material_override = _glass_material
-		root.add_child(glass)
+		if ModelKitLoader.try_spawn(root, "arabian_lantern", Vector3(0.0, 2.82, 0.0), float(idx * 35), Vector3(0.58, 0.58, 0.58), "LanternHQ") == null:
+			var glass := MeshInstance3D.new()
+			var glass_mesh := BoxMesh.new()
+			glass_mesh.size = Vector3(0.36, 0.48, 0.36)
+			glass.mesh = glass_mesh
+			glass.position = Vector3(0.0, 3.35, 0.0)
+			glass.material_override = _glass_material
+			root.add_child(glass)
 
-		var cap := MeshInstance3D.new()
-		var cap_mesh := CylinderMesh.new()
-		cap_mesh.top_radius = 0.03
-		cap_mesh.bottom_radius = 0.28
-		cap_mesh.height = 0.24
-		cap.mesh = cap_mesh
-		cap.position = Vector3(0.0, 3.72, 0.0)
-		cap.material_override = pole_mat
-		root.add_child(cap)
+			var cap := MeshInstance3D.new()
+			var cap_mesh := CylinderMesh.new()
+			cap_mesh.top_radius = 0.03
+			cap_mesh.bottom_radius = 0.28
+			cap_mesh.height = 0.24
+			cap.mesh = cap_mesh
+			cap.position = Vector3(0.0, 3.72, 0.0)
+			cap.material_override = pole_mat
+			root.add_child(cap)
 
 		var light := OmniLight3D.new()
 		light.position = Vector3(0.0, 3.35, 0.0)

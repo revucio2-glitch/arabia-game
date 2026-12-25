@@ -163,18 +163,27 @@ func _build_city_architecture() -> void:
 	_add_static_box(world_root, "LibraryWallLeft", Vector3(13, 3.0, -18), Vector3(6.0, 6.0, 1.6), _mat_sandstone_dark)
 	_add_static_box(world_root, "LibraryWallRight", Vector3(33, 3.0, -18), Vector3(15.0, 6.0, 1.6), _mat_sandstone_dark)
 
-	# Zentraler Brunnenplatz (Meister Karim)
-	_add_static_box(world_root, "CentralFountainBase", Vector3(0, 0.45, 0), Vector3(4.0, 0.9, 4.0), _mat_sandstone_dark)
-	_add_static_box(world_root, "CentralFountainWater", Vector3(0, 0.92, 0), Vector3(3.1, 0.12, 3.1), _mat_water)
+	# Zentraler Brunnenplatz (Meister Karim) – HQ Blender Hofbrunnen + Kollision
+	if ModelKitLoader.try_spawn(world_root, "caravanserai_fountain", Vector3(0, 0, 0), 0.0, Vector3(1.15, 1.15, 1.15), "CentralFountainHQ") == null:
+		_add_static_box(world_root, "CentralFountainBase", Vector3(0, 0.45, 0), Vector3(4.0, 0.9, 4.0), _mat_sandstone_dark)
+		_add_static_box(world_root, "CentralFountainWater", Vector3(0, 0.92, 0), Vector3(3.1, 0.12, 3.1), _mat_water)
+	else:
+		_add_invisible_collider(world_root, "CentralFountainCollider", Vector3(0, 0.55, 0), Vector3(4.6, 1.1, 4.6))
+
+	# Dekorative HQ-Sandstein-Torboegen an den Bezirks-Eingaengen & der Hauptgasse
+	ModelKitLoader.try_spawn(world_root, "sandstone_archway", Vector3(0, 0, 18.0), 0.0, Vector3(1.15, 1.15, 1.15), "Archway_MainSouth")
+	ModelKitLoader.try_spawn(world_root, "sandstone_archway", Vector3(-12.5, 0, 8.0), 90.0, Vector3(1.05, 1.05, 1.05), "Archway_Calligraphy")
+	ModelKitLoader.try_spawn(world_root, "sandstone_archway", Vector3(12.5, 0, 8.0), 90.0, Vector3(1.05, 1.05, 1.05), "Archway_Artisans")
+	ModelKitLoader.try_spawn(world_root, "sandstone_archway", Vector3(0, 0, -34.0), 0.0, Vector3(1.25, 1.25, 1.25), "Archway_BazaarGate")
 
 	# Schattenspendende Zedernholz-Pergolen entlang der Hauptgasse
 	for z_beam in [22.0, 14.0, -10.0, -20.0, -28.0]:
 		_add_static_box(world_root, "Pergola_%d" % int(z_beam), Vector3(0, 5.2, z_beam), Vector3(14.0, 0.35, 0.45), _mat_wood)
 
 	# Marktstaende (Layla in der Gasse, Yusuf am Basar-Vorplatz)
-	_build_market_stall(world_root, "StallLayla", Vector3(6.8, 0, 14.0), _mat_fabric_terracotta)
-	_build_market_stall(world_root, "StallYusuf", Vector3(-6.0, 0, -45.0), _mat_fabric_saffron)
-	_build_market_stall(world_root, "StallSpicesEast", Vector3(7.5, 0, -47.0), _mat_fabric_indigo)
+	_build_market_stall(world_root, "StallLayla", Vector3(6.8, 0, 14.0), _mat_fabric_terracotta, 180.0)
+	_build_market_stall(world_root, "StallYusuf", Vector3(-6.0, 0, -45.0), _mat_fabric_saffron, 0.0)
+	_build_market_stall(world_root, "StallSpicesEast", Vector3(7.5, 0, -47.0), _mat_fabric_indigo, 180.0)
 
 	# Oasen-Palmen in den Hoefen fuer realistisches Orient-Flair
 	for palm_pos in [
@@ -194,13 +203,28 @@ func _build_city_architecture() -> void:
 	_add_district_sign(world_root, Vector3(0, 4.4, -52), "السُّوقُ الكَبِيرُ\nRegion 2: Der grosse Basar (Einstieg)")
 
 
-func _build_market_stall(parent: Node3D, stall_name: String, pos: Vector3, awning_mat: Material) -> void:
+func _build_market_stall(parent: Node3D, stall_name: String, pos: Vector3, awning_mat: Material, rot_y_deg: float = 0.0) -> void:
 	var root := Node3D.new()
 	root.name = stall_name
 	root.position = pos
 	parent.add_child(root)
-	_add_static_box(root, "Counter", Vector3(0, 0.55, 0), Vector3(2.0, 1.1, 4.2), _mat_wood)
-	_add_static_box(root, "Awning", Vector3(0, 2.75, 0), Vector3(3.0, 0.16, 4.6), awning_mat)
+	if ModelKitLoader.try_spawn(root, "market_stall", Vector3.ZERO, rot_y_deg, Vector3.ONE, "MarketStallHQ") != null:
+		_add_invisible_collider(root, "CounterCollider", Vector3(0, 0.55, 0), Vector3(1.9, 1.1, 4.0))
+	else:
+		_add_static_box(root, "Counter", Vector3(0, 0.55, 0), Vector3(2.0, 1.1, 4.2), _mat_wood)
+		_add_static_box(root, "Awning", Vector3(0, 2.75, 0), Vector3(3.0, 0.16, 4.6), awning_mat)
+
+
+func _add_invisible_collider(parent: Node3D, col_name: String, pos: Vector3, size: Vector3) -> void:
+	var body := StaticBody3D.new()
+	body.name = col_name
+	body.position = pos
+	parent.add_child(body)
+	var col := CollisionShape3D.new()
+	var sh := BoxShape3D.new()
+	sh.size = size
+	col.shape = sh
+	body.add_child(col)
 
 
 func _build_palm_tree(parent: Node3D, pos: Vector3) -> void:
@@ -361,17 +385,18 @@ func _spawn_all_28_letter_tablets() -> void:
 		col.position = Vector3(0, 1.1, 0)
 		tablet.add_child(col)
 
-		var pedestal := MeshInstance3D.new()
-		var ped_mesh := BoxMesh.new()
-		ped_mesh.size = Vector3(0.9, 1.3, 0.45)
-		pedestal.mesh = ped_mesh
-		pedestal.position = Vector3(0, 0.65, 0)
-		pedestal.material_override = _mat_sandstone_dark
-		tablet.add_child(pedestal)
+		if ModelKitLoader.try_spawn(tablet, "letter_stele", Vector3.ZERO, 0.0, Vector3(0.95, 0.95, 0.95), "SteleHQ") == null:
+			var pedestal := MeshInstance3D.new()
+			var ped_mesh := BoxMesh.new()
+			ped_mesh.size = Vector3(0.9, 1.3, 0.45)
+			pedestal.mesh = ped_mesh
+			pedestal.position = Vector3(0, 0.65, 0)
+			pedestal.material_override = _mat_sandstone_dark
+			tablet.add_child(pedestal)
 
 		var glyph := Label3D.new()
 		glyph.text = String(data.get("form_isolated", "?"))
-		glyph.position = Vector3(0, 1.85, 0)
+		glyph.position = Vector3(0, 2.02, 0)
 		glyph.font_size = 128
 		glyph.pixel_size = 0.008
 		glyph.modulate = Color(1.0, 0.88, 0.45)

@@ -506,7 +506,7 @@
       dialog.addEventListener("pointerdown", (e) => { pressedOutside = isOut(e); });
       dialog.addEventListener("pointerup", (e) => { if (pressedOutside && isOut(e)) dialog.close(); });
     }
-    dialog.addEventListener("close", () => { stopSpeechRecognition(); dialog.returnValue = ""; state.keys.clear(); resetJoystick(); });
+    dialog.addEventListener("close", () => { stopSpeechRecognition(); if (typeof stop3DViewer === "function") stop3DViewer(); dialog.returnValue = ""; state.keys.clear(); resetJoystick(); });
     window.addEventListener("blur", () => { state.keys.clear(); resetJoystick(); dragging = false; });
 
     function openDialogSafe() {

@@ -64,9 +64,10 @@ func _build_great_bazaar() -> void:
 		_add_market_stall(root, "BazaarWest_%d" % i, Vector3(-13.5, 0, z_row), _pbr(colors[i], 0.93))
 		_add_market_stall(root, "BazaarEast_%d" % i, Vector3(13.5, 0, z_row), _pbr(colors[(i + 2) % 4], 0.93))
 
-	# Basar-Brunnen in der Platzmitte
-	_add_box(root, "BazaarFountainBase", Vector3(0, 0.45, -66), Vector3(4.2, 0.9, 4.2), _mat_sandstone_dark)
-	_add_box(root, "BazaarFountainWater", Vector3(0, 0.92, -66), Vector3(3.3, 0.12, 3.3), _mat_water)
+	# Basar-Brunnen in der Platzmitte – HQ Blender Hofbrunnen
+	if ModelKitLoader.try_spawn(root, "caravanserai_fountain", Vector3(0, 0, -66), 0.0, Vector3(1.15, 1.15, 1.15), "BazaarFountainHQ") == null:
+		_add_box(root, "BazaarFountainBase", Vector3(0, 0.45, -66), Vector3(4.2, 0.9, 4.2), _mat_sandstone_dark)
+		_add_box(root, "BazaarFountainWater", Vector3(0, 0.92, -66), Vector3(3.3, 0.12, 3.3), _mat_water)
 
 	# Teppichhaendler Hakim (A2 Verhandeln)
 	_spawn_npc(root, "NPC_Hakim", Vector3(-9.5, 0, -64.0), "dlg_hakim_bargain", "Haendler Hakim", "التَّاجِرُ حَكِيم", Color(0.68, 0.22, 0.18))
@@ -156,17 +157,19 @@ func _build_desert_of_secrets() -> void:
 	# Karawanenposten & Karawanenfuehrerin Mariam
 	_spawn_npc(root, "NPC_Mariam", Vector3(-4.0, 0, -98.0), "dlg_mariam_desert", "Karawanenfuehrerin Mariam", "مَرْيَمُ قَائِدَةُ القَافِلَةِ", Color(0.18, 0.36, 0.56))
 
-	# Alter Wuestenbrunnen (البِئْرُ القَدِيمَةُ) + arabischer Wegweiser-Stein
-	_add_box(root, "AncientWellBase", Vector3(0, 0.6, -116), Vector3(3.0, 1.2, 3.0), _mat_sandstone_dark)
-	_add_box(root, "AncientWellWater", Vector3(0, 1.05, -116), Vector3(2.0, 0.2, 2.0), _mat_water)
-	_add_sign(root, Vector3(0, 3.0, -116), "البِئْرُ القَدِيمَةُ\nHinweis: اِتَّجِهْ شَمَالًا عِنْدَ البِئْرِ (Geh am Brunnen nach Norden)")
+	# Alter Wuestenbrunnen (البِئْرُ القَدِيمَةُ) – HQ Blender Brunnen
+	if ModelKitLoader.try_spawn(root, "desert_well", Vector3(0, 0, -116), 25.0, Vector3(1.2, 1.2, 1.2), "AncientWellHQ") == null:
+		_add_box(root, "AncientWellBase", Vector3(0, 0.6, -116), Vector3(3.0, 1.2, 3.0), _mat_sandstone_dark)
+		_add_box(root, "AncientWellWater", Vector3(0, 1.05, -116), Vector3(2.0, 0.2, 2.0), _mat_water)
+	_add_sign(root, Vector3(0, 3.4, -116), "البِئْرُ القَدِيمَةُ\nHinweis: اِتَّجِهْ شَمَالًا عِنْدَ البِئْرِ (Geh am Brunnen nach Norden)")
 
 	# Versteckte Schatztruhe genau NOERDLICH des Brunnens (z = -136)
 	_spawn_treasure_chest(root, Vector3(0, 0, -136))
 
-	# Sternenruinen & Astronom Hassan (Wurzel-Pruefung B1)
+	# Sternenruinen & Astronom Hassan (Wurzel-Pruefung B1) – HQ Blender Saeulen
 	for rx in [-12.0, -6.0, 6.0, 12.0]:
-		_add_box(root, "RuinPillar_%d" % int(rx), Vector3(rx, 2.8, -152), Vector3(1.4, 5.6, 1.4), _mat_sandstone_dark)
+		if ModelKitLoader.try_spawn(root, "star_ruin_pillar", Vector3(rx, 0.0, -152), rx * 10.0, Vector3(1.15, 1.15, 1.15), "RuinPillarHQ_%d" % int(rx)) == null:
+			_add_box(root, "RuinPillar_%d" % int(rx), Vector3(rx, 2.8, -152), Vector3(1.4, 5.6, 1.4), _mat_sandstone_dark)
 	_spawn_npc(root, "NPC_Hassan", Vector3(-6.0, 0, -150), "dlg_hassan_ruins", "Astronom Hassan", "الفَلَكِيُّ حَسَن", Color(0.24, 0.22, 0.46))
 
 	# 3. Sprachraetsel-Tor am Nordende der Wueste: وَاحَة (Oase) -> Weg zum Palast des Wissens
@@ -187,16 +190,17 @@ func _spawn_cooking_station(parent: Node3D, pos: Vector3) -> void:
 	col.position = Vector3(0, 1.0, 0)
 	station.add_child(col)
 
-	_add_box(station, "Hearth", Vector3(0, 0.55, 0), Vector3(2.2, 1.1, 1.4), _mat_sandstone_dark)
-	var pot := MeshInstance3D.new()
-	var cm := CylinderMesh.new()
-	cm.top_radius = 0.42
-	cm.bottom_radius = 0.36
-	cm.height = 0.45
-	pot.mesh = cm
-	pot.position = Vector3(0, 1.32, 0)
-	pot.material_override = _mat_gold
-	station.add_child(pot)
+	if ModelKitLoader.try_spawn(station, "oasis_hearth", Vector3.ZERO, 0.0, Vector3(1.15, 1.15, 1.15), "OasisHearthHQ") == null:
+		_add_box(station, "Hearth", Vector3(0, 0.55, 0), Vector3(2.2, 1.1, 1.4), _mat_sandstone_dark)
+		var pot := MeshInstance3D.new()
+		var cm := CylinderMesh.new()
+		cm.top_radius = 0.42
+		cm.bottom_radius = 0.36
+		cm.height = 0.45
+		pot.mesh = cm
+		pot.position = Vector3(0, 1.32, 0)
+		pot.material_override = _mat_gold
+		station.add_child(pot)
 
 	_add_sign(station, Vector3(0, 2.4, 0), "المَطْبَخُ\nArabische Kochstelle [E]")
 
@@ -284,17 +288,18 @@ func _spawn_treasure_chest(parent: Node3D, pos: Vector3) -> void:
 	col.position = Vector3(0, 0.8, 0)
 	chest.add_child(col)
 
-	_add_box(chest, "ChestBase", Vector3(0, 0.4, 0), Vector3(1.4, 0.8, 0.95), _mat_wood)
 	var lid_hinge := Node3D.new()
 	lid_hinge.position = Vector3(0, 0.8, -0.45)
 	chest.add_child(lid_hinge)
-	var lid := MeshInstance3D.new()
-	var lm := BoxMesh.new()
-	lm.size = Vector3(1.42, 0.28, 0.96)
-	lid.mesh = lm
-	lid.position = Vector3(0, 0.14, 0.45)
-	lid.material_override = _mat_gold
-	lid_hinge.add_child(lid)
+	if ModelKitLoader.try_spawn(chest, "treasure_chest", Vector3.ZERO, 0.0, Vector3(1.15, 1.15, 1.15), "TreasureChestHQ") == null:
+		_add_box(chest, "ChestBase", Vector3(0, 0.4, 0), Vector3(1.4, 0.8, 0.95), _mat_wood)
+		var lid := MeshInstance3D.new()
+		var lm := BoxMesh.new()
+		lm.size = Vector3(1.42, 0.28, 0.96)
+		lid.mesh = lm
+		lid.position = Vector3(0, 0.14, 0.45)
+		lid.material_override = _mat_gold
+		lid_hinge.add_child(lid)
 
 	_add_sign(chest, Vector3(0, 2.1, 0), "صُنْدُوقُ الكَنْزِ\nSchatztruhe [E]")
 	chest.setup_lid(lid_hinge)
@@ -314,9 +319,10 @@ func _spawn_waha_gate(parent: Node3D, pos: Vector3) -> void:
 
 	_add_box(gate, "WahaWallWest", Vector3(-31.0, 3.2, 0), Vector3(52.0, 6.4, 2.0), _mat_sandstone_dark)
 	_add_box(gate, "WahaWallEast", Vector3(31.0, 3.2, 0), Vector3(52.0, 6.4, 2.0), _mat_sandstone_dark)
-	_add_box(gate, "PillarL", Vector3(-4.0, 3.2, 0), Vector3(2.4, 6.4, 1.8), _mat_sandstone_dark)
-	_add_box(gate, "PillarR", Vector3(4.0, 3.2, 0), Vector3(2.4, 6.4, 1.8), _mat_sandstone_dark)
-	_add_box(gate, "Arch", Vector3(0, 5.6, 0), Vector3(10.6, 1.4, 2.0), _mat_sandstone)
+	if ModelKitLoader.try_spawn(gate, "sandstone_archway", Vector3(0, 0, 0), 0.0, Vector3(1.32, 1.15, 1.35), "WahaArchHQ") == null:
+		_add_box(gate, "PillarL", Vector3(-4.0, 3.2, 0), Vector3(2.4, 6.4, 1.8), _mat_sandstone_dark)
+		_add_box(gate, "PillarR", Vector3(4.0, 3.2, 0), Vector3(2.4, 6.4, 1.8), _mat_sandstone_dark)
+		_add_box(gate, "Arch", Vector3(0, 5.6, 0), Vector3(10.6, 1.4, 2.0), _mat_sandstone)
 
 	var l_hinge := Node3D.new()
 	l_hinge.position = Vector3(-2.6, 0, 0)
@@ -391,8 +397,10 @@ func _add_market_stall(parent: Node3D, sname: String, pos: Vector3, awning_mat: 
 	st.name = sname
 	st.position = pos
 	parent.add_child(st)
-	_add_box(st, "Counter", Vector3(0, 0.55, 0), Vector3(2.2, 1.1, 4.2), _mat_wood)
-	_add_box(st, "Awning", Vector3(0, 2.75, 0), Vector3(3.2, 0.16, 4.6), awning_mat)
+	var rot_deg := 180.0 if pos.x > 0.0 else 0.0
+	if ModelKitLoader.try_spawn(st, "market_stall", Vector3.ZERO, rot_deg, Vector3.ONE, "MarketStallHQ") == null:
+		_add_box(st, "Counter", Vector3(0, 0.55, 0), Vector3(2.2, 1.1, 4.2), _mat_wood)
+		_add_box(st, "Awning", Vector3(0, 2.75, 0), Vector3(3.2, 0.16, 4.6), awning_mat)
 
 
 func _add_palm(parent: Node3D, pos: Vector3) -> void:
