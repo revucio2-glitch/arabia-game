@@ -8829,6 +8829,1878 @@
       "grammar_note_de": "",
       "audio_id": "voc_v12_salam_daim",
       "arabic_unvocalized": "دائم"
+    },
+    {
+      "id": "voc_v15_mina",
+      "cefr": "A2",
+      "region_id": "hafen_der_seefahrer",
+      "category": "Seefahrt",
+      "arabic_vocalized": "مِينَاءٌ",
+      "german": "Hafen",
+      "transliteration": "mīnāʾun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "و ن ي",
+      "plural_ar": "مَوَانِئُ",
+      "example_ar_vocalized": "تَرْسُو السُّفُنُ فِي المِينَاءِ القَدِيمِ.",
+      "example_de": "Die Schiffe ankern im alten Hafen.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_mina",
+      "arabic_unvocalized": "ميناء"
+    },
+    {
+      "id": "voc_v15_bahhar",
+      "cefr": "A2",
+      "region_id": "hafen_der_seefahrer",
+      "category": "Seefahrt",
+      "arabic_vocalized": "بَحَّارٌ",
+      "german": "Seemann / Seefahrer",
+      "transliteration": "baḥḥārun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ب ح ر",
+      "plural_ar": "بَحَّارَةٌ",
+      "example_ar_vocalized": "يَعْرِفُ البَحَّارُ طَرِيقَ البَحْرِ.",
+      "example_de": "Der Seefahrer kennt den Weg ueber das Meer.",
+      "grammar_note_de": "Wortfamilie ب ح ر (بَحْرٌ Meer, بَحَّارٌ Seefahrer).",
+      "audio_id": "voc_v15_bahhar",
+      "arabic_unvocalized": "بحار"
+    },
+    {
+      "id": "voc_v15_qubtan",
+      "cefr": "A2",
+      "region_id": "hafen_der_seefahrer",
+      "category": "Seefahrt",
+      "arabic_vocalized": "قُبْطَانٌ",
+      "german": "Kapitaen",
+      "transliteration": "qubṭānun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "",
+      "plural_ar": "قَبَاطِنَةٌ",
+      "example_ar_vocalized": "يُحَيِّي القُبْطَانُ طَارِقُ المُسَافِرِينَ.",
+      "example_de": "Kapitaen Tariq begruesst die Reisenden.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_qubtan",
+      "arabic_unvocalized": "قبطان"
+    },
+    {
+      "id": "voc_v15_shira",
+      "cefr": "A2",
+      "region_id": "hafen_der_seefahrer",
+      "category": "Seefahrt",
+      "arabic_vocalized": "شِرَاعٌ",
+      "german": "Segel",
+      "transliteration": "širāʿun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ش ر ع",
+      "plural_ar": "أَشْرِعَةٌ",
+      "example_ar_vocalized": "يَمْلَأُ الرِّيحُ الشِّرَاعَ الأَبْيَضَ.",
+      "example_de": "Der Wind fuellt das weisse Segel.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_shira",
+      "arabic_unvocalized": "شراع"
+    },
+    {
+      "id": "voc_v15_mirsa",
+      "cefr": "B1",
+      "region_id": "hafen_der_seefahrer",
+      "category": "Seefahrt",
+      "arabic_vocalized": "مِرْسَاةٌ",
+      "german": "Anker",
+      "transliteration": "mirsātun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ر س و",
+      "plural_ar": "مَرَاسٍ",
+      "example_ar_vocalized": "رَفَعَ البَحَّارَةُ المِرْسَاةَ قَبْلَ الإِبْحَارِ.",
+      "example_de": "Die Seeleute lichteten den Anker vor dem Auslaufen.",
+      "grammar_note_de": "Werkzeugnomen (مِفْعَالَة) zur Wurzel ر س و (ankern).",
+      "audio_id": "voc_v15_mirsa",
+      "arabic_unvocalized": "مرساة"
+    },
+    {
+      "id": "voc_v15_mawja",
+      "cefr": "A2",
+      "region_id": "hafen_der_seefahrer",
+      "category": "Seefahrt",
+      "arabic_vocalized": "مَوْجَةٌ",
+      "german": "Welle",
+      "transliteration": "mawǧatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "م و ج",
+      "plural_ar": "أَمْوَاجٌ",
+      "example_ar_vocalized": "الأَمْوَاجُ هَادِئَةٌ هَذَا الصَّبَاحَ.",
+      "example_de": "Die Wellen sind heute Morgen ruhig.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_mawja",
+      "arabic_unvocalized": "موجة"
+    },
+    {
+      "id": "voc_v15_shati",
+      "cefr": "A1",
+      "region_id": "hafen_der_seefahrer",
+      "category": "Seefahrt",
+      "arabic_vocalized": "شَاطِئٌ",
+      "german": "Kueste / Strand",
+      "transliteration": "šāṭiʾun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ش ط أ",
+      "plural_ar": "شَوَاطِئُ",
+      "example_ar_vocalized": "نَمْشِي عَلَى الشَّاطِئِ عِنْدَ الغُرُوبِ.",
+      "example_de": "Wir spazieren bei Sonnenuntergang am Strand.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_shati",
+      "arabic_unvocalized": "شاطئ"
+    },
+    {
+      "id": "voc_v15_jazira",
+      "cefr": "A2",
+      "region_id": "hafen_der_seefahrer",
+      "category": "Seefahrt",
+      "arabic_vocalized": "جَزِيرَةٌ",
+      "german": "Insel",
+      "transliteration": "ǧazīratun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ج ز ر",
+      "plural_ar": "جُزُرٌ",
+      "example_ar_vocalized": "أَبْحَرَتِ السَّفِينَةُ نَحْوَ الجَزِيرَةِ البَعِيدَةِ.",
+      "example_de": "Das Schiff segelte zur fernen Insel.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_jazira",
+      "arabic_unvocalized": "جزيرة"
+    },
+    {
+      "id": "voc_v15_markab",
+      "cefr": "A2",
+      "region_id": "hafen_der_seefahrer",
+      "category": "Seefahrt",
+      "arabic_vocalized": "مَرْكَبٌ",
+      "german": "Boot / Segelboot",
+      "transliteration": "markabun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ر ك ب",
+      "plural_ar": "مَرَاكِبُ",
+      "example_ar_vocalized": "هَذَا المَرْكَبُ الخَشَبِيُّ سَرِيعٌ.",
+      "example_de": "Dieses Holzboot ist schnell.",
+      "grammar_note_de": "Wortfamilie ر ك ب (رَكِبَ reiten/fahren, مَرْكَبٌ Boot).",
+      "audio_id": "voc_v15_markab",
+      "arabic_unvocalized": "مركب"
+    },
+    {
+      "id": "voc_v15_milaha",
+      "cefr": "B1",
+      "region_id": "hafen_der_seefahrer",
+      "category": "Seefahrt",
+      "arabic_vocalized": "مِلَاحَةٌ",
+      "german": "Navigation / Seefahrt",
+      "transliteration": "milāḥatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "م ل ح",
+      "plural_ar": "",
+      "example_ar_vocalized": "تَعَلَّمْنَا فَنَّ المِلَاحَةِ بِالبُوصَلَةِ.",
+      "example_de": "Wir lernten die Kunst der Navigation mit dem Kompass.",
+      "grammar_note_de": "Verwandt mit مِلْحٌ (Salz -> Salzwasser/Seefahrt).",
+      "audio_id": "voc_v15_milaha",
+      "arabic_unvocalized": "ملاحة"
+    },
+    {
+      "id": "voc_v15_busala",
+      "cefr": "A2",
+      "region_id": "hafen_der_seefahrer",
+      "category": "Seefahrt",
+      "arabic_vocalized": "بُوصَلَةٌ",
+      "german": "Kompass",
+      "transliteration": "būṣalatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "",
+      "plural_ar": "بُوصَلَاتٌ",
+      "example_ar_vocalized": "تُشِيرُ البُوصَلَةُ دَائِمًا إِلَى الشَّمَالِ.",
+      "example_de": "Der Kompass zeigt immer nach Norden.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_busala",
+      "arabic_unvocalized": "بوصلة"
+    },
+    {
+      "id": "voc_v15_habl",
+      "cefr": "A2",
+      "region_id": "hafen_der_seefahrer",
+      "category": "Seefahrt",
+      "arabic_vocalized": "حَبْلٌ",
+      "german": "Seil / Tau",
+      "transliteration": "ḥablun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ح ب ل",
+      "plural_ar": "حِبَالٌ",
+      "example_ar_vocalized": "شَدَّ البَحَّارُ حَبْلَ الشِّرَاعِ.",
+      "example_de": "Der Seemann zog das Segeltau fest.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_habl",
+      "arabic_unvocalized": "حبل"
+    },
+    {
+      "id": "voc_v15_shabaka",
+      "cefr": "A2",
+      "region_id": "hafen_der_seefahrer",
+      "category": "Seefahrt",
+      "arabic_vocalized": "شَبَكَةٌ",
+      "german": "Netz / Fischernetz",
+      "transliteration": "šabakatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ش ب ك",
+      "plural_ar": "شِبَاكٌ",
+      "example_ar_vocalized": "يُصْلِحُ الصَّيَّادُ الشَّبَكَةَ عَلَى الرَّصِيفِ.",
+      "example_de": "Der Fischer repariert das Netz am Kai.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_shabaka",
+      "arabic_unvocalized": "شبكة"
+    },
+    {
+      "id": "voc_v15_rasif",
+      "cefr": "B1",
+      "region_id": "hafen_der_seefahrer",
+      "category": "Seefahrt",
+      "arabic_vocalized": "رَصِيفٌ",
+      "german": "Kai / Pier / Gehweg",
+      "transliteration": "raṣīfun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ر ص ف",
+      "plural_ar": "أَرْصِفَةٌ",
+      "example_ar_vocalized": "تَتَجَمَّعُ الصَّنَادِيقُ عَلَى رَصِيفِ المِينَاءِ.",
+      "example_de": "Die Kisten stapeln sich am Hafen-Kai.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_rasif",
+      "arabic_unvocalized": "رصيف"
+    },
+    {
+      "id": "voc_v15_sunduq",
+      "cefr": "A1",
+      "region_id": "hafen_der_seefahrer",
+      "category": "Handel",
+      "arabic_vocalized": "صُنْدُوقٌ",
+      "german": "Kiste / Truhe",
+      "transliteration": "ṣundūqun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ص ن د ق",
+      "plural_ar": "صَنَادِيقُ",
+      "example_ar_vocalized": "الصُّنْدُوقُ مَمْلُوءٌ بِالتَّوَابِلِ.",
+      "example_de": "Die Kiste ist voller Gewuerze.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_sunduq",
+      "arabic_unvocalized": "صندوق"
+    },
+    {
+      "id": "voc_v15_tawabil",
+      "cefr": "A2",
+      "region_id": "der_grosse_basar",
+      "category": "Handel",
+      "arabic_vocalized": "تَوَابِلُ",
+      "german": "Gewuerze",
+      "transliteration": "tawābilu",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ت ب ل",
+      "plural_ar": "تَوَابِلُ",
+      "example_ar_vocalized": "رَائِحَةُ التَّوَابِلِ تَمْلَأُ السُّوقَ.",
+      "example_de": "Der Duft der Gewuerze fuellt den Basar.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_tawabil",
+      "arabic_unvocalized": "توابل"
+    },
+    {
+      "id": "voc_v15_bidaa",
+      "cefr": "B1",
+      "region_id": "hafen_der_seefahrer",
+      "category": "Handel",
+      "arabic_vocalized": "بِضَاعَةٌ",
+      "german": "Ware / Fracht",
+      "transliteration": "biḍāʿatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ب ض ع",
+      "plural_ar": "بَضَائِعُ",
+      "example_ar_vocalized": "وَصَلَتِ البِضَاعَةُ الجَدِيدَةُ بَحْرًا.",
+      "example_de": "Die neue Ware kam auf dem Seeweg an.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_bidaa",
+      "arabic_unvocalized": "بضاعة"
+    },
+    {
+      "id": "voc_v15_abhar",
+      "cefr": "B1",
+      "region_id": "hafen_der_seefahrer",
+      "category": "Seefahrt",
+      "arabic_vocalized": "أَبْحَرَ",
+      "german": "in See stechen / absegeln",
+      "transliteration": "abḥara",
+      "part_of_speech": "verb",
+      "gender": "none",
+      "root_ar": "ب ح ر",
+      "plural_ar": "",
+      "example_ar_vocalized": "أَبْحَرَ القُبْطَانُ عِنْدَ الفَجْرِ.",
+      "example_de": "Der Kapitaen stach im Morgengrauen in See.",
+      "grammar_note_de": "Verb Stamm IV aus ب ح ر (Meer).",
+      "audio_id": "voc_v15_abhar",
+      "arabic_unvocalized": "أبحر"
+    },
+    {
+      "id": "voc_v15_nawras",
+      "cefr": "A2",
+      "region_id": "hafen_der_seefahrer",
+      "category": "Natur",
+      "arabic_vocalized": "نَوْرَسٌ",
+      "german": "Moewe",
+      "transliteration": "nawrasun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "",
+      "plural_ar": "نَوَارِسُ",
+      "example_ar_vocalized": "يَطِيرُ النَّوْرَسُ فَوْقَ المَنَارَةِ.",
+      "example_de": "Die Moewe fliegt ueber den Leuchtturm.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_nawras",
+      "arabic_unvocalized": "نورس"
+    },
+    {
+      "id": "voc_v15_lulu",
+      "cefr": "A2",
+      "region_id": "hafen_der_seefahrer",
+      "category": "Handel",
+      "arabic_vocalized": "لُؤْلُؤٌ",
+      "german": "Perlen",
+      "transliteration": "luʾluʾun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "",
+      "plural_ar": "لَآلِئُ",
+      "example_ar_vocalized": "غَاصَ البَحَّارُ بَحْثًا عَنِ اللُّؤْلُؤِ.",
+      "example_de": "Der Seemann tauchte auf der Suche nach Perlen.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_lulu",
+      "arabic_unvocalized": "لؤلؤ"
+    },
+    {
+      "id": "voc_v15_marjan",
+      "cefr": "B1",
+      "region_id": "hafen_der_seefahrer",
+      "category": "Natur",
+      "arabic_vocalized": "مَرْجَانٌ",
+      "german": "Koralle",
+      "transliteration": "marǧānun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "",
+      "plural_ar": "",
+      "example_ar_vocalized": "يَلْمَعُ المَرْجَانُ الأَحْمَرُ تَحْتَ المَاءِ.",
+      "example_de": "Die rote Koralle glitzert unter Wasser.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_marjan",
+      "arabic_unvocalized": "مرجان"
+    },
+    {
+      "id": "voc_v15_asifa",
+      "cefr": "B1",
+      "region_id": "hafen_der_seefahrer",
+      "category": "Wetter",
+      "arabic_vocalized": "عَاصِفَةٌ",
+      "german": "Sturm",
+      "transliteration": "ʿāṣifatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ع ص ف",
+      "plural_ar": "عَوَاصِفُ",
+      "example_ar_vocalized": "عَبَرَتِ السَّفِينَةُ العَاصِفَةَ بِسَلَامٍ.",
+      "example_de": "Das Schiff durchquerte den Sturm sicher.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_asifa",
+      "arabic_unvocalized": "عاصفة"
+    },
+    {
+      "id": "voc_v15_nasim",
+      "cefr": "B1",
+      "region_id": "hafen_der_seefahrer",
+      "category": "Wetter",
+      "arabic_vocalized": "نَسِيمٌ",
+      "german": "Brise / sanfter Wind",
+      "transliteration": "nasīmun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ن س م",
+      "plural_ar": "نَسَائِمُ",
+      "example_ar_vocalized": "نَسِيمُ البَحْرِ عَلِيلٌ وَمُنْعِشٌ.",
+      "example_de": "Die Meeresbrise ist mild und erfrischend.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_nasim",
+      "arabic_unvocalized": "نسيم"
+    },
+    {
+      "id": "voc_v15_ufuq",
+      "cefr": "B1",
+      "region_id": "hafen_der_seefahrer",
+      "category": "Natur",
+      "arabic_vocalized": "أُفُقٌ",
+      "german": "Horizont",
+      "transliteration": "ufuqun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "أ ف ق",
+      "plural_ar": "آفَاقٌ",
+      "example_ar_vocalized": "تَغْرُبُ الشَّمْسُ خَلْفَ الأُفُقِ.",
+      "example_de": "Die Sonne geht hinter dem Horizont unter.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_ufuq",
+      "arabic_unvocalized": "أفق"
+    },
+    {
+      "id": "voc_v15_khalij",
+      "cefr": "B1",
+      "region_id": "hafen_der_seefahrer",
+      "category": "Geografie",
+      "arabic_vocalized": "خَلِيجٌ",
+      "german": "Bucht / Golf",
+      "transliteration": "ḫalīǧun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "خ ل ج",
+      "plural_ar": "خُلْجَانٌ",
+      "example_ar_vocalized": "تَحْمِي الجِبَالُ الخَلِيجَ مِنَ الرِّيَاحِ.",
+      "example_de": "Die Berge schuetzen die Bucht vor Winden.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_khalij",
+      "arabic_unvocalized": "خليج"
+    },
+    {
+      "id": "voc_v15_asturlab",
+      "cefr": "B2",
+      "region_id": "sternen_observatorium",
+      "category": "Astronomie",
+      "arabic_vocalized": "أَسْطُرْلَابٌ",
+      "german": "Astrolabium",
+      "transliteration": "asṭurlābun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "",
+      "plural_ar": "أَسْطُرْلَابَاتٌ",
+      "example_ar_vocalized": "يَقِيسُ الفَلَكِيُّ ارْتِفَاعَ النُّجُومِ بِالأَسْطُرْلَابِ.",
+      "example_de": "Der Astronom misst die Sternhoehe mit dem Astrolabium.",
+      "grammar_note_de": "Zentrales Praezisionsinstrument der arabischen Astronomie.",
+      "audio_id": "voc_v15_asturlab",
+      "arabic_unvocalized": "أسطرلاب"
+    },
+    {
+      "id": "voc_v15_marsad",
+      "cefr": "B1",
+      "region_id": "sternen_observatorium",
+      "category": "Astronomie",
+      "arabic_vocalized": "مَرْصَدٌ",
+      "german": "Observatorium / Sternwarte",
+      "transliteration": "marṣadun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ر ص د",
+      "plural_ar": "مَرَاصِدُ",
+      "example_ar_vocalized": "نَتَأَمَّلُ السَّمَاءَ مِنْ مَرْصَدِ الجَبَلِ.",
+      "example_de": "Wir betrachten den Himmel vom Berg-Observatorium.",
+      "grammar_note_de": "Ortsnomen (مَفْعَل) aus ر ص د (beobachten).",
+      "audio_id": "voc_v15_marsad",
+      "arabic_unvocalized": "مرصد"
+    },
+    {
+      "id": "voc_v15_kawkab",
+      "cefr": "B1",
+      "region_id": "sternen_observatorium",
+      "category": "Astronomie",
+      "arabic_vocalized": "كَوْكَبٌ",
+      "german": "Planet",
+      "transliteration": "kawkabun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ك و ك ب",
+      "plural_ar": "كَوَاكِبُ",
+      "example_ar_vocalized": "يَدُورُ الكَوْكَبُ حَوْلَ الشَّمْسِ.",
+      "example_de": "Der Planet kreist um die Sonne.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_kawkab",
+      "arabic_unvocalized": "كوكب"
+    },
+    {
+      "id": "voc_v15_majarra",
+      "cefr": "B2",
+      "region_id": "sternen_observatorium",
+      "category": "Astronomie",
+      "arabic_vocalized": "مَجَرَّةٌ",
+      "german": "Galaxie / Milchstrasse",
+      "transliteration": "maǧarratun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ج ر ر",
+      "plural_ar": "مَجَرَّاتٌ",
+      "example_ar_vocalized": "تَظْهَرُ المَجَرَّةُ بِوُضُوحٍ فِي السَّمَاءِ الصَّافِيَةِ.",
+      "example_de": "Die Milchstrasse erscheint klar am reinen Himmel.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_majarra",
+      "arabic_unvocalized": "مجرة"
+    },
+    {
+      "id": "voc_v15_madar",
+      "cefr": "B2",
+      "region_id": "sternen_observatorium",
+      "category": "Astronomie",
+      "arabic_vocalized": "مَدَارٌ",
+      "german": "Umlaufbahn / Orbit",
+      "transliteration": "madārun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "د و ر",
+      "plural_ar": "مَدَارَاتٌ",
+      "example_ar_vocalized": "لِكُلِّ كَوْكَبٍ مَدَارٌ دَقِيقٌ.",
+      "example_de": "Jeder Planet hat eine praezise Umlaufbahn.",
+      "grammar_note_de": "Wortfamilie د و ر (دَارَ kreisen, مَدَارٌ Bahn).",
+      "audio_id": "voc_v15_madar",
+      "arabic_unvocalized": "مدار"
+    },
+    {
+      "id": "voc_v15_falak",
+      "cefr": "B2",
+      "region_id": "sternen_observatorium",
+      "category": "Astronomie",
+      "arabic_vocalized": "فَلَكٌ",
+      "german": "Himmelsbahn / Kosmos",
+      "transliteration": "falakun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ف ل ك",
+      "plural_ar": "أَفْلَاكٌ",
+      "example_ar_vocalized": "عِلْمُ الفَلَكِ مِنَ العُلُومِ العَرِيقَةِ.",
+      "example_de": "Die Astronomie gehoert zu den ehrwuerdigen Wissenschaften.",
+      "grammar_note_de": "Wortfamilie ف ل ك (فَلَكِيٌّ Astronom).",
+      "audio_id": "voc_v15_falak",
+      "arabic_unvocalized": "فلك"
+    },
+    {
+      "id": "voc_v15_kawn",
+      "cefr": "B2",
+      "region_id": "sternen_observatorium",
+      "category": "Astronomie",
+      "arabic_vocalized": "كَوْنٌ",
+      "german": "Universum / Kosmos",
+      "transliteration": "kawnun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ك و ن",
+      "plural_ar": "أَكْوَانٌ",
+      "example_ar_vocalized": "يَتَأَمَّلُ العُلَمَاءُ أَسْرَارَ الكَوْنِ.",
+      "example_de": "Die Gelehrten erforschen die Geheimnisse des Universums.",
+      "grammar_note_de": "Wortfamilie ك و ن (كَانَ sein, مَكَانٌ Ort).",
+      "audio_id": "voc_v15_kawn",
+      "arabic_unvocalized": "كون"
+    },
+    {
+      "id": "voc_v15_shihab",
+      "cefr": "B1",
+      "region_id": "sternen_observatorium",
+      "category": "Astronomie",
+      "arabic_vocalized": "شِهَابٌ",
+      "german": "Sternschnuppe / Meteor",
+      "transliteration": "šihābun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ش ه ب",
+      "plural_ar": "شُهُبٌ",
+      "example_ar_vocalized": "مَرَّ شِهَابٌ مُضِيءٌ فِي السَّمَاءِ.",
+      "example_de": "Eine leuchtende Sternschnuppe zog ueber den Himmel.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_shihab",
+      "arabic_unvocalized": "شهاب"
+    },
+    {
+      "id": "voc_v15_burj",
+      "cefr": "B1",
+      "region_id": "sternen_observatorium",
+      "category": "Astronomie",
+      "arabic_vocalized": "بُرْجٌ",
+      "german": "Turm / Sternbild",
+      "transliteration": "burǧun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ب ر ج",
+      "plural_ar": "أَبْرَاجٌ",
+      "example_ar_vocalized": "رَسَمْنَا أَبْرَاجَ السَّمَاءِ عَلَى الخَرِيطَةِ.",
+      "example_de": "Wir zeichneten die Sternbilder auf die Karte.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_burj",
+      "arabic_unvocalized": "برج"
+    },
+    {
+      "id": "voc_v15_kusuf",
+      "cefr": "C1",
+      "region_id": "sternen_observatorium",
+      "category": "Astronomie",
+      "arabic_vocalized": "كُسُوفٌ",
+      "german": "Sonnenfinsternis",
+      "transliteration": "kusūfun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ك س ف",
+      "plural_ar": "",
+      "example_ar_vocalized": "حَسَبَ العَالِمُ مَوْعِدَ الكُسُوفِ بِدِقَّةٍ.",
+      "example_de": "Der Gelehrte berechnete den Zeitpunkt der Sonnenfinsternis genau.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_kusuf",
+      "arabic_unvocalized": "كسوف"
+    },
+    {
+      "id": "voc_v15_khusuf",
+      "cefr": "C1",
+      "region_id": "sternen_observatorium",
+      "category": "Astronomie",
+      "arabic_vocalized": "خُسُوفٌ",
+      "german": "Mondfinsternis",
+      "transliteration": "ḫusūfun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "خ س ف",
+      "plural_ar": "",
+      "example_ar_vocalized": "يَحْدُثُ الخُسُوفُ عِنْدَمَا يَخْتَفِي القَمَرُ فِي ظِلِّ الأَرْضِ.",
+      "example_de": "Eine Mondfinsternis geschieht im Erdschatten.",
+      "grammar_note_de": "Minimalpaar zu كُسُوفٌ (Sonnenfinsternis): خ vs. ك.",
+      "audio_id": "voc_v15_khusuf",
+      "arabic_unvocalized": "خسوف"
+    },
+    {
+      "id": "voc_v15_qutb",
+      "cefr": "B2",
+      "region_id": "sternen_observatorium",
+      "category": "Astronomie",
+      "arabic_vocalized": "قُطْبٌ",
+      "german": "Pol / Polarstern",
+      "transliteration": "quṭbun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ق ط ب",
+      "plural_ar": "أَقْطَابٌ",
+      "example_ar_vocalized": "نَجْمُ القُطْبِ يَدُلُّ عَلَى الشَّمَالِ.",
+      "example_de": "Der Polarstern weist nach Norden.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_qutb",
+      "arabic_unvocalized": "قطب"
+    },
+    {
+      "id": "voc_v15_zawiya",
+      "cefr": "B2",
+      "region_id": "sternen_observatorium",
+      "category": "Wissenschaft",
+      "arabic_vocalized": "زَاوِيَةٌ",
+      "german": "Winkel / Ecke",
+      "transliteration": "zāwiyatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ز و ي",
+      "plural_ar": "زَوَايَا",
+      "example_ar_vocalized": "قِسْ زَاوِيَةَ النَّجْمِ فَوْقَ الأُفُقِ.",
+      "example_de": "Miss den Winkel des Sterns ueber dem Horizont.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_zawiya",
+      "arabic_unvocalized": "زاوية"
+    },
+    {
+      "id": "voc_v15_handasa",
+      "cefr": "B2",
+      "region_id": "sternen_observatorium",
+      "category": "Wissenschaft",
+      "arabic_vocalized": "هَنْدَسَةٌ",
+      "german": "Geometrie / Ingenieurkunst",
+      "transliteration": "handasatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ه ن د س",
+      "plural_ar": "",
+      "example_ar_vocalized": "تَظْهَرُ الهَنْدَسَةُ فِي الزَّخَارِفِ وَالقِبَابِ.",
+      "example_de": "Geometrie zeigt sich in Ornamenten und Kuppeln.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_handasa",
+      "arabic_unvocalized": "هندسة"
+    },
+    {
+      "id": "voc_v15_jabr",
+      "cefr": "B2",
+      "region_id": "sternen_observatorium",
+      "category": "Wissenschaft",
+      "arabic_vocalized": "جَبْرٌ",
+      "german": "Algebra",
+      "transliteration": "ǧabrun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ج ب ر",
+      "plural_ar": "",
+      "example_ar_vocalized": "أَسَّسَ الخُوَارِزْمِيُّ عِلْمَ الجَبْرِ.",
+      "example_de": "Al-Chwarizmi begruendete die Wissenschaft der Algebra.",
+      "grammar_note_de": "Direkte Herkunft des deutschen Wortes 'Algebra' (الجَبْر)!",
+      "audio_id": "voc_v15_jabr",
+      "arabic_unvocalized": "جبر"
+    },
+    {
+      "id": "voc_v15_sifr",
+      "cefr": "A1",
+      "region_id": "sternen_observatorium",
+      "category": "Zahlen",
+      "arabic_vocalized": "صِفْرٌ",
+      "german": "Null (0)",
+      "transliteration": "ṣifrun",
+      "part_of_speech": "number",
+      "gender": "m",
+      "root_ar": "ص ف ر",
+      "plural_ar": "أَصْفَارٌ",
+      "example_ar_vocalized": "مِنَ الصِّفْرِ إِلَى المِائَةِ.",
+      "example_de": "Von null bis hundert.",
+      "grammar_note_de": "Herkunft von 'Ziffer' und 'chiffre' (صِفْرٌ).",
+      "audio_id": "voc_v15_sifr",
+      "arabic_unvocalized": "صفر"
+    },
+    {
+      "id": "voc_v15_alf",
+      "cefr": "A1",
+      "region_id": "der_grosse_basar",
+      "category": "Zahlen",
+      "arabic_vocalized": "أَلْفٌ",
+      "german": "Tausend (1000)",
+      "transliteration": "alfun",
+      "part_of_speech": "number",
+      "gender": "m",
+      "root_ar": "أ ل ف",
+      "plural_ar": "آلَافٌ",
+      "example_ar_vocalized": "أَلْفُ لَيْلَةٍ وَلَيْلَةٌ.",
+      "example_de": "Tausendundeine Nacht.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_alf",
+      "arabic_unvocalized": "ألف"
+    },
+    {
+      "id": "voc_v15_miya",
+      "cefr": "A1",
+      "region_id": "der_grosse_basar",
+      "category": "Zahlen",
+      "arabic_vocalized": "مِائَةٌ",
+      "german": "Hundert (100)",
+      "transliteration": "miʾatun",
+      "part_of_speech": "number",
+      "gender": "f",
+      "root_ar": "",
+      "plural_ar": "مِئَاتٌ",
+      "example_ar_vocalized": "فِي المَكْتَبَةِ مِائَةُ مَخْطُوطٍ.",
+      "example_de": "In der Bibliothek gibt es hundert Manuskripte.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_miya",
+      "arabic_unvocalized": "مائة"
+    },
+    {
+      "id": "voc_v15_nisf",
+      "cefr": "A1",
+      "region_id": "der_grosse_basar",
+      "category": "Zahlen",
+      "arabic_vocalized": "نِصْفٌ",
+      "german": "Haelfte / halb",
+      "transliteration": "niṣfun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ن ص ف",
+      "plural_ar": "أَنْصَافٌ",
+      "example_ar_vocalized": "السَّاعَةُ الثَّالِثَةُ وَالنِّصْفُ.",
+      "example_de": "Es ist halb vier (drei Uhr dreissig).",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_nisf",
+      "arabic_unvocalized": "نصف"
+    },
+    {
+      "id": "voc_v15_rub",
+      "cefr": "A2",
+      "region_id": "sternen_observatorium",
+      "category": "Zahlen",
+      "arabic_vocalized": "رُبْعٌ",
+      "german": "Viertel",
+      "transliteration": "rubʿun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ر ب ع",
+      "plural_ar": "أَرْبَاعٌ",
+      "example_ar_vocalized": "نَلْتَقِي بَعْدَ رُبْعِ سَاعَةٍ.",
+      "example_de": "Wir treffen uns in einer Viertelstunde.",
+      "grammar_note_de": "Wortfamilie ر ب ع (أَرْبَعَةٌ vier, رُبْعٌ Viertel).",
+      "audio_id": "voc_v15_rub",
+      "arabic_unvocalized": "ربع"
+    },
+    {
+      "id": "voc_v15_saa",
+      "cefr": "A1",
+      "region_id": "sternen_observatorium",
+      "category": "Zeit",
+      "arabic_vocalized": "سَاعَةٌ",
+      "german": "Stunde / Uhr",
+      "transliteration": "sāʿatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "س و ع",
+      "plural_ar": "سَاعَاتٌ",
+      "example_ar_vocalized": "كَمِ السَّاعَةُ الآنَ؟",
+      "example_de": "Wie spaet ist es jetzt?",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_saa",
+      "arabic_unvocalized": "ساعة"
+    },
+    {
+      "id": "voc_v15_daqiqa",
+      "cefr": "A1",
+      "region_id": "sternen_observatorium",
+      "category": "Zeit",
+      "arabic_vocalized": "دَقِيقَةٌ",
+      "german": "Minute",
+      "transliteration": "daqīqatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "د ق ق",
+      "plural_ar": "دَقَائِقُ",
+      "example_ar_vocalized": "اِنْتَظِرْ خَمْسَ دَقَائِقَ مِنْ فَضْلِكَ.",
+      "example_de": "Warte bitte fuenf Minuten.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_daqiqa",
+      "arabic_unvocalized": "دقيقة"
+    },
+    {
+      "id": "voc_v15_fajr",
+      "cefr": "A2",
+      "region_id": "sternen_observatorium",
+      "category": "Zeit",
+      "arabic_vocalized": "فَجْرٌ",
+      "german": "Morgengrauen / Daemmerung",
+      "transliteration": "faǧrun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ف ج ر",
+      "plural_ar": "",
+      "example_ar_vocalized": "يَسْتَيْقِظُ البَحَّارَةُ قَبْلَ الفَجْرِ.",
+      "example_de": "Die Seeleute erwachen vor dem Morgengrauen.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_fajr",
+      "arabic_unvocalized": "فجر"
+    },
+    {
+      "id": "voc_v15_shuruq",
+      "cefr": "A2",
+      "region_id": "sternen_observatorium",
+      "category": "Zeit",
+      "arabic_vocalized": "شُرُوقٌ",
+      "german": "Sonnenaufgang",
+      "transliteration": "šurūqun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ش ر ق",
+      "plural_ar": "",
+      "example_ar_vocalized": "شُرُوقُ الشَّمْسِ فَوْقَ البَحْرِ سَاحِرٌ.",
+      "example_de": "Der Sonnenaufgang ueber dem Meer ist zauberhaft.",
+      "grammar_note_de": "Wortfamilie ش ر ق (شَرْقٌ Osten, شُرُوقٌ Sonnenaufgang).",
+      "audio_id": "voc_v15_shuruq",
+      "arabic_unvocalized": "شروق"
+    },
+    {
+      "id": "voc_v15_ghurub",
+      "cefr": "A2",
+      "region_id": "sternen_observatorium",
+      "category": "Zeit",
+      "arabic_vocalized": "غُرُوبٌ",
+      "german": "Sonnenuntergang",
+      "transliteration": "ġurūbun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "غ ر ب",
+      "plural_ar": "",
+      "example_ar_vocalized": "تُضَاءُ الفَوَانِيسُ عِنْدَ الغُرُوبِ.",
+      "example_de": "Die Laternen werden bei Sonnenuntergang entzuendet.",
+      "grammar_note_de": "Wortfamilie غ ر ب (غَرْبٌ Westen, غُرُوبٌ Sonnenuntergang).",
+      "audio_id": "voc_v15_ghurub",
+      "arabic_unvocalized": "غروب"
+    },
+    {
+      "id": "voc_v15_taqwim",
+      "cefr": "B1",
+      "region_id": "sternen_observatorium",
+      "category": "Zeit",
+      "arabic_vocalized": "تَقْوِيمٌ",
+      "german": "Kalender",
+      "transliteration": "taqwīmun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ق و م",
+      "plural_ar": "تَقَاوِيمُ",
+      "example_ar_vocalized": "يَعْتَمِدُ التَّقْوِيمُ القَمَرِيُّ عَلَى الهِلَالِ.",
+      "example_de": "Der Mondkalender richtet sich nach der Mondsichel.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_taqwim",
+      "arabic_unvocalized": "تقويم"
+    },
+    {
+      "id": "voc_v15_sana",
+      "cefr": "A1",
+      "region_id": "sternen_observatorium",
+      "category": "Zeit",
+      "arabic_vocalized": "سَنَةٌ",
+      "german": "Jahr",
+      "transliteration": "sanatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "س ن و",
+      "plural_ar": "سَنَوَاتٌ",
+      "example_ar_vocalized": "فِي السَّنَةِ اثْنَا عَشَرَ شَهْرًا.",
+      "example_de": "Das Jahr hat zwoelf Monate.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_sana",
+      "arabic_unvocalized": "سنة"
+    },
+    {
+      "id": "voc_v15_shahr",
+      "cefr": "A1",
+      "region_id": "sternen_observatorium",
+      "category": "Zeit",
+      "arabic_vocalized": "شَهْرٌ",
+      "german": "Monat",
+      "transliteration": "šahrun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ش ه ر",
+      "plural_ar": "شُهُورٌ",
+      "example_ar_vocalized": "هَذَا الشَّهْرُ مُنَاسِبٌ لِلسَّفَرِ.",
+      "example_de": "Dieser Monat eignet sich zum Reisen.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_shahr",
+      "arabic_unvocalized": "شهر"
+    },
+    {
+      "id": "voc_v15_usbu",
+      "cefr": "A1",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Zeit",
+      "arabic_vocalized": "أُسْبُوعٌ",
+      "german": "Woche",
+      "transliteration": "usbūʿun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "س ب ع",
+      "plural_ar": "أَسَابِيعُ",
+      "example_ar_vocalized": "أَتَدَرَّبُ عَلَى العَرَبِيَّةِ كُلَّ أُسْبُوعٍ.",
+      "example_de": "Ich uebe jede Woche Arabisch.",
+      "grammar_note_de": "Wortfamilie س ب ع (سَبْعَةٌ sieben -> Woche mit 7 Tagen).",
+      "audio_id": "voc_v15_usbu",
+      "arabic_unvocalized": "أسبوع"
+    },
+    {
+      "id": "voc_v15_khasm",
+      "cefr": "A2",
+      "region_id": "der_grosse_basar",
+      "category": "Handel",
+      "arabic_vocalized": "خَصْمٌ",
+      "german": "Rabatt / Preisnachlass",
+      "transliteration": "ḫaṣmun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "خ ص م",
+      "plural_ar": "خُصُومَاتٌ",
+      "example_ar_vocalized": "هَلْ يُمْكِنُ الحُصُولُ عَلَى خَصْمٍ؟",
+      "example_de": "Kann man einen Rabatt bekommen?",
+      "grammar_note_de": "Unverzichtbar beim freundlichen Feilschen auf dem Basar!",
+      "audio_id": "voc_v15_khasm",
+      "arabic_unvocalized": "خصم"
+    },
+    {
+      "id": "voc_v15_musawama",
+      "cefr": "B1",
+      "region_id": "der_grosse_basar",
+      "category": "Handel",
+      "arabic_vocalized": "مُسَاوَمَةٌ",
+      "german": "Feilschen / Preisverhandlung",
+      "transliteration": "musāwamatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "س و م",
+      "plural_ar": "مُسَاوَمَاتٌ",
+      "example_ar_vocalized": "المُسَاوَمَةُ اللَّطِيفَةُ جُزْءٌ مِنْ ثَقَافَةِ السُّوقِ.",
+      "example_de": "Freundliches Feilschen gehoert zur Basarkultur.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_musawama",
+      "arabic_unvocalized": "مساومة"
+    },
+    {
+      "id": "voc_v15_rakhis",
+      "cefr": "A1",
+      "region_id": "der_grosse_basar",
+      "category": "Handel",
+      "arabic_vocalized": "رَخِيصٌ",
+      "german": "guenstig / preiswert",
+      "transliteration": "raḫīṣun",
+      "part_of_speech": "adjective",
+      "gender": "m",
+      "root_ar": "ر خ ص",
+      "plural_ar": "",
+      "example_ar_vocalized": "السِّعْرُ رَخِيصٌ وَعَادِلٌ.",
+      "example_de": "Der Preis ist guenstig und fair.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_rakhis",
+      "arabic_unvocalized": "رخيص"
+    },
+    {
+      "id": "voc_v15_ghalin",
+      "cefr": "A1",
+      "region_id": "der_grosse_basar",
+      "category": "Handel",
+      "arabic_vocalized": "غَالٍ",
+      "german": "teuer / kostbar",
+      "transliteration": "ġālin",
+      "part_of_speech": "adjective",
+      "gender": "m",
+      "root_ar": "غ ل و",
+      "plural_ar": "",
+      "example_ar_vocalized": "هَذَا السَّجَّادُ غَالٍ قَلِيلًا.",
+      "example_de": "Dieser Teppich ist ein wenig teuer.",
+      "grammar_note_de": "Bestimmt: الغَالِي (der teure / kostbare).",
+      "audio_id": "voc_v15_ghalin",
+      "arabic_unvocalized": "غال"
+    },
+    {
+      "id": "voc_v15_mizan",
+      "cefr": "A2",
+      "region_id": "der_grosse_basar",
+      "category": "Handel",
+      "arabic_vocalized": "مِيزَانٌ",
+      "german": "Waage / Gleichgewicht",
+      "transliteration": "mīzānun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "و ز ن",
+      "plural_ar": "مَوَازِينُ",
+      "example_ar_vocalized": "يَزِنُ التَّاجِرُ الزَّعْفَرَانَ بِالمِيزَانِ.",
+      "example_de": "Der Haendler wiegt den Safran auf der Waage.",
+      "grammar_note_de": "Werkzeugnomen aus و ز ن (wiegen).",
+      "audio_id": "voc_v15_mizan",
+      "arabic_unvocalized": "ميزان"
+    },
+    {
+      "id": "voc_v15_umla",
+      "cefr": "A2",
+      "region_id": "der_grosse_basar",
+      "category": "Handel",
+      "arabic_vocalized": "عُمْلَةٌ",
+      "german": "Muenze / Waehrung",
+      "transliteration": "ʿumlatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ع م ل",
+      "plural_ar": "عُمْلَاتٌ",
+      "example_ar_vocalized": "دَفَعْتُ ثَمَنَ الكِتَابِ بِالعُمْلَةِ الذَّهَبِيَّةِ.",
+      "example_de": "Ich zahlte das Buch mit Goldmuenzen.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_umla",
+      "arabic_unvocalized": "عملة"
+    },
+    {
+      "id": "voc_v15_safqa",
+      "cefr": "B1",
+      "region_id": "der_grosse_basar",
+      "category": "Handel",
+      "arabic_vocalized": "صَفْقَةٌ",
+      "german": "Geschaeft / Deal",
+      "transliteration": "ṣafqatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ص ف ق",
+      "plural_ar": "صَفَقَاتٌ",
+      "example_ar_vocalized": "اتَّفَقْنَا عَلَى صَفْقَةٍ عَادِلَةٍ!",
+      "example_de": "Wir haben uns auf ein faires Geschaeft geeinigt!",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_safqa",
+      "arabic_unvocalized": "صفقة"
+    },
+    {
+      "id": "voc_v15_jawda",
+      "cefr": "B1",
+      "region_id": "der_grosse_basar",
+      "category": "Handel",
+      "arabic_vocalized": "جَوْدَةٌ",
+      "german": "Qualitaet",
+      "transliteration": "ǧawdatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ج و د",
+      "plural_ar": "",
+      "example_ar_vocalized": "جَوْدَةُ هَذَا الحَرِيرِ مُمْتَازَةٌ.",
+      "example_de": "Die Qualitaet dieser Seide ist hervorragend.",
+      "grammar_note_de": "Wortfamilie ج و د (جَيِّدٌ gut).",
+      "audio_id": "voc_v15_jawda",
+      "arabic_unvocalized": "جودة"
+    },
+    {
+      "id": "voc_v15_dafa",
+      "cefr": "A2",
+      "region_id": "der_grosse_basar",
+      "category": "Handel",
+      "arabic_vocalized": "دَفَعَ",
+      "german": "bezahlen / schieben",
+      "transliteration": "dafaʿa",
+      "part_of_speech": "verb",
+      "gender": "none",
+      "root_ar": "د ف ع",
+      "plural_ar": "",
+      "example_ar_vocalized": "دَفَعَ المُسَافِرُ عِشْرِينَ دِينَارًا.",
+      "example_de": "Der Reisende bezahlte zwanzig Dinar.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_dafa",
+      "arabic_unvocalized": "دفع"
+    },
+    {
+      "id": "voc_v15_ibtiq",
+      "cefr": "A2",
+      "region_id": "der_grosse_basar",
+      "category": "Alltag",
+      "arabic_vocalized": "إِبْرِيقٌ",
+      "german": "Kanne / Teekanne",
+      "transliteration": "ibrīqun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ب ر ق",
+      "plural_ar": "أَبَارِيقُ",
+      "example_ar_vocalized": "يَصُبُّ المَضِيفُ الشَّايَ مِنَ الإِبْرِيقِ النُّحَاسِيِّ.",
+      "example_de": "Der Gastgeber schenkt Tee aus der Kupferkanne ein.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_ibtiq",
+      "arabic_unvocalized": "إبريق"
+    },
+    {
+      "id": "voc_v15_jarra",
+      "cefr": "A2",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Alltag",
+      "arabic_vocalized": "جَرَّةٌ",
+      "german": "Tonkrug / Amphore",
+      "transliteration": "ǧarratun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ج ر ر",
+      "plural_ar": "جِرَارٌ",
+      "example_ar_vocalized": "المَاءُ فِي الجَرَّةِ الفَخَّارِيَّةِ بَارِدٌ.",
+      "example_de": "Das Wasser im Tonkrug ist kuehl.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_jarra",
+      "arabic_unvocalized": "جرة"
+    },
+    {
+      "id": "voc_v15_nakhla",
+      "cefr": "A1",
+      "region_id": "oasental",
+      "category": "Natur",
+      "arabic_vocalized": "نَخْلَةٌ",
+      "german": "Dattelpalme",
+      "transliteration": "naḫlatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ن خ ل",
+      "plural_ar": "نَخِيلٌ",
+      "example_ar_vocalized": "تُعْطِي النَّخْلَةُ ظِلًّا وَتَمْرًا حُلْوًا.",
+      "example_de": "Die Dattelpalme spendet Schatten und suesse Datteln.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_nakhla",
+      "arabic_unvocalized": "نخلة"
+    },
+    {
+      "id": "voc_v15_kathib",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Natur",
+      "arabic_vocalized": "كَثِيبٌ",
+      "german": "Sandduene",
+      "transliteration": "kaṯībun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ك ث ب",
+      "plural_ar": "كُثْبَانٌ",
+      "example_ar_vocalized": "خَلْفَ الكَثِيبِ الذَّهَبِيِّ تَقَعُ الوَاحَةُ.",
+      "example_de": "Hinter der goldenen Duene liegt die Oase.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_kathib",
+      "arabic_unvocalized": "كثيب"
+    },
+    {
+      "id": "voc_v15_zill",
+      "cefr": "A2",
+      "region_id": "oasental",
+      "category": "Natur",
+      "arabic_vocalized": "ظِلٌّ",
+      "german": "Schatten",
+      "transliteration": "ẓillun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ظ ل ل",
+      "plural_ar": "ظِلَالٌ",
+      "example_ar_vocalized": "نَسْتَرِيحُ فِي ظِلِّ النَّخِيلِ.",
+      "example_de": "Wir ruhen uns im Schatten der Palmen aus.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_zill",
+      "arabic_unvocalized": "ظل"
+    },
+    {
+      "id": "voc_v15_sahr",
+      "cefr": "A2",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Natur",
+      "arabic_vocalized": "صَخْرَةٌ",
+      "german": "Felsen / Steinblock",
+      "transliteration": "ṣaḫratun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ص خ ر",
+      "plural_ar": "صُخُورٌ",
+      "example_ar_vocalized": "نُقِشَ الحَرْفُ عَلَى الصَّخْرَةِ القَدِيمَةِ.",
+      "example_de": "Der Buchstabe wurde in den alten Felsen gemeisselt.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_sahr",
+      "arabic_unvocalized": "صخرة"
+    },
+    {
+      "id": "voc_v15_wahda",
+      "cefr": "B2",
+      "region_id": "koenigreich_der_meister",
+      "category": "Gesellschaft",
+      "arabic_vocalized": "وَحْدَةٌ",
+      "german": "Einheit / Verbundenheit",
+      "transliteration": "waḥdatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "و ح د",
+      "plural_ar": "وَحَدَاتٌ",
+      "example_ar_vocalized": "فِي الوَحْدَةِ قُوَّةٌ وَسَلَامٌ.",
+      "example_de": "In der Einheit liegen Staerke und Frieden.",
+      "grammar_note_de": "Wortfamilie و ح د (وَاحِدٌ eins).",
+      "audio_id": "voc_v15_wahda",
+      "arabic_unvocalized": "وحدة"
+    },
+    {
+      "id": "voc_v15_hurriya",
+      "cefr": "B2",
+      "region_id": "koenigreich_der_meister",
+      "category": "Gesellschaft",
+      "arabic_vocalized": "حُرِّيَّةٌ",
+      "german": "Freiheit",
+      "transliteration": "ḥurriyyatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ح ر ر",
+      "plural_ar": "حُرِّيَّاتٌ",
+      "example_ar_vocalized": "الحُرِّيَّةُ وَالمَسْؤُولِيَّةُ تَسِيرَانِ مَعًا.",
+      "example_de": "Freiheit und Verantwortung gehen Hand in Hand.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_hurriya",
+      "arabic_unvocalized": "حرية"
+    },
+    {
+      "id": "voc_v15_adala",
+      "cefr": "B2",
+      "region_id": "koenigreich_der_meister",
+      "category": "Gesellschaft",
+      "arabic_vocalized": "عَدَالَةٌ",
+      "german": "Gerechtigkeit",
+      "transliteration": "ʿadālatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ع د ل",
+      "plural_ar": "",
+      "example_ar_vocalized": "العَدَالَةُ أَسَاسُ المَمْلَكَةِ الحَكِيمَةِ.",
+      "example_de": "Gerechtigkeit ist das Fundament eines weisen Koenigreichs.",
+      "grammar_note_de": "Wortfamilie ع د ل (عَادِلٌ gerecht).",
+      "audio_id": "voc_v15_adala",
+      "arabic_unvocalized": "عدالة"
+    },
+    {
+      "id": "voc_v15_karam",
+      "cefr": "B1",
+      "region_id": "oasental",
+      "category": "Kultur",
+      "arabic_vocalized": "كَرَمٌ",
+      "german": "Grosszuegigkeit / Gastfreundschaft",
+      "transliteration": "karamun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ك ر م",
+      "plural_ar": "",
+      "example_ar_vocalized": "تَشْتَهِرُ الوَاحَةُ بِكَرَمِ الضِّيَافَةِ.",
+      "example_de": "Die Oase ist beruehmt fuer ihre Gastfreundschaft.",
+      "grammar_note_de": "Wortfamilie ك ر م (كَرِيمٌ grosszuegig).",
+      "audio_id": "voc_v15_karam",
+      "arabic_unvocalized": "كرم"
+    },
+    {
+      "id": "voc_v15_diyafa",
+      "cefr": "B1",
+      "region_id": "oasental",
+      "category": "Kultur",
+      "arabic_vocalized": "ضِيَافَةٌ",
+      "german": "Gastfreundschaft / Bewirtung",
+      "transliteration": "ḍiyāfatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ض ي ف",
+      "plural_ar": "",
+      "example_ar_vocalized": "شُكْرًا عَلَى حُسْنِ الضِّيَافَةِ.",
+      "example_de": "Danke fuer die wunderbare Gastfreundschaft.",
+      "grammar_note_de": "Wortfamilie ض ي ف (ضَيْفٌ Gast).",
+      "audio_id": "voc_v15_diyafa",
+      "arabic_unvocalized": "ضيافة"
+    },
+    {
+      "id": "voc_v15_dayf",
+      "cefr": "A1",
+      "region_id": "oasental",
+      "category": "Alltag",
+      "arabic_vocalized": "ضَيْفٌ",
+      "german": "Gast",
+      "transliteration": "ḍayfun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ض ي ف",
+      "plural_ar": "ضُيُوفٌ",
+      "example_ar_vocalized": "أَهْلًا بِكَ يَا ضَيْفَنَا العَزِيزَ.",
+      "example_de": "Willkommen, lieber Gast.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_dayf",
+      "arabic_unvocalized": "ضيف"
+    },
+    {
+      "id": "voc_v15_shajaa",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Gefuehle",
+      "arabic_vocalized": "شَجَاعَةٌ",
+      "german": "Mut / Tapferkeit",
+      "transliteration": "šaǧāʿatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ش ج ع",
+      "plural_ar": "",
+      "example_ar_vocalized": "تَتَطَلَّبُ الرِّحْلَةُ صَبْرًا وَشَجَاعَةً.",
+      "example_de": "Die Reise erfordert Geduld und Mut.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_shajaa",
+      "arabic_unvocalized": "شجاعة"
+    },
+    {
+      "id": "voc_v15_sabr",
+      "cefr": "A2",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Gefuehle",
+      "arabic_vocalized": "صَبْرٌ",
+      "german": "Geduld",
+      "transliteration": "ṣabrun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ص ب ر",
+      "plural_ar": "",
+      "example_ar_vocalized": "الصَّبْرُ مِفْتَاحُ النَّجَاحِ.",
+      "example_de": "Geduld ist der Schluessel zum Erfolg.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_sabr",
+      "arabic_unvocalized": "صبر"
+    },
+    {
+      "id": "voc_v15_amal",
+      "cefr": "A2",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Gefuehle",
+      "arabic_vocalized": "أَمَلٌ",
+      "german": "Hoffnung",
+      "transliteration": "amalun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "أ م ل",
+      "plural_ar": "آمَالٌ",
+      "example_ar_vocalized": "كُلُّ فَجْرٍ جَدِيدٍ يَحْمِلُ أَمَلًا جَدِيدًا.",
+      "example_de": "Jedes neue Morgengrauen bringt neue Hoffnung.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_amal",
+      "arabic_unvocalized": "أمل"
+    },
+    {
+      "id": "voc_v15_fudul",
+      "cefr": "B1",
+      "region_id": "palast_des_wissens",
+      "category": "Gefuehle",
+      "arabic_vocalized": "فُضُولٌ",
+      "german": "Neugier",
+      "transliteration": "fuḍūlun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ف ض ل",
+      "plural_ar": "",
+      "example_ar_vocalized": "الفُضُولُ العِلْمِيُّ يَقُودُ إِلَى الاِكْتِشَافِ.",
+      "example_de": "Wissenschaftliche Neugier fuehrt zu Entdeckungen.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_fudul",
+      "arabic_unvocalized": "فضول"
+    },
+    {
+      "id": "voc_v15_iktishaf",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Wissenschaft",
+      "arabic_vocalized": "اِكْتِشَافٌ",
+      "german": "Entdeckung",
+      "transliteration": "iktišāfun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ك ش ف",
+      "plural_ar": "اِكْتِشَافَاتٌ",
+      "example_ar_vocalized": "حَقَّقَ المُغَامِرُ اِكْتِشَافًا عَظِيمًا.",
+      "example_de": "Dem Abenteurer gelang eine grosse Entdeckung.",
+      "grammar_note_de": "Masdar Stamm VIII der Wurzel ك ش ف (enthuellen).",
+      "audio_id": "voc_v15_iktishaf",
+      "arabic_unvocalized": "اكتشاف"
+    },
+    {
+      "id": "voc_v15_mughamir",
+      "cefr": "B1",
+      "region_id": "hafen_der_seefahrer",
+      "category": "Reisen",
+      "arabic_vocalized": "مُغَامِرٌ",
+      "german": "Abenteurer",
+      "transliteration": "muġāmirun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "غ م ر",
+      "plural_ar": "مُغَامِرُونَ",
+      "example_ar_vocalized": "أَنْتَ مُغَامِرٌ يَسْتَعِيدُ اللُّغَةَ المَفْقُودَةَ.",
+      "example_de": "Du bist ein Abenteurer, der die verlorene Sprache zurueckbringt.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_mughamir",
+      "arabic_unvocalized": "مغامر"
+    },
+    {
+      "id": "voc_v15_mughamara",
+      "cefr": "A2",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Reisen",
+      "arabic_vocalized": "مُغَامَرَةٌ",
+      "german": "Abenteuer",
+      "transliteration": "muġāmaratun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "غ م ر",
+      "plural_ar": "مُغَامَرَاتٌ",
+      "example_ar_vocalized": "بَدَأَتْ مُغَامَرَتُنَا فِي مَدِينَةِ الحُرُوفِ.",
+      "example_de": "Unser Abenteuer begann in der Stadt der Buchstaben.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_mughamara",
+      "arabic_unvocalized": "مغامرة"
+    },
+    {
+      "id": "voc_v15_dalil",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Reisen",
+      "arabic_vocalized": "دَلِيلٌ",
+      "german": "Wegweiser / Beweis / Fuehrer",
+      "transliteration": "dalīlun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "د ل ل",
+      "plural_ar": "أَدِلَّةٌ",
+      "example_ar_vocalized": "النُّجُومُ دَلِيلُ القَافِلَةِ فِي اللَّيْلِ.",
+      "example_de": "Die Sterne sind der Wegweiser der Karawane bei Nacht.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_dalil",
+      "arabic_unvocalized": "دليل"
+    },
+    {
+      "id": "voc_v15_athar",
+      "cefr": "B2",
+      "region_id": "palast_des_wissens",
+      "category": "Kultur",
+      "arabic_vocalized": "أَثَرٌ",
+      "german": "Spur / Denkmal / Wirkung",
+      "transliteration": "aṯarun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "أ ث ر",
+      "plural_ar": "آثَارٌ",
+      "example_ar_vocalized": "نَحْفَظُ الآثَارَ القَدِيمَةَ لِلأَجْيَالِ القَادِمَةِ.",
+      "example_de": "Wir bewahren alte Denkmaeler fuer kommende Generationen.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_athar",
+      "arabic_unvocalized": "أثر"
+    },
+    {
+      "id": "voc_v15_turath",
+      "cefr": "B2",
+      "region_id": "palast_des_wissens",
+      "category": "Kultur",
+      "arabic_vocalized": "تُرَاثٌ",
+      "german": "Kulturerbe / Ueberlieferung",
+      "transliteration": "turāṯun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "و ر ث",
+      "plural_ar": "",
+      "example_ar_vocalized": "اللُّغَةُ جُزْءٌ حَيٌّ مِنَ التُّرَاثِ الإِنْسَانِيِّ.",
+      "example_de": "Sprache ist ein lebendiger Teil des menschlichen Erbes.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_turath",
+      "arabic_unvocalized": "تراث"
+    },
+    {
+      "id": "voc_v15_hadara",
+      "cefr": "B2",
+      "region_id": "koenigreich_der_meister",
+      "category": "Kultur",
+      "arabic_vocalized": "حَضَارَةٌ",
+      "german": "Zivilisation / Hochkultur",
+      "transliteration": "ḥaḍāratun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ح ض ر",
+      "plural_ar": "حَضَارَاتٌ",
+      "example_ar_vocalized": "تَبْنِي الحِوَارَاتُ جُسُورًا بَيْنَ الحَضَارَاتِ.",
+      "example_de": "Dialoge bauen Bruecken zwischen Zivilisationen.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_hadara",
+      "arabic_unvocalized": "حضارة"
+    },
+    {
+      "id": "voc_v15_jisr",
+      "cefr": "A2",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Architektur",
+      "arabic_vocalized": "جِسْرٌ",
+      "german": "Bruecke",
+      "transliteration": "ǧisrun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ج س ر",
+      "plural_ar": "جُسُورٌ",
+      "example_ar_vocalized": "عَبَرْنَا الجِسْرَ الحَجَرِيَّ فَوْقَ القَنَاةِ.",
+      "example_de": "Wir ueberquerten die Steinbruecke ueber den Kanal.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_jisr",
+      "arabic_unvocalized": "جسر"
+    },
+    {
+      "id": "voc_v15_bawabba",
+      "cefr": "A2",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Architektur",
+      "arabic_vocalized": "بَوَّابَةٌ",
+      "german": "Stadttor / Portal",
+      "transliteration": "bawwābatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ب و ب",
+      "plural_ar": "بَوَّابَاتٌ",
+      "example_ar_vocalized": "اِنْفَتَحَتِ البَوَّابَةُ الكَبِيرَةُ بِبُطْءٍ.",
+      "example_de": "Das grosse Stadttor oeffnete sich langsam.",
+      "grammar_note_de": "Wortfamilie ب و ب (بَابٌ Tor).",
+      "audio_id": "voc_v15_bawabba",
+      "arabic_unvocalized": "بوابة"
+    },
+    {
+      "id": "voc_v15_amud",
+      "cefr": "A2",
+      "region_id": "palast_des_wissens",
+      "category": "Architektur",
+      "arabic_vocalized": "عَمُودٌ",
+      "german": "Saeule / Pfeiler",
+      "transliteration": "ʿamūdun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ع م د",
+      "plural_ar": "أَعْمِدَةٌ",
+      "example_ar_vocalized": "تَحْمِلُ الأَعْمِدَةُ الرُّخَامِيَّةُ السَّقْفَ العَالِيَ.",
+      "example_de": "Die Marmorsaeulen tragen die hohe Decke.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_amud",
+      "arabic_unvocalized": "عمود"
+    },
+    {
+      "id": "voc_v15_rukham",
+      "cefr": "B1",
+      "region_id": "palast_des_wissens",
+      "category": "Architektur",
+      "arabic_vocalized": "رُخَامٌ",
+      "german": "Marmor",
+      "transliteration": "ruḫāmun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ر خ م",
+      "plural_ar": "",
+      "example_ar_vocalized": "أَرْضِيَّةُ القَصْرِ مِنَ الرُّخَامِ الأَبْيَضِ.",
+      "example_de": "Der Boden des Palastes besteht aus weissem Marmor.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_rukham",
+      "arabic_unvocalized": "رخام"
+    },
+    {
+      "id": "voc_v15_zukhruf",
+      "cefr": "B2",
+      "region_id": "palast_des_wissens",
+      "category": "Kunst",
+      "arabic_vocalized": "زُخْرُفٌ",
+      "german": "Ornament / Arabeske",
+      "transliteration": "zuḫrufun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ز خ ر ف",
+      "plural_ar": "زَخَارِفُ",
+      "example_ar_vocalized": "تُزَيِّنُ الزَّخَارِفُ الهَنْدَسِيَّةُ جُدْرَانَ المَرْصَدِ.",
+      "example_de": "Geometrische Ornamente schmuecken die Waende der Sternwarte.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_zukhruf",
+      "arabic_unvocalized": "زخرف"
+    },
+    {
+      "id": "voc_v15_qalam_khatt",
+      "cefr": "A2",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Kunst",
+      "arabic_vocalized": "حِبْرٌ",
+      "german": "Tinte",
+      "transliteration": "ḥibrun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ح ب ر",
+      "plural_ar": "أَحْبَارٌ",
+      "example_ar_vocalized": "يَكْتُبُ الخَطَّاطُ بِحِبْرٍ أَسْوَدَ وَذَهَبِيٍّ.",
+      "example_de": "Der Kalligraf schreibt mit schwarzer und goldener Tinte.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_qalam_khatt",
+      "arabic_unvocalized": "حبر"
+    },
+    {
+      "id": "voc_v15_raqq",
+      "cefr": "B2",
+      "region_id": "palast_des_wissens",
+      "category": "Kunst",
+      "arabic_vocalized": "رَقٌّ",
+      "german": "Pergament",
+      "transliteration": "raqqun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ر ق ق",
+      "plural_ar": "رُقُوقٌ",
+      "example_ar_vocalized": "حُفِظَتِ الخَرِيطَةُ عَلَى رَقٍّ عَتِيقٍ.",
+      "example_de": "Die Karte blieb auf antikem Pergament erhalten.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_raqq",
+      "arabic_unvocalized": "رق"
+    },
+    {
+      "id": "voc_v15_istakhsafa",
+      "cefr": "B1",
+      "region_id": "wueste_der_geheimnisse",
+      "category": "Reisen",
+      "arabic_vocalized": "اِسْتَكْشَفَ",
+      "german": "erkunden / erforschen",
+      "transliteration": "istakšafa",
+      "part_of_speech": "verb",
+      "gender": "none",
+      "root_ar": "ك ش ف",
+      "plural_ar": "",
+      "example_ar_vocalized": "اِسْتَكْشَفْنَا كُلَّ مَنَاطِقِ العَالَمِ.",
+      "example_de": "Wir erkundeten alle Regionen der Welt.",
+      "grammar_note_de": "Verb Stamm X aus ك ش ف (entdecken).",
+      "audio_id": "voc_v15_istakhsafa",
+      "arabic_unvocalized": "استكشف"
+    },
+    {
+      "id": "voc_v15_taammala",
+      "cefr": "B2",
+      "region_id": "sternen_observatorium",
+      "category": "Wissenschaft",
+      "arabic_vocalized": "تَأَمَّلَ",
+      "german": "betrachten / nachsinnen",
+      "transliteration": "taʾammala",
+      "part_of_speech": "verb",
+      "gender": "none",
+      "root_ar": "أ م ل",
+      "plural_ar": "",
+      "example_ar_vocalized": "تَأَمَّلَ العَالِمُ حَرَكَةَ القَمَرِ.",
+      "example_de": "Der Gelehrte betrachtete die Bewegung des Mondes.",
+      "grammar_note_de": "Verb Stamm V aus أ م ل.",
+      "audio_id": "voc_v15_taammala",
+      "arabic_unvocalized": "تأمل"
+    },
+    {
+      "id": "voc_v15_qasa",
+      "cefr": "B1",
+      "region_id": "sternen_observatorium",
+      "category": "Wissenschaft",
+      "arabic_vocalized": "قَاسَ",
+      "german": "messen",
+      "transliteration": "qāsa",
+      "part_of_speech": "verb",
+      "gender": "none",
+      "root_ar": "ق ي س",
+      "plural_ar": "",
+      "example_ar_vocalized": "قَاسَ المَلَّاحُ المَسَافَةَ بَيْنَ المِينَاءَيْنِ.",
+      "example_de": "Der Navigator mass die Entfernung zwischen den beiden Haefen.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_qasa",
+      "arabic_unvocalized": "قاس"
+    },
+    {
+      "id": "voc_v15_hasaba",
+      "cefr": "B1",
+      "region_id": "sternen_observatorium",
+      "category": "Wissenschaft",
+      "arabic_vocalized": "حَسَبَ",
+      "german": "berechnen / zaehlen",
+      "transliteration": "ḥasaba",
+      "part_of_speech": "verb",
+      "gender": "none",
+      "root_ar": "ح س ب",
+      "plural_ar": "",
+      "example_ar_vocalized": "حَسَبَ الفَلَكِيُّ وَقْتَ الشُّرُوقِ.",
+      "example_de": "Der Astronom berechnete die Zeit des Sonnenaufgangs.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_hasaba",
+      "arabic_unvocalized": "حسب"
+    },
+    {
+      "id": "voc_v15_hadath",
+      "cefr": "B1",
+      "region_id": "palast_des_wissens",
+      "category": "Geschichte",
+      "arabic_vocalized": "حَدَثٌ",
+      "german": "Ereignis / Geschehnis",
+      "transliteration": "ḥadaṯun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ح د ث",
+      "plural_ar": "أَحْدَاثٌ",
+      "example_ar_vocalized": "دَوَّنَ المُؤَرِّخُ هَذَا الحَدَثَ المُهِمَّ.",
+      "example_de": "Der Historiker hielt dieses wichtige Ereignis fest.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_hadath",
+      "arabic_unvocalized": "حدث"
+    },
+    {
+      "id": "voc_v15_mithal",
+      "cefr": "A2",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Bildung",
+      "arabic_vocalized": "مِثَالٌ",
+      "german": "Beispiel / Vorbild",
+      "transliteration": "miṯālun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "م ث ل",
+      "plural_ar": "أَمْثِلَةٌ",
+      "example_ar_vocalized": "أَعْطِنِي مِثَالًا وَاضِحًا مِنْ فَضْلِكَ.",
+      "example_de": "Gib mir bitte ein klares Beispiel.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_mithal",
+      "arabic_unvocalized": "مثال"
+    },
+    {
+      "id": "voc_v15_farq",
+      "cefr": "A2",
+      "region_id": "stadt_der_buchstaben",
+      "category": "Bildung",
+      "arabic_vocalized": "فَرْقٌ",
+      "german": "Unterschied",
+      "transliteration": "farqun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ف ر ق",
+      "plural_ar": "فُرُوقٌ",
+      "example_ar_vocalized": "مَا الفَرْقُ بَيْنَ القَافِ وَالكَافِ؟",
+      "example_de": "Was ist der Unterschied zwischen Qaf und Kaf?",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_farq",
+      "arabic_unvocalized": "فرق"
+    },
+    {
+      "id": "voc_v15_natija",
+      "cefr": "B1",
+      "region_id": "palast_des_wissens",
+      "category": "Wissenschaft",
+      "arabic_vocalized": "نَتِيجَةٌ",
+      "german": "Ergebnis / Resultat",
+      "transliteration": "natīǧatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ن ت ج",
+      "plural_ar": "نَتَائِجُ",
+      "example_ar_vocalized": "نَتِيجَةُ الاِخْتِبَارِ مُمْتَازَةٌ!",
+      "example_de": "Das Ergebnis der Pruefung ist ausgezeichnet!",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_natija",
+      "arabic_unvocalized": "نتيجة"
+    },
+    {
+      "id": "voc_v15_tajriba",
+      "cefr": "B1",
+      "region_id": "sternen_observatorium",
+      "category": "Wissenschaft",
+      "arabic_vocalized": "تَجْرِبَةٌ",
+      "german": "Experiment / Erfahrung",
+      "transliteration": "taǧribatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ج ر ب",
+      "plural_ar": "تَجَارِبُ",
+      "example_ar_vocalized": "تُثْبِتُ التَّجْرِبَةُ صِحَّةَ الفَرَضِيَّةِ.",
+      "example_de": "Das Experiment beweist die Richtigkeit der Hypothese.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_tajriba",
+      "arabic_unvocalized": "تجربة"
+    },
+    {
+      "id": "voc_v15_faradiyya",
+      "cefr": "C1",
+      "region_id": "sternen_observatorium",
+      "category": "Wissenschaft",
+      "arabic_vocalized": "فَرَضِيَّةٌ",
+      "german": "Hypothese / Annahme",
+      "transliteration": "faraḍiyyatun",
+      "part_of_speech": "noun",
+      "gender": "f",
+      "root_ar": "ف ر ض",
+      "plural_ar": "فَرَضِيَّاتٌ",
+      "example_ar_vocalized": "نَخْتَبِرُ الفَرَضِيَّةَ بِالرَّصْدِ الدَّقِيقِ.",
+      "example_de": "Wir pruefen die Hypothese durch praezise Beobachtung.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_faradiyya",
+      "arabic_unvocalized": "فرضية"
+    },
+    {
+      "id": "voc_v15_manhaj",
+      "cefr": "C1",
+      "region_id": "sternen_observatorium",
+      "category": "Wissenschaft",
+      "arabic_vocalized": "مَنْهَجٌ",
+      "german": "Methode / Lehrplan",
+      "transliteration": "manhaǧun",
+      "part_of_speech": "noun",
+      "gender": "m",
+      "root_ar": "ن ه ج",
+      "plural_ar": "مَنَاهِجُ",
+      "example_ar_vocalized": "وَضَعَ ابْنُ الهَيْثَمِ المَنْهَجَ العِلْمِيَّ التَّجْرِيبِيَّ.",
+      "example_de": "Ibn al-Haytham begruendete die experimentelle wissenschaftliche Methode.",
+      "grammar_note_de": "",
+      "audio_id": "voc_v15_manhaj",
+      "arabic_unvocalized": "منهج"
     }
   ],
   "word_families": [
@@ -8884,6 +10756,15 @@
       ]
     },
     {
+      "root_ar": "ر ب ع",
+      "vocab_ids": [
+        "voc_arbaa",
+        "voc_exp_arbiah",
+        "voc_exp_rabi",
+        "voc_v15_rub"
+      ]
+    },
+    {
       "root_ar": "س ل م",
       "vocab_ids": [
         "voc_salam",
@@ -8899,6 +10780,23 @@
         "voc_v12_fikra",
         "voc_v12_tafkir",
         "voc_v12_mufakkir"
+      ]
+    },
+    {
+      "root_ar": "ن ت ج",
+      "vocab_ids": [
+        "voc_b2_natija",
+        "voc_v12_natija",
+        "voc_v12_istintaj",
+        "voc_v15_natija"
+      ]
+    },
+    {
+      "root_ar": "ب ح ر",
+      "vocab_ids": [
+        "voc_bahr",
+        "voc_v15_bahhar",
+        "voc_v15_abhar"
       ]
     },
     {
@@ -8918,6 +10816,14 @@
       ]
     },
     {
+      "root_ar": "ح ر ر",
+      "vocab_ids": [
+        "voc_exp_harr",
+        "voc_v12_harir",
+        "voc_v15_hurriya"
+      ]
+    },
+    {
       "root_ar": "ح ك م",
       "vocab_ids": [
         "voc_b2_hikma",
@@ -8934,11 +10840,11 @@
       ]
     },
     {
-      "root_ar": "ر ب ع",
+      "root_ar": "د ل ل",
       "vocab_ids": [
-        "voc_arbaa",
-        "voc_exp_arbiah",
-        "voc_exp_rabi"
+        "voc_b1_dalil",
+        "voc_v12_dalil",
+        "voc_v15_dalil"
       ]
     },
     {
@@ -8966,6 +10872,22 @@
       ]
     },
     {
+      "root_ar": "ش ر ق",
+      "vocab_ids": [
+        "voc_sharq",
+        "voc_v12_shuruq",
+        "voc_v15_shuruq"
+      ]
+    },
+    {
+      "root_ar": "ض ي ف",
+      "vocab_ids": [
+        "voc_a2_adif",
+        "voc_v15_diyafa",
+        "voc_v15_dayf"
+      ]
+    },
+    {
       "root_ar": "ط ب خ",
       "vocab_ids": [
         "voc_matbakh",
@@ -8974,11 +10896,27 @@
       ]
     },
     {
+      "root_ar": "غ ر ب",
+      "vocab_ids": [
+        "voc_gharb",
+        "voc_v12_ghurub",
+        "voc_v15_ghurub"
+      ]
+    },
+    {
       "root_ar": "ف ت ح",
       "vocab_ids": [
         "voc_a2_miftah",
         "voc_exp_maftuh",
         "voc_exp_fataha"
+      ]
+    },
+    {
+      "root_ar": "ف ل ك",
+      "vocab_ids": [
+        "voc_b2_falak",
+        "voc_v12_falaki",
+        "voc_v15_falak"
       ]
     },
     {
@@ -8998,11 +10936,11 @@
       ]
     },
     {
-      "root_ar": "ن ت ج",
+      "root_ar": "ك ش ف",
       "vocab_ids": [
-        "voc_b2_natija",
-        "voc_v12_natija",
-        "voc_v12_istintaj"
+        "voc_b2_iktashafa",
+        "voc_v15_iktishaf",
+        "voc_v15_istakhsafa"
       ]
     },
     {
@@ -9011,6 +10949,45 @@
         "voc_exp_nutq",
         "voc_v12_mantiq",
         "voc_v12_nutq"
+      ]
+    },
+    {
+      "root_ar": "ه ن د س",
+      "vocab_ids": [
+        "voc_b2_handasa",
+        "voc_exp_muhandis",
+        "voc_v15_handasa"
+      ]
+    },
+    {
+      "root_ar": "و ح د",
+      "vocab_ids": [
+        "voc_wahid",
+        "voc_exp_ahad",
+        "voc_v15_wahda"
+      ]
+    },
+    {
+      "root_ar": "و ر ث",
+      "vocab_ids": [
+        "voc_c1_turath",
+        "voc_v12_turath",
+        "voc_v15_turath"
+      ]
+    },
+    {
+      "root_ar": "و ز ن",
+      "vocab_ids": [
+        "voc_v12_tawazun",
+        "voc_v12_wazn",
+        "voc_v15_mizan"
+      ]
+    },
+    {
+      "root_ar": "أ ث ر",
+      "vocab_ids": [
+        "voc_b1_athar",
+        "voc_v15_athar"
       ]
     },
     {
@@ -9035,6 +11012,20 @@
       ]
     },
     {
+      "root_ar": "أ ف ق",
+      "vocab_ids": [
+        "voc_v12_ufuq",
+        "voc_v15_ufuq"
+      ]
+    },
+    {
+      "root_ar": "أ م ل",
+      "vocab_ids": [
+        "voc_v15_amal",
+        "voc_v15_taammala"
+      ]
+    },
+    {
       "root_ar": "ب د ع",
       "vocab_ids": [
         "voc_exp_ibdaa",
@@ -9049,10 +11040,24 @@
       ]
     },
     {
+      "root_ar": "ب و ب",
+      "vocab_ids": [
+        "voc_bab",
+        "voc_v15_bawabba"
+      ]
+    },
+    {
       "root_ar": "ب ي ن",
       "vocab_ids": [
         "voc_exp_bayna",
         "voc_v12_bayna_ma"
+      ]
+    },
+    {
+      "root_ar": "ت ب ل",
+      "vocab_ids": [
+        "voc_exp_tawabil",
+        "voc_v15_tawabil"
       ]
     },
     {
@@ -9077,10 +11082,24 @@
       ]
     },
     {
-      "root_ar": "ح ر ر",
+      "root_ar": "ج ر ب",
       "vocab_ids": [
-        "voc_exp_harr",
-        "voc_v12_harir"
+        "voc_exp_tajriba",
+        "voc_v15_tajriba"
+      ]
+    },
+    {
+      "root_ar": "ج ر ر",
+      "vocab_ids": [
+        "voc_v15_majarra",
+        "voc_v15_jarra"
+      ]
+    },
+    {
+      "root_ar": "ج س ر",
+      "vocab_ids": [
+        "voc_exp_jisr",
+        "voc_v15_jisr"
       ]
     },
     {
@@ -9088,6 +11107,13 @@
       "vocab_ids": [
         "voc_exp_ihtiram",
         "voc_v12_ihtiram"
+      ]
+    },
+    {
+      "root_ar": "ح ض ر",
+      "vocab_ids": [
+        "voc_v12_hadir",
+        "voc_v15_hadara"
       ]
     },
     {
@@ -9112,10 +11138,10 @@
       ]
     },
     {
-      "root_ar": "د ل ل",
+      "root_ar": "د و ر",
       "vocab_ids": [
-        "voc_b1_dalil",
-        "voc_v12_dalil"
+        "voc_dar",
+        "voc_v15_madar"
       ]
     },
     {
@@ -9123,6 +11149,27 @@
       "vocab_ids": [
         "voc_exp_dhahab",
         "voc_v12_dhahab"
+      ]
+    },
+    {
+      "root_ar": "ر خ ص",
+      "vocab_ids": [
+        "voc_a2_rakhis",
+        "voc_v15_rakhis"
+      ]
+    },
+    {
+      "root_ar": "ر ص د",
+      "vocab_ids": [
+        "voc_b2_marsad",
+        "voc_v15_marsad"
+      ]
+    },
+    {
+      "root_ar": "ر ك ب",
+      "vocab_ids": [
+        "voc_a2_yarkab",
+        "voc_v15_markab"
       ]
     },
     {
@@ -9147,6 +11194,13 @@
       ]
     },
     {
+      "root_ar": "س ب ع",
+      "vocab_ids": [
+        "voc_sabaa",
+        "voc_v15_usbu"
+      ]
+    },
+    {
       "root_ar": "س ر ر",
       "vocab_ids": [
         "voc_sarir",
@@ -9168,10 +11222,10 @@
       ]
     },
     {
-      "root_ar": "ش ر ق",
+      "root_ar": "ش ج ع",
       "vocab_ids": [
-        "voc_sharq",
-        "voc_v12_shuruq"
+        "voc_exp_shujaa",
+        "voc_v15_shajaa"
       ]
     },
     {
@@ -9189,10 +11243,38 @@
       ]
     },
     {
+      "root_ar": "ص ب ر",
+      "vocab_ids": [
+        "voc_exp_sabur",
+        "voc_v15_sabr"
+      ]
+    },
+    {
+      "root_ar": "ص ف ر",
+      "vocab_ids": [
+        "voc_asfar",
+        "voc_v15_sifr"
+      ]
+    },
+    {
       "root_ar": "ص ق ر",
       "vocab_ids": [
         "voc_b1_saqr",
         "voc_v12_saqr"
+      ]
+    },
+    {
+      "root_ar": "ظ ل ل",
+      "vocab_ids": [
+        "voc_exp_zill",
+        "voc_v15_zill"
+      ]
+    },
+    {
+      "root_ar": "ع د ل",
+      "vocab_ids": [
+        "voc_exp_adala",
+        "voc_v15_adala"
       ]
     },
     {
@@ -9210,17 +11292,24 @@
       ]
     },
     {
-      "root_ar": "غ ر ب",
-      "vocab_ids": [
-        "voc_gharb",
-        "voc_v12_ghurub"
-      ]
-    },
-    {
       "root_ar": "غ ز ل",
       "vocab_ids": [
         "voc_b1_ghazal",
         "voc_v12_ghazal"
+      ]
+    },
+    {
+      "root_ar": "غ ل و",
+      "vocab_ids": [
+        "voc_a2_ghali",
+        "voc_v15_ghalin"
+      ]
+    },
+    {
+      "root_ar": "غ م ر",
+      "vocab_ids": [
+        "voc_v15_mughamir",
+        "voc_v15_mughamara"
       ]
     },
     {
@@ -9238,10 +11327,10 @@
       ]
     },
     {
-      "root_ar": "ف ل ك",
+      "root_ar": "ف ض ل",
       "vocab_ids": [
-        "voc_b2_falak",
-        "voc_v12_falaki"
+        "voc_min_fadlika",
+        "voc_v15_fudul"
       ]
     },
     {
@@ -9259,10 +11348,31 @@
       ]
     },
     {
+      "root_ar": "م ث ل",
+      "vocab_ids": [
+        "voc_c1_mathal",
+        "voc_v15_mithal"
+      ]
+    },
+    {
       "root_ar": "م ض ي",
       "vocab_ids": [
         "voc_exp_madi",
         "voc_v12_madi"
+      ]
+    },
+    {
+      "root_ar": "م ل ح",
+      "vocab_ids": [
+        "voc_milh",
+        "voc_v15_milaha"
+      ]
+    },
+    {
+      "root_ar": "ن خ ل",
+      "vocab_ids": [
+        "voc_exp_nakhla",
+        "voc_v15_nakhla"
       ]
     },
     {
@@ -9273,38 +11383,10 @@
       ]
     },
     {
-      "root_ar": "ه ن د س",
-      "vocab_ids": [
-        "voc_b2_handasa",
-        "voc_exp_muhandis"
-      ]
-    },
-    {
       "root_ar": "و ج د",
       "vocab_ids": [
         "voc_b1_wajada",
         "voc_c1_man_jadda"
-      ]
-    },
-    {
-      "root_ar": "و ح د",
-      "vocab_ids": [
-        "voc_wahid",
-        "voc_exp_ahad"
-      ]
-    },
-    {
-      "root_ar": "و ر ث",
-      "vocab_ids": [
-        "voc_c1_turath",
-        "voc_v12_turath"
-      ]
-    },
-    {
-      "root_ar": "و ز ن",
-      "vocab_ids": [
-        "voc_v12_tawazun",
-        "voc_v12_wazn"
       ]
     },
     {
@@ -9319,6 +11401,13 @@
       "vocab_ids": [
         "voc_b2_tawasala",
         "voc_exp_tawasul"
+      ]
+    },
+    {
+      "root_ar": "و ن ي",
+      "vocab_ids": [
+        "voc_mina",
+        "voc_v15_mina"
       ]
     }
   ],
@@ -10242,6 +12331,218 @@
           "options": []
         }
       ]
+    },
+    {
+      "id": "dlg_tariq_harbor",
+      "npc_id": "npc_tariq",
+      "npc_name_de": "Kapitaen Tariq (Hafen)",
+      "npc_name_ar": "القُبْطَانُ طَارِق",
+      "region_id": "hafen_der_seefahrer",
+      "cefr": "A2",
+      "title_de": "Ankunft im Hafen der Seefahrer",
+      "entry_node_id": "v15_tariq_1",
+      "nodes": [
+        {
+          "id": "v15_tariq_1",
+          "speaker": "npc",
+          "arabic_vocalized": "أَهْلًا بِكَ فِي مِينَاءِ البَحَّارَةِ! سَفِينَتُنَا جَاهِزَةٌ لِلإِبْحَارِ. أَيُّ أَدَاةٍ نَرْفَعُهَا قَبْلَ أَنْ نُبْحِرَ؟",
+          "german_translation": "Willkommen im Hafen der Seefahrer! Unser Schiff ist bereit zum Auslaufen. Welches Geraet lichten wir, bevor wir in See stechen?",
+          "transliteration": "ahlan bika fī mīnāʾi l-baḥḥāra! safīnatunā ǧāhizatun li-l-ibḥār. ayyu adātin narfaʿuhā qabla an nubḥira?",
+          "audio_id": "dlg_v15_tariq_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "v15_tariq_1_opt_a",
+              "arabic_vocalized": "نَرْفَعُ المِرْسَاةَ وَنَفْتَحُ الشِّرَاعَ!",
+              "german_hint": "Wir lichten den Anker und setzen das Segel!",
+              "transliteration": "narfaʿu l-mirsāta wa-naftaḥu š-širāʿ!",
+              "is_correct": 1,
+              "feedback_de": "Hervorragend! المِرْسَاةُ (Anker) und الشِّرَاعُ (Segel) sind die ersten Befehle jedes arabischen Kapitaens.",
+              "next_node_id": "v15_tariq_2",
+              "reward_vocab_id": "voc_v15_mirsa"
+            },
+            {
+              "id": "v15_tariq_1_opt_b",
+              "arabic_vocalized": "نَرْفَعُ السَّجَّادَةَ وَالكُرْسِيَّ!",
+              "german_hint": "Wir heben den Teppich und den Stuhl!",
+              "transliteration": "narfaʿu s-saǧǧādata wa-l-kursiyy!",
+              "is_correct": 0,
+              "feedback_de": "Das gehoert ins Oasenhaus! Auf einem Schiff brauchst du المِرْسَاةَ (Anker) und الشِّرَاعَ (Segel).",
+              "next_node_id": "v15_tariq_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "v15_tariq_2",
+          "speaker": "npc",
+          "arabic_vocalized": "مُمْتَازٌ يَا بَحَّارُ! جَرِّبِ البُوصَلَةَ الحَجَرِيَّةَ عَلَى الرَّصِيفِ لِتَتَعَلَّمَ المِلَاحَةَ.",
+          "german_translation": "Ausgezeichnet, Seefahrer! Probiere die steinerne Kompass-Stele am Kai, um Navigation zu trainieren.",
+          "transliteration": "mumtāzun yā baḥḥār! ǧarribi l-būṣalata l-ḥaǧariyyata ʿalā r-raṣīfi li-tataʿallama l-milāḥa.",
+          "audio_id": "dlg_v15_tariq_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_salma_navigation",
+      "npc_id": "npc_salma",
+      "npc_name_de": "Navigatorin Salma (Hafen)",
+      "npc_name_ar": "المَلَّاحَةُ سَلْمَى",
+      "region_id": "hafen_der_seefahrer",
+      "cefr": "B1",
+      "title_de": "Leuchtturm & Himmelsrichtungen auf See",
+      "entry_node_id": "v15_salma_1",
+      "nodes": [
+        {
+          "id": "v15_salma_1",
+          "speaker": "npc",
+          "arabic_vocalized": "مَرْحَبًا! تَطْلُعُ الشَّمْسُ مِنَ الشَّرْقِ وَتَغْرُبُ فِي الغَرْبِ. إِذَا كَانَتِ المَنَارَةُ أَمَامَنَا فِي الشَّمَالِ، فَأَيْنَ الشَّرْقُ؟",
+          "german_translation": "Hallo! Die Sonne geht im Osten auf und im Westen unter. Wenn der Leuchtturm vor uns im Norden liegt, wo ist dann Osten?",
+          "transliteration": "marḥaban! taṭluʿu š-šamsu mina š-šarqi wa-taġrubu fī l-ġarb. iḏā kānati l-manāratu amāmanā fī š-šamāl, fa-ayna š-šarq?",
+          "audio_id": "dlg_v15_salma_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "v15_salma_1_opt_a",
+              "arabic_vocalized": "الشَّرْقُ عَلَى يَمِينِنَا.",
+              "german_hint": "Osten liegt zu unserer Rechten.",
+              "transliteration": "aš-šarqu ʿalā yamīninā.",
+              "is_correct": 1,
+              "feedback_de": "Richtig navigiert! Mit Blick nach الشَّمَالُ (Norden) liegt الشَّرْقُ (Osten) rechts (عَلَى يَمِينِنَا) und الغَرْبُ (Westen) links.",
+              "next_node_id": "v15_salma_2",
+              "reward_vocab_id": "voc_v15_milaha"
+            },
+            {
+              "id": "v15_salma_1_opt_b",
+              "arabic_vocalized": "الشَّرْقُ خَلْفَنَا فِي الجَنُوبِ.",
+              "german_hint": "Osten liegt hinter uns im Sueden.",
+              "transliteration": "aš-šarqu ḫalfanā fī l-ǧanūb.",
+              "is_correct": 0,
+              "feedback_de": "Hinter dir liegt الجَنُوبُ (Sueden). Wenn du nach Norden schaust, liegt Osten (الشَّرْقُ) auf deiner rechten Seite (يَمِينٌ)!",
+              "next_node_id": "v15_salma_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "v15_salma_2",
+          "speaker": "npc",
+          "arabic_vocalized": "أَحْسَنْتَ! أَنْتَ الآنَ جَاهِزٌ لِفَتْحِ بَوَّابَةِ البَحْرِ وَالإِبْحَارِ نَحْوَ المَرْصَدِ.",
+          "german_translation": "Gut gemacht! Du bist jetzt bereit, das Tor des Meeres zu oeffnen und Richtung Observatorium aufzubrechen.",
+          "transliteration": "aḥsanta! anta l-āna ǧāhizun li-fatḥi bawwābati l-baḥri wa-l-ibḥāri naḥwa l-marṣad.",
+          "audio_id": "dlg_v15_salma_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_jabir_astrolabe",
+      "npc_id": "npc_jabir",
+      "npc_name_de": "Sternenmeister Jabir (Observatorium)",
+      "npc_name_ar": "الفَلَكِيُّ جَابِر",
+      "region_id": "sternen_observatorium",
+      "cefr": "B2",
+      "title_de": "Das Geheimnis des Astrolabiums",
+      "entry_node_id": "v15_jabir_1",
+      "nodes": [
+        {
+          "id": "v15_jabir_1",
+          "speaker": "npc",
+          "arabic_vocalized": "مَسَاءُ النُّجُومِ! نَسْتَخْدِمُ الأَسْطُرْلَابَ لِقِيَاسِ زَاوِيَةِ النَّجْمِ. مَا الكَلِمَةُ العَرَبِيَّةُ الَّتِي أَعْطَتِ العَالَمَ كَلِمَةَ 'Algebra'؟",
+          "german_translation": "Guten Sternenabend! Wir nutzen das Astrolabium zur Messung des Sternwinkels. Welches arabische Wort gab der Welt den Begriff 'Algebra'?",
+          "transliteration": "masāʾu n-nuǧūm! nastaḫdimu l-asṭurlāba li-qiyāsi zāwiyati n-naǧm. mā l-kalimatu l-ʿarabiyyatu llatī aʿṭati l-ʿālama kalimata 'Algebra'?",
+          "audio_id": "dlg_v15_jabir_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "v15_jabir_1_opt_a",
+              "arabic_vocalized": "الجَبْرُ — أَسَّسَهُ العَالِمُ الخُوَارِزْمِيُّ.",
+              "german_hint": "Al-Jabr (الجَبْرُ) – begruendet von Al-Chwarizmi.",
+              "transliteration": "al-ǧabru — assasahu l-ʿālimu l-ḫuwārizmiyy.",
+              "is_correct": 1,
+              "feedback_de": "Brillant! Aus الجَبْرُ (Zusammenfuegen/Ausgleichen) wurde 'Algebra' – und aus Al-Chwarizmis Namen entstand 'Algorithmus'!",
+              "next_node_id": "v15_jabir_2",
+              "reward_vocab_id": "voc_v15_jabr"
+            },
+            {
+              "id": "v15_jabir_1_opt_b",
+              "arabic_vocalized": "المِيزَانُ — أَدَاةُ وَزْنِ التَّوَابِلِ.",
+              "german_hint": "Die Waage fuer Gewuerze.",
+              "transliteration": "al-mīzānu — adātu wazni t-tawābil.",
+              "is_correct": 0,
+              "feedback_de": "المِيزَانُ ist die Waage auf dem Basar. Gesucht ist الجَبْرُ (Algebra) aus dem Werk von Al-Chwarizmi!",
+              "next_node_id": "v15_jabir_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "v15_jabir_2",
+          "speaker": "npc",
+          "arabic_vocalized": "عَظِيمٌ! تَوَجَّهْ إِلَى الأَسْطُرْلَابِ النُّحَاسِيِّ فِي وَسَطِ الشُّرْفَةِ لِتُعَايِرَ النُّجُومَ.",
+          "german_translation": "Grossartig! Gehe zum Messing-Astrolabium in der Mitte der Terrasse, um die Sterne zu kalibrieren.",
+          "transliteration": "ʿaẓīmun! tawaǧǧah ilā l-asṭurlābi n-nuḥāsiyyi fī wasaṭi š-šurfati li-tuʿāyira n-nuǧūm.",
+          "audio_id": "dlg_v15_jabir_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_layla_stars",
+      "npc_id": "npc_layla_falaki",
+      "npc_name_de": "Sternenkartografin Soraya (Observatorium)",
+      "npc_name_ar": "رَاسِمَةُ الفَلَكِ ثُرَيَّا",
+      "region_id": "sternen_observatorium",
+      "cefr": "C1",
+      "title_de": "Wissenschaftliche Methode & Himmelskunde",
+      "entry_node_id": "v15_soraya_1",
+      "nodes": [
+        {
+          "id": "v15_soraya_1",
+          "speaker": "npc",
+          "arabic_vocalized": "أَهْلًا بِالبَاحِثِ! كَيْفَ نَتَحَقَّقُ مِنْ صِحَّةِ فَرَضِيَّةٍ فَلَكِيَّةٍ وَفْقَ المَنْهَجِ العِلْمِيِّ؟",
+          "german_translation": "Willkommen, Forscher! Wie ueberpruefen wir die Richtigkeit einer astronomischen Hypothese nach der wissenschaftlichen Methode?",
+          "transliteration": "ahlan bi-l-bāḥiṯ! kayfa nataḥaqqaqu min ṣiḥḥati faraḍiyyatin falakiyyatin wafqa l-manhaǧi l-ʿilmiyy?",
+          "audio_id": "dlg_v15_soraya_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "v15_soraya_1_opt_a",
+              "arabic_vocalized": "نَخْتَبِرُ الفَرَضِيَّةَ بِالتَّجْرِبَةِ وَالرَّصْدِ الدَّقِيقِ وَالقِيَاسِ.",
+              "german_hint": "Wir pruefen die Hypothese durch Experiment, praezise Beobachtung und Messung.",
+              "transliteration": "naḫtabiru l-faraḍiyyata bi-t-taǧribati wa-r-raṣdi d-daqīqi wa-l-qiyās.",
+              "is_correct": 1,
+              "feedback_de": "Meisterhaftes C1-Arabisch! التَّجْرِبَةُ (Experiment), الرَّصْدُ (Beobachtung) und القِيَاسُ (Messung) bilden den Kern von Ibn al-Haythams Methodik.",
+              "next_node_id": "v15_soraya_2",
+              "reward_vocab_id": "voc_v15_manhaj"
+            },
+            {
+              "id": "v15_soraya_1_opt_b",
+              "arabic_vocalized": "نَتْرُكُ الأَمْرَ لِلصُّدْفَةِ دُونَ قِيَاسٍ.",
+              "german_hint": "Wir ueberlassen die Sache dem Zufall ohne Messung.",
+              "transliteration": "natruku l-amra li-ṣ-ṣudfati dūna qiyās.",
+              "is_correct": 0,
+              "feedback_de": "Im Observatorium verlassen wir uns auf المَنْهَجُ العِلْمِيُّ (wissenschaftliche Methode): Experiment (تَجْرِبَةٌ) und Messung (قِيَاسٌ)!",
+              "next_node_id": "v15_soraya_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "v15_soraya_2",
+          "speaker": "npc",
+          "arabic_vocalized": "بَارَكَ اللَّهُ فِي عِلْمِكَ! سَجَّلْتُ اسْمَكَ عَلَى خَرِيطَةِ النُّجُومِ.",
+          "german_translation": "Gesegnet sei dein Wissen! Ich habe deinen Namen auf der Sternenkarte eingetragen.",
+          "transliteration": "bāraka llāhu fī ʿilmika! saǧǧaltu smaka ʿalā ḫarīṭati n-nuǧūm.",
+          "audio_id": "dlg_v15_soraya_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
     }
   ],
   "quests": [
@@ -10762,6 +13063,110 @@
           "target_id": "dlg_hakima_final_exam",
           "required_count": 1,
           "description_de": "Bestehe die finale C1-Meisterpruefung bei Grossmeisterin Al-Hakima."
+        }
+      ]
+    },
+    {
+      "id": "q_21_harbor_sail",
+      "region_id": "hafen_der_seefahrer",
+      "cefr": "A2",
+      "quest_type": "region",
+      "title_de": "Segel setzen im Hafen der Seefahrer",
+      "title_ar": "رَفْعُ الشِّرَاعِ فِي المِينَاءِ",
+      "description_kid_de": "Sprich mit Kapitaen Tariq am Kai und lerne die wichtigsten Seefahrer-Befehle auf Arabisch!",
+      "description_adult_de": "Erarbeite Seefahrts-Vokabular (Anker, Segel, Navigation) bei Kapitaen Tariq und Navigatorin Salma.",
+      "reward_xp": 180,
+      "reward_coins": 65,
+      "steps": [
+        {
+          "id": "q_21_step_1",
+          "step_order": 1,
+          "objective_type": "talk_npc",
+          "target_id": "dlg_tariq_harbor",
+          "required_count": 1,
+          "description_de": "Sprich mit Kapitaen Tariq am Hafen-Kai."
+        },
+        {
+          "id": "q_21_step_2",
+          "step_order": 2,
+          "objective_type": "talk_npc",
+          "target_id": "dlg_salma_navigation",
+          "required_count": 1,
+          "description_de": "Loese Navigatorin Salmas Kompass-Frage."
+        }
+      ]
+    },
+    {
+      "id": "q_22_harbor_gate",
+      "region_id": "hafen_der_seefahrer",
+      "cefr": "B1",
+      "quest_type": "main",
+      "title_de": "Das Tor des Meeres",
+      "title_ar": "بَوَّابَةُ البَحْرِ",
+      "description_kid_de": "Bilde das Wort بَحْر (Meer) am steinernen Hafenbogen mit den Sandstein-Medaillons!",
+      "description_adult_de": "Entsiegle den Hafenbogen durch Wortbildung von بَحْر (Wurzel ب ح ر).",
+      "reward_xp": 210,
+      "reward_coins": 75,
+      "steps": [
+        {
+          "id": "q_22_step_1",
+          "step_order": 1,
+          "objective_type": "open_gate",
+          "target_id": "gate_bahr",
+          "required_count": 1,
+          "description_de": "Oeffne das Tor بَحْر im Hafen der Seefahrer."
+        }
+      ]
+    },
+    {
+      "id": "q_23_observatory_stars",
+      "region_id": "sternen_observatorium",
+      "cefr": "B2",
+      "quest_type": "region",
+      "title_de": "Geheimnis des Astrolabiums",
+      "title_ar": "سِرُّ الأَسْطُرْلَابِ",
+      "description_kid_de": "Besuche Sternenmeister Jabir und Soraya im Berg-Observatorium unter der leuchtenden Mondsichel!",
+      "description_adult_de": "Vertiefe Wissenschafts- und Astronomie-Arabisch (الجَبْر, المَنْهَج, التَّجْرِبَة) bei Jabir & Soraya.",
+      "reward_xp": 260,
+      "reward_coins": 95,
+      "steps": [
+        {
+          "id": "q_23_step_1",
+          "step_order": 1,
+          "objective_type": "talk_npc",
+          "target_id": "dlg_jabir_astrolabe",
+          "required_count": 1,
+          "description_de": "Beantworte Sternenmeister Jabirs Frage zu Algebra & Astronomie."
+        },
+        {
+          "id": "q_23_step_2",
+          "step_order": 2,
+          "objective_type": "talk_npc",
+          "target_id": "dlg_layla_stars",
+          "required_count": 1,
+          "description_de": "Sprich mit Sternenkartografin Soraya ueber die wissenschaftliche Methode."
+        }
+      ]
+    },
+    {
+      "id": "q_24_star_gate",
+      "region_id": "sternen_observatorium",
+      "cefr": "C1",
+      "quest_type": "main",
+      "title_de": "Das Sternen-Siegel",
+      "title_ar": "خَتْمُ النَّجْمِ",
+      "description_kid_de": "Bilde das Wort نَجْم (Stern) unter dem Nachthimmel des Observatoriums!",
+      "description_adult_de": "Oeffne das Himmels-Siegel نَجْم im Sternen-Observatorium.",
+      "reward_xp": 300,
+      "reward_coins": 120,
+      "steps": [
+        {
+          "id": "q_24_step_1",
+          "step_order": 1,
+          "objective_type": "open_gate",
+          "target_id": "gate_najm",
+          "required_count": 1,
+          "description_de": "Oeffne das Tor نَجْم im Sternen-Observatorium."
         }
       ]
     }

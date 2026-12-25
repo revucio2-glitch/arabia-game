@@ -132,6 +132,7 @@
       flex-direction: column;
       gap: 7px;
       align-items: flex-start;
+      min-width: 0;
     }
 
     #hud-right-cluster {
@@ -139,6 +140,7 @@
       flex-direction: column;
       align-items: flex-end;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     #hud-icon-row {
@@ -164,6 +166,22 @@
       height: 100%;
       border-radius: 9999px;
       display: block;
+    }
+
+    @media (max-width: 819px) {
+      #hud-icon-row {
+        display: grid;
+        grid-template-columns: repeat(2, 38px);
+        gap: 6px;
+      }
+      #hud-icon-row .hud-icon-btn {
+        width: 38px;
+        height: 38px;
+      }
+      #minimap-wrap {
+        width: 82px;
+        height: 82px;
+      }
     }
 
     /* Landscape (Design 4): Minimap links oben, Icons + XP rechts oben */
@@ -251,6 +269,88 @@
       font-size: 12px;
       line-height: 1.4;
     }
+
+    .hud-icon-btn.active-glow {
+      border-color: #ffe38f;
+      background: rgba(229, 190, 109, 0.28);
+      box-shadow: 0 0 18px rgba(245, 196, 86, 0.58), 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+    }
+    .map-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid rgba(229, 190, 109, 0.32);
+      background: rgba(255, 248, 230, 0.05);
+      color: var(--hud-text);
+      text-align: left;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .map-card:hover { transform: translateY(-2px); border-color: #f3cf7a; }
+    .map-card.current { border-color: #f5d27b; box-shadow: 0 0 18px rgba(235, 190, 96, 0.35); }
+    .map-thumb {
+      width: 100%;
+      height: 86px;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.92);
+    }
+    .map-card-body {
+      padding: 9px 11px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .prog-bar {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 248, 230, 0.12);
+      overflow: hidden;
+      margin-top: 2px;
+    }
+    .prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #e5be6d, #7de8a8);
+      transition: width 0.25s ease;
+    }
+
+    .compass-rose {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: auto auto auto;
+      gap: 8px;
+      max-width: 280px;
+      margin: 4px auto;
+      align-items: center;
+      justify-items: center;
+    }
+    .compass-btn {
+      width: 82px;
+      min-height: 58px;
+      border-radius: 16px;
+      background: radial-gradient(circle at 32% 28%, rgba(235, 190, 96, 0.28), rgba(22, 28, 42, 0.9));
+      border: 1.5px solid rgba(229, 190, 109, 0.58);
+      color: #fff6dc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .compass-btn:hover { transform: scale(1.05); border-color: #ffe28c; }
 
     @keyframes cardPop {
       from { opacity: 0; transform: translateY(10px) scale(0.98); }
@@ -513,6 +613,9 @@
           <button id="btn-daynight" type="button" class="hud-icon-btn" aria-label="Tageszeit wechseln" title="Tageszeit: Morgen">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
           </button>
+          <button id="btn-ambient" type="button" class="hud-icon-btn" aria-label="Arabische Atmosphaere-Klaenge umschalten" title="Hijaz-Oud & Wuestenwind: Aus">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </button>
         </nav>
       </div>
     </header>
@@ -582,6 +685,11 @@
         npcs: ["dlg_karim_intro", "dlg_layla_stand", "dlg_nadia_calligraphy"],
         letterIds: ["alif", "ba", "ta", "dal", "ra", "sin"],
         gate: { id: "gate_bab", word: "باب", vow: "بَاب", de: "Tor", tiles: ["ب", "ا", "ب", "ت", "د", "س"] },
+        hotspots: [
+          { id: "hs_stadt_fanus", nx: 0.228, ny: 0.25, vocabId: "voc_v12_fanus", ar: "فَانُوسٌ", de: "Laterne" },
+          { id: "hs_stadt_jarra", nx: 0.16, ny: 0.78, vocabId: "voc_v15_jarra", ar: "جَرَّةٌ", de: "Tonkrug" },
+          { id: "hs_stadt_tawabil", nx: 0.74, ny: 0.62, vocabId: "voc_v15_tawabil", ar: "تَوَابِلُ", de: "Gewuerze" }
+        ],
         anchors: {
           letters: [[0.322, 0.585], [0.48, 0.62], [0.18, 0.58], [0.64, 0.64], [0.42, 0.53], [0.27, 0.68]],
           npcs: [[0.86, 0.41], [0.24, 0.44], [0.58, 0.44]],
@@ -591,14 +699,21 @@
       },
       basar: {
         id: "basar", cefr: "A1–A2", name_de: "Der grosse Basar", name_ar: "السُّوقُ الكَبِيرُ",
-        desc: "Farben, Gewuerze und Preisverhandlung auf Arabisch mit Yusuf & Hakim.",
+        desc: "Gewuerze, Farben, Zahlen & das neue In-Scene Basar-Feilschen (المُسَاوَمَةُ).",
         defaultPan: 0.50,
         npcs: ["dlg_yusuf_bazaar", "dlg_hakim_bargain"],
         letterIds: ["jim", "ha_sharp", "kha", "shin", "sad", "dad"],
+        special: ["bargain"],
         gate: { id: "gate_kitab", word: "كتاب", vow: "كِتَاب", de: "Buch", tiles: ["ك", "ت", "ا", "ب", "م", "ر"] },
+        hotspots: [
+          { id: "hs_basar_zaafaran", nx: 0.11, ny: 0.74, vocabId: "voc_v12_zaafaran", ar: "زَعْفَرَانٌ", de: "Safran" },
+          { id: "hs_basar_ibtiq", nx: 0.22, ny: 0.85, vocabId: "voc_v15_ibtiq", ar: "إِبْرِيقٌ", de: "Kupferkanne" },
+          { id: "hs_basar_harir", nx: 0.88, ny: 0.75, vocabId: "voc_v12_harir", ar: "حَرِيرٌ", de: "Seide" }
+        ],
         anchors: {
           letters: [[0.23, 0.62], [0.77, 0.63], [0.35, 0.72], [0.66, 0.72], [0.46, 0.65], [0.55, 0.65]],
           npcs: [[0.38, 0.50], [0.61, 0.50]],
+          special: { sp_bargain: [0.16, 0.67] },
           gate: [0.50, 0.41],
           lanterns: [[0.405, 0.26], [0.59, 0.21], [0.43, 0.40], [0.59, 0.40], [0.82, 0.39]]
         }
@@ -610,11 +725,37 @@
         npcs: ["dlg_amina_kitchen", "dlg_zayd_stables"],
         letterIds: ["ta_emph", "za_emph", "ayn", "ghayn", "fa", "qaf"],
         special: ["cooking", "house", "mount_horse", "mount_camel"],
+        hotspots: [
+          { id: "hs_oase_nakhla", nx: 0.48, ny: 0.24, vocabId: "voc_v15_nakhla", ar: "نَخْلَةٌ", de: "Dattelpalme" },
+          { id: "hs_oase_zill", nx: 0.66, ny: 0.72, vocabId: "voc_v15_zill", ar: "ظِلٌّ", de: "Schatten" },
+          { id: "hs_oase_qahwa", nx: 0.35, ny: 0.76, vocabId: "voc_v12_qahwa", ar: "قَهْوَةٌ", de: "Kaffee" }
+        ],
         anchors: {
           letters: [[0.53, 0.56], [0.63, 0.61], [0.43, 0.58], [0.36, 0.52], [0.71, 0.54], [0.56, 0.69]],
           npcs: [[0.46, 0.48], [0.27, 0.42]],
           special: { sp_cooking: [0.29, 0.72], sp_house: [0.86, 0.47], sp_horse: [0.11, 0.47], sp_camel: [0.21, 0.52] },
           lanterns: [[0.70, 0.63], [0.80, 0.65], [0.82, 0.46]]
+        }
+      },
+      hafen: {
+        id: "hafen", cefr: "A2–B1", name_de: "Hafen der Seefahrer", name_ar: "مِينَاءُ البَحَّارَةِ",
+        desc: "Segelschiffe, Leuchtturm, Kapitaen Tariq & interaktive Kompass-Navigation (المِلَاحَةُ).",
+        defaultPan: 0.45,
+        npcs: ["dlg_tariq_harbor", "dlg_salma_navigation"],
+        letterIds: [],
+        special: ["compass"],
+        gate: { id: "gate_bahr", word: "بحر", vow: "بَحْر", de: "Meer", tiles: ["ب", "ح", "ر", "ش", "م", "ن"] },
+        hotspots: [
+          { id: "hs_hafen_manara", nx: 0.63, ny: 0.19, vocabId: "voc_v12_manara", ar: "مَنَارَةٌ", de: "Leuchtturm" },
+          { id: "hs_hafen_shira", nx: 0.46, ny: 0.48, vocabId: "voc_v15_shira", ar: "شِرَاعٌ", de: "Segel" },
+          { id: "hs_hafen_sunduq", nx: 0.08, ny: 0.73, vocabId: "voc_v15_sunduq", ar: "صُنْدُوقٌ", de: "Frachtkiste" }
+        ],
+        anchors: {
+          letters: [],
+          npcs: [[0.85, 0.44], [0.66, 0.50]],
+          special: { sp_compass: [0.29, 0.62] },
+          gate: [0.90, 0.30],
+          lanterns: [[0.72, 0.265], [0.75, 0.32], [0.60, 0.21], [0.655, 0.21]]
         }
       },
       wueste: {
@@ -625,6 +766,11 @@
         letterIds: ["kaf", "lam", "mim", "nun", "waw", "ya"],
         special: ["chest_desert_north"],
         gate: { id: "gate_waha", word: "واحة", vow: "وَاحَة", de: "Oase", tiles: ["و", "ا", "ح", "ة", "س", "ر"] },
+        hotspots: [
+          { id: "hs_wueste_kathib", nx: 0.14, ny: 0.44, vocabId: "voc_v15_kathib", ar: "كَثِيبٌ", de: "Sandduene" },
+          { id: "hs_wueste_sahr", nx: 0.88, ny: 0.52, vocabId: "voc_v15_sahr", ar: "صَخْرَةٌ", de: "Felsen" },
+          { id: "hs_wueste_ufuq", nx: 0.49, ny: 0.18, vocabId: "voc_v15_ufuq", ar: "أُفُقٌ", de: "Horizont" }
+        ],
         anchors: {
           letters: [[0.42, 0.68], [0.57, 0.68], [0.20, 0.64], [0.67, 0.58], [0.36, 0.52], [0.61, 0.50]],
           npcs: [[0.29, 0.48], [0.76, 0.37]],
@@ -635,18 +781,45 @@
       },
       palast: {
         id: "palast", cefr: "B2", name_de: "Palast des Wissens", name_ar: "قَصْرُ المَعْرِفَةِ",
-        desc: "Grosse Bibliothek (10 Manuskripte mit Harakat-Leselupe) & Observatorium.",
+        desc: "Grosse Bibliothek (10 Manuskripte mit Harakat-Leselupe) & Marmor-Innenhof.",
         defaultPan: 0.48,
         npcs: ["dlg_farida_library", "dlg_samira_observatory"],
         letterIds: ["tha", "dhal", "zay", "ha_soft"],
         special: ["library"],
         gate: { id: "gate_marifa", word: "معرفة", vow: "مَعْرِفَة", de: "Erkenntnis", tiles: ["م", "ع", "ر", "ف", "ة", "ك", "س"] },
+        hotspots: [
+          { id: "hs_palast_qubba", nx: 0.43, ny: 0.16, vocabId: "voc_v12_qubba", ar: "قُبَّةٌ", de: "Kuppel" },
+          { id: "hs_palast_rukham", nx: 0.16, ny: 0.76, vocabId: "voc_v15_rukham", ar: "رُخَامٌ", de: "Marmor" },
+          { id: "hs_palast_nafura", nx: 0.49, ny: 0.77, vocabId: "voc_v12_nafura", ar: "نَافُورَةٌ", de: "Wasserkanal" }
+        ],
         anchors: {
           letters: [[0.24, 0.68], [0.76, 0.68], [0.35, 0.64], [0.61, 0.64]],
           npcs: [[0.52, 0.56], [0.68, 0.56]],
           special: { sp_library: [0.43, 0.49] },
           gate: [0.43, 0.33],
           lanterns: [[0.07, 0.30], [0.15, 0.40], [0.30, 0.50], [0.76, 0.53], [0.91, 0.46]]
+        }
+      },
+      observatorium: {
+        id: "observatorium", cefr: "B2–C1", name_de: "Sternen-Observatorium", name_ar: "مَرْصَدُ النُّجُومِ",
+        desc: "Messing-Astrolabium, Mondsichel, Sternenmeister Jabir & wissenschaftliches Arabisch.",
+        defaultPan: 0.46,
+        twilightScene: true,
+        npcs: ["dlg_jabir_astrolabe", "dlg_layla_stars"],
+        letterIds: [],
+        special: ["astrolabe"],
+        gate: { id: "gate_najm", word: "نجم", vow: "نَجْم", de: "Stern", tiles: ["ن", "ج", "م", "ق", "ف", "ل"] },
+        hotspots: [
+          { id: "hs_obs_hilal", nx: 0.525, ny: 0.17, vocabId: "voc_v12_hilal", ar: "هِلَالٌ", de: "Mondsichel" },
+          { id: "hs_obs_asturlab", nx: 0.415, ny: 0.58, vocabId: "voc_v15_asturlab", ar: "أَسْطُرْلَابٌ", de: "Astrolabium" },
+          { id: "hs_obs_majarra", nx: 0.28, ny: 0.15, vocabId: "voc_v15_majarra", ar: "مَجَرَّةٌ", de: "Milchstrasse" }
+        ],
+        anchors: {
+          letters: [],
+          npcs: [[0.85, 0.43], [0.72, 0.60]],
+          special: { sp_astrolabe: [0.295, 0.50] },
+          gate: [0.47, 0.35],
+          lanterns: [[0.715, 0.36], [0.82, 0.345], [0.86, 0.25]]
         }
       },
       zitadelle: {
@@ -656,6 +829,11 @@
         npcs: ["dlg_ibrahim_council", "dlg_mansur_archive", "dlg_hakima_final_exam"],
         letterIds: [],
         special: ["library_c1"],
+        hotspots: [
+          { id: "hs_zit_amud", nx: 0.18, ny: 0.58, vocabId: "voc_v15_amud", ar: "عَمُودٌ", de: "Saeule" },
+          { id: "hs_zit_zukhruf", nx: 0.80, ny: 0.48, vocabId: "voc_v15_zukhruf", ar: "زُخْرُفٌ", de: "Ornament" },
+          { id: "hs_zit_turath", nx: 0.49, ny: 0.72, vocabId: "voc_v15_turath", ar: "تُرَاثٌ", de: "Kulturerbe" }
+        ],
         anchors: {
           letters: [],
           npcs: [[0.30, 0.54], [0.63, 0.55], [0.47, 0.46]],
@@ -676,6 +854,7 @@
       { id: "sent_a1_book", cefr: "A1", de: "Das Buch ist schoen.", expected: ["الكِتَابُ", "جَمِيلٌ"], tiles: ["جَمِيلٌ", "الكِتَابُ", "بَابٌ"], tip_de: "Arabischer Nominalsatz ohne 'ist': Subjekt + Praedikat." },
       { id: "sent_a2_tea", cefr: "A2", de: "Ich trinke heissen Tee.", expected: ["أَشْرَبُ", "الشَّايَ", "السَّاخِنَ"], tiles: ["السَّاخِنَ", "أَشْرَبُ", "الشَّايَ", "المَاءَ"], tip_de: "Adjektiv hinter dem Substantiv, beide mit 'ال'." },
       { id: "sent_b1_north", cefr: "B1", de: "Der Reisende geht nach Norden.", expected: ["يَذْهَبُ", "المُسَافِرُ", "إِلَى", "الشَّمَالِ"], tiles: ["الشَّمَالِ", "المُسَافِرُ", "يَذْهَبُ", "إِلَى"], tip_de: "Verbalsatz (VSO): Verb -> Subjekt -> Ort." },
+      { id: "sent_b1_harbor", cefr: "B1", de: "Das Schiff segelt nach Osten.", expected: ["تُبْحِرُ", "السَّفِينَةُ", "إِلَى", "الشَّرْقِ"], tiles: ["الشَّرْقِ", "السَّفِينَةُ", "تُبْحِرُ", "إِلَى"], tip_de: "Verb im Femininum (تُبْحِرُ), weil السَّفِينَةُ feminin ist." },
       { id: "sent_b2_lib", cefr: "B2", de: "Die Bibliothek bewahrt das alte Wissen.", expected: ["تَحْفَظُ", "المَكْتَبَةُ", "المَعْرِفَةَ", "القَدِيمَةَ"], tiles: ["القَدِيمَةَ", "تَحْفَظُ", "المَعْرِفَةَ", "المَكْتَبَةُ"], tip_de: "Objekt im Akkusativ (-a) + feminines Adjektiv." },
       { id: "sent_c1_diplomacy", cefr: "C1", de: "Der weise Rat sucht den dauerhaften Frieden.", expected: ["يَسْعَى", "المَجْلِسُ", "الحَكِيمُ", "إِلَى", "السَّلَامِ", "الدَّائِمِ"], tiles: ["الدَّائِمِ", "المَجْلِسُ", "يَسْعَى", "السَّلَامِ", "الحَكِيمُ", "إِلَى"], tip_de: "C1-Stil: Verb + Subjekt mit Attribut + Praepositionalobjekt." }
     ];
@@ -705,10 +884,14 @@
       solvedSentences: new Set(),
       solvedVerbs: new Set(),
       dictationSolved: new Set(),
+      foundHotspots: new Set(),
+      solvedMinigames: new Set(),
       dictationStreak: 0,
       player: { x: 0, y: 1.65, z: 10.2, yaw: 0 },
-      cam: { panX: 0.25, panY: 0.5, zoom: 1.06, walkPhase: 0, moving: 0 },
+      cam: { panX: 0.25, panY: 0.5, zoom: 1.06, targetPanX: null, targetZoom: null, walkPhase: 0, moving: 0 },
       gateAnims: {},
+      particles: [],
+      ambientOn: false,
       keys: new Set(),
       joyVec: { x: 0, y: 0 },
       focusedObj: null,
@@ -720,7 +903,8 @@
     const SET_KEYS = [
       "discovered", "written", "solvedDialogs", "openGates",
       "cookedRecipes", "placedFurniture", "openedChests", "restoredStories",
-      "solvedSentences", "solvedVerbs", "dictationSolved"
+      "solvedSentences", "solvedVerbs", "dictationSolved",
+      "foundHotspots", "solvedMinigames"
     ];
 
     function buildSavePayload() {
@@ -839,17 +1023,23 @@
       });
 
       const spMap = anc.special || {};
+      if (reg.special?.includes("bargain")) objs.push({ kind: "special", id: "sp_bargain", nx: spMap.sp_bargain[0], ny: spMap.sp_bargain[1], ar: "المُسَاوَمَةُ", de: "Basar-Feilschen" });
       if (reg.special?.includes("cooking")) objs.push({ kind: "special", id: "sp_cooking", nx: spMap.sp_cooking[0], ny: spMap.sp_cooking[1], ar: "المَطْبَخُ", de: "Kueche" });
       if (reg.special?.includes("house")) objs.push({ kind: "special", id: "sp_house", nx: spMap.sp_house[0], ny: spMap.sp_house[1], ar: "بَيْتُكَ", de: "Oasenhaus" });
       if (reg.special?.includes("mount_horse")) objs.push({ kind: "special", id: "sp_horse", nx: spMap.sp_horse[0], ny: spMap.sp_horse[1], ar: "حِصَانٌ", de: "Pferd" });
       if (reg.special?.includes("mount_camel")) objs.push({ kind: "special", id: "sp_camel", nx: spMap.sp_camel[0], ny: spMap.sp_camel[1], ar: "جَمَلٌ", de: "Kamel" });
+      if (reg.special?.includes("compass")) objs.push({ kind: "special", id: "sp_compass", nx: spMap.sp_compass[0], ny: spMap.sp_compass[1], ar: "البُوصَلَةُ", de: "Kompass-Stele" });
       if (reg.special?.includes("chest_desert_north")) objs.push({ kind: "special", id: "sp_chest", nx: spMap.sp_chest[0], ny: spMap.sp_chest[1], ar: "كَنْزٌ", de: "Schatztruhe" });
       if (reg.special?.includes("library")) objs.push({ kind: "special", id: "sp_library", nx: spMap.sp_library[0], ny: spMap.sp_library[1], ar: "المَكْتَبَةُ", de: "Bibliothek" });
+      if (reg.special?.includes("astrolabe")) objs.push({ kind: "special", id: "sp_astrolabe", nx: spMap.sp_astrolabe[0], ny: spMap.sp_astrolabe[1], ar: "الأَسْطُرْلَابُ", de: "Astrolabium" });
       if (reg.special?.includes("library_c1")) objs.push({ kind: "special", id: "sp_library_c1", nx: spMap.sp_library_c1[0], ny: spMap.sp_library_c1[1], ar: "مِيثَاقٌ", de: "C1-Urkunde" });
 
       if (reg.gate && anc.gate) {
         objs.push({ kind: "gate", id: "gate_" + reg.gate.id, gate: reg.gate, nx: anc.gate[0], ny: anc.gate[1], ar: reg.gate.vow, de: `Tor: ${reg.gate.de}` });
       }
+      (reg.hotspots || []).forEach((hs) => {
+        objs.push({ kind: "hotspot", id: "hs_" + hs.id, hs, nx: hs.nx, ny: hs.ny, ar: hs.ar, de: hs.de });
+      });
       return objs;
     }
 
@@ -859,8 +1049,10 @@
         if (o.kind === "npc" && !state.solvedDialogs.has(o.dlg.id)) return o;
         if (o.kind === "gate" && !state.openGates.has(o.gate.id)) return o;
         if (o.kind === "special" && o.id === "sp_chest" && !state.openedChests.has("chest_desert_north")) return o;
+        if (o.kind === "special" && o.id === "sp_compass" && !state.solvedMinigames.has("compass")) return o;
+        if (o.kind === "special" && o.id === "sp_astrolabe" && !state.solvedMinigames.has("astrolabe")) return o;
       }
-      return objs[0] || null;
+      return objs.find((o) => o.kind !== "hotspot") || objs[0] || null;
     }
 
     // =========================================================================
@@ -981,10 +1173,12 @@
       }
 
       // 2. Echtzeit Tageszeiten-Lichtstimmung & Sternenhimmel
-      ctx.fillStyle = day.tint;
-      ctx.fillRect(0, 0, W, H);
+      if (!reg.twilightScene || day.night) {
+        ctx.fillStyle = day.tint;
+        ctx.fillRect(0, 0, W, H);
+      }
 
-      if (day.sunbeams) {
+      if (day.sunbeams && !reg.twilightScene) {
         ctx.save();
         const beamGrad = ctx.createLinearGradient(W * 0.15, 0, W * 0.65, H * 0.85);
         beamGrad.addColorStop(0, day.id === "golden" ? "rgba(255, 196, 102, 0.20)" : "rgba(255, 244, 198, 0.14)");
@@ -996,27 +1190,28 @@
         ctx.restore();
       }
 
-      if (day.night) {
+      if (day.night || reg.twilightScene) {
         // Funkelnde Sterne im oberen Himmel
         for (let i = 0; i < 38; i++) {
           const sx = ((i * 113 + 29 - state.cam.panX * 140) % W + W) % W;
           const sy = 12 + (i * 37) % Math.max(40, Math.floor(H * 0.28));
-          const tw = 0.4 + 0.6 * Math.abs(Math.sin(t * 2.1 + i));
+          const tw = (reg.twilightScene && !day.night ? 0.3 : 0.4) + 0.6 * Math.abs(Math.sin(t * 2.1 + i));
           ctx.fillStyle = `rgba(255, 250, 224, ${tw.toFixed(2)})`;
           ctx.fillRect(sx, sy, i % 3 === 0 ? 2.2 : 1.5, i % 3 === 0 ? 2.2 : 1.5);
         }
       }
 
       // 3. Pulsierendes warmes Laternen-Licht direkt an den Messing-Laternen der Szene!
-      if (day.lanternGlow > 0.12) {
+      const lanternStrength = Math.max(day.lanternGlow, reg.twilightScene ? 0.68 : 0);
+      if (lanternStrength > 0.12) {
         (reg.anchors.lanterns || []).forEach(([lx, ly], idx) => {
           const sx = offX + lx * drawW, sy = offY + ly * drawH;
           if (sx < -80 || sx > W + 80) return;
           const pulse = 1 + Math.sin(t * 4.5 + idx * 1.9) * 0.09;
-          const rad = Math.min(W, H) * (day.night ? 0.17 : 0.11) * pulse;
+          const rad = Math.min(W, H) * (day.night || reg.twilightScene ? 0.17 : 0.11) * pulse;
           const g = ctx.createRadialGradient(sx, sy, 2, sx, sy, rad);
-          g.addColorStop(0, `rgba(255, 232, 146, ${(0.90 * day.lanternGlow).toFixed(2)})`);
-          g.addColorStop(0.35, `rgba(255, 178, 68, ${(0.45 * day.lanternGlow).toFixed(2)})`);
+          g.addColorStop(0, `rgba(255, 232, 146, ${(0.90 * lanternStrength).toFixed(2)})`);
+          g.addColorStop(0.35, `rgba(255, 178, 68, ${(0.45 * lanternStrength).toFixed(2)})`);
           g.addColorStop(1, "rgba(255, 150, 40, 0)");
           ctx.fillStyle = g;
           ctx.beginPath(); ctx.arc(sx, sy, rad, 0, Math.PI * 2); ctx.fill();
@@ -1114,7 +1309,54 @@
             if (isWp) drawQuestDiamond(sx, sy - 42, 9);
             state.clickableScreenItems.push({ id: o.id, x: sx, y: sy, radius: 56 });
           }
+        } else if (o.kind === "hotspot") {
+          const found = state.foundHotspots.has(o.hs.id);
+          const pulse = 1 + Math.sin(t * 3.4 + o.nx * 14) * 0.16;
+          const gr = found ? 16 : 22;
+          const gl = ctx.createRadialGradient(sx, sy, 2, sx, sy, gr * pulse);
+          gl.addColorStop(0, found ? "rgba(108, 238, 166, 0.72)" : "rgba(255, 224, 120, 0.88)");
+          gl.addColorStop(1, "rgba(255, 210, 90, 0)");
+          ctx.fillStyle = gl;
+          ctx.beginPath(); ctx.arc(sx, sy, gr * pulse, 0, Math.PI * 2); ctx.fill();
+
+          ctx.save();
+          ctx.fillStyle = found ? "#b9ffd8" : "#fff7d0";
+          ctx.strokeStyle = found ? "#34b876" : "#d49b35";
+          ctx.lineWidth = 1.4;
+          const sz = (found ? 6.5 : 9) * pulse;
+          ctx.beginPath();
+          ctx.moveTo(sx, sy - sz); ctx.lineTo(sx + sz * 0.36, sy - sz * 0.36);
+          ctx.lineTo(sx + sz, sy); ctx.lineTo(sx + sz * 0.36, sy + sz * 0.36);
+          ctx.lineTo(sx, sy + sz); ctx.lineTo(sx - sz * 0.36, sy + sz * 0.36);
+          ctx.lineTo(sx - sz, sy); ctx.lineTo(sx - sz * 0.36, sy - sz * 0.36);
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.restore();
+          state.clickableScreenItems.push({ id: o.id, x: sx, y: sy, radius: 30 });
         }
+      }
+
+      // 6. Schwebende goldene XP- & Entdeckungs-Partikel-Effekte direkt ueber der Szene
+      if (state.particles.length) {
+        ctx.save();
+        for (const p of state.particles) {
+          const a = Math.max(0, Math.min(1, p.life / p.maxLife));
+          if (p.label) {
+            ctx.globalAlpha = a;
+            ctx.font = "700 15px system-ui, sans-serif";
+            ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.fillStyle = "rgba(10, 14, 24, 0.78)";
+            const tw = ctx.measureText(p.label).width + 20;
+            ctx.beginPath(); ctx.roundRect(p.x - tw / 2, p.y - 13, tw, 26, 999); ctx.fill();
+            ctx.strokeStyle = p.color || "#f6d482"; ctx.lineWidth = 1.3; ctx.stroke();
+            ctx.fillStyle = p.color || "#ffe79c";
+            ctx.fillText(p.label, p.x, p.y);
+          } else {
+            ctx.globalAlpha = a;
+            ctx.fillStyle = p.color || "#ffe58c";
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        ctx.restore();
       }
 
       // Sanfte Kino-Vignette an den Raendern fuer Fokus & Lesbarkeit des HUDs
@@ -1215,8 +1457,46 @@
       showToast._t = setTimeout(() => el.classList.add("hidden"), 3400);
     }
 
+    function spawnBurst(sx, sy, label, color = "#ffe58c") {
+      for (let i = 0; i < 16; i++) {
+        const ang = (Math.PI * 2 * i) / 16 + Math.random() * 0.3;
+        const spd = 45 + Math.random() * 95;
+        state.particles.push({
+          x: sx, y: sy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 35,
+          r: 2 + Math.random() * 2.4, life: 0.75 + Math.random() * 0.35, maxLife: 1.1, color
+        });
+      }
+      if (label) {
+        state.particles.push({ x: sx, y: sy - 14, vx: 0, vy: -38, r: 0, life: 1.45, maxLife: 1.45, label, color });
+      }
+    }
+
+    function spawnAnchorBurst(nx, ny, label, color = "#ffe58c") {
+      const W = window.innerWidth, H = window.innerHeight;
+      const { drawW, drawH, offX, offY } = computeSceneTransform(W, H);
+      const sx = Math.max(60, Math.min(W - 60, offX + nx * drawW));
+      const sy = Math.max(90, Math.min(H - 120, offY + ny * drawH));
+      spawnBurst(sx, sy, label, color);
+    }
+
+    function focusAnchor(nx, zoom = 1.12) {
+      state.cam.targetPanX = Math.max(0.0, Math.min(1.0, nx));
+      state.cam.targetZoom = Math.max(1.04, Math.min(1.36, zoom));
+    }
+
     function updateSimulation(dt) {
       for (const gid of state.openGates) state.gateAnims[gid] = Math.min(1, (state.gateAnims[gid] || 0) + dt * 0.9);
+      // Partikel auch waehrend In-Scene-Overlays sanft weiterlaufen lassen
+      if (state.particles.length) {
+        for (let i = state.particles.length - 1; i >= 0; i--) {
+          const p = state.particles[i];
+          p.life -= dt;
+          if (p.life <= 0) { state.particles.splice(i, 1); continue; }
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          if (!p.label) p.vy += 120 * dt;
+        }
+      }
       if (dialog.open || state.activeSceneTask) return;
 
       const speedMul = state.mounted ? 1.85 : 1.0;
@@ -1230,6 +1510,8 @@
       if (mag > 1) { fwd /= mag; side /= mag; }
 
       if (Math.abs(fwd) > 0.04 || Math.abs(side) > 0.04) {
+        state.cam.targetPanX = null;
+        state.cam.targetZoom = null;
         state.cam.panX = Math.max(0.0, Math.min(1.0, state.cam.panX + side * 0.42 * speedMul * dt));
         state.cam.zoom = Math.max(1.04, Math.min(1.42, state.cam.zoom + fwd * 0.24 * speedMul * dt));
         state.cam.walkPhase += dt * (state.mounted ? 11.0 : 7.5);
@@ -1238,15 +1520,27 @@
         state.player.z = Math.max(-20.0, Math.min(12.2, state.player.z - fwd * 5.6 * speedMul * dt));
       } else {
         state.cam.moving = Math.max(0, state.cam.moving - dt * 5);
+        if (state.cam.targetPanX !== null) {
+          const dp = state.cam.targetPanX - state.cam.panX;
+          state.cam.panX += dp * Math.min(1, dt * 4.5);
+          state.player.x = (state.cam.panX - 0.5) * 10.0;
+          if (Math.abs(dp) < 0.004) { state.cam.panX = state.cam.targetPanX; state.cam.targetPanX = null; }
+        }
+        if (state.cam.targetZoom !== null) {
+          const dz = state.cam.targetZoom - state.cam.zoom;
+          state.cam.zoom += dz * Math.min(1, dt * 4.0);
+          if (Math.abs(dz) < 0.004) { state.cam.zoom = state.cam.targetZoom; state.cam.targetZoom = null; }
+        }
       }
 
-      // Fokussiere das naechste sichtbare Objekt zur Bildschirmmitte (Design 4 Prompt)
+      // Fokussiere das naechste sichtbare Haupt-Objekt zur Bildschirmmitte (Design 4 Prompt)
       const W = window.innerWidth, H = window.innerHeight;
       const { drawW, drawH, offX, offY } = computeSceneTransform(W, H);
       const objs = getRegionObjects();
       const wp = getWaypointTarget(objs);
       let best = wp, bestD = 99999;
       for (const o of objs) {
+        if (o.kind === "hotspot") continue;
         if (o.kind === "gate" && state.openGates.has(o.gate.id)) continue;
         const sx = offX + o.nx * drawW, sy = offY + o.ny * drawH;
         if (sx < 24 || sx > W - 24 || sy < 40 || sy > H - 80) continue;
@@ -1273,21 +1567,31 @@
       if (dialog.open) dialog.close();
       state.regionId = rid;
       state.player = { x: 0, y: 1.65, z: 10.2, yaw: 0 };
-      state.cam = { panX: REGIONS[rid].defaultPan ?? 0.5, panY: 0.5, zoom: 1.06, walkPhase: 0, moving: 0 };
+      state.cam = { panX: REGIONS[rid].defaultPan ?? 0.5, panY: 0.5, zoom: 1.06, targetPanX: null, targetZoom: null, walkPhase: 0, moving: 0 };
       showToast(`${REGIONS[rid].name_de} (${REGIONS[rid].name_ar})`);
       updateUI();
     }
 
     function triggerAction(id) {
+      const obj = getRegionObjects().find((o) => o.id === id);
+      if (obj) focusAnchor(obj.nx, obj.kind === "hotspot" ? 1.18 : 1.10);
+      if (id.startsWith("hs_")) {
+        if (obj?.hs) openSceneHotspot(obj.hs);
+        return;
+      }
       if (id.startsWith("letter_")) openSceneLetter(id.replace("letter_", ""));
       else if (id.startsWith("dlg_")) openSceneDialogue(id.replace("dlg_", ""), null, "");
       else if (id.startsWith("gate_")) openSceneGate(REGIONS[state.regionId].gate, [], "");
+      else if (id === "sp_bargain") openSceneBargain(0, "");
+      else if (id === "sp_compass") openSceneCompass(0, "");
+      else if (id === "sp_astrolabe") openSceneAstrolabe(0, "");
       else if (id === "sp_cooking") openSceneCooking(DATA.recipes[0].id, 0, "");
       else if (id === "sp_house") openSceneHouse();
       else if (id === "sp_horse" || id === "sp_camel") {
         const name = id === "sp_horse" ? "Pferd (حِصَانٌ)" : "Kamel (جَمَلٌ)";
         state.mounted = state.mounted === name ? null : name;
         playChime([523.25, 659.25]);
+        if (obj) spawnAnchorBurst(obj.nx, obj.ny, state.mounted ? "🐎 Reiten!" : "Abgestiegen");
         showToast(state.mounted ? `Reiten: ${name}` : "Abgestiegen");
         updateUI();
       } else if (id === "sp_chest") {
@@ -1295,6 +1599,7 @@
           state.openedChests.add("chest_desert_north");
           state.coins += 85; state.xp += 80;
           playChime([392, 493.88, 587.33, 783.99]);
+          if (obj) spawnAnchorBurst(obj.nx, obj.ny, "+85 🪙 · +80 XP", "#ffe382");
           showToast("Karawanenschatz! +85 Muenzen, +80 XP");
           persistSave(); updateUI();
         } else showToast("Schatz bereits geborgen");
@@ -1310,15 +1615,239 @@
       document.getElementById("header-region-de").textContent = `${reg.name_de}${state.mounted ? " · 🐎" : ""}`;
       document.getElementById("header-region-ar").textContent = fmtAr(reg.name_ar);
       document.getElementById("btn-daynight").title = `Tageszeit: ${DAY_PHASES[state.dayIdx].de}`;
+      const amb = document.getElementById("btn-ambient");
+      if (amb) {
+        amb.classList.toggle("active-glow", state.ambientOn);
+        amb.title = state.ambientOn ? "Hijaz-Oud & Wuestenwind: An" : "Hijaz-Oud & Wuestenwind: Aus";
+      }
     }
 
     // =========================================================================
     // IN-SCENE AUFGABEN (KOMPAKT DIREKT UEBER DER 3D-WELT – KEINE TEXTWAND!)
     // =========================================================================
+    function openSceneHotspot(hs) {
+      const vocab = VOCAB_BY_ID[hs.vocabId];
+      const firstTime = !state.foundHotspots.has(hs.id);
+      if (firstTime) {
+        state.foundHotspots.add(hs.id);
+        state.xp += 15; state.coins += 5;
+        playChime([659.25, 880, 1046.5]);
+        spawnAnchorBurst(hs.nx, hs.ny, `✦ ${hs.de} +15 XP`, "#8cf5b8");
+        persistSave(); updateUI();
+      } else {
+        playChime([587.33, 783.99]);
+      }
+      speakArabic(vocab ? vocab.arabic_vocalized : hs.ar, false);
+      openSceneTask("hotspot", `
+        <div class="row-between">
+          <div>
+            <div style="font-size:11px;color:#7de8a8;font-weight:700;letter-spacing:0.05em">✦ WELT-ENTDECKUNG (${state.foundHotspots.size}/24)</div>
+            <div style="display:flex;align-items:baseline;gap:10px;margin-top:2px">
+              <span class="ar-text" style="font-size:28px;font-weight:700;color:#fff6dc" lang="ar" dir="rtl">${fmtAr(vocab ? vocab.arabic_vocalized : hs.ar)}</span>
+              <span style="font-size:15px;font-weight:700;color:#f3cf7a">${vocab ? vocab.german : hs.de}</span>
+            </div>
+            ${vocab ? `<div style="font-size:12px;color:#c9bfa9;font-family:monospace">[${vocab.transliteration}]${vocab.root_ar ? ` · Wurzel: ${vocab.root_ar}` : ""}</div>` : ""}
+          </div>
+          <button id="sc-close" type="button" class="ghost-btn" style="font-size:12px">✕</button>
+        </div>
+        ${vocab ? `
+          <div style="padding:9px 12px;border-radius:12px;background:rgba(255,248,230,0.06);border:1px solid rgba(229,190,109,0.22)">
+            <div class="ar-text" style="font-size:17px;color:#fff8e4" lang="ar" dir="rtl">${fmtAr(vocab.example_ar_vocalized)}</div>
+            <div style="font-size:12px;color:#d6ccb6;margin-top:2px">${vocab.example_de}</div>
+          </div>` : ""}
+        <div class="row-between">
+          <button id="hs-spk" type="button" class="ghost-btn" style="font-size:12px">🔊 Langsam hoeren</button>
+          <button id="hs-ok" type="button" class="gold-btn" style="font-size:12px;flex:1">${firstTime ? "✦ Gesammelt (+15 XP)" : "Weiter erkunden"}</button>
+        </div>
+      `);
+      document.getElementById("sc-close").addEventListener("click", closeSceneTask);
+      document.getElementById("hs-ok").addEventListener("click", closeSceneTask);
+      document.getElementById("hs-spk").addEventListener("click", () => speakArabic(vocab ? vocab.arabic_vocalized : hs.ar, true));
+    }
+
+    const BARGAIN_ROUNDS = [
+      {
+        itemDe: "Goldener Safran (زَعْفَرَانٌ)", askAr: "بِثَلَاثِينَ دِينَارًا — هَلْ تُرِيدُهُ؟", askDe: "Fuer 30 Dinar – moechtest du ihn?",
+        opts: [
+          { ar: "غَالٍ قَلِيلًا! هَلْ يُمْكِنُ خَصْمٌ؟", de: "Etwas teuer! Ist ein Rabatt moeglich?", ok: true, fb: "Der Haendler laechelt: 'Fuer dich nur 20 Dinar!'" },
+          { ar: "لَا أَعْرِفُ الكِتَابَ.", de: "Ich kenne das Buch nicht.", ok: false, fb: "Tipp: Frage freundlich nach einem Rabatt (خَصْمٌ)!" }
+        ]
+      },
+      {
+        itemDe: "Kupferkanne (إِبْرِيقُ نُحَاسٍ)", askAr: "السِّعْرُ عِشْرُونَ دِينَارًا، جَوْدَةٌ مُمْتَازَةٌ!", askDe: "Der Preis ist 20 Dinar, hervorragende Qualitaet!",
+        opts: [
+          { ar: "سِعْرٌ عَادِلٌ! اِتَّفَقْنَا عَلَى الصَّفْقَةِ.", de: "Ein fairer Preis! Wir sind uns einig.", ok: true, fb: "Wunderbare Verhandlung! Handschlag auf Arabisch!" },
+          { ar: "أَيْنَ المَنَارَةُ؟", de: "Wo ist der Leuchtturm?", ok: false, fb: "Hier geht es um einen fairen Preis (سِعْرٌ عَادِلٌ)!" }
+        ]
+      }
+    ];
+
+    function openSceneBargain(roundIdx, fb) {
+      const done = roundIdx >= BARGAIN_ROUNDS.length;
+      const r = done ? null : BARGAIN_ROUNDS[roundIdx];
+      openSceneTask("bargain", `
+        <div class="row-between">
+          <div style="font-weight:700;font-size:14px;color:#f6d482">⚖️ Basar-Feilschen · <span class="ar-text" lang="ar" dir="rtl">المُسَاوَمَةُ</span></div>
+          <button id="sc-close" type="button" class="ghost-btn" style="font-size:12px">✕</button>
+        </div>
+        ${done ? `
+          <div class="fb-pill" style="text-align:center;font-weight:700">✦ صَفْقَةٌ عَادِلَةٌ! Du hast meisterhaft gefeilscht! (+60 XP, +40 🪙)</div>
+          <button id="bg-done" type="button" class="gold-btn" style="width:100%;font-size:13px">Weiter durch den Basar</button>
+        ` : `
+          <div style="font-size:11px;color:#c9bfa9">Runde ${roundIdx + 1}/${BARGAIN_ROUNDS.length} · ${r.itemDe}</div>
+          <div style="padding:10px 12px;border-radius:12px;background:rgba(255,248,230,0.06);border:1px solid rgba(229,190,109,0.24)">
+            <div class="ar-text" style="font-size:19px;font-weight:700;color:#fff8e4" lang="ar" dir="rtl">${fmtAr(r.askAr)}</div>
+            <div style="font-size:12px;color:#d6ccb6;margin-top:2px">${r.askDe}</div>
+          </div>
+          ${fb ? `<div class="fb-pill">${fb}</div>` : ""}
+          <div id="bg-opts" class="stack-sm"></div>
+        `}
+      `);
+      document.getElementById("sc-close").addEventListener("click", closeSceneTask);
+      if (done) {
+        document.getElementById("bg-done").addEventListener("click", closeSceneTask);
+        return;
+      }
+      const bw = document.getElementById("bg-opts");
+      r.opts.forEach((o) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "choice-btn";
+        b.innerHTML = `<span class="ar-text" style="font-size:17px;font-weight:700" lang="ar" dir="rtl">${fmtAr(o.ar)}</span><span style="font-size:12px;color:#d6ccb6">${o.de}</span>`;
+        b.addEventListener("click", () => {
+          if (o.ok) {
+            playChime([587.33, 880]);
+            if (roundIdx + 1 >= BARGAIN_ROUNDS.length && !state.solvedMinigames.has("bargain")) {
+              state.solvedMinigames.add("bargain"); state.xp += 60; state.coins += 40;
+              spawnAnchorBurst(0.16, 0.67, "+60 XP · +40 🪙", "#ffe382");
+              persistSave(); updateUI();
+            }
+            openSceneBargain(roundIdx + 1, o.fb);
+          } else {
+            playChime([440, 392]);
+            openSceneBargain(roundIdx, o.fb);
+          }
+        });
+        bw.appendChild(b);
+      });
+    }
+
+    const COMPASS_ROUNDS = [
+      { cmdAr: "أَبْحِرْ إِلَى الشَّمَالِ نَحْوَ المَنَارَةِ!", cmdDe: "Segle nach Norden Richtung Leuchtturm!", target: "N" },
+      { cmdAr: "اِتَّجِهْ إِلَى الشَّرْقِ عِنْدَ الشُّرُوقِ!", cmdDe: "Steuere nach Osten zum Sonnenaufgang!", target: "E" },
+      { cmdAr: "أَبْحِرْ إِلَى الغَرْبِ خَلْفَ الأُفُقِ!", cmdDe: "Segle nach Westen hinter den Horizont!", target: "W" }
+    ];
+
+    function openSceneCompass(roundIdx, fb) {
+      const done = roundIdx >= COMPASS_ROUNDS.length;
+      const r = done ? null : COMPASS_ROUNDS[roundIdx];
+      openSceneTask("compass", `
+        <div class="row-between">
+          <div style="font-weight:700;font-size:14px;color:#f6d482">🧭 Kompass-Navigation · <span class="ar-text" lang="ar" dir="rtl">المِلَاحَةُ</span></div>
+          <button id="sc-close" type="button" class="ghost-btn" style="font-size:12px">✕</button>
+        </div>
+        ${done ? `
+          <div class="fb-pill" style="text-align:center;font-weight:700">⛵ Kurs gemeistert! Alle Himmelsrichtungen sitzen! (+75 XP, +30 🪙)</div>
+          <button id="cp-done" type="button" class="gold-btn" style="width:100%;font-size:13px">Weiter am Hafen</button>
+        ` : `
+          <div style="text-align:center;padding:8px 10px;border-radius:12px;background:rgba(255,248,230,0.06)">
+            <div style="font-size:11px;color:#c9bfa9">Kursbefehl ${roundIdx + 1}/${COMPASS_ROUNDS.length}</div>
+            <div class="ar-text" style="font-size:19px;font-weight:700;color:#fff8e4" lang="ar" dir="rtl">${fmtAr(r.cmdAr)}</div>
+            <div style="font-size:12px;color:#d6ccb6">${r.cmdDe}</div>
+          </div>
+          ${fb ? `<div class="fb-pill">${fb}</div>` : ""}
+          <div class="compass-rose">
+            <div></div>
+            <button data-dir="N" type="button" class="compass-btn"><span class="ar-text" style="font-size:17px;font-weight:700" lang="ar" dir="rtl">${fmtAr("شَمَالٌ")}</span><span style="font-size:11px;color:#e5be6d">N</span></button>
+            <div></div>
+            <button data-dir="W" type="button" class="compass-btn"><span class="ar-text" style="font-size:17px;font-weight:700" lang="ar" dir="rtl">${fmtAr("غَرْبٌ")}</span><span style="font-size:11px;color:#e5be6d">W</span></button>
+            <div style="font-size:22px;color:#f6d482">🧭</div>
+            <button data-dir="E" type="button" class="compass-btn"><span class="ar-text" style="font-size:17px;font-weight:700" lang="ar" dir="rtl">${fmtAr("شَرْقٌ")}</span><span style="font-size:11px;color:#e5be6d">O</span></button>
+            <div></div>
+            <button data-dir="S" type="button" class="compass-btn"><span class="ar-text" style="font-size:17px;font-weight:700" lang="ar" dir="rtl">${fmtAr("جَنُوبٌ")}</span><span style="font-size:11px;color:#e5be6d">S</span></button>
+            <div></div>
+          </div>
+        `}
+      `);
+      document.getElementById("sc-close").addEventListener("click", closeSceneTask);
+      if (done) {
+        document.getElementById("cp-done").addEventListener("click", closeSceneTask);
+        return;
+      }
+      document.querySelectorAll(".compass-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          if (b.dataset.dir === r.target) {
+            playChime([523.25, 659.25, 783.99]);
+            if (roundIdx + 1 >= COMPASS_ROUNDS.length && !state.solvedMinigames.has("compass")) {
+              state.solvedMinigames.add("compass"); state.xp += 75; state.coins += 30;
+              spawnAnchorBurst(0.29, 0.62, "🧭 +75 XP!", "#7de8f2");
+              persistSave(); updateUI();
+            }
+            openSceneCompass(roundIdx + 1, "Volle Fahrt voraus!");
+          } else {
+            playChime([440, 392]);
+            openSceneCompass(roundIdx, "Tipp: شَمَال (N), شَرْق (O), جَنُوب (S), غَرْب (W).");
+          }
+        });
+      });
+    }
+
+    const ASTRO_ROUNDS = [
+      { promptDe: "Kalibriere das Astrolabium auf die Mondsichel!", target: "هِلَالٌ", opts: ["هِلَالٌ", "كَثِيبٌ", "مِرْسَاةٌ", "جَرَّةٌ"] },
+      { promptDe: "Welcher Begriff bezeichnet den Polarstern / Pol?", target: "قُطْبٌ", opts: ["قُطْبٌ", "خَصْمٌ", "شِرَاعٌ", "عَمُودٌ"] },
+      { promptDe: "Wann werden die Laternen angezuendet? (Sonnenuntergang)", target: "غُرُوبٌ", opts: ["غُرُوبٌ", "فَجْرٌ", "شُرُوقٌ", "رُبْعٌ"] }
+    ];
+
+    function openSceneAstrolabe(roundIdx, fb) {
+      const done = roundIdx >= ASTRO_ROUNDS.length;
+      const r = done ? null : ASTRO_ROUNDS[roundIdx];
+      openSceneTask("astrolabe", `
+        <div class="row-between">
+          <div style="font-weight:700;font-size:14px;color:#f6d482">🔭 Sternen-Astrolabium · <span class="ar-text" lang="ar" dir="rtl">الأَسْطُرْلَابُ</span></div>
+          <button id="sc-close" type="button" class="ghost-btn" style="font-size:12px">✕</button>
+        </div>
+        ${done ? `
+          <div class="fb-pill" style="text-align:center;font-weight:700">✨ Die Himmelskarte leuchtet! (+85 XP, +35 🪙)</div>
+          <button id="as-done" type="button" class="gold-btn" style="width:100%;font-size:13px">Zurueck zur Sternwarte</button>
+        ` : `
+          <div style="font-size:12px;color:#e8dfca">Messung ${roundIdx + 1}/${ASTRO_ROUNDS.length}: <strong>${r.promptDe}</strong></div>
+          ${fb ? `<div class="fb-pill">${fb}</div>` : ""}
+          <div id="as-opts" class="grid-2"></div>
+        `}
+      `);
+      document.getElementById("sc-close").addEventListener("click", closeSceneTask);
+      if (done) {
+        document.getElementById("as-done").addEventListener("click", closeSceneTask);
+        return;
+      }
+      const aw = document.getElementById("as-opts");
+      r.opts.forEach((ar) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "choice-btn"; b.style.justifyContent = "center";
+        b.innerHTML = `<span class="ar-text" style="font-size:21px;font-weight:700;color:#fff6dc" lang="ar" dir="rtl">${fmtAr(ar)}</span>`;
+        b.addEventListener("click", () => {
+          if (ar === r.target) {
+            playChime([587.33, 739.99, 880, 1174.66]);
+            if (roundIdx + 1 >= ASTRO_ROUNDS.length && !state.solvedMinigames.has("astrolabe")) {
+              state.solvedMinigames.add("astrolabe"); state.xp += 85; state.coins += 35;
+              spawnAnchorBurst(0.295, 0.50, "✨ +85 XP!", "#c9b3ff");
+              persistSave(); updateUI();
+            }
+            openSceneAstrolabe(roundIdx + 1, "Praezise gemessen!");
+          } else {
+            playChime([440, 392]);
+            openSceneAstrolabe(roundIdx, `Nicht ganz – gesucht ist ${fmtAr(r.target)}!`);
+          }
+        });
+        aw.appendChild(b);
+      });
+    }
+
     function openSceneLetter(lid) {
       const L = LETTERS_BY_ID[lid]; if (!L) return;
       if (!state.discovered.has(lid)) {
         state.discovered.add(lid); state.xp += 25; playChime([523.25, 659.25, 783.99]);
+        const obj = getRegionObjects().find((o) => o.id === "letter_" + lid);
+        if (obj) spawnAnchorBurst(obj.nx, obj.ny, `✦ ${L.form_isolated} +25 XP`, "#ffe382");
         showToast(`✦ ${L.name_de} (${L.form_isolated}) entdeckt! +25 XP`);
         persistSave(); updateUI();
       }
@@ -1378,6 +1907,8 @@
       if (!node.options.length || node.is_end) {
         if (!state.solvedDialogs.has(dlgId)) {
           state.solvedDialogs.add(dlgId); state.xp += 45; state.coins += 20;
+          const obj = getRegionObjects().find((o) => o.id === "dlg_" + dlgId);
+          if (obj) spawnAnchorBurst(obj.nx, obj.ny, "+45 XP · +20 🪙", "#8cf5b8");
           persistSave(); updateUI();
         }
         const b = document.createElement("button");
@@ -1438,6 +1969,8 @@
           state.openGates.add(gate.id);
           if (firstTime) { state.xp += 80; state.coins += 35; }
           playChime([261.63, 329.63, 392, 523.25]);
+          const anc = REGIONS[state.regionId].anchors?.gate;
+          if (anc) spawnAnchorBurst(anc[0], anc[1], firstTime ? `✦ ${gate.vow} +80 XP!` : `✦ ${gate.vow}`, "#64e8e0");
           showToast(firstTime ? `Tor geoeffnet! ${gate.vow} = ${gate.de} (+80 XP)` : `Tor ${gate.vow} geoeffnet!`);
           persistSave(); updateUI(); closeSceneTask();
         } else {
@@ -1522,30 +2055,50 @@
     // =========================================================================
     // WELTKARTE & REISEKODEX-DIALOG (SAUBER HINTER DEN RUNDEN ICONS VERSTECKT)
     // =========================================================================
+    function regionProgress(r) {
+      let done = 0, total = 0;
+      (r.letterIds || []).forEach((id) => { total++; if (state.discovered.has(id)) done++; });
+      (r.npcs || []).forEach((id) => { total++; if (state.solvedDialogs.has(id)) done++; });
+      (r.hotspots || []).forEach((hs) => { total++; if (state.foundHotspots.has(hs.id)) done++; });
+      if (r.gate) { total++; if (state.openGates.has(r.gate.id)) done++; }
+      return { done, total, pct: Math.round((done / Math.max(1, total)) * 100) };
+    }
+
     function openWorldMapModal() {
-      dialogTitle.textContent = "Weltkarte – 5 Regionen & Oasental";
+      dialogTitle.textContent = "Weltkarte – 8 Arabische Regionen (A0–C1)";
       dialogBody.innerHTML = `
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          ${Object.values(REGIONS).map((r) => `
-            <button data-rid="${r.id}" type="button" class="map-go p-3 rounded-2xl border text-left transition ${r.id === state.regionId ? "bg-[rgba(229,190,109,0.2)] border-[#e5be6d]" : "bg-[rgba(255,248,230,0.05)] border-[rgba(229,190,109,0.28)] hover:border-[#e5be6d]"}">
-              <div class="flex justify-between items-center gap-2">
-                <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-[rgba(229,190,109,0.2)] text-[#f5d589]">${r.cefr}</span>
-                <span class="ar-text text-lg font-bold text-[#f6d482]" lang="ar" dir="rtl">${fmtAr(r.name_ar)}</span>
+        <div class="map-grid">
+          ${Object.values(REGIONS).map((r) => {
+            const p = regionProgress(r);
+            return `
+            <button data-rid="${r.id}" type="button" class="map-go map-card ${r.id === state.regionId ? "current" : ""}">
+              <img src="${SCENE_URLS[r.id]}" alt="${r.name_de}" class="map-thumb" loading="lazy" />
+              <div class="map-card-body">
+                <div class="row-between">
+                  <span style="font-size:11px;font-family:monospace;padding:2px 8px;border-radius:999px;background:rgba(229,190,109,0.2);color:#f5d589">${r.cefr}</span>
+                  <span class="ar-text" style="font-size:16px;font-weight:700;color:#f6d482" lang="ar" dir="rtl">${fmtAr(r.name_ar)}</span>
+                </div>
+                <div style="font-weight:700;font-size:13px">${r.name_de}</div>
+                <div style="font-size:11px;color:#c9bfa9">${r.desc}</div>
+                <div class="row-between" style="font-size:10px;color:#e5be6d;margin-top:2px">
+                  <span>Fortschritt: ${p.done}/${p.total}</span>
+                  <span>${p.pct}%</span>
+                </div>
+                <div class="prog-bar"><div class="prog-fill" style="width:${p.pct}%"></div></div>
               </div>
-              <div class="font-bold text-sm mt-1">${r.name_de}</div>
-              <div class="text-xs text-[#c9bfa9] mt-0.5">${r.desc}</div>
-            </button>`).join("")}
+            </button>`;
+          }).join("")}
         </div>
-        <div class="pt-2 border-t border-[rgba(229,190,109,0.22)]">
-          <div class="text-xs text-[#c9bfa9] mb-2 font-semibold">Orte in dieser Region direkt anspringen:</div>
-          <div id="map-local-objs" class="flex flex-wrap gap-1.5"></div>
+        <div style="padding-top:10px;border-top:1px solid rgba(229,190,109,0.22)">
+          <div style="font-size:12px;color:#c9bfa9;margin-bottom:8px;font-weight:600">Orte in dieser Region direkt anspringen:</div>
+          <div id="map-local-objs" class="row-wrap"></div>
         </div>`;
       document.querySelectorAll(".map-go").forEach((b) => b.addEventListener("click", () => { switchRegion(b.dataset.rid); }));
       const lo = document.getElementById("map-local-objs");
       getRegionObjects().forEach((o) => {
         const b = document.createElement("button");
-        b.type = "button"; b.className = "ghost-btn text-xs";
-        b.textContent = `${o.de}`;
+        b.type = "button"; b.className = "ghost-btn"; b.style.fontSize = "12px";
+        b.textContent = o.kind === "hotspot" ? `✦ ${o.de}` : `${o.de}`;
         b.addEventListener("click", () => { dialog.close(); triggerAction(o.id); });
         lo.appendChild(b);
       });
@@ -1906,10 +2459,14 @@
           ["Erster Buchstabe", state.discovered.size >= 1],
           ["Erster Dialog", state.solvedDialogs.size >= 1],
           ["Sprachraetsel-Tor", state.openGates.size >= 1],
+          ["Welt-Entdecker (✦)", state.foundHotspots.size >= 3],
+          ["Basar-Haendler", state.solvedMinigames.has("bargain")],
           ["Oasen-Koch", state.cookedRecipes.size >= 1],
           ["Oasenhaus", state.placedFurniture.size >= 1],
+          ["Seefahrer (Kompass)", state.solvedMinigames.has("compass")],
           ["Wuestenschatz", state.openedChests.size >= 1],
           ["Bibliothek", state.restoredStories.size >= 1],
+          ["Sternenforscher", state.solvedMinigames.has("astrolabe")],
           ["Verb-Meister", state.solvedVerbs.size >= 1],
           ["Hoer-Diktat", state.dictationSolved.size >= 1],
           ["C1-Meister", state.solvedDialogs.has("dlg_hakima_final_exam")]
@@ -2040,6 +2597,7 @@
       const dx = e.clientX - lastX;
       lastX = e.clientX;
       draggedDist += Math.abs(dx);
+      state.cam.targetPanX = null;
       const span = Math.max(360, window.innerWidth * 0.9);
       state.cam.panX = Math.max(0.0, Math.min(1.0, state.cam.panX - dx / span));
       state.player.x = (state.cam.panX - 0.5) * 10.0;
@@ -2047,6 +2605,7 @@
     canvas.addEventListener("wheel", (e) => {
       if (dialog.open || state.activeSceneTask) return;
       e.preventDefault();
+      state.cam.targetZoom = null;
       state.cam.zoom = Math.max(1.04, Math.min(1.42, state.cam.zoom - Math.sign(e.deltaY) * 0.05));
     }, { passive: false });
     canvas.addEventListener("pointerup", (e) => {
@@ -2059,6 +2618,41 @@
         if (state.activeSceneTask) closeSceneTask();
       }
     });
+
+    // Synthetisierte Offline-Hijaz-Oud-Atmosphaere (100 % WebAudio, 0 externe Dateien)
+    let ambientTimer = null;
+    const HIJAZ_NOTES = [146.83, 155.56, 185.00, 196.00, 220.00, 233.08, 277.18, 293.66];
+    function playOudPluck(freq) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+        osc.type = "triangle"; osc.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.045, now + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0008, now + 1.9);
+        osc.connect(g); g.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + 2.0);
+      } catch (_) {}
+    }
+    function toggleAmbientAudio() {
+      state.ambientOn = !state.ambientOn;
+      if (ambientTimer) { clearInterval(ambientTimer); ambientTimer = null; }
+      if (state.ambientOn) {
+        let step = 0;
+        const pattern = [0, 2, 4, 3, 2, 1, 0, 4, 7, 5, 4, 2];
+        playOudPluck(HIJAZ_NOTES[0]);
+        ambientTimer = setInterval(() => {
+          if (!state.ambientOn) return;
+          step = (step + 1) % pattern.length;
+          playOudPluck(HIJAZ_NOTES[pattern[step]]);
+        }, 1650);
+        showToast("🎵 Arabische Hijaz-Oud-Atmosphaere aktiviert");
+      } else {
+        showToast("🔇 Atmosphaere-Klaenge pausiert");
+      }
+      updateUI();
+    }
 
     function triggerNearestOrWaypoint() {
       if (state.focusedObj) { triggerAction(state.focusedObj.id); return; }
@@ -2086,6 +2680,7 @@
       showToast(`Tageszeit: ${DAY_PHASES[state.dayIdx].de}`);
       updateUI();
     });
+    document.getElementById("btn-ambient").addEventListener("click", toggleAmbientAudio);
 
     loadSave();
     resizeCanvas();

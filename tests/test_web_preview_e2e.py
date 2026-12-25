@@ -303,10 +303,88 @@ class TestWebEditionPlaywrightE2E(unittest.TestCase):
             page.mouse.up()
             self.assertLess(page.evaluate("() => state.player.z"), z_before - 0.3, "Virtueller Joystick bewegt Spieler nicht.")
 
+            # Alle HUD-Buttons + Minimap muessen vollstaendig im 390px-Viewport liegen
+            for sel in ("#minimap-wrap", "#btn-ambient", "#btn-action-orb"):
+                b = page.locator(sel).bounding_box()
+                assert b is not None
+                self.assertLessEqual(b["x"] + b["width"], 390.5, f"{sel} ragt rechts aus dem Handy-Viewport!")
+
             # Goldener Aktions-Orb oeffnet Aufgabe direkt in der Szene
             page.click("#btn-action-orb")
             self.assertFalse(page.locator("#scene-task-layer").evaluate("el => el.classList.contains('hidden')"))
             self.assertEqual(errors, [], f"Mobile Browser-Fehler: {errors}")
+        finally:
+            ctx.close()
+
+    def test_v15_harbor_observatory_hotspots_and_minigames(self) -> None:
+        ctx, page, errors = self._new_page(1280, 720)
+        try:
+            # 1. Weltkarte zeigt alle 8 Regionen mit echten Thumbnails
+            page.click("#btn-open-map")
+            self.assertEqual(page.locator("#dialog-body .map-card").count(), 8)
+            page.keyboard.press("Escape")
+
+            # 2. In-Scene Wortschatz-Hotspot entdecken (+15 XP)
+            self._trigger_local_action(page, "✦ Laterne")
+            self.assertIn("فَانُوسٌ", page.text_content("#scene-card"))
+            self.assertTrue(page.evaluate("() => state.foundHotspots.has('hs_stadt_fanus')"))
+            page.click("#hs-ok")
+
+            # 3. Basar-Feilschen Minispiel komplett spielen
+            self._switch_region(page, "basar")
+            self._trigger_local_action(page, "Basar-Feilschen")
+            page.locator("#bg-opts button", has_text="Rabatt").click()
+            page.locator("#bg-opts button", has_text="fairer Preis").click()
+            self.assertTrue(page.evaluate("() => state.solvedMinigames.has('bargain')"))
+            page.click("#bg-done")
+
+            # 4. Hafen der Seefahrer: Szene, Kapitaen Tariq, Kompass-Navigation & Tor بَحْر
+            self._switch_region(page, "hafen")
+            page.wait_for_function("() => SCENE_IMAGES.hafen.complete && SCENE_IMAGES.hafen.naturalWidth >= 1000", timeout=8000)
+            self._trigger_local_action(page, "Kapitaen Tariq")
+            page.locator("#dlg-opts button", has_text="Anker").click()
+            page.locator("#dlg-opts button", has_text="Weiter erkunden").click()
+            self.assertTrue(page.evaluate("() => state.solvedDialogs.has('dlg_tariq_harbor')"))
+
+            self._trigger_local_action(page, "Kompass-Stele")
+            for direction in ("N", "E", "W"):
+                page.locator(f".compass-btn[data-dir='{direction}']").click()
+            self.assertTrue(page.evaluate("() => state.solvedMinigames.has('compass')"))
+            page.click("#cp-done")
+
+            self._trigger_local_action(page, "Tor:")
+            for ch in ("ب", "ح", "ر"):
+                page.locator("#g-tiles button", has_text=ch).first.click()
+            page.click("#g-chk")
+            self.assertTrue(page.evaluate("() => state.openGates.has('gate_bahr')"))
+
+            # 5. Sternen-Observatorium: Szene, Sternenmeister Jabir, Astrolabium & Tor نَجْم
+            self._switch_region(page, "observatorium")
+            page.wait_for_function("() => SCENE_IMAGES.observatorium.complete && SCENE_IMAGES.observatorium.naturalWidth >= 1000", timeout=8000)
+            self._trigger_local_action(page, "Sternenmeister Jabir")
+            page.locator("#dlg-opts button", has_text="Al-Jabr").click()
+            page.locator("#dlg-opts button", has_text="Weiter erkunden").click()
+            self.assertTrue(page.evaluate("() => state.solvedDialogs.has('dlg_jabir_astrolabe')"))
+
+            self._trigger_local_action(page, "Astrolabium")
+            for ans in ("هِلَالٌ", "قُطْبٌ", "غُرُوبٌ"):
+                page.locator("#as-opts button", has_text=ans).click()
+            self.assertTrue(page.evaluate("() => state.solvedMinigames.has('astrolabe')"))
+            page.click("#as-done")
+
+            self._trigger_local_action(page, "Tor:")
+            for ch in ("ن", "ج", "م"):
+                page.locator("#g-tiles button", has_text=ch).first.click()
+            page.click("#g-chk")
+            self.assertTrue(page.evaluate("() => state.openGates.has('gate_najm')"))
+
+            # 6. Hijaz-Oud Ambient Audio Toggle ohne Fehler
+            page.click("#btn-ambient")
+            self.assertTrue(page.evaluate("() => state.ambientOn"))
+            page.click("#btn-ambient")
+            self.assertFalse(page.evaluate("() => state.ambientOn"))
+
+            self.assertEqual(errors, [], f"v1.5.0 Browser-Fehler: {errors}")
         finally:
             ctx.close()
 

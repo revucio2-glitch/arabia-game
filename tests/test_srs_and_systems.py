@@ -102,10 +102,10 @@ class TestSRSAndExpandedSystems(unittest.TestCase):
 
         bundle = json.loads(BUNDLE_PATH.read_text(encoding="utf-8"))
         self.assertEqual(len(bundle["letters"]), 28)
-        self.assertGreaterEqual(len(bundle["vocabulary"]), 400)
-        self.assertGreaterEqual(len(bundle["word_families"]), 60)
-        self.assertEqual(len(bundle["dialogues"]), 16)
-        self.assertEqual(len(bundle["quests"]), 20)
+        self.assertGreaterEqual(len(bundle["vocabulary"]), 500)
+        self.assertGreaterEqual(len(bundle["word_families"]), 90)
+        self.assertGreaterEqual(len(bundle["dialogues"]), 20)
+        self.assertGreaterEqual(len(bundle["quests"]), 24)
         self.assertEqual(len(bundle["recipes"]), 6)
         self.assertEqual(len(bundle["furniture"]), 6)
         self.assertEqual(len(bundle["library_stories"]), 10)
@@ -134,7 +134,10 @@ class TestSRSAndExpandedSystems(unittest.TestCase):
         self.assertIn("openVerbModal", html)
         self.assertIn("openDictationModal", html)
         self.assertIn("importSaveJson", html)
-        for region in ("stadt", "basar", "oase", "wueste", "palast", "zitadelle"):
+        self.assertIn("openSceneBargain", html)
+        self.assertIn("openSceneCompass", html)
+        self.assertIn("openSceneAstrolabe", html)
+        for region in ("stadt", "basar", "oase", "hafen", "wueste", "palast", "observatorium", "zitadelle"):
             scene_file = PROJECT_ROOT / "web_preview" / "scenes" / f"{region}.jpg"
             self.assertTrue(scene_file.exists(), f"Fehlende 3D-Szene: {scene_file}")
             self.assertGreater(scene_file.stat().st_size, 50_000)

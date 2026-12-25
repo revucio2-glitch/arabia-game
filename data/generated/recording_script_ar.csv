@@ -429,6 +429,110 @@ voc_v12_tahlil,vocab_C1,تَحْلِيلٌ,taḥlīlun,Analyse,assets/audio/voic
 voc_v12_tawazun,vocab_C1,تَوَازُنٌ,tawāzunun,Gleichgewicht / Balance,assets/audio/voice/voc_v12_tawazun.ogg,assets/audio/voice/voc_v12_tawazun_slow.ogg
 voc_v12_wazn,vocab_B2,وَزْنٌ,waznun,Gewicht / arabisches Wortmuster,assets/audio/voice/voc_v12_wazn.ogg,assets/audio/voice/voc_v12_wazn_slow.ogg
 voc_v12_salam_daim,vocab_C1,دَائِمٌ,dāʾimun,dauerhaft / bestaendig,assets/audio/voice/voc_v12_salam_daim.ogg,assets/audio/voice/voc_v12_salam_daim_slow.ogg
+voc_v15_mina,vocab_A2,مِينَاءٌ,mīnāʾun,Hafen,assets/audio/voice/voc_v15_mina.ogg,assets/audio/voice/voc_v15_mina_slow.ogg
+voc_v15_bahhar,vocab_A2,بَحَّارٌ,baḥḥārun,Seemann / Seefahrer,assets/audio/voice/voc_v15_bahhar.ogg,assets/audio/voice/voc_v15_bahhar_slow.ogg
+voc_v15_qubtan,vocab_A2,قُبْطَانٌ,qubṭānun,Kapitaen,assets/audio/voice/voc_v15_qubtan.ogg,assets/audio/voice/voc_v15_qubtan_slow.ogg
+voc_v15_shira,vocab_A2,شِرَاعٌ,širāʿun,Segel,assets/audio/voice/voc_v15_shira.ogg,assets/audio/voice/voc_v15_shira_slow.ogg
+voc_v15_mirsa,vocab_B1,مِرْسَاةٌ,mirsātun,Anker,assets/audio/voice/voc_v15_mirsa.ogg,assets/audio/voice/voc_v15_mirsa_slow.ogg
+voc_v15_mawja,vocab_A2,مَوْجَةٌ,mawǧatun,Welle,assets/audio/voice/voc_v15_mawja.ogg,assets/audio/voice/voc_v15_mawja_slow.ogg
+voc_v15_shati,vocab_A1,شَاطِئٌ,šāṭiʾun,Kueste / Strand,assets/audio/voice/voc_v15_shati.ogg,assets/audio/voice/voc_v15_shati_slow.ogg
+voc_v15_jazira,vocab_A2,جَزِيرَةٌ,ǧazīratun,Insel,assets/audio/voice/voc_v15_jazira.ogg,assets/audio/voice/voc_v15_jazira_slow.ogg
+voc_v15_markab,vocab_A2,مَرْكَبٌ,markabun,Boot / Segelboot,assets/audio/voice/voc_v15_markab.ogg,assets/audio/voice/voc_v15_markab_slow.ogg
+voc_v15_milaha,vocab_B1,مِلَاحَةٌ,milāḥatun,Navigation / Seefahrt,assets/audio/voice/voc_v15_milaha.ogg,assets/audio/voice/voc_v15_milaha_slow.ogg
+voc_v15_busala,vocab_A2,بُوصَلَةٌ,būṣalatun,Kompass,assets/audio/voice/voc_v15_busala.ogg,assets/audio/voice/voc_v15_busala_slow.ogg
+voc_v15_habl,vocab_A2,حَبْلٌ,ḥablun,Seil / Tau,assets/audio/voice/voc_v15_habl.ogg,assets/audio/voice/voc_v15_habl_slow.ogg
+voc_v15_shabaka,vocab_A2,شَبَكَةٌ,šabakatun,Netz / Fischernetz,assets/audio/voice/voc_v15_shabaka.ogg,assets/audio/voice/voc_v15_shabaka_slow.ogg
+voc_v15_rasif,vocab_B1,رَصِيفٌ,raṣīfun,Kai / Pier / Gehweg,assets/audio/voice/voc_v15_rasif.ogg,assets/audio/voice/voc_v15_rasif_slow.ogg
+voc_v15_sunduq,vocab_A1,صُنْدُوقٌ,ṣundūqun,Kiste / Truhe,assets/audio/voice/voc_v15_sunduq.ogg,assets/audio/voice/voc_v15_sunduq_slow.ogg
+voc_v15_tawabil,vocab_A2,تَوَابِلُ,tawābilu,Gewuerze,assets/audio/voice/voc_v15_tawabil.ogg,assets/audio/voice/voc_v15_tawabil_slow.ogg
+voc_v15_bidaa,vocab_B1,بِضَاعَةٌ,biḍāʿatun,Ware / Fracht,assets/audio/voice/voc_v15_bidaa.ogg,assets/audio/voice/voc_v15_bidaa_slow.ogg
+voc_v15_abhar,vocab_B1,أَبْحَرَ,abḥara,in See stechen / absegeln,assets/audio/voice/voc_v15_abhar.ogg,assets/audio/voice/voc_v15_abhar_slow.ogg
+voc_v15_nawras,vocab_A2,نَوْرَسٌ,nawrasun,Moewe,assets/audio/voice/voc_v15_nawras.ogg,assets/audio/voice/voc_v15_nawras_slow.ogg
+voc_v15_lulu,vocab_A2,لُؤْلُؤٌ,luʾluʾun,Perlen,assets/audio/voice/voc_v15_lulu.ogg,assets/audio/voice/voc_v15_lulu_slow.ogg
+voc_v15_marjan,vocab_B1,مَرْجَانٌ,marǧānun,Koralle,assets/audio/voice/voc_v15_marjan.ogg,assets/audio/voice/voc_v15_marjan_slow.ogg
+voc_v15_asifa,vocab_B1,عَاصِفَةٌ,ʿāṣifatun,Sturm,assets/audio/voice/voc_v15_asifa.ogg,assets/audio/voice/voc_v15_asifa_slow.ogg
+voc_v15_nasim,vocab_B1,نَسِيمٌ,nasīmun,Brise / sanfter Wind,assets/audio/voice/voc_v15_nasim.ogg,assets/audio/voice/voc_v15_nasim_slow.ogg
+voc_v15_ufuq,vocab_B1,أُفُقٌ,ufuqun,Horizont,assets/audio/voice/voc_v15_ufuq.ogg,assets/audio/voice/voc_v15_ufuq_slow.ogg
+voc_v15_khalij,vocab_B1,خَلِيجٌ,ḫalīǧun,Bucht / Golf,assets/audio/voice/voc_v15_khalij.ogg,assets/audio/voice/voc_v15_khalij_slow.ogg
+voc_v15_asturlab,vocab_B2,أَسْطُرْلَابٌ,asṭurlābun,Astrolabium,assets/audio/voice/voc_v15_asturlab.ogg,assets/audio/voice/voc_v15_asturlab_slow.ogg
+voc_v15_marsad,vocab_B1,مَرْصَدٌ,marṣadun,Observatorium / Sternwarte,assets/audio/voice/voc_v15_marsad.ogg,assets/audio/voice/voc_v15_marsad_slow.ogg
+voc_v15_kawkab,vocab_B1,كَوْكَبٌ,kawkabun,Planet,assets/audio/voice/voc_v15_kawkab.ogg,assets/audio/voice/voc_v15_kawkab_slow.ogg
+voc_v15_majarra,vocab_B2,مَجَرَّةٌ,maǧarratun,Galaxie / Milchstrasse,assets/audio/voice/voc_v15_majarra.ogg,assets/audio/voice/voc_v15_majarra_slow.ogg
+voc_v15_madar,vocab_B2,مَدَارٌ,madārun,Umlaufbahn / Orbit,assets/audio/voice/voc_v15_madar.ogg,assets/audio/voice/voc_v15_madar_slow.ogg
+voc_v15_falak,vocab_B2,فَلَكٌ,falakun,Himmelsbahn / Kosmos,assets/audio/voice/voc_v15_falak.ogg,assets/audio/voice/voc_v15_falak_slow.ogg
+voc_v15_kawn,vocab_B2,كَوْنٌ,kawnun,Universum / Kosmos,assets/audio/voice/voc_v15_kawn.ogg,assets/audio/voice/voc_v15_kawn_slow.ogg
+voc_v15_shihab,vocab_B1,شِهَابٌ,šihābun,Sternschnuppe / Meteor,assets/audio/voice/voc_v15_shihab.ogg,assets/audio/voice/voc_v15_shihab_slow.ogg
+voc_v15_burj,vocab_B1,بُرْجٌ,burǧun,Turm / Sternbild,assets/audio/voice/voc_v15_burj.ogg,assets/audio/voice/voc_v15_burj_slow.ogg
+voc_v15_kusuf,vocab_C1,كُسُوفٌ,kusūfun,Sonnenfinsternis,assets/audio/voice/voc_v15_kusuf.ogg,assets/audio/voice/voc_v15_kusuf_slow.ogg
+voc_v15_khusuf,vocab_C1,خُسُوفٌ,ḫusūfun,Mondfinsternis,assets/audio/voice/voc_v15_khusuf.ogg,assets/audio/voice/voc_v15_khusuf_slow.ogg
+voc_v15_qutb,vocab_B2,قُطْبٌ,quṭbun,Pol / Polarstern,assets/audio/voice/voc_v15_qutb.ogg,assets/audio/voice/voc_v15_qutb_slow.ogg
+voc_v15_zawiya,vocab_B2,زَاوِيَةٌ,zāwiyatun,Winkel / Ecke,assets/audio/voice/voc_v15_zawiya.ogg,assets/audio/voice/voc_v15_zawiya_slow.ogg
+voc_v15_handasa,vocab_B2,هَنْدَسَةٌ,handasatun,Geometrie / Ingenieurkunst,assets/audio/voice/voc_v15_handasa.ogg,assets/audio/voice/voc_v15_handasa_slow.ogg
+voc_v15_jabr,vocab_B2,جَبْرٌ,ǧabrun,Algebra,assets/audio/voice/voc_v15_jabr.ogg,assets/audio/voice/voc_v15_jabr_slow.ogg
+voc_v15_sifr,vocab_A1,صِفْرٌ,ṣifrun,Null (0),assets/audio/voice/voc_v15_sifr.ogg,assets/audio/voice/voc_v15_sifr_slow.ogg
+voc_v15_alf,vocab_A1,أَلْفٌ,alfun,Tausend (1000),assets/audio/voice/voc_v15_alf.ogg,assets/audio/voice/voc_v15_alf_slow.ogg
+voc_v15_miya,vocab_A1,مِائَةٌ,miʾatun,Hundert (100),assets/audio/voice/voc_v15_miya.ogg,assets/audio/voice/voc_v15_miya_slow.ogg
+voc_v15_nisf,vocab_A1,نِصْفٌ,niṣfun,Haelfte / halb,assets/audio/voice/voc_v15_nisf.ogg,assets/audio/voice/voc_v15_nisf_slow.ogg
+voc_v15_rub,vocab_A2,رُبْعٌ,rubʿun,Viertel,assets/audio/voice/voc_v15_rub.ogg,assets/audio/voice/voc_v15_rub_slow.ogg
+voc_v15_saa,vocab_A1,سَاعَةٌ,sāʿatun,Stunde / Uhr,assets/audio/voice/voc_v15_saa.ogg,assets/audio/voice/voc_v15_saa_slow.ogg
+voc_v15_daqiqa,vocab_A1,دَقِيقَةٌ,daqīqatun,Minute,assets/audio/voice/voc_v15_daqiqa.ogg,assets/audio/voice/voc_v15_daqiqa_slow.ogg
+voc_v15_fajr,vocab_A2,فَجْرٌ,faǧrun,Morgengrauen / Daemmerung,assets/audio/voice/voc_v15_fajr.ogg,assets/audio/voice/voc_v15_fajr_slow.ogg
+voc_v15_shuruq,vocab_A2,شُرُوقٌ,šurūqun,Sonnenaufgang,assets/audio/voice/voc_v15_shuruq.ogg,assets/audio/voice/voc_v15_shuruq_slow.ogg
+voc_v15_ghurub,vocab_A2,غُرُوبٌ,ġurūbun,Sonnenuntergang,assets/audio/voice/voc_v15_ghurub.ogg,assets/audio/voice/voc_v15_ghurub_slow.ogg
+voc_v15_taqwim,vocab_B1,تَقْوِيمٌ,taqwīmun,Kalender,assets/audio/voice/voc_v15_taqwim.ogg,assets/audio/voice/voc_v15_taqwim_slow.ogg
+voc_v15_sana,vocab_A1,سَنَةٌ,sanatun,Jahr,assets/audio/voice/voc_v15_sana.ogg,assets/audio/voice/voc_v15_sana_slow.ogg
+voc_v15_shahr,vocab_A1,شَهْرٌ,šahrun,Monat,assets/audio/voice/voc_v15_shahr.ogg,assets/audio/voice/voc_v15_shahr_slow.ogg
+voc_v15_usbu,vocab_A1,أُسْبُوعٌ,usbūʿun,Woche,assets/audio/voice/voc_v15_usbu.ogg,assets/audio/voice/voc_v15_usbu_slow.ogg
+voc_v15_khasm,vocab_A2,خَصْمٌ,ḫaṣmun,Rabatt / Preisnachlass,assets/audio/voice/voc_v15_khasm.ogg,assets/audio/voice/voc_v15_khasm_slow.ogg
+voc_v15_musawama,vocab_B1,مُسَاوَمَةٌ,musāwamatun,Feilschen / Preisverhandlung,assets/audio/voice/voc_v15_musawama.ogg,assets/audio/voice/voc_v15_musawama_slow.ogg
+voc_v15_rakhis,vocab_A1,رَخِيصٌ,raḫīṣun,guenstig / preiswert,assets/audio/voice/voc_v15_rakhis.ogg,assets/audio/voice/voc_v15_rakhis_slow.ogg
+voc_v15_ghalin,vocab_A1,غَالٍ,ġālin,teuer / kostbar,assets/audio/voice/voc_v15_ghalin.ogg,assets/audio/voice/voc_v15_ghalin_slow.ogg
+voc_v15_mizan,vocab_A2,مِيزَانٌ,mīzānun,Waage / Gleichgewicht,assets/audio/voice/voc_v15_mizan.ogg,assets/audio/voice/voc_v15_mizan_slow.ogg
+voc_v15_umla,vocab_A2,عُمْلَةٌ,ʿumlatun,Muenze / Waehrung,assets/audio/voice/voc_v15_umla.ogg,assets/audio/voice/voc_v15_umla_slow.ogg
+voc_v15_safqa,vocab_B1,صَفْقَةٌ,ṣafqatun,Geschaeft / Deal,assets/audio/voice/voc_v15_safqa.ogg,assets/audio/voice/voc_v15_safqa_slow.ogg
+voc_v15_jawda,vocab_B1,جَوْدَةٌ,ǧawdatun,Qualitaet,assets/audio/voice/voc_v15_jawda.ogg,assets/audio/voice/voc_v15_jawda_slow.ogg
+voc_v15_dafa,vocab_A2,دَفَعَ,dafaʿa,bezahlen / schieben,assets/audio/voice/voc_v15_dafa.ogg,assets/audio/voice/voc_v15_dafa_slow.ogg
+voc_v15_ibtiq,vocab_A2,إِبْرِيقٌ,ibrīqun,Kanne / Teekanne,assets/audio/voice/voc_v15_ibtiq.ogg,assets/audio/voice/voc_v15_ibtiq_slow.ogg
+voc_v15_jarra,vocab_A2,جَرَّةٌ,ǧarratun,Tonkrug / Amphore,assets/audio/voice/voc_v15_jarra.ogg,assets/audio/voice/voc_v15_jarra_slow.ogg
+voc_v15_nakhla,vocab_A1,نَخْلَةٌ,naḫlatun,Dattelpalme,assets/audio/voice/voc_v15_nakhla.ogg,assets/audio/voice/voc_v15_nakhla_slow.ogg
+voc_v15_kathib,vocab_B1,كَثِيبٌ,kaṯībun,Sandduene,assets/audio/voice/voc_v15_kathib.ogg,assets/audio/voice/voc_v15_kathib_slow.ogg
+voc_v15_zill,vocab_A2,ظِلٌّ,ẓillun,Schatten,assets/audio/voice/voc_v15_zill.ogg,assets/audio/voice/voc_v15_zill_slow.ogg
+voc_v15_sahr,vocab_A2,صَخْرَةٌ,ṣaḫratun,Felsen / Steinblock,assets/audio/voice/voc_v15_sahr.ogg,assets/audio/voice/voc_v15_sahr_slow.ogg
+voc_v15_wahda,vocab_B2,وَحْدَةٌ,waḥdatun,Einheit / Verbundenheit,assets/audio/voice/voc_v15_wahda.ogg,assets/audio/voice/voc_v15_wahda_slow.ogg
+voc_v15_hurriya,vocab_B2,حُرِّيَّةٌ,ḥurriyyatun,Freiheit,assets/audio/voice/voc_v15_hurriya.ogg,assets/audio/voice/voc_v15_hurriya_slow.ogg
+voc_v15_adala,vocab_B2,عَدَالَةٌ,ʿadālatun,Gerechtigkeit,assets/audio/voice/voc_v15_adala.ogg,assets/audio/voice/voc_v15_adala_slow.ogg
+voc_v15_karam,vocab_B1,كَرَمٌ,karamun,Grosszuegigkeit / Gastfreundschaft,assets/audio/voice/voc_v15_karam.ogg,assets/audio/voice/voc_v15_karam_slow.ogg
+voc_v15_diyafa,vocab_B1,ضِيَافَةٌ,ḍiyāfatun,Gastfreundschaft / Bewirtung,assets/audio/voice/voc_v15_diyafa.ogg,assets/audio/voice/voc_v15_diyafa_slow.ogg
+voc_v15_dayf,vocab_A1,ضَيْفٌ,ḍayfun,Gast,assets/audio/voice/voc_v15_dayf.ogg,assets/audio/voice/voc_v15_dayf_slow.ogg
+voc_v15_shajaa,vocab_B1,شَجَاعَةٌ,šaǧāʿatun,Mut / Tapferkeit,assets/audio/voice/voc_v15_shajaa.ogg,assets/audio/voice/voc_v15_shajaa_slow.ogg
+voc_v15_sabr,vocab_A2,صَبْرٌ,ṣabrun,Geduld,assets/audio/voice/voc_v15_sabr.ogg,assets/audio/voice/voc_v15_sabr_slow.ogg
+voc_v15_amal,vocab_A2,أَمَلٌ,amalun,Hoffnung,assets/audio/voice/voc_v15_amal.ogg,assets/audio/voice/voc_v15_amal_slow.ogg
+voc_v15_fudul,vocab_B1,فُضُولٌ,fuḍūlun,Neugier,assets/audio/voice/voc_v15_fudul.ogg,assets/audio/voice/voc_v15_fudul_slow.ogg
+voc_v15_iktishaf,vocab_B1,اِكْتِشَافٌ,iktišāfun,Entdeckung,assets/audio/voice/voc_v15_iktishaf.ogg,assets/audio/voice/voc_v15_iktishaf_slow.ogg
+voc_v15_mughamir,vocab_B1,مُغَامِرٌ,muġāmirun,Abenteurer,assets/audio/voice/voc_v15_mughamir.ogg,assets/audio/voice/voc_v15_mughamir_slow.ogg
+voc_v15_mughamara,vocab_A2,مُغَامَرَةٌ,muġāmaratun,Abenteuer,assets/audio/voice/voc_v15_mughamara.ogg,assets/audio/voice/voc_v15_mughamara_slow.ogg
+voc_v15_dalil,vocab_B1,دَلِيلٌ,dalīlun,Wegweiser / Beweis / Fuehrer,assets/audio/voice/voc_v15_dalil.ogg,assets/audio/voice/voc_v15_dalil_slow.ogg
+voc_v15_athar,vocab_B2,أَثَرٌ,aṯarun,Spur / Denkmal / Wirkung,assets/audio/voice/voc_v15_athar.ogg,assets/audio/voice/voc_v15_athar_slow.ogg
+voc_v15_turath,vocab_B2,تُرَاثٌ,turāṯun,Kulturerbe / Ueberlieferung,assets/audio/voice/voc_v15_turath.ogg,assets/audio/voice/voc_v15_turath_slow.ogg
+voc_v15_hadara,vocab_B2,حَضَارَةٌ,ḥaḍāratun,Zivilisation / Hochkultur,assets/audio/voice/voc_v15_hadara.ogg,assets/audio/voice/voc_v15_hadara_slow.ogg
+voc_v15_jisr,vocab_A2,جِسْرٌ,ǧisrun,Bruecke,assets/audio/voice/voc_v15_jisr.ogg,assets/audio/voice/voc_v15_jisr_slow.ogg
+voc_v15_bawabba,vocab_A2,بَوَّابَةٌ,bawwābatun,Stadttor / Portal,assets/audio/voice/voc_v15_bawabba.ogg,assets/audio/voice/voc_v15_bawabba_slow.ogg
+voc_v15_amud,vocab_A2,عَمُودٌ,ʿamūdun,Saeule / Pfeiler,assets/audio/voice/voc_v15_amud.ogg,assets/audio/voice/voc_v15_amud_slow.ogg
+voc_v15_rukham,vocab_B1,رُخَامٌ,ruḫāmun,Marmor,assets/audio/voice/voc_v15_rukham.ogg,assets/audio/voice/voc_v15_rukham_slow.ogg
+voc_v15_zukhruf,vocab_B2,زُخْرُفٌ,zuḫrufun,Ornament / Arabeske,assets/audio/voice/voc_v15_zukhruf.ogg,assets/audio/voice/voc_v15_zukhruf_slow.ogg
+voc_v15_qalam_khatt,vocab_A2,حِبْرٌ,ḥibrun,Tinte,assets/audio/voice/voc_v15_qalam_khatt.ogg,assets/audio/voice/voc_v15_qalam_khatt_slow.ogg
+voc_v15_raqq,vocab_B2,رَقٌّ,raqqun,Pergament,assets/audio/voice/voc_v15_raqq.ogg,assets/audio/voice/voc_v15_raqq_slow.ogg
+voc_v15_istakhsafa,vocab_B1,اِسْتَكْشَفَ,istakšafa,erkunden / erforschen,assets/audio/voice/voc_v15_istakhsafa.ogg,assets/audio/voice/voc_v15_istakhsafa_slow.ogg
+voc_v15_taammala,vocab_B2,تَأَمَّلَ,taʾammala,betrachten / nachsinnen,assets/audio/voice/voc_v15_taammala.ogg,assets/audio/voice/voc_v15_taammala_slow.ogg
+voc_v15_qasa,vocab_B1,قَاسَ,qāsa,messen,assets/audio/voice/voc_v15_qasa.ogg,assets/audio/voice/voc_v15_qasa_slow.ogg
+voc_v15_hasaba,vocab_B1,حَسَبَ,ḥasaba,berechnen / zaehlen,assets/audio/voice/voc_v15_hasaba.ogg,assets/audio/voice/voc_v15_hasaba_slow.ogg
+voc_v15_hadath,vocab_B1,حَدَثٌ,ḥadaṯun,Ereignis / Geschehnis,assets/audio/voice/voc_v15_hadath.ogg,assets/audio/voice/voc_v15_hadath_slow.ogg
+voc_v15_mithal,vocab_A2,مِثَالٌ,miṯālun,Beispiel / Vorbild,assets/audio/voice/voc_v15_mithal.ogg,assets/audio/voice/voc_v15_mithal_slow.ogg
+voc_v15_farq,vocab_A2,فَرْقٌ,farqun,Unterschied,assets/audio/voice/voc_v15_farq.ogg,assets/audio/voice/voc_v15_farq_slow.ogg
+voc_v15_natija,vocab_B1,نَتِيجَةٌ,natīǧatun,Ergebnis / Resultat,assets/audio/voice/voc_v15_natija.ogg,assets/audio/voice/voc_v15_natija_slow.ogg
+voc_v15_tajriba,vocab_B1,تَجْرِبَةٌ,taǧribatun,Experiment / Erfahrung,assets/audio/voice/voc_v15_tajriba.ogg,assets/audio/voice/voc_v15_tajriba_slow.ogg
+voc_v15_faradiyya,vocab_C1,فَرَضِيَّةٌ,faraḍiyyatun,Hypothese / Annahme,assets/audio/voice/voc_v15_faradiyya.ogg,assets/audio/voice/voc_v15_faradiyya_slow.ogg
+voc_v15_manhaj,vocab_C1,مَنْهَجٌ,manhaǧun,Methode / Lehrplan,assets/audio/voice/voc_v15_manhaj.ogg,assets/audio/voice/voc_v15_manhaj_slow.ogg
 dlg_karim_1,dialogue_dlg_karim_intro,السَّلَامُ عَلَيْكُمْ! مَرْحَبًا بِكَ فِي مَدِينَةِ الحُرُوفِ.,as-salāmu ʿalaykum! marḥaban bika fī madīnati l-ḥurūf.,Friede sei mit euch! Willkommen in der Stadt der Buchstaben.,assets/audio/voice/dlg_karim_1.ogg,assets/audio/voice/dlg_karim_1_slow.ogg
 dlg_karim_2,dialogue_dlg_karim_intro,انْظُرْ إِلَى البَابِ الكَبِيرِ. حُرُوفُهُ مَفْقُودَةٌ! هَلْ تَعْرِفُ كَلِمَةَ 'Tor' بِالعَرَبِيَّةِ؟,unẓur ilā l-bābi l-kabīr. ḥurūfuhu mafqūda! hal taʿrifu kalimata 'Tor' bi-l-ʿarabiyya?,Schau auf das grosse Tor. Seine Buchstaben sind verschwunden! Kennst du das Wort fuer 'Tor' auf Arabisch?,assets/audio/voice/dlg_karim_2.ogg,assets/audio/voice/dlg_karim_2_slow.ogg
 dlg_karim_3,dialogue_dlg_karim_intro,مُمْتَازٌ! ابْحَثْ عَنِ الحُرُوفِ فِي أَحْيَاءِ المَدِينَةِ ثُمَّ افْتَحِ البَابَ.,mumtāzun! ibḥaṯ ʿani l-ḥurūfi fī aḥyāʾi l-madīnati ṯumma ftaḥi l-bāb.,Ausgezeichnet! Suche die Buchstaben in den Vierteln der Stadt und oeffne dann das Tor.,assets/audio/voice/dlg_karim_3.ogg,assets/audio/voice/dlg_karim_3_slow.ogg
@@ -463,6 +567,14 @@ dlg_mansur_2,dialogue_dlg_mansur_archive,أَحْسَنْتَ! اِقْرَأْ 
 dlg_hakima_1,dialogue_dlg_hakima_final_exam,مَرْحَبًا بِكَ يَا بَاحِثَ اللُّغَةِ! لِتَحْقِيقِ الإِتْقَانِ الكَامِلِ، أَجِبْ: مَا مَعْنَى المَثَلِ العَرَبِيِّ الشَّهِيرِ 'مَنْ جَدَّ وَجَدَ'؟,"marḥaban bika yā bāḥiṯa l-luġa! li-taḥqīqi l-itqāni l-kāmil, aǧib: mā maʿnā l-maṯali l-ʿarabiyyi š-šahīr 'man ǧadda waǧada'?","Willkommen, Sprachsucher! Fuer die vollstaendige Meisterschaft antworte: Was bedeutet das beruehmte arabische Sprichwort 'مَنْ جَدَّ وَجَدَ'?",assets/audio/voice/dlg_hakima_1.ogg,assets/audio/voice/dlg_hakima_1_slow.ogg
 dlg_hakima_2,dialogue_dlg_hakima_final_exam,السُّؤَالُ الأَخِيرُ: حَوِّلِ الجُمْلَةَ 'حَفِظَ العُلَمَاءُ اللُّغَةَ' (Die Gelehrten bewahrten die Sprache) إِلَى المَبْنِيِّ لِلْمَجْهُولِ (Passiv)!,as-suʾālu l-aḫīr: ḥawwili l-ǧumlata 'ḥafiẓa l-ʿulamāʾu l-luġata' ilā l-mabniyyi li-l-maǧhūl!,Die letzte Frage: Verwandle den Satz 'حَفِظَ العُلَمَاءُ اللُّغَةَ' ins Passiv (Die Sprache wurde bewahrt)!,assets/audio/voice/dlg_hakima_2.ogg,assets/audio/voice/dlg_hakima_2_slow.ogg
 dlg_hakima_3,dialogue_dlg_hakima_final_exam,مَبْرُوكٌ! أَعَدْتَ النُّورَ وَاللُّغَةَ العَرَبِيَّةَ إِلَى المَمْلَكَةِ كُلِّهَا. تَسْتَحِقُّ شَهَادَةَ الإِتْقَانِ!,mabrūkun! aʿadta n-nūra wa-l-luġata l-ʿarabiyyata ilā l-mamlakati kullihā. tastaḥiqqu šahādata l-itqān!,Herzlichen Glueckwunsch! Du hast das Licht und die arabische Sprache dem gesamten Koenigreich zurueckgegeben. Du verdienst die Meisterurkunde!,assets/audio/voice/dlg_hakima_3.ogg,assets/audio/voice/dlg_hakima_3_slow.ogg
+dlg_v15_tariq_1,dialogue_dlg_tariq_harbor,أَهْلًا بِكَ فِي مِينَاءِ البَحَّارَةِ! سَفِينَتُنَا جَاهِزَةٌ لِلإِبْحَارِ. أَيُّ أَدَاةٍ نَرْفَعُهَا قَبْلَ أَنْ نُبْحِرَ؟,ahlan bika fī mīnāʾi l-baḥḥāra! safīnatunā ǧāhizatun li-l-ibḥār. ayyu adātin narfaʿuhā qabla an nubḥira?,"Willkommen im Hafen der Seefahrer! Unser Schiff ist bereit zum Auslaufen. Welches Geraet lichten wir, bevor wir in See stechen?",assets/audio/voice/dlg_v15_tariq_1.ogg,assets/audio/voice/dlg_v15_tariq_1_slow.ogg
+dlg_v15_tariq_2,dialogue_dlg_tariq_harbor,مُمْتَازٌ يَا بَحَّارُ! جَرِّبِ البُوصَلَةَ الحَجَرِيَّةَ عَلَى الرَّصِيفِ لِتَتَعَلَّمَ المِلَاحَةَ.,mumtāzun yā baḥḥār! ǧarribi l-būṣalata l-ḥaǧariyyata ʿalā r-raṣīfi li-tataʿallama l-milāḥa.,"Ausgezeichnet, Seefahrer! Probiere die steinerne Kompass-Stele am Kai, um Navigation zu trainieren.",assets/audio/voice/dlg_v15_tariq_2.ogg,assets/audio/voice/dlg_v15_tariq_2_slow.ogg
+dlg_v15_salma_1,dialogue_dlg_salma_navigation,مَرْحَبًا! تَطْلُعُ الشَّمْسُ مِنَ الشَّرْقِ وَتَغْرُبُ فِي الغَرْبِ. إِذَا كَانَتِ المَنَارَةُ أَمَامَنَا فِي الشَّمَالِ، فَأَيْنَ الشَّرْقُ؟,"marḥaban! taṭluʿu š-šamsu mina š-šarqi wa-taġrubu fī l-ġarb. iḏā kānati l-manāratu amāmanā fī š-šamāl, fa-ayna š-šarq?","Hallo! Die Sonne geht im Osten auf und im Westen unter. Wenn der Leuchtturm vor uns im Norden liegt, wo ist dann Osten?",assets/audio/voice/dlg_v15_salma_1.ogg,assets/audio/voice/dlg_v15_salma_1_slow.ogg
+dlg_v15_salma_2,dialogue_dlg_salma_navigation,أَحْسَنْتَ! أَنْتَ الآنَ جَاهِزٌ لِفَتْحِ بَوَّابَةِ البَحْرِ وَالإِبْحَارِ نَحْوَ المَرْصَدِ.,aḥsanta! anta l-āna ǧāhizun li-fatḥi bawwābati l-baḥri wa-l-ibḥāri naḥwa l-marṣad.,"Gut gemacht! Du bist jetzt bereit, das Tor des Meeres zu oeffnen und Richtung Observatorium aufzubrechen.",assets/audio/voice/dlg_v15_salma_2.ogg,assets/audio/voice/dlg_v15_salma_2_slow.ogg
+dlg_v15_jabir_1,dialogue_dlg_jabir_astrolabe,مَسَاءُ النُّجُومِ! نَسْتَخْدِمُ الأَسْطُرْلَابَ لِقِيَاسِ زَاوِيَةِ النَّجْمِ. مَا الكَلِمَةُ العَرَبِيَّةُ الَّتِي أَعْطَتِ العَالَمَ كَلِمَةَ 'Algebra'؟,masāʾu n-nuǧūm! nastaḫdimu l-asṭurlāba li-qiyāsi zāwiyati n-naǧm. mā l-kalimatu l-ʿarabiyyatu llatī aʿṭati l-ʿālama kalimata 'Algebra'?,Guten Sternenabend! Wir nutzen das Astrolabium zur Messung des Sternwinkels. Welches arabische Wort gab der Welt den Begriff 'Algebra'?,assets/audio/voice/dlg_v15_jabir_1.ogg,assets/audio/voice/dlg_v15_jabir_1_slow.ogg
+dlg_v15_jabir_2,dialogue_dlg_jabir_astrolabe,عَظِيمٌ! تَوَجَّهْ إِلَى الأَسْطُرْلَابِ النُّحَاسِيِّ فِي وَسَطِ الشُّرْفَةِ لِتُعَايِرَ النُّجُومَ.,ʿaẓīmun! tawaǧǧah ilā l-asṭurlābi n-nuḥāsiyyi fī wasaṭi š-šurfati li-tuʿāyira n-nuǧūm.,"Grossartig! Gehe zum Messing-Astrolabium in der Mitte der Terrasse, um die Sterne zu kalibrieren.",assets/audio/voice/dlg_v15_jabir_2.ogg,assets/audio/voice/dlg_v15_jabir_2_slow.ogg
+dlg_v15_soraya_1,dialogue_dlg_layla_stars,أَهْلًا بِالبَاحِثِ! كَيْفَ نَتَحَقَّقُ مِنْ صِحَّةِ فَرَضِيَّةٍ فَلَكِيَّةٍ وَفْقَ المَنْهَجِ العِلْمِيِّ؟,ahlan bi-l-bāḥiṯ! kayfa nataḥaqqaqu min ṣiḥḥati faraḍiyyatin falakiyyatin wafqa l-manhaǧi l-ʿilmiyy?,"Willkommen, Forscher! Wie ueberpruefen wir die Richtigkeit einer astronomischen Hypothese nach der wissenschaftlichen Methode?",assets/audio/voice/dlg_v15_soraya_1.ogg,assets/audio/voice/dlg_v15_soraya_1_slow.ogg
+dlg_v15_soraya_2,dialogue_dlg_layla_stars,بَارَكَ اللَّهُ فِي عِلْمِكَ! سَجَّلْتُ اسْمَكَ عَلَى خَرِيطَةِ النُّجُومِ.,bāraka llāhu fī ʿilmika! saǧǧaltu smaka ʿalā ḫarīṭati n-nuǧūm.,Gesegnet sei dein Wissen! Ich habe deinen Namen auf der Sternenkarte eingetragen.,assets/audio/voice/dlg_v15_soraya_2.ogg,assets/audio/voice/dlg_v15_soraya_2_slow.ogg
 rec_mint_tea_s1,recipe_A2,اِغْلِ المَاءَ,,Arabischer Minztee: Koche das Wasser auf,assets/audio/voice/rec_mint_tea_s1.ogg,assets/audio/voice/rec_mint_tea_s1_slow.ogg
 rec_mint_tea_s2,recipe_A2,أَضِفِ الشَّايَ وَالنَّعْنَاعَ,,Arabischer Minztee: Fuege Tee und Minze hinzu,assets/audio/voice/rec_mint_tea_s2.ogg,assets/audio/voice/rec_mint_tea_s2_slow.ogg
 rec_mint_tea_s3,recipe_A2,أَضِفْ قَلِيلًا مِنَ العَسَلِ أَوِ السُّكَّرِ,,Arabischer Minztee: Fuege ein wenig Honig oder Zucker hinzu,assets/audio/voice/rec_mint_tea_s3.ogg,assets/audio/voice/rec_mint_tea_s3_slow.ogg

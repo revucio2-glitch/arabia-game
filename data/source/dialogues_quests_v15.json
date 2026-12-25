@@ -1,0 +1,280 @@
+{
+  "dialogues": [
+    {
+      "id": "dlg_tariq_harbor",
+      "npc_id": "npc_tariq",
+      "npc_name_de": "Kapitaen Tariq (Hafen)",
+      "npc_name_ar": "القُبْطَانُ طَارِق",
+      "region_id": "hafen_der_seefahrer",
+      "cefr": "A2",
+      "title_de": "Ankunft im Hafen der Seefahrer",
+      "entry_node_id": "v15_tariq_1",
+      "nodes": [
+        {
+          "id": "v15_tariq_1",
+          "speaker": "npc",
+          "arabic_vocalized": "أَهْلًا بِكَ فِي مِينَاءِ البَحَّارَةِ! سَفِينَتُنَا جَاهِزَةٌ لِلإِبْحَارِ. أَيُّ أَدَاةٍ نَرْفَعُهَا قَبْلَ أَنْ نُبْحِرَ؟",
+          "german_translation": "Willkommen im Hafen der Seefahrer! Unser Schiff ist bereit zum Auslaufen. Welches Geraet lichten wir, bevor wir in See stechen?",
+          "transliteration": "ahlan bika fī mīnāʾi l-baḥḥāra! safīnatunā ǧāhizatun li-l-ibḥār. ayyu adātin narfaʿuhā qabla an nubḥira?",
+          "audio_id": "dlg_v15_tariq_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "v15_tariq_1_opt_a",
+              "arabic_vocalized": "نَرْفَعُ المِرْسَاةَ وَنَفْتَحُ الشِّرَاعَ!",
+              "german_hint": "Wir lichten den Anker und setzen das Segel!",
+              "transliteration": "narfaʿu l-mirsāta wa-naftaḥu š-širāʿ!",
+              "is_correct": 1,
+              "feedback_de": "Hervorragend! المِرْسَاةُ (Anker) und الشِّرَاعُ (Segel) sind die ersten Befehle jedes arabischen Kapitaens.",
+              "next_node_id": "v15_tariq_2",
+              "reward_vocab_id": "voc_v15_mirsa"
+            },
+            {
+              "id": "v15_tariq_1_opt_b",
+              "arabic_vocalized": "نَرْفَعُ السَّجَّادَةَ وَالكُرْسِيَّ!",
+              "german_hint": "Wir heben den Teppich und den Stuhl!",
+              "transliteration": "narfaʿu s-saǧǧādata wa-l-kursiyy!",
+              "is_correct": 0,
+              "feedback_de": "Das gehoert ins Oasenhaus! Auf einem Schiff brauchst du المِرْسَاةَ (Anker) und الشِّرَاعَ (Segel).",
+              "next_node_id": "v15_tariq_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "v15_tariq_2",
+          "speaker": "npc",
+          "arabic_vocalized": "مُمْتَازٌ يَا بَحَّارُ! جَرِّبِ البُوصَلَةَ الحَجَرِيَّةَ عَلَى الرَّصِيفِ لِتَتَعَلَّمَ المِلَاحَةَ.",
+          "german_translation": "Ausgezeichnet, Seefahrer! Probiere die steinerne Kompass-Stele am Kai, um Navigation zu trainieren.",
+          "transliteration": "mumtāzun yā baḥḥār! ǧarribi l-būṣalata l-ḥaǧariyyata ʿalā r-raṣīfi li-tataʿallama l-milāḥa.",
+          "audio_id": "dlg_v15_tariq_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_salma_navigation",
+      "npc_id": "npc_salma",
+      "npc_name_de": "Navigatorin Salma (Hafen)",
+      "npc_name_ar": "المَلَّاحَةُ سَلْمَى",
+      "region_id": "hafen_der_seefahrer",
+      "cefr": "B1",
+      "title_de": "Leuchtturm & Himmelsrichtungen auf See",
+      "entry_node_id": "v15_salma_1",
+      "nodes": [
+        {
+          "id": "v15_salma_1",
+          "speaker": "npc",
+          "arabic_vocalized": "مَرْحَبًا! تَطْلُعُ الشَّمْسُ مِنَ الشَّرْقِ وَتَغْرُبُ فِي الغَرْبِ. إِذَا كَانَتِ المَنَارَةُ أَمَامَنَا فِي الشَّمَالِ، فَأَيْنَ الشَّرْقُ؟",
+          "german_translation": "Hallo! Die Sonne geht im Osten auf und im Westen unter. Wenn der Leuchtturm vor uns im Norden liegt, wo ist dann Osten?",
+          "transliteration": "marḥaban! taṭluʿu š-šamsu mina š-šarqi wa-taġrubu fī l-ġarb. iḏā kānati l-manāratu amāmanā fī š-šamāl, fa-ayna š-šarq?",
+          "audio_id": "dlg_v15_salma_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "v15_salma_1_opt_a",
+              "arabic_vocalized": "الشَّرْقُ عَلَى يَمِينِنَا.",
+              "german_hint": "Osten liegt zu unserer Rechten.",
+              "transliteration": "aš-šarqu ʿalā yamīninā.",
+              "is_correct": 1,
+              "feedback_de": "Richtig navigiert! Mit Blick nach الشَّمَالُ (Norden) liegt الشَّرْقُ (Osten) rechts (عَلَى يَمِينِنَا) und الغَرْبُ (Westen) links.",
+              "next_node_id": "v15_salma_2",
+              "reward_vocab_id": "voc_v15_milaha"
+            },
+            {
+              "id": "v15_salma_1_opt_b",
+              "arabic_vocalized": "الشَّرْقُ خَلْفَنَا فِي الجَنُوبِ.",
+              "german_hint": "Osten liegt hinter uns im Sueden.",
+              "transliteration": "aš-šarqu ḫalfanā fī l-ǧanūb.",
+              "is_correct": 0,
+              "feedback_de": "Hinter dir liegt الجَنُوبُ (Sueden). Wenn du nach Norden schaust, liegt Osten (الشَّرْقُ) auf deiner rechten Seite (يَمِينٌ)!",
+              "next_node_id": "v15_salma_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "v15_salma_2",
+          "speaker": "npc",
+          "arabic_vocalized": "أَحْسَنْتَ! أَنْتَ الآنَ جَاهِزٌ لِفَتْحِ بَوَّابَةِ البَحْرِ وَالإِبْحَارِ نَحْوَ المَرْصَدِ.",
+          "german_translation": "Gut gemacht! Du bist jetzt bereit, das Tor des Meeres zu oeffnen und Richtung Observatorium aufzubrechen.",
+          "transliteration": "aḥsanta! anta l-āna ǧāhizun li-fatḥi bawwābati l-baḥri wa-l-ibḥāri naḥwa l-marṣad.",
+          "audio_id": "dlg_v15_salma_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_jabir_astrolabe",
+      "npc_id": "npc_jabir",
+      "npc_name_de": "Sternenmeister Jabir (Observatorium)",
+      "npc_name_ar": "الفَلَكِيُّ جَابِر",
+      "region_id": "sternen_observatorium",
+      "cefr": "B2",
+      "title_de": "Das Geheimnis des Astrolabiums",
+      "entry_node_id": "v15_jabir_1",
+      "nodes": [
+        {
+          "id": "v15_jabir_1",
+          "speaker": "npc",
+          "arabic_vocalized": "مَسَاءُ النُّجُومِ! نَسْتَخْدِمُ الأَسْطُرْلَابَ لِقِيَاسِ زَاوِيَةِ النَّجْمِ. مَا الكَلِمَةُ العَرَبِيَّةُ الَّتِي أَعْطَتِ العَالَمَ كَلِمَةَ 'Algebra'؟",
+          "german_translation": "Guten Sternenabend! Wir nutzen das Astrolabium zur Messung des Sternwinkels. Welches arabische Wort gab der Welt den Begriff 'Algebra'?",
+          "transliteration": "masāʾu n-nuǧūm! nastaḫdimu l-asṭurlāba li-qiyāsi zāwiyati n-naǧm. mā l-kalimatu l-ʿarabiyyatu llatī aʿṭati l-ʿālama kalimata 'Algebra'?",
+          "audio_id": "dlg_v15_jabir_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "v15_jabir_1_opt_a",
+              "arabic_vocalized": "الجَبْرُ — أَسَّسَهُ العَالِمُ الخُوَارِزْمِيُّ.",
+              "german_hint": "Al-Jabr (الجَبْرُ) – begruendet von Al-Chwarizmi.",
+              "transliteration": "al-ǧabru — assasahu l-ʿālimu l-ḫuwārizmiyy.",
+              "is_correct": 1,
+              "feedback_de": "Brillant! Aus الجَبْرُ (Zusammenfuegen/Ausgleichen) wurde 'Algebra' – und aus Al-Chwarizmis Namen entstand 'Algorithmus'!",
+              "next_node_id": "v15_jabir_2",
+              "reward_vocab_id": "voc_v15_jabr"
+            },
+            {
+              "id": "v15_jabir_1_opt_b",
+              "arabic_vocalized": "المِيزَانُ — أَدَاةُ وَزْنِ التَّوَابِلِ.",
+              "german_hint": "Die Waage fuer Gewuerze.",
+              "transliteration": "al-mīzānu — adātu wazni t-tawābil.",
+              "is_correct": 0,
+              "feedback_de": "المِيزَانُ ist die Waage auf dem Basar. Gesucht ist الجَبْرُ (Algebra) aus dem Werk von Al-Chwarizmi!",
+              "next_node_id": "v15_jabir_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "v15_jabir_2",
+          "speaker": "npc",
+          "arabic_vocalized": "عَظِيمٌ! تَوَجَّهْ إِلَى الأَسْطُرْلَابِ النُّحَاسِيِّ فِي وَسَطِ الشُّرْفَةِ لِتُعَايِرَ النُّجُومَ.",
+          "german_translation": "Grossartig! Gehe zum Messing-Astrolabium in der Mitte der Terrasse, um die Sterne zu kalibrieren.",
+          "transliteration": "ʿaẓīmun! tawaǧǧah ilā l-asṭurlābi n-nuḥāsiyyi fī wasaṭi š-šurfati li-tuʿāyira n-nuǧūm.",
+          "audio_id": "dlg_v15_jabir_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_layla_stars",
+      "npc_id": "npc_layla_falaki",
+      "npc_name_de": "Sternenkartografin Soraya (Observatorium)",
+      "npc_name_ar": "رَاسِمَةُ الفَلَكِ ثُرَيَّا",
+      "region_id": "sternen_observatorium",
+      "cefr": "C1",
+      "title_de": "Wissenschaftliche Methode & Himmelskunde",
+      "entry_node_id": "v15_soraya_1",
+      "nodes": [
+        {
+          "id": "v15_soraya_1",
+          "speaker": "npc",
+          "arabic_vocalized": "أَهْلًا بِالبَاحِثِ! كَيْفَ نَتَحَقَّقُ مِنْ صِحَّةِ فَرَضِيَّةٍ فَلَكِيَّةٍ وَفْقَ المَنْهَجِ العِلْمِيِّ؟",
+          "german_translation": "Willkommen, Forscher! Wie ueberpruefen wir die Richtigkeit einer astronomischen Hypothese nach der wissenschaftlichen Methode?",
+          "transliteration": "ahlan bi-l-bāḥiṯ! kayfa nataḥaqqaqu min ṣiḥḥati faraḍiyyatin falakiyyatin wafqa l-manhaǧi l-ʿilmiyy?",
+          "audio_id": "dlg_v15_soraya_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "v15_soraya_1_opt_a",
+              "arabic_vocalized": "نَخْتَبِرُ الفَرَضِيَّةَ بِالتَّجْرِبَةِ وَالرَّصْدِ الدَّقِيقِ وَالقِيَاسِ.",
+              "german_hint": "Wir pruefen die Hypothese durch Experiment, praezise Beobachtung und Messung.",
+              "transliteration": "naḫtabiru l-faraḍiyyata bi-t-taǧribati wa-r-raṣdi d-daqīqi wa-l-qiyās.",
+              "is_correct": 1,
+              "feedback_de": "Meisterhaftes C1-Arabisch! التَّجْرِبَةُ (Experiment), الرَّصْدُ (Beobachtung) und القِيَاسُ (Messung) bilden den Kern von Ibn al-Haythams Methodik.",
+              "next_node_id": "v15_soraya_2",
+              "reward_vocab_id": "voc_v15_manhaj"
+            },
+            {
+              "id": "v15_soraya_1_opt_b",
+              "arabic_vocalized": "نَتْرُكُ الأَمْرَ لِلصُّدْفَةِ دُونَ قِيَاسٍ.",
+              "german_hint": "Wir ueberlassen die Sache dem Zufall ohne Messung.",
+              "transliteration": "natruku l-amra li-ṣ-ṣudfati dūna qiyās.",
+              "is_correct": 0,
+              "feedback_de": "Im Observatorium verlassen wir uns auf المَنْهَجُ العِلْمِيُّ (wissenschaftliche Methode): Experiment (تَجْرِبَةٌ) und Messung (قِيَاسٌ)!",
+              "next_node_id": "v15_soraya_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "v15_soraya_2",
+          "speaker": "npc",
+          "arabic_vocalized": "بَارَكَ اللَّهُ فِي عِلْمِكَ! سَجَّلْتُ اسْمَكَ عَلَى خَرِيطَةِ النُّجُومِ.",
+          "german_translation": "Gesegnet sei dein Wissen! Ich habe deinen Namen auf der Sternenkarte eingetragen.",
+          "transliteration": "bāraka llāhu fī ʿilmika! saǧǧaltu smaka ʿalā ḫarīṭati n-nuǧūm.",
+          "audio_id": "dlg_v15_soraya_2",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "quests": [
+    {
+      "id": "q_21_harbor_sail",
+      "region_id": "hafen_der_seefahrer",
+      "cefr": "A2",
+      "quest_type": "region",
+      "title_de": "Segel setzen im Hafen der Seefahrer",
+      "title_ar": "رَفْعُ الشِّرَاعِ فِي المِينَاءِ",
+      "description_kid_de": "Sprich mit Kapitaen Tariq am Kai und lerne die wichtigsten Seefahrer-Befehle auf Arabisch!",
+      "description_adult_de": "Erarbeite Seefahrts-Vokabular (Anker, Segel, Navigation) bei Kapitaen Tariq und Navigatorin Salma.",
+      "reward_xp": 180,
+      "reward_coins": 65,
+      "steps": [
+        {"id":"q_21_step_1","step_order":1,"objective_type":"talk_npc","target_id":"dlg_tariq_harbor","required_count":1,"description_de":"Sprich mit Kapitaen Tariq am Hafen-Kai."},
+        {"id":"q_21_step_2","step_order":2,"objective_type":"talk_npc","target_id":"dlg_salma_navigation","required_count":1,"description_de":"Loese Navigatorin Salmas Kompass-Frage."}
+      ]
+    },
+    {
+      "id": "q_22_harbor_gate",
+      "region_id": "hafen_der_seefahrer",
+      "cefr": "B1",
+      "quest_type": "main",
+      "title_de": "Das Tor des Meeres",
+      "title_ar": "بَوَّابَةُ البَحْرِ",
+      "description_kid_de": "Bilde das Wort بَحْر (Meer) am steinernen Hafenbogen mit den Sandstein-Medaillons!",
+      "description_adult_de": "Entsiegle den Hafenbogen durch Wortbildung von بَحْر (Wurzel ب ح ر).",
+      "reward_xp": 210,
+      "reward_coins": 75,
+      "steps": [
+        {"id":"q_22_step_1","step_order":1,"objective_type":"open_gate","target_id":"gate_bahr","required_count":1,"description_de":"Oeffne das Tor بَحْر im Hafen der Seefahrer."}
+      ]
+    },
+    {
+      "id": "q_23_observatory_stars",
+      "region_id": "sternen_observatorium",
+      "cefr": "B2",
+      "quest_type": "region",
+      "title_de": "Geheimnis des Astrolabiums",
+      "title_ar": "سِرُّ الأَسْطُرْلَابِ",
+      "description_kid_de": "Besuche Sternenmeister Jabir und Soraya im Berg-Observatorium unter der leuchtenden Mondsichel!",
+      "description_adult_de": "Vertiefe Wissenschafts- und Astronomie-Arabisch (الجَبْر, المَنْهَج, التَّجْرِبَة) bei Jabir & Soraya.",
+      "reward_xp": 260,
+      "reward_coins": 95,
+      "steps": [
+        {"id":"q_23_step_1","step_order":1,"objective_type":"talk_npc","target_id":"dlg_jabir_astrolabe","required_count":1,"description_de":"Beantworte Sternenmeister Jabirs Frage zu Algebra & Astronomie."},
+        {"id":"q_23_step_2","step_order":2,"objective_type":"talk_npc","target_id":"dlg_layla_stars","required_count":1,"description_de":"Sprich mit Sternenkartografin Soraya ueber die wissenschaftliche Methode."}
+      ]
+    },
+    {
+      "id": "q_24_star_gate",
+      "region_id": "sternen_observatorium",
+      "cefr": "C1",
+      "quest_type": "main",
+      "title_de": "Das Sternen-Siegel",
+      "title_ar": "خَتْمُ النَّجْمِ",
+      "description_kid_de": "Bilde das Wort نَجْم (Stern) unter dem Nachthimmel des Observatoriums!",
+      "description_adult_de": "Oeffne das Himmels-Siegel نَجْم im Sternen-Observatorium.",
+      "reward_xp": 300,
+      "reward_coins": 120,
+      "steps": [
+        {"id":"q_24_step_1","step_order":1,"objective_type":"open_gate","target_id":"gate_najm","required_count":1,"description_de":"Oeffne das Tor نَجْم im Sternen-Observatorium."}
+      ]
+    }
+  ]
+}
