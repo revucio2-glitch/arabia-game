@@ -1,0 +1,811 @@
+{
+  "dialogues": [
+    {
+      "id": "dlg_story_karawanserei_arc",
+      "npc_id": "npc_karawanenfuehrer_harith",
+      "npc_name_de": "Karawanenfuehrer Harith (Story-Bogen)",
+      "npc_name_ar": "دَلِيلُ القَافِلَةِ حَارِث",
+      "region_id": "karawanserei",
+      "cefr": "A1",
+      "title_de": "Die vermisste Frachtliste",
+      "entry_node_id": "st_kar_1",
+      "nodes": [
+        {
+          "id": "st_kar_1",
+          "speaker": "npc",
+          "arabic_vocalized": "مَسَاءُ الخَيْرِ يَا مُسَافِرُ! نَسْتَعِدُّ لِلِانْطِلَاقِ عِنْدَ الفَجْرِ، وَلٰكِنَّ قَائِمَةَ القَافِلَةِ ضَاعَتْ! هَلْ تُسَاعِدُنِي؟",
+          "german_translation": "Guten Abend, Reisender! Wir bereiten uns auf den Aufbruch bei Daemmerung vor, aber die Karawanenliste ist verloren! Hilfst du mir?",
+          "transliteration": "masāʾu l-ḫayri yā musāfir! nastaʿiddu li-l-inṭilāqi ʿinda l-faǧr, wa-lākinna qāʾimata l-qāfilati ḍāʿat! hal tusāʿidunī?",
+          "audio_id": "dlg_v18_kar_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "st_kar_1_a",
+              "arabic_vocalized": "بِكُلِّ سُرُورٍ! أَيْنَ نَبْحَثُ أَوَّلًا؟",
+              "german_hint": "Mit grosser Freude! Wo suchen wir zuerst?",
+              "transliteration": "bi-kulli surūr! ayna nabḥaṯu awwalan?",
+              "is_correct": 1,
+              "feedback_de": "Perfekte hoefliche Zusage! بِكُلِّ سُرُورٍ ('sehr gerne') oeffnet jede Tuer.",
+              "next_node_id": "st_kar_2",
+              "reward_vocab_id": "voc_v18_kar_qaima"
+            },
+            {
+              "id": "st_kar_1_b",
+              "arabic_vocalized": "أَنَا صُنْدُوقٌ فِي الفِنَاءِ.",
+              "german_hint": "Ich bin eine Kiste im Innenhof.",
+              "transliteration": "anā ṣundūqun fī l-fināʾ.",
+              "is_correct": 0,
+              "feedback_de": "Harith schmunzelt! Sag lieber: بِكُلِّ سُرُورٍ (Sehr gerne!).",
+              "next_node_id": "st_kar_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "st_kar_2",
+          "speaker": "npc",
+          "arabic_vocalized": "شُكْرًا! فَحَصْتُ الصَّنَادِيقَ عِنْدَ النَّافُورَةِ. مَاذَا يَحْمِلُ الجَمَلُ الأَوَّلُ إِلَى دُكَّانِ العَطَّارِ؟",
+          "german_translation": "Danke! Ich habe die Kisten am Brunnen geprueft. Was traegt das erste Kamel zur Gewuerz-Apotheke?",
+          "transliteration": "šukran! faḥaṣtu ṣ-ṣanādīqa ʿinda n-nāfūra. māḏā yaḥmilu l-ǧamalu l-awwalu ilā dukkāni l-ʿaṭṭār?",
+          "audio_id": "dlg_v18_kar_2",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "st_kar_2_a",
+              "arabic_vocalized": "يَحْمِلُ الجَمَلُ الزَّعْفَرَانَ وَالقِرْفَةَ وَالهَالَ.",
+              "german_hint": "Das Kamel traegt Safran, Zimt und Kardamom.",
+              "transliteration": "yaḥmilu l-ǧamalu z-zaʿfarāna wa-l-qirfata wa-l-hāl.",
+              "is_correct": 1,
+              "feedback_de": "Richtig! Gewuerze (التَّوَابِلُ) gehen direkt in die Apotheke.",
+              "next_node_id": "st_kar_3",
+              "reward_vocab_id": "voc_v18_kar_jamal"
+            },
+            {
+              "id": "st_kar_2_b",
+              "arabic_vocalized": "يَحْمِلُ الجَمَلُ مِرْسَاةَ السَّفِينَةِ.",
+              "german_hint": "Das Kamel traegt einen Schiffsanker.",
+              "transliteration": "yaḥmilu l-ǧamalu mirsāta s-safīna.",
+              "is_correct": 0,
+              "feedback_de": "Ein Schiffsanker in der Apotheke? Waehle Safran, Zimt und Kardamom!",
+              "next_node_id": "st_kar_2",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "st_kar_3",
+          "speaker": "npc",
+          "arabic_vocalized": "مُمْتَازٌ! وَمَاذَا نَحْتَاجُ كَزَادٍ لِلمُسَافِرِينَ عَبْرَ الصَّحْرَاءِ؟",
+          "german_translation": "Ausgezeichnet! Und was brauchen wir als Proviant fuer die Reisenden durch die Wueste?",
+          "transliteration": "mumtāz! wa-māḏā naḥtāǧu ka-zādin li-l-musāfirīna ʿabra ṣ-ṣaḥrāʾ?",
+          "audio_id": "dlg_v18_kar_3",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "st_kar_3_a",
+              "arabic_vocalized": "نَحْتَاجُ إِلَى المَاءِ العَذْبِ وَالتَّمْرِ وَالخُبْزِ.",
+              "german_hint": "Wir brauchen frisches Wasser, Datteln und Brot.",
+              "transliteration": "naḥtāǧu ilā l-māʾi l-ʿaḏbi wa-t-tamri wa-l-ḫubz.",
+              "is_correct": 1,
+              "feedback_de": "Genau! زَادٌ (Proviant) aus Wasser und Datteln rettet jede Karawane.",
+              "next_node_id": "st_kar_4",
+              "reward_vocab_id": "voc_v18_kar_zadu"
+            },
+            {
+              "id": "st_kar_3_b",
+              "arabic_vocalized": "نَحْتَاجُ إِلَى المِلْحِ وَالحَجَرِ فَقَطْ.",
+              "german_hint": "Wir brauchen nur Salz und Steine.",
+              "transliteration": "naḥtāǧu ilā l-milḥi wa-l-ḥaǧari faqaṭ.",
+              "is_correct": 0,
+              "feedback_de": "Salz macht durstig! Nimm المَاءَ العَذْبَ (frisches Wasser) und التَّمْرَ (Datteln).",
+              "next_node_id": "st_kar_3",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "st_kar_4",
+          "speaker": "npc",
+          "arabic_vocalized": "اُنْظُرْ! وَجَدْتُ القَائِمَةَ تَحْتَ السَّرْجِ! هَلْ نَتَّجِهُ غَدًا إِلَى الجَنُوبِ أَمْ إِلَى الشَّرْقِ؟",
+          "german_translation": "Schau! Ich habe die Liste unter dem Sattel gefunden! Ziehen wir morgen nach Sueden oder nach Osten?",
+          "transliteration": "unẓur! waǧadtu l-qāʾimata taḥta s-sarǧ! hal nattaǧihu ġadan ilā l-ǧanūbi am ilā š-šarq?",
+          "audio_id": "dlg_v18_kar_4",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "st_kar_4_a",
+              "arabic_vocalized": "نَتَّجِهُ إِلَى الشَّرْقِ نَحْوَ المَحَطَّةِ التَّالِيَةِ!",
+              "german_hint": "Wir ziehen nach Osten zur naechsten Station!",
+              "transliteration": "nattaǧihu ilā š-šarqi naḥwa l-maḥaṭṭati t-tāliya!",
+              "is_correct": 1,
+              "feedback_de": "Wunderbar! مَحَطَّةٌ (Station) und اِنْطِلَاقٌ (Aufbruch) sitzen perfekt.",
+              "next_node_id": "st_kar_5",
+              "reward_vocab_id": "voc_v18_kar_intilaq"
+            },
+            {
+              "id": "st_kar_4_b",
+              "arabic_vocalized": "نَنَامُ فِي قَاعِ البَحْرِ غَدًا.",
+              "german_hint": "Wir schlafen morgen am Meeresgrund.",
+              "transliteration": "nanāmu fī qāʿi l-baḥri ġadan.",
+              "is_correct": 0,
+              "feedback_de": "Kamele koennen nicht tauchen! Waehle die Richtung الشَّرْق (Osten).",
+              "next_node_id": "st_kar_4",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "st_kar_5",
+          "speaker": "npc",
+          "arabic_vocalized": "بَارَكَ اللهُ فِيكَ يَا رَفِيقِي! القَافِلَةُ جَاهِزَةٌ لِلِانْطِلَاقِ، وَسَأُخْبِرُ كُلَّ التُّجَّارِ عَنْ مَهَارَتِكَ فِي العَرَبِيَّةِ.",
+          "german_translation": "Segen ueber dich, mein Gefaehrte! Die Karawane ist bereit zum Aufbruch, und ich erzaehle allen Haendlern von deinem Koennen im Arabischen.",
+          "transliteration": "bāraka llāhu fīka yā rafīqī! al-qāfilatu ǧāhizatun li-l-inṭilāq, wa-sa-uḫbiru kulla t-tuǧǧāri ʿan mahāratika fī l-ʿarabiyya.",
+          "audio_id": "dlg_v18_kar_5",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_story_bergdorf_arc",
+      "npc_id": "npc_hirtin_amira",
+      "npc_name_de": "Hirtin Amira (Wolken-Chronik)",
+      "npc_name_ar": "الرَّاعِيَةُ أَمِيرَة",
+      "region_id": "bergdorf_der_wolken",
+      "cefr": "A2",
+      "title_de": "Ueber den Wolken des Bergdorfs",
+      "entry_node_id": "st_ber_1",
+      "nodes": [
+        {
+          "id": "st_ber_1",
+          "speaker": "npc",
+          "arabic_vocalized": "أَهْلًا بِكَ فِي القَرْيَةِ الجَبَلِيَّةِ! اُنْظُرْ تَحْتَ الشُّرْفَةِ: كَيْفَ الطَّقْسُ اليَوْمَ؟",
+          "german_translation": "Willkommen im Bergdorf! Schau unter die Terrasse: Wie ist das Wetter heute?",
+          "transliteration": "ahlan bika fī l-qaryati l-ǧabaliyya! unẓur taḥta š-šurfa: kayfa ṭ-ṭaqsu l-yawm?",
+          "audio_id": "dlg_v18_ber_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "st_ber_1_a",
+              "arabic_vocalized": "النَّسِيمُ بَارِدٌ وَالغُيُومُ تَمُرُّ بَيْنَ القِمَمِ.",
+              "german_hint": "Die Brise ist kuehl und die Wolken ziehen zwischen den Gipfeln durch.",
+              "transliteration": "an-nasīmu bāridun wa-l-ġuyūmu tamurru bayna l-qimam.",
+              "is_correct": 1,
+              "feedback_de": "Stark beschrieben! بَيْنَ (zwischen) und نَسِيمٌ (Brise) sitzen.",
+              "next_node_id": "st_ber_2",
+              "reward_vocab_id": "voc_v18_ber_nasim"
+            },
+            {
+              "id": "st_ber_1_b",
+              "arabic_vocalized": "الشَّاطِئُ مَالِحٌ وَالمَحَارُ كَثِيرٌ.",
+              "german_hint": "Der Strand ist salzig und es gibt viele Austern.",
+              "transliteration": "aš-šāṭiʾu māliḥun wa-l-maḥāru kaṯīr.",
+              "is_correct": 0,
+              "feedback_de": "Hier oben sind wir in den Bergen, nicht am Strand! Nutze النَّسِيمُ und الغُيُومُ.",
+              "next_node_id": "st_ber_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "st_ber_2",
+          "speaker": "npc",
+          "arabic_vocalized": "صَحِيحٌ! وَأَيْنَ تَقَعُ قِمَّةُ الجَبَلِ بِالنِّسْبَةِ إِلَى الوَادِي؟",
+          "german_translation": "Richtig! Und wo liegt der Berggipfel im Verhaeltnis zum Tal?",
+          "transliteration": "ṣaḥīḥ! wa-ayna taqaʿu qimmatu l-ǧabali bi-n-nisbati ilā l-wādī?",
+          "audio_id": "dlg_v18_ber_2",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "st_ber_2_a",
+              "arabic_vocalized": "القِمَّةُ فَوْقَ الوَادِي وَالنَّبْعُ تَحْتَ الصُّخُورِ.",
+              "german_hint": "Der Gipfel ist ueber dem Tal und die Quelle unter den Felsen.",
+              "transliteration": "al-qimmatu fawqa l-wādī wa-n-nabʿu taḥta ṣ-ṣuḫūr.",
+              "is_correct": 1,
+              "feedback_de": "Perfekt! فَوْقَ (ueber) und تَحْتَ (unter) mit Genitiv richtig verwendet.",
+              "next_node_id": "st_ber_3",
+              "reward_vocab_id": "voc_v18_ber_fawqa"
+            },
+            {
+              "id": "st_ber_2_b",
+              "arabic_vocalized": "القِمَّةُ تَحْتَ الوَادِي.",
+              "german_hint": "Der Gipfel ist unter dem Tal.",
+              "transliteration": "al-qimmatu taḥta l-wādī.",
+              "is_correct": 0,
+              "feedback_de": "Genau umgekehrt: der Gipfel (القِمَّةُ) liegt فَوْقَ (ueber) dem Tal!",
+              "next_node_id": "st_ber_2",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "st_ber_3",
+          "speaker": "npc",
+          "arabic_vocalized": "فِي أَيِّ فَصْلٍ تُغَطِّي الثُّلُوجُ المَمَرَّ الجَبَلِيَّ؟",
+          "german_translation": "In welcher Jahreszeit bedeckt Schnee den Bergpass?",
+          "transliteration": "fī ayyi faṣlin tuġaṭṭī ṯ-ṯulūǧu l-mamarra l-ǧabaliyy?",
+          "audio_id": "dlg_v18_ber_3",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "st_ber_3_a",
+              "arabic_vocalized": "فِي الشِّتَاءِ، أَمَّا فِي الرَّبِيعِ فَتَتَفَتَّحُ الأَزْهَارُ.",
+              "german_hint": "Im Winter, waehrend im Fruehling die Blumen bluehen.",
+              "transliteration": "fī š-šitāʾ, ammā fī r-rabīʿi fa-tatafattaḥu l-azhār.",
+              "is_correct": 1,
+              "feedback_de": "Elegante Kontrast-Struktur mit أَمَّا ... فَـ ('was ... betrifft, so ...')!",
+              "next_node_id": "st_ber_4",
+              "reward_vocab_id": "voc_v18_ber_thalj"
+            },
+            {
+              "id": "st_ber_3_b",
+              "arabic_vocalized": "فِي حَرِّ الصَّيْفِ يَنْزِلُ الثَّلْجُ.",
+              "german_hint": "In der Sommerhitze faellt der Schnee.",
+              "transliteration": "fī ḥarri ṣ-ṣayfi yanzilu ṯ-ṯalǧ.",
+              "is_correct": 0,
+              "feedback_de": "Schnee faellt im Winter (فِي الشِّتَاءِ)!",
+              "next_node_id": "st_ber_3",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "st_ber_4",
+          "speaker": "npc",
+          "arabic_vocalized": "شُكْرًا لِزِيَارَتِكَ! هَلْ تُرِيدُ الشُّرْبَ مِنْ مَاءِ النَّبْعِ العَذْبِ قَبْلَ أَنْ تَنْزِلَ المَمَرَّ؟",
+          "german_translation": "Danke fuer deinen Besuch! Moechtest du vom suessen Quellwasser trinken, bevor du den Pfad hinabsteigst?",
+          "transliteration": "šukran li-ziyāratik! hal turīdu š-šurba min māʾi n-nabʿi l-ʿaḏbi qabla an tanzila l-mamarr?",
+          "audio_id": "dlg_v18_ber_4",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "st_ber_4_a",
+              "arabic_vocalized": "نَعَمْ مِنْ فَضْلِكِ! مَا أَجْمَلَ هَذَا المَنْظَرَ!",
+              "german_hint": "Ja, bitte! Wie schoen ist diese Aussicht!",
+              "transliteration": "naʿam min faḍlik! mā aǧmala hāḏā l-manẓar!",
+              "is_correct": 1,
+              "feedback_de": "Ausrufesatz مَا أَجْمَلَ + Akkusativ ('Wie schoen ist ...!') — echtes Hocharabisch!",
+              "next_node_id": "st_ber_5",
+              "reward_vocab_id": "voc_v18_ber_manzar"
+            },
+            {
+              "id": "st_ber_4_b",
+              "arabic_vocalized": "لَا أَعْرِفُ المَاءَ.",
+              "german_hint": "Ich kenne kein Wasser.",
+              "transliteration": "lā aʿrifu l-māʾ.",
+              "is_correct": 0,
+              "feedback_de": "Sag hoeflich نَعَمْ مِنْ فَضْلِكِ (Ja, bitte — zu einer Frau mit -ki!).",
+              "next_node_id": "st_ber_4",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "st_ber_5",
+          "speaker": "npc",
+          "arabic_vocalized": "رَافَقَتْكَ السَّلَامَةُ! صَوْتُ النَّايِ سَيُودِّعُكَ حَتَّى تَصِلَ إِلَى السَّاحِلِ.",
+          "german_translation": "Gute Reise (Sicherheit begleite dich)! Der Klang der Floete wird dich verabschieden, bis du die Kueste erreichst.",
+          "transliteration": "rāfaqatka s-salāma! ṣawtu n-nāyi sa-yuwaddiʿuka ḥattā taṣila ilā s-sāḥil.",
+          "audio_id": "dlg_v18_ber_5",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_story_salzsee_arc",
+      "npc_id": "npc_wanderer_khalid",
+      "npc_name_de": "Sternenwanderer Khalid (Spiegel-Salzsee)",
+      "npc_name_ar": "الرَّحَّالَةُ خَالِد",
+      "region_id": "spiegel_salzsee",
+      "cefr": "B1",
+      "title_de": "Raetsel der Gegensaetze am Salzsee",
+      "entry_node_id": "st_sal_1",
+      "nodes": [
+        {
+          "id": "st_sal_1",
+          "speaker": "npc",
+          "arabic_vocalized": "أَنْصِتْ إِلَى السُّكُونِ هُنَا! فِي مِرْآةِ البُحَيْرَةِ كُلُّ شَيْءٍ لَهُ ضِدٌّ. مَا ضِدُّ النُّورِ؟",
+          "german_translation": "Lausche der Stille hier! Im Spiegel des Sees hat alles ein Gegenteil. Was ist das Gegenteil von Licht?",
+          "transliteration": "anṣit ilā s-sukūni hunā! fī mirʾāti l-buḥayrati kullu šayʾin lahu ḍidd. mā ḍiddu n-nūr?",
+          "audio_id": "dlg_v18_sal_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "st_sal_1_a",
+              "arabic_vocalized": "ضِدُّ النُّورِ هُوَ الظَّلَامُ.",
+              "german_hint": "Das Gegenteil von Licht ist Dunkelheit.",
+              "transliteration": "ḍiddu n-nūri huwa ẓ-ẓalām.",
+              "is_correct": 1,
+              "feedback_de": "Treffer! النُّورُ (Licht) ↔ الظَّلَامُ (Dunkelheit).",
+              "next_node_id": "st_sal_2",
+              "reward_vocab_id": "voc_v18_sal_didd"
+            },
+            {
+              "id": "st_sal_1_b",
+              "arabic_vocalized": "ضِدُّ النُّورِ هُوَ الخَيْمَةُ.",
+              "german_hint": "Das Gegenteil von Licht ist das Zelt.",
+              "transliteration": "ḍiddu n-nūri huwa l-ḫayma.",
+              "is_correct": 0,
+              "feedback_de": "Kein Gegenteil! Suche nach الظَّلَامُ (Dunkelheit).",
+              "next_node_id": "st_sal_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "st_sal_2",
+          "speaker": "npc",
+          "arabic_vocalized": "أَحْسَنْتَ! مَاءُ البُحَيْرَةِ مَالِحٌ جِدًّا. كَيْفَ نَصِفُ مَاءَ الوَاحَةِ بِالعَكْسِ؟",
+          "german_translation": "Gut gemacht! Das Seewasser ist sehr salzig. Wie beschreiben wir im Gegenteil das Oasenwasser?",
+          "transliteration": "aḥsanta! māʾu l-buḥayrati māliḥun ǧiddan. kayfa naṣifu māʾa l-wāḥati bi-l-ʿaks?",
+          "audio_id": "dlg_v18_sal_2",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "st_sal_2_a",
+              "arabic_vocalized": "مَاءُ الوَاحَةِ عَذْبٌ وَصَافٍ.",
+              "german_hint": "Das Oasenwasser ist suess und klar.",
+              "transliteration": "māʾu l-wāḥati ʿaḏbun wa-ṣāfin.",
+              "is_correct": 1,
+              "feedback_de": "Hervorragend! مَالِحٌ (salzig) ↔ عَذْبٌ (suess/frisch).",
+              "next_node_id": "st_sal_3",
+              "reward_vocab_id": "voc_v18_sal_adhb"
+            },
+            {
+              "id": "st_sal_2_b",
+              "arabic_vocalized": "مَاءُ الوَاحَةِ سَرَابٌ.",
+              "german_hint": "Das Oasenwasser ist eine Fata Morgana.",
+              "transliteration": "māʾu l-wāḥati sarāb.",
+              "is_correct": 0,
+              "feedback_de": "Eine echte Oase hat عَذْبٌ (suesses Trinkwasser)!",
+              "next_node_id": "st_sal_2",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "st_sal_3",
+          "speaker": "npc",
+          "arabic_vocalized": "وَعِنْدَمَا تَنْزِلُ الشَّمْسُ خَلْفَ الأُفُقِ، هَلْ هَذَا شُرُوقٌ أَمْ غُرُوبٌ؟",
+          "german_translation": "Und wenn die Sonne hinter dem Horizont sinkt, ist das Sonnenaufgang oder Sonnenuntergang?",
+          "transliteration": "wa-ʿindamā tanzilu š-šamsu ḫalfa l-ufuq, hal hāḏā šurūqun am ġurūb?",
+          "audio_id": "dlg_v18_sal_3",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "st_sal_3_a",
+              "arabic_vocalized": "هَذَا غُرُوبٌ، وَتَتَلَوَّنُ السَّمَاءُ بِالشَّفَقِ.",
+              "german_hint": "Das ist Sonnenuntergang, und der Himmel faerbt sich im Abendrot.",
+              "transliteration": "hāḏā ġurūb, wa-tatalawwanu s-samāʾu bi-š-šafaq.",
+              "is_correct": 1,
+              "feedback_de": "Wunderbar! شُرُوقٌ (Osten/Aufgang) ↔ غُرُوبٌ (Westen/Untergang).",
+              "next_node_id": "st_sal_4",
+              "reward_vocab_id": "voc_v18_sal_shafaq"
+            },
+            {
+              "id": "st_sal_3_b",
+              "arabic_vocalized": "هَذَا شُرُوقٌ فِي مُنْتَصَفِ اللَّيْلِ.",
+              "german_hint": "Das ist Sonnenaufgang um Mitternacht.",
+              "transliteration": "hāḏā šurūqun fī muntaṣafi l-layl.",
+              "is_correct": 0,
+              "feedback_de": "Wenn die Sonne sinkt, ist es الغُرُوبُ (Sonnenuntergang)!",
+              "next_node_id": "st_sal_3",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "st_sal_4",
+          "speaker": "npc",
+          "arabic_vocalized": "لِمَاذَا تَبْدُو النُّجُومُ تَحْتَ أَقْدَامِنَا عَلَى السَّطْحِ؟",
+          "german_translation": "Warum scheinen die Sterne unter unseren Fuessen auf der Oberflaeche zu liegen?",
+          "transliteration": "limāḏā tabdū n-nuǧūmu taḥta aqdāminā ʿalā s-saṭḥ?",
+          "audio_id": "dlg_v18_sal_4",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "st_sal_4_a",
+              "arabic_vocalized": "بِسَبَبِ الِانْعِكَاسِ عَلَى المَاءِ الهَادِئِ.",
+              "german_hint": "Wegen der Spiegelung auf dem ruhigen Wasser.",
+              "transliteration": "bi-sababi l-inʿikāsi ʿalā l-māʾi l-hādiʾ.",
+              "is_correct": 1,
+              "feedback_de": "Exakt! بِسَبَبِ ('wegen') + اِنْعِكَاسٌ (Spiegelung) — echtes B1-Niveau!",
+              "next_node_id": "st_sal_5",
+              "reward_vocab_id": "voc_v18_sal_inikas"
+            },
+            {
+              "id": "st_sal_4_b",
+              "arabic_vocalized": "لِأَنَّ النُّجُومَ سَقَطَتْ فِي المِلْحِ.",
+              "german_hint": "Weil die Sterne ins Salz gefallen sind.",
+              "transliteration": "li-anna n-nuǧūma saqaṭat fī l-milḥ.",
+              "is_correct": 0,
+              "feedback_de": "Poetisch, aber die wissenschaftliche Antwort ist الِانْعِكَاسُ (die Spiegelung)!",
+              "next_node_id": "st_sal_4",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "st_sal_5",
+          "speaker": "npc",
+          "arabic_vocalized": "أَنْتَ تَرَى مَا وَرَاءَ الظَّاهِرِ! خُذْ هَذِهِ البَلُّورَةَ تِذْكَارًا مِنَ البُحَيْرَةِ المَالِحَةِ.",
+          "german_translation": "Du siehst hinter den Schein! Nimm diesen Kristall als Andenken vom Salzsee.",
+          "transliteration": "anta tarā mā warāʾa ẓ-ẓāhir! ḫuḏ hāḏihi l-ballūrata tiḏkāran mina l-buḥayrati l-māliḥa.",
+          "audio_id": "dlg_v18_sal_5",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_story_universitaet_arc",
+      "npc_id": "npc_dekan_ibn_rushd",
+      "npc_name_de": "Gelehrter Sulaiman (Disputation)",
+      "npc_name_ar": "العَالِمُ سُلَيْمَان",
+      "region_id": "alte_universitaet",
+      "cefr": "B2",
+      "title_de": "Die grosse Disputation der Universitaet",
+      "entry_node_id": "st_uni_1",
+      "nodes": [
+        {
+          "id": "st_uni_1",
+          "speaker": "npc",
+          "arabic_vocalized": "أَهْلًا بِالبَاحِثِ الجَدِيدِ فِي قَاعَةِ المُنَاظَرَةِ! عَلَى مَاذَا يَقُومُ البَحْثُ العِلْمِيُّ الصَّحِيحُ؟",
+          "german_translation": "Willkommen, neuer Forscher, im Disputationssaal! Worauf beruht echte wissenschaftliche Forschung?",
+          "transliteration": "ahlan bi-l-bāḥiṯi l-ǧadīdi fī qāʿati l-munāẓara! ʿalā māḏā yaqūmu l-baḥṯu l-ʿilmiyyu ṣ-ṣaḥīḥ?",
+          "audio_id": "dlg_v18_uni_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "st_uni_1_a",
+              "arabic_vocalized": "يَقُومُ عَلَى المَنْطِقِ وَالتَّجْرِبَةِ وَالبُرْهَانِ.",
+              "german_hint": "Sie beruht auf Logik, Experiment und Beweis.",
+              "transliteration": "yaqūmu ʿalā l-manṭiqi wa-t-taǧribati wa-l-burhān.",
+              "is_correct": 1,
+              "feedback_de": "Akademisches B2-Gold! مَنْطِقٌ (Logik) und بُرْهَانٌ (Beweis).",
+              "next_node_id": "st_uni_2",
+              "reward_vocab_id": "voc_v18_uni_burhan"
+            },
+            {
+              "id": "st_uni_1_b",
+              "arabic_vocalized": "يَقُومُ عَلَى السَّرَابِ وَالتَّخْمِينِ فَقَطْ.",
+              "german_hint": "Sie beruht nur auf Luftspiegelung und Raten.",
+              "transliteration": "yaqūmu ʿalā s-sarābi wa-t-taḫmīni faqaṭ.",
+              "is_correct": 0,
+              "feedback_de": "In der Universitaet zaehlen المَنْطِقُ (Logik) und البُرْهَانُ (Beweis)!",
+              "next_node_id": "st_uni_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "st_uni_2",
+          "speaker": "npc",
+          "arabic_vocalized": "جَيِّدٌ! وَمَا الفَرْقُ بَيْنَ عِلْمِ النَّحْوِ وَعِلْمِ الصَّرْفِ فِي العَرَبِيَّةِ؟",
+          "german_translation": "Gut! Und was ist der Unterschied zwischen Nahw (Syntax) und Sarf (Morphologie) im Arabischen?",
+          "transliteration": "ǧayyid! wa-mā l-farqu bayna ʿilmi n-naḥwi wa-ʿilmi ṣ-ṣarfi fī l-ʿarabiyya?",
+          "audio_id": "dlg_v18_uni_2",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "st_uni_2_a",
+              "arabic_vocalized": "النَّحْوُ يَدْرُسُ بِنَاءَ الجُمْلَةِ، وَالصَّرْفُ يَدْرُسُ اشْتِقَاقَ الكَلِمَاتِ مِنَ الجِذْرِ.",
+              "german_hint": "Nahw untersucht den Satzbau, und Sarf untersucht die Wortbildung aus der Wurzel.",
+              "transliteration": "an-naḥwu yadrusu bināʾa l-ǧumla, wa-ṣ-ṣarfu yadrusu štiqāqa l-kalimāti mina l-ǧiḏr.",
+              "is_correct": 1,
+              "feedback_de": "Meisterhaft erklaert! النَّحْوُ (Syntax) vs. الصَّرْفُ (Morphologie).",
+              "next_node_id": "st_uni_3",
+              "reward_vocab_id": "voc_v18_uni_nahw"
+            },
+            {
+              "id": "st_uni_2_b",
+              "arabic_vocalized": "كِلَاهُمَا لِطَبْخِ الشُّورْبَةِ فِي المَطْبَخِ.",
+              "german_hint": "Beide dienen zum Suppekochen in der Kueche.",
+              "transliteration": "kilāhumā li-ṭabḫi š-šūrbati fī l-maṭbaḫ.",
+              "is_correct": 0,
+              "feedback_de": "Der Saal schmunzelt! Waehle die Erklaerung zu Satzbau (النَّحْوُ) und Wurzel-Ableitung (الصَّرْفُ).",
+              "next_node_id": "st_uni_2",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "st_uni_3",
+          "speaker": "npc",
+          "arabic_vocalized": "كَيْفَ أَسْهَمَتِ التَّرْجَمَةُ فِي تَطَوُّرِ العُلُومِ فِي القُرُونِ الوُسْطَى؟",
+          "german_translation": "Wie trug die Uebersetzung zur Entwicklung der Wissenschaften im Mittelalter bei?",
+          "transliteration": "kayfa ashamati t-tarǧamatu fī taṭawwuri l-ʿulūmi fī l-qurūni l-wusṭā?",
+          "audio_id": "dlg_v18_uni_3",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "st_uni_3_a",
+              "arabic_vocalized": "نَقَلَتِ المَخْطُوطَاتِ وَأَلْهَمَتِ العُلَمَاءَ لِلِابْتِكَارِ فِي الطِّبِّ وَالرِّيَاضِيَّاتِ.",
+              "german_hint": "Sie uebertrug Handschriften und inspirierte Gelehrte zu Innovationen in Medizin und Mathematik.",
+              "transliteration": "naqalati l-maḫṭūṭāti wa-alhamati l-ʿulamāʾa li-l-ibtikāri fī ṭ-ṭibbi wa-r-riyāḍiyyāt.",
+              "is_correct": 1,
+              "feedback_de": "Brillant! مَخْطُوطَاتٌ (Handschriften) und اِبْتِكَارٌ (Innovation).",
+              "next_node_id": "st_uni_4",
+              "reward_vocab_id": "voc_v18_uni_tarjama"
+            },
+            {
+              "id": "st_uni_3_b",
+              "arabic_vocalized": "أَغْلَقَتِ المَكْتَبَاتِ وَمَنَعَتِ القِرَاءَةَ.",
+              "german_hint": "Sie schloss die Bibliotheken und verbot das Lesen.",
+              "transliteration": "aġlaqati l-maktabāti wa-manaʿati l-qirāʾa.",
+              "is_correct": 0,
+              "feedback_de": "Genau das Gegenteil: Uebersetzung oeffnete das Wissen fuer alle!",
+              "next_node_id": "st_uni_3",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "st_uni_4",
+          "speaker": "npc",
+          "arabic_vocalized": "سُؤَالٌ أَخِيرٌ: مَا الِاسْتِنْتَاجُ الَّذِي تَصِلُ إِلَيْهِ بَعْدَ هَذَا التَّحْلِيلِ؟",
+          "german_translation": "Eine letzte Frage: Zu welcher Schlussfolgerung gelangst du nach dieser Analyse?",
+          "transliteration": "suʾālun aḫīr: mā l-istintāǧu llaḏī taṣilu ilayhi baʿda hāḏā t-taḥlīl?",
+          "audio_id": "dlg_v18_uni_4",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "st_uni_4_a",
+              "arabic_vocalized": "إِنَّ التَّعَاوُنَ وَالحِوَارَ يَصْنَعَانِ الحَضَارَةَ رَغْمَ كُلِّ التَّحَدِّيَاتِ.",
+              "german_hint": "Zusammenarbeit und Dialog erschaffen Zivilisation trotz aller Herausforderungen.",
+              "transliteration": "inna t-taʿāwuna wa-l-ḥiwāra yaṣnaʿāni l-ḥaḍārata raġma kulli t-taḥaddiyāt.",
+              "is_correct": 1,
+              "feedback_de": "Beachte den Dual يَصْنَعَانِ ('beide erschaffen') — echtes B2/C1-Arabisch!",
+              "next_node_id": "st_uni_5",
+              "reward_vocab_id": "voc_v18_uni_istintaj"
+            },
+            {
+              "id": "st_uni_4_b",
+              "arabic_vocalized": "لَا فَائِدَةَ مِنَ القِرَاءَةِ.",
+              "german_hint": "Lesen hat keinen Nutzen.",
+              "transliteration": "lā fāʾidata mina l-qirāʾa.",
+              "is_correct": 0,
+              "feedback_de": "Ein Gelehrter wuerde dem widersprechen — waehle Zusammenarbeit und Dialog!",
+              "next_node_id": "st_uni_4",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "st_uni_5",
+          "speaker": "npc",
+          "arabic_vocalized": "تَسْتَحِقُّ شَهَادَةَ المُنَاظَرَةِ بِامْتِيَازٍ! المِسْرَاجُ العِلْمِيُّ يُضِيءُ طَرِيقَكَ إِلَى قِمَّةِ أَرَابِيَا.",
+          "german_translation": "Du verdienst das Disputations-Diplom mit Auszeichnung! Das Licht der Wissenschaft erhellt deinen Weg zum Gipfel Arabias.",
+          "transliteration": "tastaḥiqqu šahādata l-munāẓarati bi-mtiyāz! al-misrāǧu l-ʿilmiyyu yuḍīʾu ṭarīqaka ilā qimmati arābiyā.",
+          "audio_id": "dlg_v18_uni_5",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "dlg_story_himmelsbruecke_arc",
+      "npc_id": "npc_meisterin_al_ulya",
+      "npc_name_de": "Meisterin al-Ulya (C1 Finale)",
+      "npc_name_ar": "المُعَلِّمَةُ العُلْيَا",
+      "region_id": "himmelsbruecke",
+      "cefr": "C1",
+      "title_de": "Die Bruecke der Sprachmeisterschaft",
+      "entry_node_id": "st_him_1",
+      "nodes": [
+        {
+          "id": "st_him_1",
+          "speaker": "npc",
+          "arabic_vocalized": "مَرْحَبًا بِكَ فَوْقَ السَّحَابِ! لَقَدْ عَبَرْتَ ثَمَانِيَ عَشْرَةَ مَدِينَةً. مَا الَّذِي جَمَعَ كُلَّ هَذِهِ الرِّحْلَةِ؟",
+          "german_translation": "Willkommen ueber den Wolken! Du hast achtzehn Staedte durchquert. Was hat diese ganze Reise verbunden?",
+          "transliteration": "marḥaban bika fawqa s-saḥāb! laqad ʿabarta ṯamāniya ʿašrata madīna. mā llaḏī ǧamaʿa kulla hāḏihi r-riḥla?",
+          "audio_id": "dlg_v18_him_1",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "st_him_1_a",
+              "arabic_vocalized": "اللُّغَةُ الَّتِي تَجْعَلُ مِنَ الكَلِمَاتِ جِسْرًا لِلتَّوَاصُلِ وَالفَهْمِ.",
+              "german_hint": "Die Sprache, die aus Worten eine Bruecke der Verbindung und des Verstehens macht.",
+              "transliteration": "al-luġatu llatī taǧʿalu mina l-kalimāti ǧisran li-t-tawāṣuli wa-l-fahm.",
+              "is_correct": 1,
+              "feedback_de": "Poetisch und grammatisch tadellos (Relativpronomen الَّتِي fuer fem. اللُّغَةُ).",
+              "next_node_id": "st_him_2",
+              "reward_vocab_id": "voc_v18_him_jisr"
+            },
+            {
+              "id": "st_him_1_b",
+              "arabic_vocalized": "الصَّمْتُ التَّامُّ بِلَا حُرُوفٍ.",
+              "german_hint": "Voellige Stille ohne Buchstaben.",
+              "transliteration": "aṣ-ṣamtu t-tāmmu bilā ḥurūf.",
+              "is_correct": 0,
+              "feedback_de": "Unsere Reise war die Wiederentdeckung der verlorenen Sprache — waehle اللُّغَةُ!",
+              "next_node_id": "st_him_1",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "st_him_2",
+          "speaker": "npc",
+          "arabic_vocalized": "صَدَقْتَ! أَخْبِرْنِي: كَيْفَ تَبْدَأُ الجُمْلَةُ الفِعْلِيَّةُ فِي الفُصْحَى؟",
+          "german_translation": "Du hast recht! Sag mir: Wie beginnt der Verbalsatz im Hocharabischen?",
+          "transliteration": "ṣadaqta! aḫbirnī: kayfa tabdaʾu l-ǧumlatu l-fiʿliyyatu fī l-fuṣḥā?",
+          "audio_id": "dlg_v18_him_2",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "st_him_2_a",
+              "arabic_vocalized": "تَبْدَأُ بِالفِعْلِ ثُمَّ الفَاعِلِ ثُمَّ المَفْعُولِ بِهِ.",
+              "german_hint": "Er beginnt mit dem Verb, dann dem Subjekt, dann dem Objekt.",
+              "transliteration": "tabdaʾu bi-l-fiʿli ṯumma l-fāʿili ṯumma l-mafʿūli bih.",
+              "is_correct": 1,
+              "feedback_de": "Perfekte V–S–O-Regel: فِعْلٌ + فَاعِلٌ + مَفْعُولٌ بِهِ!",
+              "next_node_id": "st_him_3",
+              "reward_vocab_id": "voc_v18_him_fail"
+            },
+            {
+              "id": "st_him_2_b",
+              "arabic_vocalized": "تَبْدَأُ دَائِمًا بِأَرْقَامٍ فَقَطْ.",
+              "german_hint": "Er beginnt immer nur mit Zahlen.",
+              "transliteration": "tabdaʾu dāʾiman bi-arqāmin faqaṭ.",
+              "is_correct": 0,
+              "feedback_de": "Ein Verbalsatz (جُمْلَةٌ فِعْلِيَّةٌ) startet mit dem Verb (الفِعْلُ)!",
+              "next_node_id": "st_him_2",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "st_him_3",
+          "speaker": "npc",
+          "arabic_vocalized": "وَمَا سِرُّ الوُصُولِ إِلَى الطَّلَاقَةِ وَالثِّقَةِ فِي التَّحَدُّثِ؟",
+          "german_translation": "Und was ist das Geheimnis, um Sprachfluss und Selbstvertrauen beim Sprechen zu erreichen?",
+          "transliteration": "wa-mā sirru l-wuṣūli ilā ṭ-ṭalāqati wa-ṯ-ṯiqati fī t-taḥadduṯ?",
+          "audio_id": "dlg_v18_him_3",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "st_him_3_a",
+              "arabic_vocalized": "الِاسْتِمْرَارُ اليَوْمِيُّ، وَالتَّفْكِيرُ بِالجُذُورِ، وَعَدَمُ الخَوْفِ مِنَ الخَطَإِ.",
+              "german_hint": "Taegliches Dranbleiben, Denken in Wurzeln und keine Angst vor Fehlern.",
+              "transliteration": "al-istimrāru l-yawmiyy, wa-t-tafkīru bi-l-ǧuḏūr, wa-ʿadamu l-ḫawfi mina l-ḫaṭaʾ.",
+              "is_correct": 1,
+              "feedback_de": "C1-Weisheit pur! عَدَمُ + Substantiv ('das Nicht-Vorhandensein von ...') ist typisch fuer gehobenes Hocharabisch.",
+              "next_node_id": "st_him_4",
+              "reward_vocab_id": "voc_v18_him_talaqa"
+            },
+            {
+              "id": "st_him_3_b",
+              "arabic_vocalized": "إِغْلَاقُ الكِتَابِ وَعَدَمُ الكَلَامِ أَبَدًا.",
+              "german_hint": "Das Buch schliessen und niemals sprechen.",
+              "transliteration": "iġlāqu l-kitābi wa-ʿadamu l-kalāmi abadan.",
+              "is_correct": 0,
+              "feedback_de": "Sprache lebt vom Gebrauch — waehle taegliche Praxis und Mut!",
+              "next_node_id": "st_him_3",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "st_him_4",
+          "speaker": "npc",
+          "arabic_vocalized": "اِخْتَرْ شِعَارَكَ الأَخِيرَ لِنَنْقُشَهُ عَلَى بَوَّابَةِ جِسْرِ السَّمَاءِ:",
+          "german_translation": "Waehle deinen letzten Wahlspruch, damit wir ihn ins Tor der Himmelsbruecke gravieren:",
+          "transliteration": "iḫtar šiʿāraka l-aḫīra li-nanqušahu ʿalā bawwābati ǧisri s-samāʾ:",
+          "audio_id": "dlg_v18_him_4",
+          "is_end": 0,
+          "options": [
+            {
+              "id": "st_him_4_a",
+              "arabic_vocalized": "بِالصَّبْرِ وَالإِرَادَةِ تَتَحَوَّلُ الحُرُوفُ إِلَى أَجْنِحَةٍ لِلإِبْدَاعِ وَالسَّلَامِ.",
+              "german_hint": "Mit Geduld und Willen verwandeln sich Buchstaben in Fluegel fuer Kreativitaet und Frieden.",
+              "transliteration": "bi-ṣ-ṣabri wa-l-irādati tataḥawwalu l-ḥurūfu ilā aǧniḥatin li-l-ibdāʿi wa-s-salām.",
+              "is_correct": 1,
+              "feedback_de": "Ein unvergesslicher C1-Satz — Stamm V تَتَحَوَّلُ ('verwandeln sich') glänzt!",
+              "next_node_id": "st_him_5",
+              "reward_vocab_id": "voc_v18_him_injaz"
+            },
+            {
+              "id": "st_him_4_b",
+              "arabic_vocalized": "نَسِيتُ جَمِيعَ الحُرُوفِ.",
+              "german_hint": "Ich habe alle Buchstaben vergessen.",
+              "transliteration": "nasītu ǧamīʿa l-ḥurūf.",
+              "is_correct": 0,
+              "feedback_de": "Du hast 18 Regionen gemeistert — waehle den feierlichen Wahlspruch!",
+              "next_node_id": "st_him_4",
+              "reward_vocab_id": null
+            }
+          ]
+        },
+        {
+          "id": "st_him_5",
+          "speaker": "npc",
+          "arabic_vocalized": "هَنِيئًا لَكَ هَذَا الإِنْجَازُ العَظِيمُ! أَصْبَحْتَ سَفِيرَ اللُّغَةِ العَرَبِيَّةِ فِي أَرَابِيَا وَالعَالَمِ.",
+          "german_translation": "Herzlichen Glueckwunsch zu dieser grossen Leistung! Du bist Botschafter der arabischen Sprache in Arabia und der Welt geworden.",
+          "transliteration": "hanīʾan laka hāḏā l-inǧāzu l-ʿaẓīm! aṣbaḥta safīra l-luġati l-ʿarabiyyati fī arābiyā wa-l-ʿālam.",
+          "audio_id": "dlg_v18_him_5",
+          "is_end": 1,
+          "options": []
+        }
+      ]
+    }
+  ],
+  "quests": [
+    {
+      "id": "q_35_kar_story",
+      "cefr": "A1",
+      "region_id": "karawanserei",
+      "quest_type": "main",
+      "title_de": "Die Frachtliste der Seidenstrasse",
+      "title_ar": "قَائِمَةُ القَافِلَةِ",
+      "description_kid_de": "Hilf Karawanenfuehrer Harith in einem 5-stufigen Gespraech und pruefe die Frachtliste!",
+      "description_adult_de": "Fuehre die 5-Zug-Story mit Harith und belade die Karawane korrekt.",
+      "reward_xp": 160,
+      "reward_coins": 65,
+      "steps": [
+        {"id": "q_35_s1", "step_order": 1, "objective_type": "talk_npc", "target_id": "dlg_story_karawanserei_arc", "required_count": 1, "description_de": "Fuehre die 5-Zug-Story mit Harith in der Karawanserei."}
+      ]
+    },
+    {
+      "id": "q_36_ber_story",
+      "cefr": "A2",
+      "region_id": "bergdorf_der_wolken",
+      "quest_type": "main",
+      "title_de": "Wetter-Chronik ueber den Wolken",
+      "title_ar": "طَقْسُ الجَبَلِ",
+      "description_kid_de": "Sprich mit Hirtin Amira und ordne Wetter & Praepositionen im Bergdorf!",
+      "description_adult_de": "Meistere das 5-Zug-Gespraech mit Amira ueber Wetter, Jahreszeiten und Ortspraepositionen.",
+      "reward_xp": 180,
+      "reward_coins": 75,
+      "steps": [
+        {"id": "q_36_s1", "step_order": 1, "objective_type": "talk_npc", "target_id": "dlg_story_bergdorf_arc", "required_count": 1, "description_de": "Fuehre das 5-Zug-Gespraech mit Hirtin Amira."}
+      ]
+    },
+    {
+      "id": "q_37_sal_story",
+      "cefr": "B1",
+      "region_id": "spiegel_salzsee",
+      "quest_type": "main",
+      "title_de": "Spiegel der Gegensaetze",
+      "title_ar": "مِرْآةُ الأَضْدَادِ",
+      "description_kid_de": "Entschluessele mit Khalid die Antonym-Paare am Spiegel-Salzsee!",
+      "description_adult_de": "Loes das 5-Zug-Antonym-Raetsel mit Sternenwanderer Khalid am Salzsee.",
+      "reward_xp": 210,
+      "reward_coins": 85,
+      "steps": [
+        {"id": "q_37_s1", "step_order": 1, "objective_type": "talk_npc", "target_id": "dlg_story_salzsee_arc", "required_count": 1, "description_de": "Loes das 5-Zug-Raetsel mit Khalid."}
+      ]
+    },
+    {
+      "id": "q_38_uni_story",
+      "cefr": "B2",
+      "region_id": "alte_universitaet",
+      "quest_type": "main",
+      "title_de": "Die grosse Disputation",
+      "title_ar": "مُنَاظَرَةُ الجَامِعَةِ",
+      "description_kid_de": "Bestehe die 5-stufige wissenschaftliche Disputation mit Gelehrtem Sulaiman!",
+      "description_adult_de": "Verteidige Logik, Nahw, Sarf und Uebersetzungsgeschichte in der B2-Disputation.",
+      "reward_xp": 260,
+      "reward_coins": 100,
+      "steps": [
+        {"id": "q_38_s1", "step_order": 1, "objective_type": "talk_npc", "target_id": "dlg_story_universitaet_arc", "required_count": 1, "description_de": "Bestehe die 5-Zug-Disputation mit Sulaiman."}
+      ]
+    },
+    {
+      "id": "q_39_him_story",
+      "cefr": "C1",
+      "region_id": "himmelsbruecke",
+      "quest_type": "exam",
+      "title_de": "Meister der Satzbau-Bruecke",
+      "title_ar": "جِسْرُ الجُمْلَةِ",
+      "description_kid_de": "Vollende das 5-Zug-Finale mit Meisterin al-Ulya hoch ueber den Wolken!",
+      "description_adult_de": "Schliesse das C1-Abschlussgespraech mit al-Ulya ueber Satzbau und Sprachfluss ab.",
+      "reward_xp": 360,
+      "reward_coins": 160,
+      "steps": [
+        {"id": "q_39_s1", "step_order": 1, "objective_type": "talk_npc", "target_id": "dlg_story_himmelsbruecke_arc", "required_count": 1, "description_de": "Vollende das C1-Finale mit Meisterin al-Ulya."}
+      ]
+    }
+  ]
+}

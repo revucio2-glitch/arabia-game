@@ -151,6 +151,21 @@ def validate_verb_conjugations(verbs: list[dict[str, Any]]) -> None:
                 raise ValueError(f"Verb {vid} ({tense}) fehlen Pronomen: {required_pronouns - set(forms.keys())}")
 
 
+def validate_sentences(sentences: list[dict[str, Any]]) -> None:
+    seen: set[str] = set()
+    valid_cefr = {"A0", "A1", "A2", "B1", "B2", "C1"}
+    for item in sentences:
+        sid = item["id"]
+        if sid in seen:
+            raise ValueError(f"Doppelte Satzbau-ID: {sid}")
+        seen.add(sid)
+        if item.get("cefr") not in valid_cefr:
+            raise ValueError(f"Ungueltige CEFR-Stufe in Satz {sid}: {item.get('cefr')}")
+        tokens = item.get("tokens_ar", [])
+        if len(tokens) < 2:
+            raise ValueError(f"Satz {sid} benoetigt mindestens 2 arabische Wortbausteine.")
+
+
 def build(project_root: Path) -> dict[str, int]:
     source_dir = project_root / "data" / "source"
     generated_dir = project_root / "data" / "generated"
@@ -190,6 +205,10 @@ def build(project_root: Path) -> dict[str, int]:
     for vbf in sorted(source_dir.glob("verb_conjugations_*.json")):
         verb_conjugations.extend(json.loads(vbf.read_text(encoding="utf-8")))
 
+    sentences: list[dict[str, Any]] = []
+    for snf in sorted(source_dir.glob("sentences_*.json")):
+        sentences.extend(json.loads(snf.read_text(encoding="utf-8")))
+
     validate_letters(letters)
     validate_vocabulary(vocab)
     vocab_ids = {v["id"] for v in vocab}
@@ -197,6 +216,7 @@ def build(project_root: Path) -> dict[str, int]:
     validate_recipes_and_furniture(recipes, furniture, vocab_ids)
     validate_library_stories(stories)
     validate_verb_conjugations(verb_conjugations)
+    validate_sentences(sentences)
 
     # Wortfamilien nach 3-Konsonanten-Wurzel (الجذر) fuer den B1-Kodex gruppieren
     roots_map: dict[str, list[str]] = defaultdict(list)
@@ -407,7 +427,7 @@ def build(project_root: Path) -> dict[str, int]:
         conn.close()
 
     bundle = {
-        "schema_version": 4,
+        "schema_version": 5,
         "language_direction": "de->ar-MSA",
         "letters": letters,
         "vocabulary": vocab,
@@ -419,6 +439,7 @@ def build(project_root: Path) -> dict[str, int]:
         "library_stories": stories,
         "contrast_pairs": contrast_pairs,
         "verb_conjugations": verb_conjugations,
+        "sentences": sentences,
     }
     bundle_path = generated_dir / "content_bundle.json"
     bundle_path.write_text(json.dumps(bundle, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -434,6 +455,7 @@ def build(project_root: Path) -> dict[str, int]:
         "library_stories": len(stories),
         "contrast_pairs": len(contrast_pairs),
         "verb_conjugations": len(verb_conjugations),
+        "sentences": len(sentences),
     }
 
 
@@ -444,5 +466,6 @@ if __name__ == "__main__":
         f"Build erfolgreich: {stats['letters']} Buchstaben, {stats['vocabulary']} Vokabeln "
         f"({stats['word_families']} Wortfamilien), {stats['dialogues']} Dialoge, "
         f"{stats['quests']} Quests, {stats['recipes']} Rezepte, {stats['furniture']} Moebel, "
-        f"{stats['library_stories']} Bibliotheks-Texte, {stats['verb_conjugations']} Verben -> SQLite & JSON."
+        f"{stats['library_stories']} Bibliotheks-Texte, {stats['verb_conjugations']} Verben, "
+        f"{stats['sentences']} Satzbau-Raetsel -> SQLite & JSON."
     )

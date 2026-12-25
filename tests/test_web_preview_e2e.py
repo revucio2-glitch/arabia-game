@@ -520,13 +520,13 @@ class TestWebEditionPlaywrightE2E(unittest.TestCase):
 
         ctx, page, errors = self._new_page(1280, 800)
         try:
-            # 1. Alle 30/30 Dialoge sind in den 18 Regionen verknuepft
+            # 1. Alle Dialoge (35/35) sind in den 18 Regionen verknuepft
             dlg_cov = page.evaluate("""() => {
                 const wired = new Set(Object.values(REGIONS).flatMap(r => r.npcs || []));
                 return { total: DATA.dialogues.length, wired: wired.size };
             }""")
-            self.assertEqual(dlg_cov["total"], 30)
-            self.assertEqual(dlg_cov["wired"], 30)
+            self.assertGreaterEqual(dlg_cov["total"], 35)
+            self.assertEqual(dlg_cov["wired"], dlg_cov["total"])
 
             # 2. Abenteuer-Route sperrt Basar bis Stadt abgeschlossen ist und schaltet ihn dann frei
             page.click("#btn-open-map")
@@ -585,7 +585,8 @@ class TestWebEditionPlaywrightE2E(unittest.TestCase):
             self.assertTrue(page.evaluate("() => Boolean(state.srsCards['voc_v12_fanus'])"))
             page.click("#btn-open-codex")
             page.click("#t-srs")
-            self.assertIn("558", page.text_content("#dialog-title"))
+            total_vocab = page.evaluate("() => DATA.vocabulary.length")
+            self.assertIn(str(total_vocab), page.text_content("#dialog-title"))
             page.click("#srs-rev")
             page.locator(".srs-rate[data-g='4']").click()
             self.assertGreaterEqual(page.evaluate("() => state.srsCards['voc_v12_fanus'].interval"), 2)
@@ -629,6 +630,126 @@ class TestWebEditionPlaywrightE2E(unittest.TestCase):
             page.click("#btn-ambient")
 
             self.assertEqual(errors, [], f"v1.7.0 Browser-Fehler: {errors}")
+        finally:
+            ctx.close()
+
+    def test_v180_modular_audio_amiri_7_new_minigames_50_verbs_sentences_and_5turn_stories(self) -> None:
+        # 0. Modulare Dateien, gebuendelte Amiri-Fonts (Web & Godot) & 240+ Offline-MP3s vorhanden
+        web_dir = PROJECT_ROOT / "web_preview"
+        for mod in ("styles.css", "regions.js", "srs.js", "audio.js", "renderer.js", "minigames.js", "codex.js", "app.js"):
+            self.assertTrue((web_dir / "src" / mod).is_file(), f"Modul fehlt: {mod}")
+        self.assertTrue((web_dir / "fonts" / "Amiri-Regular.woff2").is_file())
+        self.assertTrue((PROJECT_ROOT / "assets" / "fonts" / "Amiri-Regular.ttf").is_file())
+        audio_manifest = json.loads((web_dir / "audio" / "manifest.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(audio_manifest), 200)
+        self.assertIn("echo_1", audio_manifest)
+
+        ctx, page, errors = self._new_page(1280, 800)
+        try:
+            # 1. Umfang pruefen: >= 700 Vokabeln, >= 50 Verben, >= 18 Satzbau-Raetsel, Amiri @font-face
+            counts = page.evaluate("""() => ({
+                vocab: DATA.vocabulary.length,
+                verbs: DATA.verb_conjugations.length,
+                sentences: SENTENCE_PUZZLES.length,
+                audioClips: Object.keys(AUDIO_CLIPS).length,
+                hasAmiri: Array.from(document.styleSheets).some(s => {
+                    try { return Array.from(s.cssRules).some(r => r.cssText && r.cssText.includes("Amiri")); }
+                    catch (_) { return false; }
+                })
+            })""")
+            self.assertGreaterEqual(counts["vocab"], 700)
+            self.assertGreaterEqual(counts["verbs"], 50)
+            self.assertGreaterEqual(counts["sentences"], 18)
+            self.assertGreaterEqual(counts["audioClips"], 200)
+            self.assertTrue(counts["hasAmiri"])
+
+            # 2. 5-Zug-RPG-Story-Dialog in der Karawanserei komplett durchspielen (Zug 1/5 -> 5/5)
+            self._switch_region(page, "karawanserei")
+            self._trigger_local_action(page, "Harith")
+            self.assertIn("Zug 1/5", page.text_content("#scene-card"))
+            for step in range(4):
+                page.locator("#dlg-opts button.choice-btn").first.click()
+            self.assertIn("Zug 5/5", page.text_content("#scene-card"))
+            self.assertTrue(page.evaluate("() => state.solvedDialogs.has('dlg_story_karawanserei_arc')"))
+            page.locator("#dlg-opts button.gold-btn").click()
+
+            # 3. Alle 7 brandneuen In-Scene-Minispiele loesen!
+            # 3a) Karawanen-Frachtliste
+            self._trigger_local_action(page, "Frachtliste")
+            for _ in range(3):
+                page.locator("#cg-opts button.choice-btn").first.click()
+            self.assertTrue(page.evaluate("() => state.solvedMinigames.has('cargo')"))
+
+            # 3b) Granatapfel-Ernte (Singular -> Plural)
+            self._switch_region(page, "garten")
+            self._trigger_local_action(page, "Granatapfel-Ernte")
+            for _ in range(4):
+                page.locator("#hv-opts button.tile-btn").first.click()
+            self.assertTrue(page.evaluate("() => state.solvedMinigames.has('harvest')"))
+
+            # 3c) Wetter- & Berg-Chronik
+            self._switch_region(page, "bergdorf")
+            self._trigger_local_action(page, "Wetter-Chronik")
+            for _ in range(3):
+                page.locator("#wt-opts button.tile-btn").first.click()
+            self.assertTrue(page.evaluate("() => state.solvedMinigames.has('weather')"))
+
+            # 3d) Spiegel-Gegensaetze
+            self._switch_region(page, "salzsee")
+            self._trigger_local_action(page, "Spiegel-Gegensaetze")
+            for _ in range(4):
+                page.locator("#an-opts button.tile-btn").first.click()
+            self.assertTrue(page.evaluate("() => state.solvedMinigames.has('antonyms')"))
+
+            # 3e) Schriftrollen-Debatte (B2 Konnektoren)
+            self._switch_region(page, "universitaet")
+            self._trigger_local_action(page, "Schriftrollen-Debatte")
+            for _ in range(3):
+                page.locator("#db-opts button.tile-btn").first.click()
+            self.assertTrue(page.evaluate("() => state.solvedMinigames.has('debate')"))
+
+            # 3f) Echo-Hoerspiel (Schlucht – Hoerverstaendnis mit Offline-MP3 + Text-Enthuellung)
+            self._switch_region(page, "schlucht")
+            self._trigger_local_action(page, "Echo-Hoerspiel")
+            page.click("#ec-rev")
+            self.assertIn("السَّلَامُ", page.text_content("#scene-card"))
+            for _ in range(3):
+                page.locator("#ec-opts button.choice-btn").first.click()
+            self.assertTrue(page.evaluate("() => state.solvedMinigames.has('echo')"))
+
+            # 3g) Satzbau-Bruecke (Himmelsbruecke – 3 Brueckensteine bauen)
+            self._switch_region(page, "himmelsbruecke")
+            self._trigger_local_action(page, "Satzbau-Bruecke")
+            bridge_expected = [
+                ["يَحْمِلُ", "الجَمَلُ", "الصُّنْدُوقَ", "الثَّقِيلَ"],
+                ["وَاصَلَتِ", "القَافِلَةُ", "السَّيْرَ", "رَغْمَ", "الرِّيحِ"],
+                ["اللُّغَةُ", "جِسْرُ", "التَّوَاصُلِ", "بَيْنَ", "القُلُوبِ"],
+            ]
+            for words in bridge_expected:
+                for w in words:
+                    page.locator("#sb-tiles button", has_text=w).first.click()
+                page.click("#sb-chk")
+            self.assertTrue(page.evaluate("() => state.solvedMinigames.has('sentence_bridge')"))
+
+            # 4. Aufgewerteter 50-Verb-Trainer (CEFR-Filter C1 + Imperativ/Masdar) & 18-Satzbau-Trainer & Audio-Quelle
+            page.click("#btn-open-codex")
+            page.click("#btn-audio-mode")
+            self.assertEqual(page.evaluate("() => state.audioMode"), "offline")
+            page.click("#t-verbs")
+            self.assertIn("Verben (50)", page.text_content("#dialog-title"))
+            page.locator(".v-cefr[data-vcefr='C1']").click()
+            self.assertIn("Imperativ:", page.text_content("#dialog-body"))
+            page.keyboard.press("Escape")
+
+            page.click("#btn-open-codex")
+            page.click("#t-sent")
+            self.assertIn("Satzbau (18)", page.text_content("#dialog-title"))
+            page.locator(".s-cefr[data-scefr='B2']").click()
+            page.locator("#sent-tiles button").first.click()
+            page.click("#sent-back")
+            page.keyboard.press("Escape")
+
+            self.assertEqual(errors, [], f"v1.8.0 Browser-Fehler: {errors}")
         finally:
             ctx.close()
 

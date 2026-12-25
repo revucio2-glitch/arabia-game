@@ -102,20 +102,21 @@ class TestSRSAndExpandedSystems(unittest.TestCase):
 
         bundle = json.loads(BUNDLE_PATH.read_text(encoding="utf-8"))
         self.assertEqual(len(bundle["letters"]), 28)
-        self.assertGreaterEqual(len(bundle["vocabulary"]), 550)
-        self.assertGreaterEqual(len(bundle["word_families"]), 100)
-        self.assertGreaterEqual(len(bundle["dialogues"]), 30)
-        self.assertGreaterEqual(len(bundle["quests"]), 34)
+        self.assertGreaterEqual(len(bundle["vocabulary"]), 700)
+        self.assertGreaterEqual(len(bundle["word_families"]), 140)
+        self.assertGreaterEqual(len(bundle["dialogues"]), 35)
+        self.assertGreaterEqual(len(bundle["quests"]), 39)
         self.assertEqual(len(bundle["recipes"]), 6)
         self.assertEqual(len(bundle["furniture"]), 6)
         self.assertEqual(len(bundle["library_stories"]), 10)
         self.assertEqual(len(bundle["contrast_pairs"]), 6)
-        self.assertEqual(len(bundle["verb_conjugations"]), 10)
+        self.assertGreaterEqual(len(bundle["verb_conjugations"]), 50)
+        self.assertGreaterEqual(len(bundle["sentences"]), 18)
 
         conn = sqlite3.connect(PROJECT_ROOT / "data" / "arabia_content.db")
         try:
             verb_count = conn.execute("SELECT COUNT(*) FROM verb_conjugations").fetchone()[0]
-            self.assertEqual(verb_count, 10)
+            self.assertGreaterEqual(verb_count, 50)
         finally:
             conn.close()
 

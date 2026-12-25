@@ -585,6 +585,156 @@ voc_v16_muhima,vocab_B1,مُهِمَّةٌ,muhimmatun,Mission / Aufgabe / Quest,
 voc_v16_rafiq,vocab_B1,رَفِيقٌ,rafīqun,Begleiter / Gefaehrte,assets/audio/voice/voc_v16_rafiq.ogg,assets/audio/voice/voc_v16_rafiq_slow.ogg
 voc_v16_afaaq,vocab_C1,رُؤْيَةٌ,ruʾyatun,Vision / Weitblick,assets/audio/voice/voc_v16_afaaq.ogg,assets/audio/voice/voc_v16_afaaq_slow.ogg
 voc_v16_balagha,vocab_C1,بَلَاغَةٌ,balāġatun,Rhetorik / Sprachkunst,assets/audio/voice/voc_v16_balagha.ogg,assets/audio/voice/voc_v16_balagha_slow.ogg
+voc_v18_kar_jamal,vocab_A1,جَمَلٌ,ǧamalun,Kamel,assets/audio/voice/voc_v18_kar_jamal.ogg,assets/audio/voice/voc_v18_kar_jamal_slow.ogg
+voc_v18_kar_bidaa,vocab_A2,بِضَاعَةٌ,biḍāʿatun,Ware / Fracht,assets/audio/voice/voc_v18_kar_bidaa.ogg,assets/audio/voice/voc_v18_kar_bidaa_slow.ogg
+voc_v18_kar_sanduq,vocab_A1,صُنْدُوقٌ,ṣundūqun,Kiste / Truhe,assets/audio/voice/voc_v18_kar_sanduq.ogg,assets/audio/voice/voc_v18_kar_sanduq_slow.ogg
+voc_v18_kar_himal,vocab_A2,حِمْلٌ,ḥimlun,Last / Ladung,assets/audio/voice/voc_v18_kar_himal.ogg,assets/audio/voice/voc_v18_kar_himal_slow.ogg
+voc_v18_kar_musafir,vocab_A1,مُسَافِرٌ,musāfirun,Reisender,assets/audio/voice/voc_v18_kar_musafir.ogg,assets/audio/voice/voc_v18_kar_musafir_slow.ogg
+voc_v18_kar_fina,vocab_A2,فِنَاءٌ,fināʾun,Innenhof,assets/audio/voice/voc_v18_kar_fina.ogg,assets/audio/voice/voc_v18_kar_fina_slow.ogg
+voc_v18_kar_mahatta,vocab_A2,مَحَطَّةٌ,maḥaṭṭatun,Station / Rastplatz,assets/audio/voice/voc_v18_kar_mahatta.ogg,assets/audio/voice/voc_v18_kar_mahatta_slow.ogg
+voc_v18_kar_dalil,vocab_A2,دَلِيلٌ,dalīlun,Reisefuehrer / Wegweiser,assets/audio/voice/voc_v18_kar_dalil.ogg,assets/audio/voice/voc_v18_kar_dalil_slow.ogg
+voc_v18_kar_mabit,vocab_A2,مَبِيتٌ,mabītun,Uebernachtung / Nachtlager,assets/audio/voice/voc_v18_kar_mabit.ogg,assets/audio/voice/voc_v18_kar_mabit_slow.ogg
+voc_v18_kar_zadu,vocab_B1,زَادٌ,zādun,Proviant / Wegzehrung,assets/audio/voice/voc_v18_kar_zadu.ogg,assets/audio/voice/voc_v18_kar_zadu_slow.ogg
+voc_v18_kar_tajir,vocab_A1,تَاجِرٌ,tāǧirun,Kaufmann / Haendler,assets/audio/voice/voc_v18_kar_tajir.ogg,assets/audio/voice/voc_v18_kar_tajir_slow.ogg
+voc_v18_kar_diyafa,vocab_A2,ضِيَافَةٌ,ḍiyāfatun,Gastfreundschaft,assets/audio/voice/voc_v18_kar_diyafa.ogg,assets/audio/voice/voc_v18_kar_diyafa_slow.ogg
+voc_v18_kar_qaima,vocab_A2,قَائِمَةٌ,qāʾimatun,Liste / Frachtliste,assets/audio/voice/voc_v18_kar_qaima.ogg,assets/audio/voice/voc_v18_kar_qaima_slow.ogg
+voc_v18_kar_sarij,vocab_B1,سَرْجٌ,sarǧun,Sattel,assets/audio/voice/voc_v18_kar_sarij.ogg,assets/audio/voice/voc_v18_kar_sarij_slow.ogg
+voc_v18_kar_intilaq,vocab_B1,اِنْطِلَاقٌ,inṭilāqun,Aufbruch / Abfahrt,assets/audio/voice/voc_v18_kar_intilaq.ogg,assets/audio/voice/voc_v18_kar_intilaq_slow.ogg
+voc_v18_apo_ushb,vocab_A2,عُشْبٌ,ʿušbun,Kraut / Heilkraut,assets/audio/voice/voc_v18_apo_ushb.ogg,assets/audio/voice/voc_v18_apo_ushb_slow.ogg
+voc_v18_apo_zanjabil,vocab_A2,زَنْجَبِيلٌ,zanǧabīlun,Ingwer,assets/audio/voice/voc_v18_apo_zanjabil.ogg,assets/audio/voice/voc_v18_apo_zanjabil_slow.ogg
+voc_v18_apo_hal,vocab_A2,هَالٌ,hālun,Kardamom,assets/audio/voice/voc_v18_apo_hal.ogg,assets/audio/voice/voc_v18_apo_hal_slow.ogg
+voc_v18_apo_qirfa,vocab_A2,قِرْفَةٌ,qirfatun,Zimt,assets/audio/voice/voc_v18_apo_qirfa.ogg,assets/audio/voice/voc_v18_apo_qirfa_slow.ogg
+voc_v18_apo_kammun,vocab_A2,كَمُّونٌ,kammūnun,Kreuzkuemmel,assets/audio/voice/voc_v18_apo_kammun.ogg,assets/audio/voice/voc_v18_apo_kammun_slow.ogg
+voc_v18_apo_babunaj,vocab_B1,بَابُونَجٌ,bābūnaǧun,Kamille,assets/audio/voice/voc_v18_apo_babunaj.ogg,assets/audio/voice/voc_v18_apo_babunaj_slow.ogg
+voc_v18_apo_zayt,vocab_A1,زَيْتٌ,zaytun,Oel / Duftoel,assets/audio/voice/voc_v18_apo_zayt.ogg,assets/audio/voice/voc_v18_apo_zayt_slow.ogg
+voc_v18_apo_mizan,vocab_A2,مِيزَانٌ,mīzānun,Waage / Gleichgewicht,assets/audio/voice/voc_v18_apo_mizan.ogg,assets/audio/voice/voc_v18_apo_mizan_slow.ogg
+voc_v18_apo_dawa,vocab_A2,دَوَاءٌ,dawāʾun,Heilmittel / Medizin,assets/audio/voice/voc_v18_apo_dawa.ogg,assets/audio/voice/voc_v18_apo_dawa_slow.ogg
+voc_v18_apo_shifa,vocab_A2,شِفَاءٌ,šifāʾun,Heilung / Genesung,assets/audio/voice/voc_v18_apo_shifa.ogg,assets/audio/voice/voc_v18_apo_shifa_slow.ogg
+voc_v18_apo_raiha,vocab_A2,رَائِحَةٌ,rāʾiḥatun,Geruch / Duftnote,assets/audio/voice/voc_v18_apo_raiha.ogg,assets/audio/voice/voc_v18_apo_raiha_slow.ogg
+voc_v18_apo_marham,vocab_B1,مَرْهَمٌ,marhamun,Salbe / Balsam,assets/audio/voice/voc_v18_apo_marham.ogg,assets/audio/voice/voc_v18_apo_marham_slow.ogg
+voc_v18_apo_bakhur,vocab_B1,بَخُورٌ,baḫūrun,Weihrauch / Raeucherwerk,assets/audio/voice/voc_v18_apo_bakhur.ogg,assets/audio/voice/voc_v18_apo_bakhur_slow.ogg
+voc_v18_apo_khalata,vocab_A2,خَلَطَ,ḫalaṭa,mischen / verruehren,assets/audio/voice/voc_v18_apo_khalata.ogg,assets/audio/voice/voc_v18_apo_khalata_slow.ogg
+voc_v18_apo_naqi,vocab_B1,نَقِيٌّ,naqiyyun,rein / pur,assets/audio/voice/voc_v18_apo_naqi.ogg,assets/audio/voice/voc_v18_apo_naqi_slow.ogg
+voc_v18_gar_rumman,vocab_A1,رُمَّانٌ,rummānun,Granatapfel,assets/audio/voice/voc_v18_gar_rumman.ogg,assets/audio/voice/voc_v18_gar_rumman_slow.ogg
+voc_v18_gar_shajara,vocab_A1,شَجَرَةٌ,šaǧaratun,Baum,assets/audio/voice/voc_v18_gar_shajara.ogg,assets/audio/voice/voc_v18_gar_shajara_slow.ogg
+voc_v18_gar_thamara,vocab_A2,ثَمَرَةٌ,ṯamaratun,Frucht / Obst,assets/audio/voice/voc_v18_gar_thamara.ogg,assets/audio/voice/voc_v18_gar_thamara_slow.ogg
+voc_v18_gar_tin,vocab_A1,تِينٌ,tīnun,Feige,assets/audio/voice/voc_v18_gar_tin.ogg,assets/audio/voice/voc_v18_gar_tin_slow.ogg
+voc_v18_gar_zaytun,vocab_A1,زَيْتُونٌ,zaytūnun,Oliven,assets/audio/voice/voc_v18_gar_zaytun.ogg,assets/audio/voice/voc_v18_gar_zaytun_slow.ogg
+voc_v18_gar_inab,vocab_A1,عِنَبٌ,ʿinabun,Weintrauben,assets/audio/voice/voc_v18_gar_inab.ogg,assets/audio/voice/voc_v18_gar_inab_slow.ogg
+voc_v18_gar_burtuqal,vocab_A1,بُرْتُقَالٌ,burtuqālun,Orange,assets/audio/voice/voc_v18_gar_burtuqal.ogg,assets/audio/voice/voc_v18_gar_burtuqal_slow.ogg
+voc_v18_gar_warda,vocab_A1,وَرْدَةٌ,wardatun,Rose,assets/audio/voice/voc_v18_gar_warda.ogg,assets/audio/voice/voc_v18_gar_warda_slow.ogg
+voc_v18_gar_nafura,vocab_A2,نَافُورَةٌ,nāfūratun,Springbrunnen,assets/audio/voice/voc_v18_gar_nafura.ogg,assets/audio/voice/voc_v18_gar_nafura_slow.ogg
+voc_v18_gar_zill,vocab_A2,ظِلٌّ,ẓillun,Schatten,assets/audio/voice/voc_v18_gar_zill.ogg,assets/audio/voice/voc_v18_gar_zill_slow.ogg
+voc_v18_gar_salla,vocab_A1,سَلَّةٌ,sallatun,Korb,assets/audio/voice/voc_v18_gar_salla.ogg,assets/audio/voice/voc_v18_gar_salla_slow.ogg
+voc_v18_gar_waraqa,vocab_A1,وَرَقَةٌ,waraqatun,Blatt (Baum / Papier),assets/audio/voice/voc_v18_gar_waraqa.ogg,assets/audio/voice/voc_v18_gar_waraqa_slow.ogg
+voc_v18_gar_usfur,vocab_A1,عُصْفُورٌ,ʿuṣfūrun,Singvogel / Spatz,assets/audio/voice/voc_v18_gar_usfur.ogg,assets/audio/voice/voc_v18_gar_usfur_slow.ogg
+voc_v18_gar_saqa,vocab_A2,سَقَى,saqā,giessen / bewaessern,assets/audio/voice/voc_v18_gar_saqa.ogg,assets/audio/voice/voc_v18_gar_saqa_slow.ogg
+voc_v18_gar_qatafa,vocab_A2,قَطَفَ,qaṭafa,pfluecken / ernten,assets/audio/voice/voc_v18_gar_qatafa.ogg,assets/audio/voice/voc_v18_gar_qatafa_slow.ogg
+voc_v18_ber_jabal,vocab_A1,جَبَلٌ,ǧabalun,Berg,assets/audio/voice/voc_v18_ber_jabal.ogg,assets/audio/voice/voc_v18_ber_jabal_slow.ogg
+voc_v18_ber_ghaym,vocab_A2,غَيْمٌ,ġaymun,Wolke / Bewoelkung,assets/audio/voice/voc_v18_ber_ghaym.ogg,assets/audio/voice/voc_v18_ber_ghaym_slow.ogg
+voc_v18_ber_matar,vocab_A1,مَطَرٌ,maṭarun,Regen,assets/audio/voice/voc_v18_ber_matar.ogg,assets/audio/voice/voc_v18_ber_matar_slow.ogg
+voc_v18_ber_thalj,vocab_A1,ثَلْجٌ,ṯalǧun,Schnee / Eis,assets/audio/voice/voc_v18_ber_thalj.ogg,assets/audio/voice/voc_v18_ber_thalj_slow.ogg
+voc_v18_ber_nasim,vocab_A2,نَسِيمٌ,nasīmun,Brise / frischer Wind,assets/audio/voice/voc_v18_ber_nasim.ogg,assets/audio/voice/voc_v18_ber_nasim_slow.ogg
+voc_v18_ber_taqs,vocab_A1,طَقْسٌ,ṭaqsun,Wetter,assets/audio/voice/voc_v18_ber_taqs.ogg,assets/audio/voice/voc_v18_ber_taqs_slow.ogg
+voc_v18_ber_rabi,vocab_A2,رَبِيعٌ,rabīʿun,Fruehling,assets/audio/voice/voc_v18_ber_rabi.ogg,assets/audio/voice/voc_v18_ber_rabi_slow.ogg
+voc_v18_ber_kharif,vocab_A2,خَرِيفٌ,ḫarīfun,Herbst,assets/audio/voice/voc_v18_ber_kharif.ogg,assets/audio/voice/voc_v18_ber_kharif_slow.ogg
+voc_v18_ber_fawqa,vocab_A1,فَوْقَ,fawqa,ueber / oberhalb,assets/audio/voice/voc_v18_ber_fawqa.ogg,assets/audio/voice/voc_v18_ber_fawqa_slow.ogg
+voc_v18_ber_tahta,vocab_A1,تَحْتَ,taḥta,unter / unterhalb,assets/audio/voice/voc_v18_ber_tahta.ogg,assets/audio/voice/voc_v18_ber_tahta_slow.ogg
+voc_v18_ber_bayna,vocab_A1,بَيْنَ,bayna,zwischen,assets/audio/voice/voc_v18_ber_bayna.ogg,assets/audio/voice/voc_v18_ber_bayna_slow.ogg
+voc_v18_ber_mamar,vocab_A2,مَمَرٌّ,mamarrun,Bergpfad / Pass,assets/audio/voice/voc_v18_ber_mamar.ogg,assets/audio/voice/voc_v18_ber_mamar_slow.ogg
+voc_v18_ber_nab,vocab_A2,نَبْعٌ,nabʿun,Bergquelle,assets/audio/voice/voc_v18_ber_nab.ogg,assets/audio/voice/voc_v18_ber_nab_slow.ogg
+voc_v18_ber_rai,vocab_B1,رَاعٍ,rāʿin,Hirte,assets/audio/voice/voc_v18_ber_rai.ogg,assets/audio/voice/voc_v18_ber_rai_slow.ogg
+voc_v18_ber_manzar,vocab_A2,مَنْظَرٌ,manẓarun,Aussicht / Ausblick,assets/audio/voice/voc_v18_ber_manzar.ogg,assets/audio/voice/voc_v18_ber_manzar_slow.ogg
+voc_v18_ins_lulua,vocab_A2,لُؤْلُؤَةٌ,luʾluʾatun,Perle,assets/audio/voice/voc_v18_ins_lulua.ogg,assets/audio/voice/voc_v18_ins_lulua_slow.ogg
+voc_v18_ins_jazira,vocab_A2,جَزِيرَةٌ,ǧazīratun,Insel,assets/audio/voice/voc_v18_ins_jazira.ogg,assets/audio/voice/voc_v18_ins_jazira_slow.ogg
+voc_v18_ins_shati,vocab_A1,شَاطِئٌ,šāṭiʾun,Strand / Kueste,assets/audio/voice/voc_v18_ins_shati.ogg,assets/audio/voice/voc_v18_ins_shati_slow.ogg
+voc_v18_ins_mawj,vocab_A2,مَوْجٌ,mawǧun,Welle / Wellen,assets/audio/voice/voc_v18_ins_mawj.ogg,assets/audio/voice/voc_v18_ins_mawj_slow.ogg
+voc_v18_ins_marjan,vocab_B1,مَرْجَانٌ,marǧānun,Koralle,assets/audio/voice/voc_v18_ins_marjan.ogg,assets/audio/voice/voc_v18_ins_marjan_slow.ogg
+voc_v18_ins_nafas,vocab_B1,نَفَسٌ,nafasun,Atem / Atemzug,assets/audio/voice/voc_v18_ins_nafas.ogg,assets/audio/voice/voc_v18_ins_nafas_slow.ogg
+voc_v18_ins_amiq,vocab_A2,عَمِيقٌ,ʿamīqun,tief,assets/audio/voice/voc_v18_ins_amiq.ogg,assets/audio/voice/voc_v18_ins_amiq_slow.ogg
+voc_v18_ins_sadafa,vocab_B1,صَدَفَةٌ,ṣadafatun,Muschelschale,assets/audio/voice/voc_v18_ins_sadafa.ogg,assets/audio/voice/voc_v18_ins_sadafa_slow.ogg
+voc_v18_ins_shabaka,vocab_A2,شَبَكَةٌ,šabakatun,Netz / Fischernetz,assets/audio/voice/voc_v18_ins_shabaka.ogg,assets/audio/voice/voc_v18_ins_shabaka_slow.ogg
+voc_v18_ins_shira,vocab_B1,شِرَاعٌ,širāʿun,Segel,assets/audio/voice/voc_v18_ins_shira.ogg,assets/audio/voice/voc_v18_ins_shira_slow.ogg
+voc_v18_ins_mijdaf,vocab_B1,مِجْدَافٌ,miǧdāfun,Ruder / Paddel,assets/audio/voice/voc_v18_ins_mijdaf.ogg,assets/audio/voice/voc_v18_ins_mijdaf_slow.ogg
+voc_v18_ins_kanz,vocab_A2,كَنْزٌ,kanzun,Schatz,assets/audio/voice/voc_v18_ins_kanz.ogg,assets/audio/voice/voc_v18_ins_kanz_slow.ogg
+voc_v18_ins_safi,vocab_B1,صَافٍ,ṣāfin,klar / kristallklar,assets/audio/voice/voc_v18_ins_safi.ogg,assets/audio/voice/voc_v18_ins_safi_slow.ogg
+voc_v18_ins_qaa,vocab_B1,قَاعٌ,qāʿun,Meeresgrund / Boden,assets/audio/voice/voc_v18_ins_qaa.ogg,assets/audio/voice/voc_v18_ins_qaa_slow.ogg
+voc_v18_ins_ghasa,vocab_B1,غَاصَ,ġāṣa,tauchen,assets/audio/voice/voc_v18_ins_ghasa.ogg,assets/audio/voice/voc_v18_ins_ghasa_slow.ogg
+voc_v18_sal_inikas,vocab_B1,اِنْعِكَاسٌ,inʿikāsun,Spiegelung / Reflexion,assets/audio/voice/voc_v18_sal_inikas.ogg,assets/audio/voice/voc_v18_sal_inikas_slow.ogg
+voc_v18_sal_didd,vocab_B1,ضِدٌّ,ḍiddun,Gegenteil / Antonym,assets/audio/voice/voc_v18_sal_didd.ogg,assets/audio/voice/voc_v18_sal_didd_slow.ogg
+voc_v18_sal_ballura,vocab_B1,بَلُّورَةٌ,ballūratun,Kristall / Salzkristall,assets/audio/voice/voc_v18_sal_ballura.ogg,assets/audio/voice/voc_v18_sal_ballura_slow.ogg
+voc_v18_sal_shafaq,vocab_B1,شَفَقٌ,šafaqun,Abendrot / Daemmerung,assets/audio/voice/voc_v18_sal_shafaq.ogg,assets/audio/voice/voc_v18_sal_shafaq_slow.ogg
+voc_v18_sal_sukun,vocab_B1,سُكُونٌ,sukūnun,Stille / vollkommene Ruhe,assets/audio/voice/voc_v18_sal_sukun.ogg,assets/audio/voice/voc_v18_sal_sukun_slow.ogg
+voc_v18_sal_ufuq,vocab_B1,أُفُقٌ,ufuqun,Horizont,assets/audio/voice/voc_v18_sal_ufuq.ogg,assets/audio/voice/voc_v18_sal_ufuq_slow.ogg
+voc_v18_sal_sarab,vocab_B1,سَرَابٌ,sarābun,Fata Morgana / Luftspiegelung,assets/audio/voice/voc_v18_sal_sarab.ogg,assets/audio/voice/voc_v18_sal_sarab_slow.ogg
+voc_v18_sal_malih,vocab_A2,مَالِحٌ,māliḥun,salzig,assets/audio/voice/voc_v18_sal_malih.ogg,assets/audio/voice/voc_v18_sal_malih_slow.ogg
+voc_v18_sal_adhb,vocab_B1,عَذْبٌ,ʿaḏbun,suess (Wasser) / lieblich,assets/audio/voice/voc_v18_sal_adhb.ogg,assets/audio/voice/voc_v18_sal_adhb_slow.ogg
+voc_v18_sal_zalam,vocab_A2,ظَلَامٌ,ẓalāmun,Dunkelheit / Finsternis,assets/audio/voice/voc_v18_sal_zalam.ogg,assets/audio/voice/voc_v18_sal_zalam_slow.ogg
+voc_v18_sal_hadi,vocab_A2,هَادِئٌ,hādiʾun,ruhig / still,assets/audio/voice/voc_v18_sal_hadi.ogg,assets/audio/voice/voc_v18_sal_hadi_slow.ogg
+voc_v18_sal_badawi,vocab_A2,بَدَوِيٌّ,badawiyyun,Beduine / Nomade,assets/audio/voice/voc_v18_sal_badawi.ogg,assets/audio/voice/voc_v18_sal_badawi_slow.ogg
+voc_v18_sal_sath,vocab_B1,سَطْحٌ,saṭḥun,Oberflaeche / Dach,assets/audio/voice/voc_v18_sal_sath.ogg,assets/audio/voice/voc_v18_sal_sath_slow.ogg
+voc_v18_sal_shuruq,vocab_A2,شُرُوقٌ,šurūqun,Sonnenaufgang,assets/audio/voice/voc_v18_sal_shuruq.ogg,assets/audio/voice/voc_v18_sal_shuruq_slow.ogg
+voc_v18_sal_ghurub,vocab_A2,غُرُوبٌ,ġurūbun,Sonnenuntergang,assets/audio/voice/voc_v18_sal_ghurub.ogg,assets/audio/voice/voc_v18_sal_ghurub_slow.ogg
+voc_v18_sch_nuhas,vocab_B1,نُحَاسٌ,nuḥāsun,Kupfer / Messing,assets/audio/voice/voc_v18_sch_nuhas.ogg,assets/audio/voice/voc_v18_sch_nuhas_slow.ogg
+voc_v18_sch_sandan,vocab_B1,سَنْدَانٌ,sandānun,Amboss,assets/audio/voice/voc_v18_sch_sandan.ogg,assets/audio/voice/voc_v18_sch_sandan_slow.ogg
+voc_v18_sch_mawqid,vocab_B1,مَوْقِدٌ,mawqidun,Feuerstelle / Esse,assets/audio/voice/voc_v18_sch_mawqid.ogg,assets/audio/voice/voc_v18_sch_mawqid_slow.ogg
+voc_v18_sch_sharara,vocab_B1,شَرَارَةٌ,šarāratun,Funke,assets/audio/voice/voc_v18_sch_sharara.ogg,assets/audio/voice/voc_v18_sch_sharara_slow.ogg
+voc_v18_sch_zakhrafa,vocab_B2,زَخْرَفَةٌ,zaḫrafatun,Ornament / Arabeske,assets/audio/voice/voc_v18_sch_zakhrafa.ogg,assets/audio/voice/voc_v18_sch_zakhrafa_slow.ogg
+voc_v18_sch_madin,vocab_B1,مَعْدِنٌ,maʿdinun,Metall / Mineral,assets/audio/voice/voc_v18_sch_madin.ogg,assets/audio/voice/voc_v18_sch_madin_slow.ogg
+voc_v18_sch_fidda,vocab_A2,فِضَّةٌ,fiḍḍatun,Silber,assets/audio/voice/voc_v18_sch_fidda.ogg,assets/audio/voice/voc_v18_sch_fidda_slow.ogg
+voc_v18_sch_azmil,vocab_B2,إِزْمِيلٌ,izmīlun,Meissel / Gravierstichel,assets/audio/voice/voc_v18_sch_azmil.ogg,assets/audio/voice/voc_v18_sch_azmil_slow.ogg
+voc_v18_sch_itqan,vocab_B2,إِتْقَانٌ,itqānun,Meisterschaft / Praezision,assets/audio/voice/voc_v18_sch_itqan.ogg,assets/audio/voice/voc_v18_sch_itqan_slow.ogg
+voc_v18_sch_sabr,vocab_A2,صَبْرٌ,ṣabrun,Geduld / Ausdauer,assets/audio/voice/voc_v18_sch_sabr.ogg,assets/audio/voice/voc_v18_sch_sabr_slow.ogg
+voc_v18_sch_lami,vocab_A2,لَامِعٌ,lāmiʿun,glaenzend / poliert,assets/audio/voice/voc_v18_sch_lami.ogg,assets/audio/voice/voc_v18_sch_lami_slow.ogg
+voc_v18_sch_harara,vocab_B1,حَرَارَةٌ,ḥarāratun,Hitze / Waerme,assets/audio/voice/voc_v18_sch_harara.ogg,assets/audio/voice/voc_v18_sch_harara_slow.ogg
+voc_v18_sch_qalib,vocab_B2,قَالَبٌ,qālabun,Gussform / Muster,assets/audio/voice/voc_v18_sch_qalib.ogg,assets/audio/voice/voc_v18_sch_qalib_slow.ogg
+voc_v18_sch_tuhfa,vocab_B2,تُحْفَةٌ,tuḥfatun,Kunstwerk / Meisterstueck,assets/audio/voice/voc_v18_sch_tuhfa.ogg,assets/audio/voice/voc_v18_sch_tuhfa_slow.ogg
+voc_v18_sch_sanaa,vocab_A2,صَنَعَ,ṣanaʿa,herstellen / anfertigen,assets/audio/voice/voc_v18_sch_sanaa.ogg,assets/audio/voice/voc_v18_sch_sanaa_slow.ogg
+voc_v18_uni_munazara,vocab_B2,مُنَاظَرَةٌ,munāẓaratun,Debatte / Disputation,assets/audio/voice/voc_v18_uni_munazara.ogg,assets/audio/voice/voc_v18_uni_munazara_slow.ogg
+voc_v18_uni_hujja,vocab_B2,حُجَّةٌ,ḥuǧǧatun,Argument / Beweisgrund,assets/audio/voice/voc_v18_uni_hujja.ogg,assets/audio/voice/voc_v18_uni_hujja_slow.ogg
+voc_v18_uni_burhan,vocab_B2,بُرْهَانٌ,burhānun,Beweis,assets/audio/voice/voc_v18_uni_burhan.ogg,assets/audio/voice/voc_v18_uni_burhan_slow.ogg
+voc_v18_uni_makhtuta,vocab_B2,مَخْطُوطَةٌ,maḫṭūṭatun,Handschrift / Manuskript,assets/audio/voice/voc_v18_uni_makhtuta.ogg,assets/audio/voice/voc_v18_uni_makhtuta_slow.ogg
+voc_v18_uni_muhadara,vocab_B1,مُحَاضَرَةٌ,muḥāḍaratun,Vorlesung / Vortrag,assets/audio/voice/voc_v18_uni_muhadara.ogg,assets/audio/voice/voc_v18_uni_muhadara_slow.ogg
+voc_v18_uni_mantiq,vocab_B2,مَنْطِقٌ,manṭiqun,Logik,assets/audio/voice/voc_v18_uni_mantiq.ogg,assets/audio/voice/voc_v18_uni_mantiq_slow.ogg
+voc_v18_uni_tarjama,vocab_B1,تَرْجَمَةٌ,tarǧamatun,Uebersetzung,assets/audio/voice/voc_v18_uni_tarjama.ogg,assets/audio/voice/voc_v18_uni_tarjama_slow.ogg
+voc_v18_uni_falsafa,vocab_B2,فَلْسَفَةٌ,falsafatun,Philosophie,assets/audio/voice/voc_v18_uni_falsafa.ogg,assets/audio/voice/voc_v18_uni_falsafa_slow.ogg
+voc_v18_uni_riyadiyyat,vocab_B1,رِيَاضِيَّاتٌ,riyāḍiyyātun,Mathematik,assets/audio/voice/voc_v18_uni_riyadiyyat.ogg,assets/audio/voice/voc_v18_uni_riyadiyyat_slow.ogg
+voc_v18_uni_nahw,vocab_B2,نَحْوٌ,naḥwun,Grammatik / Syntax,assets/audio/voice/voc_v18_uni_nahw.ogg,assets/audio/voice/voc_v18_uni_nahw_slow.ogg
+voc_v18_uni_sarf,vocab_B2,صَرْفٌ,ṣarfun,Morphologie / Wortbildung,assets/audio/voice/voc_v18_uni_sarf.ogg,assets/audio/voice/voc_v18_uni_sarf_slow.ogg
+voc_v18_uni_lianna,vocab_B1,لِأَنَّ,li-anna,weil / denn,assets/audio/voice/voc_v18_uni_lianna.ogg,assets/audio/voice/voc_v18_uni_lianna_slow.ogg
+voc_v18_uni_raghma,vocab_B2,رَغْمَ,raġma,trotz / obwohl,assets/audio/voice/voc_v18_uni_raghma.ogg,assets/audio/voice/voc_v18_uni_raghma_slow.ogg
+voc_v18_uni_tahlil,vocab_B2,تَحْلِيلٌ,taḥlīlun,Analyse / Untersuchung,assets/audio/voice/voc_v18_uni_tahlil.ogg,assets/audio/voice/voc_v18_uni_tahlil_slow.ogg
+voc_v18_uni_istintaj,vocab_C1,اِسْتِنْتَاجٌ,istintāǧun,Schlussfolgerung / Fazit,assets/audio/voice/voc_v18_uni_istintaj.ogg,assets/audio/voice/voc_v18_uni_istintaj_slow.ogg
+voc_v18_schl_sada,vocab_B1,صَدًى,ṣadan,Echo / Widerhall,assets/audio/voice/voc_v18_schl_sada.ogg,assets/audio/voice/voc_v18_schl_sada_slow.ogg
+voc_v18_schl_sakhr,vocab_A2,صَخْرٌ,ṣaḫrun,Fels / Gestein,assets/audio/voice/voc_v18_schl_sakhr.ogg,assets/audio/voice/voc_v18_schl_sakhr_slow.ogg
+voc_v18_schl_madiq,vocab_B2,مَضِيقٌ,maḍīqun,Engpass / Felsschlucht,assets/audio/voice/voc_v18_schl_madiq.ogg,assets/audio/voice/voc_v18_schl_madiq_slow.ogg
+voc_v18_schl_athar,vocab_B1,أَثَرٌ,aṯarun,Spur / Denkmal / Altertum,assets/audio/voice/voc_v18_schl_athar.ogg,assets/audio/voice/voc_v18_schl_athar_slow.ogg
+voc_v18_schl_hadara,vocab_B2,حَضَارَةٌ,ḥaḍāratun,Zivilisation / Hochkultur,assets/audio/voice/voc_v18_schl_hadara.ogg,assets/audio/voice/voc_v18_schl_hadara_slow.ogg
+voc_v18_schl_amud,vocab_B1,عَمُودٌ,ʿamūdun,Saeule / Pfeiler,assets/audio/voice/voc_v18_schl_amud.ogg,assets/audio/voice/voc_v18_schl_amud_slow.ogg
+voc_v18_schl_khazna,vocab_B1,خَزْنَةٌ,ḫaznatun,Schatzkammer,assets/audio/voice/voc_v18_schl_khazna.ogg,assets/audio/voice/voc_v18_schl_khazna_slow.ogg
+voc_v18_schl_istima,vocab_B1,اِسْتِمَاعٌ,istimāʿun,Hoerverstaendnis / Zuhoeren,assets/audio/voice/voc_v18_schl_istima.ogg,assets/audio/voice/voc_v18_schl_istima_slow.ogg
+voc_v18_schl_sawt,vocab_A1,صَوْتٌ,ṣawtun,Stimme / Klang / Laut,assets/audio/voice/voc_v18_schl_sawt.ogg,assets/audio/voice/voc_v18_schl_sawt_slow.ogg
+voc_v18_schl_kahf,vocab_B1,كَهْفٌ,kahfun,Hoehle / Grotte,assets/audio/voice/voc_v18_schl_kahf.ogg,assets/audio/voice/voc_v18_schl_kahf_slow.ogg
+voc_v18_schl_ramz,vocab_B2,رَمْزٌ,ramzun,Symbol / Zeichen,assets/audio/voice/voc_v18_schl_ramz.ogg,assets/audio/voice/voc_v18_schl_ramz_slow.ogg
+voc_v18_schl_maabid,vocab_B2,مَعْبَدٌ,maʿbadun,Tempel / Heiligtum,assets/audio/voice/voc_v18_schl_maabid.ogg,assets/audio/voice/voc_v18_schl_maabid_slow.ogg
+voc_v18_schl_qarn,vocab_B1,قَرْنٌ,qarnun,Jahrhundert,assets/audio/voice/voc_v18_schl_qarn.ogg,assets/audio/voice/voc_v18_schl_qarn_slow.ogg
+voc_v18_schl_turath,vocab_B2,تُرَاثٌ,turāṯun,Kulturerbe / Vermachtnis,assets/audio/voice/voc_v18_schl_turath.ogg,assets/audio/voice/voc_v18_schl_turath_slow.ogg
+voc_v18_schl_ansata,vocab_B2,أَنْصَتَ,anṣata,aufmerksam lauschen,assets/audio/voice/voc_v18_schl_ansata.ogg,assets/audio/voice/voc_v18_schl_ansata_slow.ogg
+voc_v18_him_jisr,vocab_A2,جِسْرٌ,ǧisrun,Bruecke,assets/audio/voice/voc_v18_him_jisr.ogg,assets/audio/voice/voc_v18_him_jisr_slow.ogg
+voc_v18_him_jumla,vocab_A2,جُمْلَةٌ,ǧumlatun,Satz,assets/audio/voice/voc_v18_him_jumla.ogg,assets/audio/voice/voc_v18_him_jumla_slow.ogg
+voc_v18_him_fail,vocab_B2,فَاعِلٌ,fāʿilun,Subjekt (im Verbalsatz),assets/audio/voice/voc_v18_him_fail.ogg,assets/audio/voice/voc_v18_him_fail_slow.ogg
+voc_v18_him_fial,vocab_B1,فِعْلٌ,fiʿlun,Verb / Handlung,assets/audio/voice/voc_v18_him_fial.ogg,assets/audio/voice/voc_v18_him_fial_slow.ogg
+voc_v18_him_idafa,vocab_B2,إِضَافَةٌ,iḍāfatun,Genitivverbindung (Idafa),assets/audio/voice/voc_v18_him_idafa.ogg,assets/audio/voice/voc_v18_him_idafa_slow.ogg
+voc_v18_him_salam,vocab_A1,سَلَامٌ,salāmun,Frieden / Harmonie,assets/audio/voice/voc_v18_him_salam.ogg,assets/audio/voice/voc_v18_him_salam_slow.ogg
+voc_v18_him_hiwar,vocab_B1,حِوَارٌ,ḥiwārun,Dialog / Gespraech,assets/audio/voice/voc_v18_him_hiwar.ogg,assets/audio/voice/voc_v18_him_hiwar_slow.ogg
+voc_v18_him_ibda,vocab_B2,إِبْدَاعٌ,ibdāʿun,Kreativitaet / Schoepferkraft,assets/audio/voice/voc_v18_him_ibda.ogg,assets/audio/voice/voc_v18_him_ibda_slow.ogg
+voc_v18_him_irtifa,vocab_B2,اِرْتِفَاعٌ,irtifāʿun,Hoehe / Aufstieg,assets/audio/voice/voc_v18_him_irtifa.ogg,assets/audio/voice/voc_v18_him_irtifa_slow.ogg
+voc_v18_him_tawazun,vocab_B2,تَوَازُنٌ,tawāzunun,Gleichgewicht / Balance,assets/audio/voice/voc_v18_him_tawazun.ogg,assets/audio/voice/voc_v18_him_tawazun_slow.ogg
+voc_v18_him_thiqa,vocab_B1,ثِقَةٌ,ṯiqatun,Vertrauen / Selbstvertrauen,assets/audio/voice/voc_v18_him_thiqa.ogg,assets/audio/voice/voc_v18_him_thiqa_slow.ogg
+voc_v18_him_talaqa,vocab_C1,طَلَاقَةٌ,ṭalāqatun,Sprachfluss / Fluessigkeit,assets/audio/voice/voc_v18_him_talaqa.ogg,assets/audio/voice/voc_v18_him_talaqa_slow.ogg
+voc_v18_him_irada,vocab_B2,إِرَادَةٌ,irādatun,Wille / Entschlossenheit,assets/audio/voice/voc_v18_him_irada.ogg,assets/audio/voice/voc_v18_him_irada_slow.ogg
+voc_v18_him_injaz,vocab_C1,إِنْجَازٌ,inǧāzun,Errungenschaft / Leistung,assets/audio/voice/voc_v18_him_injaz.ogg,assets/audio/voice/voc_v18_him_injaz_slow.ogg
+voc_v18_him_abada,vocab_C1,إِلْهَامٌ,ilhāmun,Inspiration / Eingebung,assets/audio/voice/voc_v18_him_abada.ogg,assets/audio/voice/voc_v18_him_abada_slow.ogg
 dlg_karim_1,dialogue_dlg_karim_intro,السَّلَامُ عَلَيْكُمْ! مَرْحَبًا بِكَ فِي مَدِينَةِ الحُرُوفِ.,as-salāmu ʿalaykum! marḥaban bika fī madīnati l-ḥurūf.,Friede sei mit euch! Willkommen in der Stadt der Buchstaben.,assets/audio/voice/dlg_karim_1.ogg,assets/audio/voice/dlg_karim_1_slow.ogg
 dlg_karim_2,dialogue_dlg_karim_intro,انْظُرْ إِلَى البَابِ الكَبِيرِ. حُرُوفُهُ مَفْقُودَةٌ! هَلْ تَعْرِفُ كَلِمَةَ 'Tor' بِالعَرَبِيَّةِ؟,unẓur ilā l-bābi l-kabīr. ḥurūfuhu mafqūda! hal taʿrifu kalimata 'Tor' bi-l-ʿarabiyya?,Schau auf das grosse Tor. Seine Buchstaben sind verschwunden! Kennst du das Wort fuer 'Tor' auf Arabisch?,assets/audio/voice/dlg_karim_2.ogg,assets/audio/voice/dlg_karim_2_slow.ogg
 dlg_karim_3,dialogue_dlg_karim_intro,مُمْتَازٌ! ابْحَثْ عَنِ الحُرُوفِ فِي أَحْيَاءِ المَدِينَةِ ثُمَّ افْتَحِ البَابَ.,mumtāzun! ibḥaṯ ʿani l-ḥurūfi fī aḥyāʾi l-madīnati ṯumma ftaḥi l-bāb.,Ausgezeichnet! Suche die Buchstaben in den Vierteln der Stadt und oeffne dann das Tor.,assets/audio/voice/dlg_karim_3.ogg,assets/audio/voice/dlg_karim_3_slow.ogg
@@ -647,6 +797,31 @@ dlg_v16_khalid_1,dialogue_dlg_khalid_canyon,مَرْحَبًا فِي وَادِ
 dlg_v16_khalid_2,dialogue_dlg_khalid_canyon,عَظِيمٌ! التَّارِيخُ يَحْيَا حِينَ نَفْهَمُ لُغَةَ النُّقُوشِ.,ʿaẓīmun! at-tārīḫu yaḥyā ḥīna nafhamu luġata n-nuqūš.,"Grossartig! Geschichte wird lebendig, wenn wir die Sprache der Inschriften verstehen.",assets/audio/voice/dlg_v16_khalid_2.ogg,assets/audio/voice/dlg_v16_khalid_2_slow.ogg
 dlg_v16_sulayman_1,dialogue_dlg_sulayman_skybridge,مَرْحَبًا فَوْقَ جِسْرِ السَّحَابِ! بَعْدَ ثَمَانِيَ عَشْرَةَ مِنْطَقَةً: مَا أَعْمَقُ مَعْنًى لِتَعَلُّمِ لُغَةٍ جَدِيدَةٍ؟,marḥaban fawqa ǧisri s-saḥāb! baʿda ṯamāniya ʿašrata minṭaqatan: mā aʿmaqu maʿnan li-taʿallumi luġatin ǧadīda?,"Willkommen auf der Himmelsbruecke! Nach achtzehn Regionen: Was ist der tiefste Sinn, eine neue Sprache zu lernen?",assets/audio/voice/dlg_v16_sulayman_1.ogg,assets/audio/voice/dlg_v16_sulayman_1_slow.ogg
 dlg_v16_sulayman_2,dialogue_dlg_sulayman_skybridge,مَبْرُوكٌ يَا سَفِيرَ اللُّغَةِ العَرَبِيَّةِ! رُؤْيَتُكَ تَتَّسِعُ إِلَى مَا وَرَاءَ السَّحَابِ.,mabrūkun yā safīra l-luġati l-ʿarabiyya! ruʾyatuka tattasiʿu ilā mā warāʾa s-saḥāb.,"Herzlichen Glueckwunsch, Botschafter der arabischen Sprache! Dein Weitblick reicht ueber die Wolken hinaus.",assets/audio/voice/dlg_v16_sulayman_2.ogg,assets/audio/voice/dlg_v16_sulayman_2_slow.ogg
+dlg_v18_kar_1,dialogue_dlg_story_karawanserei_arc,مَسَاءُ الخَيْرِ يَا مُسَافِرُ! نَسْتَعِدُّ لِلِانْطِلَاقِ عِنْدَ الفَجْرِ، وَلٰكِنَّ قَائِمَةَ القَافِلَةِ ضَاعَتْ! هَلْ تُسَاعِدُنِي؟,"masāʾu l-ḫayri yā musāfir! nastaʿiddu li-l-inṭilāqi ʿinda l-faǧr, wa-lākinna qāʾimata l-qāfilati ḍāʿat! hal tusāʿidunī?","Guten Abend, Reisender! Wir bereiten uns auf den Aufbruch bei Daemmerung vor, aber die Karawanenliste ist verloren! Hilfst du mir?",assets/audio/voice/dlg_v18_kar_1.ogg,assets/audio/voice/dlg_v18_kar_1_slow.ogg
+dlg_v18_kar_2,dialogue_dlg_story_karawanserei_arc,شُكْرًا! فَحَصْتُ الصَّنَادِيقَ عِنْدَ النَّافُورَةِ. مَاذَا يَحْمِلُ الجَمَلُ الأَوَّلُ إِلَى دُكَّانِ العَطَّارِ؟,šukran! faḥaṣtu ṣ-ṣanādīqa ʿinda n-nāfūra. māḏā yaḥmilu l-ǧamalu l-awwalu ilā dukkāni l-ʿaṭṭār?,Danke! Ich habe die Kisten am Brunnen geprueft. Was traegt das erste Kamel zur Gewuerz-Apotheke?,assets/audio/voice/dlg_v18_kar_2.ogg,assets/audio/voice/dlg_v18_kar_2_slow.ogg
+dlg_v18_kar_3,dialogue_dlg_story_karawanserei_arc,مُمْتَازٌ! وَمَاذَا نَحْتَاجُ كَزَادٍ لِلمُسَافِرِينَ عَبْرَ الصَّحْرَاءِ؟,mumtāz! wa-māḏā naḥtāǧu ka-zādin li-l-musāfirīna ʿabra ṣ-ṣaḥrāʾ?,Ausgezeichnet! Und was brauchen wir als Proviant fuer die Reisenden durch die Wueste?,assets/audio/voice/dlg_v18_kar_3.ogg,assets/audio/voice/dlg_v18_kar_3_slow.ogg
+dlg_v18_kar_4,dialogue_dlg_story_karawanserei_arc,اُنْظُرْ! وَجَدْتُ القَائِمَةَ تَحْتَ السَّرْجِ! هَلْ نَتَّجِهُ غَدًا إِلَى الجَنُوبِ أَمْ إِلَى الشَّرْقِ؟,unẓur! waǧadtu l-qāʾimata taḥta s-sarǧ! hal nattaǧihu ġadan ilā l-ǧanūbi am ilā š-šarq?,Schau! Ich habe die Liste unter dem Sattel gefunden! Ziehen wir morgen nach Sueden oder nach Osten?,assets/audio/voice/dlg_v18_kar_4.ogg,assets/audio/voice/dlg_v18_kar_4_slow.ogg
+dlg_v18_kar_5,dialogue_dlg_story_karawanserei_arc,بَارَكَ اللهُ فِيكَ يَا رَفِيقِي! القَافِلَةُ جَاهِزَةٌ لِلِانْطِلَاقِ، وَسَأُخْبِرُ كُلَّ التُّجَّارِ عَنْ مَهَارَتِكَ فِي العَرَبِيَّةِ.,"bāraka llāhu fīka yā rafīqī! al-qāfilatu ǧāhizatun li-l-inṭilāq, wa-sa-uḫbiru kulla t-tuǧǧāri ʿan mahāratika fī l-ʿarabiyya.","Segen ueber dich, mein Gefaehrte! Die Karawane ist bereit zum Aufbruch, und ich erzaehle allen Haendlern von deinem Koennen im Arabischen.",assets/audio/voice/dlg_v18_kar_5.ogg,assets/audio/voice/dlg_v18_kar_5_slow.ogg
+dlg_v18_ber_1,dialogue_dlg_story_bergdorf_arc,أَهْلًا بِكَ فِي القَرْيَةِ الجَبَلِيَّةِ! اُنْظُرْ تَحْتَ الشُّرْفَةِ: كَيْفَ الطَّقْسُ اليَوْمَ؟,ahlan bika fī l-qaryati l-ǧabaliyya! unẓur taḥta š-šurfa: kayfa ṭ-ṭaqsu l-yawm?,Willkommen im Bergdorf! Schau unter die Terrasse: Wie ist das Wetter heute?,assets/audio/voice/dlg_v18_ber_1.ogg,assets/audio/voice/dlg_v18_ber_1_slow.ogg
+dlg_v18_ber_2,dialogue_dlg_story_bergdorf_arc,صَحِيحٌ! وَأَيْنَ تَقَعُ قِمَّةُ الجَبَلِ بِالنِّسْبَةِ إِلَى الوَادِي؟,ṣaḥīḥ! wa-ayna taqaʿu qimmatu l-ǧabali bi-n-nisbati ilā l-wādī?,Richtig! Und wo liegt der Berggipfel im Verhaeltnis zum Tal?,assets/audio/voice/dlg_v18_ber_2.ogg,assets/audio/voice/dlg_v18_ber_2_slow.ogg
+dlg_v18_ber_3,dialogue_dlg_story_bergdorf_arc,فِي أَيِّ فَصْلٍ تُغَطِّي الثُّلُوجُ المَمَرَّ الجَبَلِيَّ؟,fī ayyi faṣlin tuġaṭṭī ṯ-ṯulūǧu l-mamarra l-ǧabaliyy?,In welcher Jahreszeit bedeckt Schnee den Bergpass?,assets/audio/voice/dlg_v18_ber_3.ogg,assets/audio/voice/dlg_v18_ber_3_slow.ogg
+dlg_v18_ber_4,dialogue_dlg_story_bergdorf_arc,شُكْرًا لِزِيَارَتِكَ! هَلْ تُرِيدُ الشُّرْبَ مِنْ مَاءِ النَّبْعِ العَذْبِ قَبْلَ أَنْ تَنْزِلَ المَمَرَّ؟,šukran li-ziyāratik! hal turīdu š-šurba min māʾi n-nabʿi l-ʿaḏbi qabla an tanzila l-mamarr?,"Danke fuer deinen Besuch! Moechtest du vom suessen Quellwasser trinken, bevor du den Pfad hinabsteigst?",assets/audio/voice/dlg_v18_ber_4.ogg,assets/audio/voice/dlg_v18_ber_4_slow.ogg
+dlg_v18_ber_5,dialogue_dlg_story_bergdorf_arc,رَافَقَتْكَ السَّلَامَةُ! صَوْتُ النَّايِ سَيُودِّعُكَ حَتَّى تَصِلَ إِلَى السَّاحِلِ.,rāfaqatka s-salāma! ṣawtu n-nāyi sa-yuwaddiʿuka ḥattā taṣila ilā s-sāḥil.,"Gute Reise (Sicherheit begleite dich)! Der Klang der Floete wird dich verabschieden, bis du die Kueste erreichst.",assets/audio/voice/dlg_v18_ber_5.ogg,assets/audio/voice/dlg_v18_ber_5_slow.ogg
+dlg_v18_sal_1,dialogue_dlg_story_salzsee_arc,أَنْصِتْ إِلَى السُّكُونِ هُنَا! فِي مِرْآةِ البُحَيْرَةِ كُلُّ شَيْءٍ لَهُ ضِدٌّ. مَا ضِدُّ النُّورِ؟,anṣit ilā s-sukūni hunā! fī mirʾāti l-buḥayrati kullu šayʾin lahu ḍidd. mā ḍiddu n-nūr?,Lausche der Stille hier! Im Spiegel des Sees hat alles ein Gegenteil. Was ist das Gegenteil von Licht?,assets/audio/voice/dlg_v18_sal_1.ogg,assets/audio/voice/dlg_v18_sal_1_slow.ogg
+dlg_v18_sal_2,dialogue_dlg_story_salzsee_arc,أَحْسَنْتَ! مَاءُ البُحَيْرَةِ مَالِحٌ جِدًّا. كَيْفَ نَصِفُ مَاءَ الوَاحَةِ بِالعَكْسِ؟,aḥsanta! māʾu l-buḥayrati māliḥun ǧiddan. kayfa naṣifu māʾa l-wāḥati bi-l-ʿaks?,Gut gemacht! Das Seewasser ist sehr salzig. Wie beschreiben wir im Gegenteil das Oasenwasser?,assets/audio/voice/dlg_v18_sal_2.ogg,assets/audio/voice/dlg_v18_sal_2_slow.ogg
+dlg_v18_sal_3,dialogue_dlg_story_salzsee_arc,وَعِنْدَمَا تَنْزِلُ الشَّمْسُ خَلْفَ الأُفُقِ، هَلْ هَذَا شُرُوقٌ أَمْ غُرُوبٌ؟,"wa-ʿindamā tanzilu š-šamsu ḫalfa l-ufuq, hal hāḏā šurūqun am ġurūb?","Und wenn die Sonne hinter dem Horizont sinkt, ist das Sonnenaufgang oder Sonnenuntergang?",assets/audio/voice/dlg_v18_sal_3.ogg,assets/audio/voice/dlg_v18_sal_3_slow.ogg
+dlg_v18_sal_4,dialogue_dlg_story_salzsee_arc,لِمَاذَا تَبْدُو النُّجُومُ تَحْتَ أَقْدَامِنَا عَلَى السَّطْحِ؟,limāḏā tabdū n-nuǧūmu taḥta aqdāminā ʿalā s-saṭḥ?,Warum scheinen die Sterne unter unseren Fuessen auf der Oberflaeche zu liegen?,assets/audio/voice/dlg_v18_sal_4.ogg,assets/audio/voice/dlg_v18_sal_4_slow.ogg
+dlg_v18_sal_5,dialogue_dlg_story_salzsee_arc,أَنْتَ تَرَى مَا وَرَاءَ الظَّاهِرِ! خُذْ هَذِهِ البَلُّورَةَ تِذْكَارًا مِنَ البُحَيْرَةِ المَالِحَةِ.,anta tarā mā warāʾa ẓ-ẓāhir! ḫuḏ hāḏihi l-ballūrata tiḏkāran mina l-buḥayrati l-māliḥa.,Du siehst hinter den Schein! Nimm diesen Kristall als Andenken vom Salzsee.,assets/audio/voice/dlg_v18_sal_5.ogg,assets/audio/voice/dlg_v18_sal_5_slow.ogg
+dlg_v18_uni_1,dialogue_dlg_story_universitaet_arc,أَهْلًا بِالبَاحِثِ الجَدِيدِ فِي قَاعَةِ المُنَاظَرَةِ! عَلَى مَاذَا يَقُومُ البَحْثُ العِلْمِيُّ الصَّحِيحُ؟,ahlan bi-l-bāḥiṯi l-ǧadīdi fī qāʿati l-munāẓara! ʿalā māḏā yaqūmu l-baḥṯu l-ʿilmiyyu ṣ-ṣaḥīḥ?,"Willkommen, neuer Forscher, im Disputationssaal! Worauf beruht echte wissenschaftliche Forschung?",assets/audio/voice/dlg_v18_uni_1.ogg,assets/audio/voice/dlg_v18_uni_1_slow.ogg
+dlg_v18_uni_2,dialogue_dlg_story_universitaet_arc,جَيِّدٌ! وَمَا الفَرْقُ بَيْنَ عِلْمِ النَّحْوِ وَعِلْمِ الصَّرْفِ فِي العَرَبِيَّةِ؟,ǧayyid! wa-mā l-farqu bayna ʿilmi n-naḥwi wa-ʿilmi ṣ-ṣarfi fī l-ʿarabiyya?,Gut! Und was ist der Unterschied zwischen Nahw (Syntax) und Sarf (Morphologie) im Arabischen?,assets/audio/voice/dlg_v18_uni_2.ogg,assets/audio/voice/dlg_v18_uni_2_slow.ogg
+dlg_v18_uni_3,dialogue_dlg_story_universitaet_arc,كَيْفَ أَسْهَمَتِ التَّرْجَمَةُ فِي تَطَوُّرِ العُلُومِ فِي القُرُونِ الوُسْطَى؟,kayfa ashamati t-tarǧamatu fī taṭawwuri l-ʿulūmi fī l-qurūni l-wusṭā?,Wie trug die Uebersetzung zur Entwicklung der Wissenschaften im Mittelalter bei?,assets/audio/voice/dlg_v18_uni_3.ogg,assets/audio/voice/dlg_v18_uni_3_slow.ogg
+dlg_v18_uni_4,dialogue_dlg_story_universitaet_arc,سُؤَالٌ أَخِيرٌ: مَا الِاسْتِنْتَاجُ الَّذِي تَصِلُ إِلَيْهِ بَعْدَ هَذَا التَّحْلِيلِ؟,suʾālun aḫīr: mā l-istintāǧu llaḏī taṣilu ilayhi baʿda hāḏā t-taḥlīl?,Eine letzte Frage: Zu welcher Schlussfolgerung gelangst du nach dieser Analyse?,assets/audio/voice/dlg_v18_uni_4.ogg,assets/audio/voice/dlg_v18_uni_4_slow.ogg
+dlg_v18_uni_5,dialogue_dlg_story_universitaet_arc,تَسْتَحِقُّ شَهَادَةَ المُنَاظَرَةِ بِامْتِيَازٍ! المِسْرَاجُ العِلْمِيُّ يُضِيءُ طَرِيقَكَ إِلَى قِمَّةِ أَرَابِيَا.,tastaḥiqqu šahādata l-munāẓarati bi-mtiyāz! al-misrāǧu l-ʿilmiyyu yuḍīʾu ṭarīqaka ilā qimmati arābiyā.,Du verdienst das Disputations-Diplom mit Auszeichnung! Das Licht der Wissenschaft erhellt deinen Weg zum Gipfel Arabias.,assets/audio/voice/dlg_v18_uni_5.ogg,assets/audio/voice/dlg_v18_uni_5_slow.ogg
+dlg_v18_him_1,dialogue_dlg_story_himmelsbruecke_arc,مَرْحَبًا بِكَ فَوْقَ السَّحَابِ! لَقَدْ عَبَرْتَ ثَمَانِيَ عَشْرَةَ مَدِينَةً. مَا الَّذِي جَمَعَ كُلَّ هَذِهِ الرِّحْلَةِ؟,marḥaban bika fawqa s-saḥāb! laqad ʿabarta ṯamāniya ʿašrata madīna. mā llaḏī ǧamaʿa kulla hāḏihi r-riḥla?,Willkommen ueber den Wolken! Du hast achtzehn Staedte durchquert. Was hat diese ganze Reise verbunden?,assets/audio/voice/dlg_v18_him_1.ogg,assets/audio/voice/dlg_v18_him_1_slow.ogg
+dlg_v18_him_2,dialogue_dlg_story_himmelsbruecke_arc,صَدَقْتَ! أَخْبِرْنِي: كَيْفَ تَبْدَأُ الجُمْلَةُ الفِعْلِيَّةُ فِي الفُصْحَى؟,ṣadaqta! aḫbirnī: kayfa tabdaʾu l-ǧumlatu l-fiʿliyyatu fī l-fuṣḥā?,Du hast recht! Sag mir: Wie beginnt der Verbalsatz im Hocharabischen?,assets/audio/voice/dlg_v18_him_2.ogg,assets/audio/voice/dlg_v18_him_2_slow.ogg
+dlg_v18_him_3,dialogue_dlg_story_himmelsbruecke_arc,وَمَا سِرُّ الوُصُولِ إِلَى الطَّلَاقَةِ وَالثِّقَةِ فِي التَّحَدُّثِ؟,wa-mā sirru l-wuṣūli ilā ṭ-ṭalāqati wa-ṯ-ṯiqati fī t-taḥadduṯ?,"Und was ist das Geheimnis, um Sprachfluss und Selbstvertrauen beim Sprechen zu erreichen?",assets/audio/voice/dlg_v18_him_3.ogg,assets/audio/voice/dlg_v18_him_3_slow.ogg
+dlg_v18_him_4,dialogue_dlg_story_himmelsbruecke_arc,اِخْتَرْ شِعَارَكَ الأَخِيرَ لِنَنْقُشَهُ عَلَى بَوَّابَةِ جِسْرِ السَّمَاءِ:,iḫtar šiʿāraka l-aḫīra li-nanqušahu ʿalā bawwābati ǧisri s-samāʾ:,"Waehle deinen letzten Wahlspruch, damit wir ihn ins Tor der Himmelsbruecke gravieren:",assets/audio/voice/dlg_v18_him_4.ogg,assets/audio/voice/dlg_v18_him_4_slow.ogg
+dlg_v18_him_5,dialogue_dlg_story_himmelsbruecke_arc,هَنِيئًا لَكَ هَذَا الإِنْجَازُ العَظِيمُ! أَصْبَحْتَ سَفِيرَ اللُّغَةِ العَرَبِيَّةِ فِي أَرَابِيَا وَالعَالَمِ.,hanīʾan laka hāḏā l-inǧāzu l-ʿaẓīm! aṣbaḥta safīra l-luġati l-ʿarabiyyati fī arābiyā wa-l-ʿālam.,Herzlichen Glueckwunsch zu dieser grossen Leistung! Du bist Botschafter der arabischen Sprache in Arabia und der Welt geworden.,assets/audio/voice/dlg_v18_him_5.ogg,assets/audio/voice/dlg_v18_him_5_slow.ogg
 rec_mint_tea_s1,recipe_A2,اِغْلِ المَاءَ,,Arabischer Minztee: Koche das Wasser auf,assets/audio/voice/rec_mint_tea_s1.ogg,assets/audio/voice/rec_mint_tea_s1_slow.ogg
 rec_mint_tea_s2,recipe_A2,أَضِفِ الشَّايَ وَالنَّعْنَاعَ,,Arabischer Minztee: Fuege Tee und Minze hinzu,assets/audio/voice/rec_mint_tea_s2.ogg,assets/audio/voice/rec_mint_tea_s2_slow.ogg
 rec_mint_tea_s3,recipe_A2,أَضِفْ قَلِيلًا مِنَ العَسَلِ أَوِ السُّكَّرِ,,Arabischer Minztee: Fuege ein wenig Honig oder Zucker hinzu,assets/audio/voice/rec_mint_tea_s3.ogg,assets/audio/voice/rec_mint_tea_s3_slow.ogg

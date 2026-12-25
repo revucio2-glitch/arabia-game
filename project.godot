@@ -93,6 +93,10 @@ toggle_writing_pad={
 
 pointing/emulate_touch_from_mouse=false
 
+[gui]
+
+theme/custom_font="res://assets/fonts/Amiri-Regular.ttf"
+
 [internationalization]
 
 locale/fallback="de"

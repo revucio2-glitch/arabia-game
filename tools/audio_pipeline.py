@@ -206,9 +206,90 @@ def batch_convert_raw_recordings(raw_dir: Path, project_root: Path) -> int:
     return converted
 
 
+def generate_offline_arabic_voice_pack(project_root: Path, max_words: int = 160) -> tuple[Path, int]:
+    """Erzeugt kompakte Offline-Arabisch-Sprachclips (28 Buchstaben + Top-Basiswoerter + Echo-Phrasen) als MP3."""
+    if shutil.which("espeak-ng") is None or shutil.which("ffmpeg") is None:
+        raise RuntimeError("espeak-ng und ffmpeg werden fuer --generate-voice benoetigt.")
+
+    bundle_path = project_root / "data" / "generated" / "content_bundle.json"
+    bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
+    out_dir = project_root / "web_preview" / "audio"
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    targets: list[tuple[str, str, str]] = []  # (clip_id, speak_text, key_ar)
+    seen_clip_ids: set[str] = set()
+
+    def add_target(clip_id: str, speak_text: str, key_ar: str) -> None:
+        if not clip_id or clip_id in seen_clip_ids or not speak_text.strip():
+            return
+        seen_clip_ids.add(clip_id)
+        targets.append((clip_id, speak_text.strip(), key_ar.strip()))
+
+    # 1) Alle 28 arabischen Buchstaben
+    for l in bundle.get("letters", []):
+        add_target(f"let_{l['id']}", l["name_ar"], l["name_ar"])
+        if l.get("example_word_ar"):
+            add_target(f"letex_{l['id']}", l["example_word_ar"], l["example_word_ar"])
+
+    # 2) Top-Basiswoerter priorisiert nach CEFR A0 -> A1 -> A2 -> B1 -> B2 -> C1
+    cefr_rank = {"A0": 0, "A1": 1, "A2": 2, "B1": 3, "B2": 4, "C1": 5}
+    vocab_sorted = sorted(
+        bundle.get("vocabulary", []),
+        key=lambda v: (cefr_rank.get(v.get("cefr", "C1"), 9), v.get("id", "")),
+    )
+    for v in vocab_sorted[:max_words]:
+        add_target(v["id"], v["arabic_vocalized"], v["arabic_vocalized"])
+
+    # 3) Echo-Hoerspiel-Phrasen fuer die Rote Felsschlucht
+    echo_phrases = [
+        ("echo_1", "السَّلَامُ عَلَيْكُمْ، أَنَا مُسَافِرٌ فِي أَرَابِيَا"),
+        ("echo_2", "أُرِيدُ مَاءً بَارِدًا وَشَايًا بِالنَّعْنَاعِ مِنْ فَضْلِكَ"),
+        ("echo_3", "أَيْنَ الطَّرِيقُ إِلَى الجَامِعَةِ القَدِيمَةِ؟"),
+        ("echo_4", "تُشْرِقُ الشَّمْسُ فَوْقَ الصُّخُورِ الحَمْرَاءِ فِي الصَّبَاحِ"),
+        ("echo_5", "لَا تُسَافِرْ وَحْدَكَ فِي الصَّحْرَاءِ بِلَا مَاءٍ"),
+        ("echo_6", "اللُّغَةُ العَرَبِيَّةُ جِسْرٌ بَيْنَ الثَّقَافَاتِ"),
+    ]
+    for cid, txt in echo_phrases:
+        add_target(cid, txt, txt)
+
+    manifest: dict[str, str] = {}
+    generated = 0
+    for clip_id, speak_text, key_ar in targets:
+        mp3_path = out_dir / f"{clip_id}.mp3"
+        if not mp3_path.is_file() or mp3_path.stat().st_size < 256:
+            p1 = subprocess.Popen(
+                ["espeak-ng", "-v", "ar", "-s", "130", "-p", "48", speak_text, "--stdout"],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
+            )
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-i", "pipe:0",
+                    "-ac", "1", "-ar", "22050", "-b:a", "20k",
+                    "-af", "highpass=f=90,lowpass=f=5500,volume=1.35",
+                    str(mp3_path),
+                ],
+                stdin=p1.stdout,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                check=True,
+            )
+            p1.wait(timeout=15)
+            generated += 1
+        rel = f"audio/{clip_id}.mp3"
+        manifest[clip_id] = rel
+        manifest[key_ar] = rel
+
+    manifest_path = out_dir / "manifest.json"
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    return manifest_path, len(targets)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="ARABIA Offline Audio-Pipeline")
     parser.add_argument("--convert-raw", type=Path, default=None, help="Ordner mit WAV/FLAC-Rohaufnahmen")
+    parser.add_argument("--generate-voice", action="store_true", help="Erzeugt Offline-Arabisch-MP3-Clips fuer Web-PWA")
+    parser.add_argument("--max-words", type=int, default=160, help="Anzahl Basiswoerter fuer --generate-voice")
     args = parser.parse_args()
 
     root = Path(__file__).resolve().parent.parent
@@ -217,6 +298,15 @@ def main() -> None:
     print(f"SFX erzeugt: {len(sfx_files)} Dateien in assets/audio/sfx/")
     print(f"Aufnahmeskript erzeugt: {csv_path.relative_to(root)} ({row_count} Sprach-Eintraege)")
 
+    if args.generate_voice:
+        mpath, total = generate_offline_arabic_voice_pack(root, max_words=args.max_words)
+        print(f"Offline-Arabisch-Audio bereit: {total} Clips -> {mpath.relative_to(root)}")
+    else:
+        audio_dir = root / "web_preview" / "audio"
+        if (audio_dir / "manifest.json").is_file():
+            mp3_count = len(list(audio_dir.glob("*.mp3")))
+            print(f"Offline-Arabisch-Audio vorhanden: {mp3_count} MP3-Clips in web_preview/audio/")
+
     if args.convert_raw is not None:
         n = batch_convert_raw_recordings(args.convert_raw, root)
         print(f"Konvertiert: {n} Rohaufnahmen -> assets/audio/voice/*.ogg (+ _slow.ogg)")
@@ -224,3 +314,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
