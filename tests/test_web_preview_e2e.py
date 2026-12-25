@@ -13,11 +13,10 @@ class TestWebEditionPlaywrightE2E(unittest.TestCase):
     def setUpClass(cls) -> None:
         assert WEB_INDEX.is_file(), "web_preview/index.html fehlt."
         cls.pw = sync_playwright().start()
-        cls.browser = cls.pw.chromium.launch(
-            executable_path="/usr/bin/google-chrome",
-            headless=True,
-            args=["--no-sandbox", "--disable-gpu"],
-        )
+        launch_kwargs = {"headless": True, "args": ["--no-sandbox", "--disable-gpu"]}
+        if Path("/usr/bin/google-chrome").is_file():
+            launch_kwargs["executable_path"] = "/usr/bin/google-chrome"
+        cls.browser = cls.pw.chromium.launch(**launch_kwargs)
 
     @classmethod
     def tearDownClass(cls) -> None:
@@ -507,6 +506,129 @@ class TestWebEditionPlaywrightE2E(unittest.TestCase):
             page.keyboard.press("Escape")
 
             self.assertEqual(errors, [], f"v1.6.1 Regression-Fehler (inkl. Offline-Pruefung): {errors}")
+        finally:
+            ctx.close()
+
+    def test_v170_adventure_minigames_sm2_connector_immersion_and_pwa(self) -> None:
+        # 0. PWA-Dateien vorhanden & gueltiges Manifest
+        web_dir = PROJECT_ROOT / "web_preview"
+        manifest = json.loads((web_dir / "manifest.webmanifest").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["display"], "standalone")
+        self.assertTrue((web_dir / "sw.js").is_file())
+        self.assertTrue((web_dir / "icons" / "icon-192.png").is_file())
+        self.assertTrue((web_dir / "icons" / "icon-512.png").is_file())
+
+        ctx, page, errors = self._new_page(1280, 800)
+        try:
+            # 1. Alle 30/30 Dialoge sind in den 18 Regionen verknuepft
+            dlg_cov = page.evaluate("""() => {
+                const wired = new Set(Object.values(REGIONS).flatMap(r => r.npcs || []));
+                return { total: DATA.dialogues.length, wired: wired.size };
+            }""")
+            self.assertEqual(dlg_cov["total"], 30)
+            self.assertEqual(dlg_cov["wired"], 30)
+
+            # 2. Abenteuer-Route sperrt Basar bis Stadt abgeschlossen ist und schaltet ihn dann frei
+            page.click("#btn-open-map")
+            page.click("#btn-map-adv")
+            self.assertTrue(page.evaluate("() => state.adventurePath"))
+            self.assertEqual(page.locator("button.map-go[data-rid='basar']").get_attribute("data-locked"), "1")
+            page.locator("button.map-go[data-rid='basar']").click()
+            self.assertEqual(page.evaluate("() => state.regionId"), "stadt")
+            page.keyboard.press("Escape")
+
+            # Stadt-Tor loesen -> schaltet Basar frei!
+            self._trigger_local_action(page, "Tor:")
+            for ch in ("ب", "ا", "ب"):
+                page.locator("#g-tiles button", has_text=ch).first.click()
+            page.click("#g-chk")
+            self.assertTrue(page.evaluate("() => isRegionUnlocked('basar')"))
+            # Wieder auf Freies Erkunden schalten fuer weitere Tests
+            page.click("#btn-open-map")
+            page.click("#btn-map-adv")
+            page.keyboard.press("Escape")
+
+            # 3. Begleiter-Falke Shahin: Lichtband & Sturzflug
+            page.click("#btn-falcon")
+            page.click("#fl-go")
+            self.assertGreater(page.evaluate("() => state.falcon.beamT"), 1.0)
+
+            # 4. 3 neue In-Scene-Minispiele: Apotheke (Rezept-Waage), Perlen-Insel (Perlentauchen), Schmiede (Kupfer-Gravur)
+            self._switch_region(page, "apotheke")
+            self._trigger_local_action(page, "Rezept-Waage")
+            page.locator("#ap-opts button", has_text="2× Safran").click()
+            page.locator("#ap-opts button", has_text="3× Minze").click()
+            page.locator("#ap-opts button", has_text="1× Honig").click()
+            self.assertTrue(page.evaluate("() => state.solvedMinigames.has('apothecary')"))
+            page.click("#ap-done")
+
+            self._switch_region(page, "insel")
+            self._trigger_local_action(page, "Perlentauchen")
+            for ans in ("لُؤْلُؤٌ", "مَرْجَانٌ", "قَارِبٌ"):
+                page.locator("#pe-opts button", has_text=ans).click()
+            self.assertTrue(page.evaluate("() => state.solvedMinigames.has('pearls')"))
+            page.click("#pe-done")
+
+            self._switch_region(page, "schmiede")
+            self._trigger_local_action(page, "Kupfer-Gravur")
+            for word in (("ن", "و", "ر"), ("ف", "ن"), ("ن", "ح", "ا", "س")):
+                for ch in word:
+                    page.locator("#en-tiles button", has_text=ch).first.click()
+                page.click("#en-chk")
+            self.assertTrue(page.evaluate("() => state.solvedMinigames.has('engraving')"))
+            page.click("#en-done")
+
+            # 5. Echtes SM-2 SRS (Hotspot -> automatisch im Deck + Intervallberechnung)
+            self._switch_region(page, "stadt")
+            self._trigger_local_action(page, "✦ Laterne")
+            page.click("#hs-ok")
+            self.assertTrue(page.evaluate("() => Boolean(state.srsCards['voc_v12_fanus'])"))
+            page.click("#btn-open-codex")
+            page.click("#t-srs")
+            self.assertIn("558", page.text_content("#dialog-title"))
+            page.click("#srs-rev")
+            page.locator(".srs-rate[data-g='4']").click()
+            self.assertGreaterEqual(page.evaluate("() => state.srsCards['voc_v12_fanus'].interval"), 2)
+            page.keyboard.press("Escape")
+
+            # 6. Buchstaben-Verbindungs-Labor (#t-conn)
+            page.click("#btn-open-codex")
+            page.click("#t-conn")
+            page.click("#conn-no")  # Alif (ا) trennt nach links!
+            self.assertTrue(page.evaluate("() => state.solvedConnector.has('conn_kitab')"))
+            self.assertIn("VERBUNDENES WORT", page.text_content("#dialog-body"))
+            page.keyboard.press("Escape")
+
+            # 7. Klickbares Audio-Woerterbuch & Wurzelbaum
+            page.click("#btn-open-codex")
+            page.locator(".codex-tab", has_text="Woerter").click()
+            page.locator("#vocab-list-wrap .vocab-item").first.click()
+            self.assertGreaterEqual(page.locator("#vocab-list-wrap .v-slow-btn").count(), 1)
+            page.locator(".codex-tab", has_text="Wurzeln").click()
+            page.locator(".root-word-btn").first.click()
+            self.assertGreaterEqual(page.locator("#rt-slow").count(), 1)
+            page.keyboard.press("Escape")
+
+            # 8. B1+-Immersion-Modus blendet Deutsch bis zum Antippen aus
+            page.click("#btn-open-codex")
+            page.click("#btn-immersion")
+            self.assertTrue(page.evaluate("() => state.immersion"))
+            page.keyboard.press("Escape")
+            self._trigger_local_action(page, "Meister Karim")
+            self.assertGreaterEqual(page.locator("#dlg-rev").count(), 1)
+            page.click("#dlg-rev")
+            self.assertEqual(page.locator("#dlg-rev").count(), 0)
+            page.click("#sc-close")
+
+            # 9. Regions-spezifische Offline-Klangkulissen
+            self._switch_region(page, "hafen")
+            page.click("#btn-ambient")
+            self.assertIn("Meeresrauschen", page.get_attribute("#btn-ambient", "title"))
+            self._switch_region(page, "schmiede")
+            self.assertIn("Kupfer-Amboss", page.get_attribute("#btn-ambient", "title"))
+            page.click("#btn-ambient")
+
+            self.assertEqual(errors, [], f"v1.7.0 Browser-Fehler: {errors}")
         finally:
             ctx.close()
 

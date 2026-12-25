@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#141924" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
   <title>ARABIA – Die verlorene Sprache | 3D Open-World Abenteuer</title>
   <style>
     :root {
@@ -656,6 +662,38 @@
       border-radius: 16px; border: 2px solid #e5be6d;
     }
     .btn-used { opacity: 0.42; pointer-events: none; }
+    .map-card.locked { opacity: 0.56; filter: grayscale(0.45); }
+    .lock-badge {
+      position: absolute; top: 8px; right: 8px; z-index: 2; padding: 3px 9px; border-radius: 999px;
+      background: rgba(14, 18, 28, 0.88); border: 1px solid #e5be6d; color: #f6d482;
+      font-size: 11px; font-weight: 700;
+    }
+    .copper-plate {
+      padding: 12px 14px; border-radius: 16px; text-align: center;
+      background: radial-gradient(circle at 30% 25%, rgba(188, 108, 52, 0.42), rgba(58, 28, 14, 0.88));
+      border: 2px solid #e89b54; box-shadow: inset 0 0 20px rgba(255, 168, 86, 0.25);
+    }
+    .breath-bar {
+      width: 100%; height: 8px; border-radius: 999px; overflow: hidden;
+      background: rgba(255, 248, 230, 0.14); border: 1px solid rgba(100, 232, 224, 0.35);
+    }
+    .breath-fill {
+      height: 100%; background: linear-gradient(90deg, #54e8df, #7de8a8);
+      transition: width 0.25s linear;
+    }
+    .non-conn-chip {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; border-radius: 999px;
+      background: rgba(235, 128, 92, 0.22); border: 1px solid rgba(246, 152, 114, 0.65);
+      color: #ffd4c2; font-weight: 700; font-size: 18px;
+    }
+    .vocab-item {
+      width: 100%; text-align: left; cursor: pointer; color: var(--hud-text);
+      padding: 8px 10px; border-radius: 12px; font-size: 12px;
+      background: rgba(255, 248, 230, 0.05); border: 1px solid rgba(229, 190, 109, 0.22);
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    .vocab-item:hover { border-color: #e5be6d; background: rgba(229, 190, 109, 0.12); }
 
     /* Kompaktes Querformat-Handy (z.B. 844x390): Karte kollidiert nicht mit Top-HUD */
     @media (max-height: 460px) {
@@ -783,7 +821,7 @@
         id: "stadt", cefr: "A0–A1", group: "A0-A2", name_de: "Stadt der Buchstaben", name_ar: "مَدِينَةُ الحُرُوفِ",
         desc: "Entdecke goldene Buchstaben ueber der Stele, sprich mit Meister Karim und oeffne das Tor بَاب.",
         defaultPan: 0.25,
-        npcs: ["dlg_karim_intro", "dlg_layla_stand", "dlg_nadia_calligraphy"],
+        npcs: ["dlg_karim_intro", "dlg_layla_stand", "dlg_nadia_calligraphy", "dlg_salma_exam"],
         letterIds: ["alif", "ba", "ta", "dal", "ra", "sin"],
         gate: { id: "gate_bab", word: "باب", vow: "بَاب", de: "Tor", tiles: ["ب", "ا", "ب", "ت", "د", "س"] },
         hotspots: [
@@ -793,7 +831,7 @@
         ],
         anchors: {
           letters: [[0.322, 0.585], [0.48, 0.62], [0.18, 0.58], [0.64, 0.64], [0.42, 0.53], [0.27, 0.68]],
-          npcs: [[0.86, 0.41], [0.24, 0.44], [0.58, 0.44]],
+          npcs: [[0.86, 0.41], [0.24, 0.44], [0.58, 0.44], [0.10, 0.46]],
           gate: [0.365, 0.41],
           lanterns: [[0.238, 0.22], [0.742, 0.24], [0.51, 0.34]]
         }
@@ -840,10 +878,11 @@
       },
       apotheke: {
         id: "apotheke", cefr: "A2", group: "A0-A2", name_de: "Die Gewuerz-Apotheke", name_ar: "دُكَّانُ العَطَّارِ",
-        desc: "Leuchtende Glasflakons, Kupfermoerser, Messingwaage & Kraeuterkundige Zainab.",
+        desc: "Leuchtende Glasflakons, Kupfermoerser, Rezept-Waage (المِيزَانُ) & Kraeuterkundige Zainab.",
         defaultPan: 0.50,
         npcs: ["dlg_zainab_apothecary"],
         letterIds: [],
+        special: ["apothecary"],
         gate: { id: "gate_dawa", word: "دواء", vow: "دَوَاء", de: "Medizin", tiles: ["د", "و", "ا", "ء", "ع", "ط"] },
         hotspots: [
           { id: "hs_apo_mizan", nx: 0.15, ny: 0.68, vocabId: "voc_v15_mizan", ar: "مِيزَانٌ", de: "Waage" },
@@ -853,15 +892,16 @@
         anchors: {
           letters: [],
           npcs: [[0.80, 0.46]],
+          special: { sp_apothecary: [0.34, 0.64] },
           gate: [0.57, 0.43],
           lanterns: [[0.39, 0.30], [0.49, 0.40], [0.67, 0.40], [0.73, 0.27]]
         }
       },
       oase: {
         id: "oase", cefr: "A2", group: "A0-A2", name_de: "Oasental", name_ar: "وَاحَةُ البَيْتِ",
-        desc: "Arabische Kueche (6 Rezepte), dein eigenes Oasenhaus & Pferd/Kamel reiten.",
+        desc: "Arabische Kueche (6 Rezepte), dein eigenes Oasenhaus, Baumeister Tariq & Reiten.",
         defaultPan: 0.46,
-        npcs: ["dlg_amina_kitchen", "dlg_zayd_stables"],
+        npcs: ["dlg_amina_kitchen", "dlg_zayd_stables", "dlg_tariq_house"],
         letterIds: ["ta_emph", "za_emph", "ayn", "ghayn", "fa", "qaf"],
         special: ["cooking", "house", "mount_horse", "mount_camel"],
         hotspots: [
@@ -871,7 +911,7 @@
         ],
         anchors: {
           letters: [[0.53, 0.56], [0.63, 0.61], [0.43, 0.58], [0.36, 0.52], [0.71, 0.54], [0.56, 0.69]],
-          npcs: [[0.46, 0.48], [0.27, 0.42]],
+          npcs: [[0.46, 0.48], [0.27, 0.42], [0.74, 0.44]],
           special: { sp_cooking: [0.29, 0.72], sp_house: [0.86, 0.47], sp_horse: [0.11, 0.47], sp_camel: [0.21, 0.52] },
           lanterns: [[0.70, 0.63], [0.80, 0.65], [0.82, 0.46]]
         }
@@ -937,10 +977,11 @@
       },
       insel: {
         id: "insel", cefr: "B1", group: "B1-B2", name_de: "Die Perlen-Insel", name_ar: "جَزِيرَةُ اللُّؤْلُؤِ",
-        desc: "Tuerkise Korallenlagune, Holzboot, Muschelkoerbe & Perlentaucher Rashid.",
+        desc: "Tuerkise Korallenlagune, Perlentauchen-Minispiel (الغَوْصُ) & Taucher Rashid.",
         defaultPan: 0.50,
         npcs: ["dlg_rashid_island"],
         letterIds: [],
+        special: ["pearls"],
         gate: { id: "gate_shams", word: "شمس", vow: "شَمْس", de: "Sonne", tiles: ["ش", "م", "س", "ب", "ح", "ر"] },
         hotspots: [
           { id: "hs_ins_qarib", nx: 0.22, ny: 0.75, vocabId: "voc_v16_qarib", ar: "قَارِبٌ", de: "Holzboot" },
@@ -950,6 +991,7 @@
         anchors: {
           letters: [],
           npcs: [[0.75, 0.39]],
+          special: { sp_pearls: [0.34, 0.65] },
           gate: [0.57, 0.32],
           lanterns: [[0.11, 0.43], [0.25, 0.45]]
         }
@@ -996,10 +1038,11 @@
       },
       schmiede: {
         id: "schmiede", cefr: "B1–B2", group: "B1-B2", name_de: "Die Kupferschmiede", name_ar: "وَرْشَةُ النُّحَاسِ",
-        desc: "Gluehende Esse, gravierte Kupfertabletts, Werkzeugmuster & Meisterschmied Dawud.",
+        desc: "Gluehende Esse, Kalligrafie-Gravur (النَّقْشُ) & Meisterschmied Dawud.",
         defaultPan: 0.50,
         npcs: ["dlg_dawud_smithy"],
         letterIds: [],
+        special: ["engraving"],
         gate: { id: "gate_nur", word: "نور", vow: "نُور", de: "Licht", tiles: ["ن", "و", "ر", "ف", "ح", "س"] },
         hotspots: [
           { id: "hs_sch_nar", nx: 0.16, ny: 0.62, vocabId: "voc_v16_nar", ar: "نَارٌ", de: "Glut / Feuer" },
@@ -1009,6 +1052,7 @@
         anchors: {
           letters: [],
           npcs: [[0.78, 0.41]],
+          special: { sp_engraving: [0.33, 0.66] },
           gate: [0.48, 0.46],
           lanterns: [[0.34, 0.16], [0.42, 0.11], [0.53, 0.16], [0.46, 0.31], [0.505, 0.27]]
         }
@@ -1155,6 +1199,7 @@
     const LETTERS_BY_ID = Object.fromEntries(DATA.letters.map((l) => [l.id, l]));
     const DLG_BY_ID = Object.fromEntries(DATA.dialogues.map((d) => [d.id, d]));
     const VOCAB_BY_ID = Object.fromEntries(DATA.vocabulary.map((v) => [v.id, v]));
+    const REGION_ORDER = Object.keys(REGIONS);
     const TOTAL_HOTSPOTS = Object.values(REGIONS).reduce((sum, r) => sum + (r.hotspots ? r.hotspots.length : 0), 0);
     const TODAY_ISO = new Date().toISOString().slice(0, 10);
 
@@ -1165,16 +1210,25 @@
       return Math.round((b - a) / 86400000);
     }
 
+    function addDaysIso(baseIso, days) {
+      const ms = Date.parse(baseIso + "T00:00:00Z");
+      if (!Number.isFinite(ms)) return TODAY_ISO;
+      return new Date(ms + days * 86400000).toISOString().slice(0, 10);
+    }
+
     const state = {
       regionId: "stadt",
       dayIdx: 0,
       mode: "explorer",
       harakat: "full",
+      adventurePath: false,
+      immersion: false,
       xp: 0,
       coins: 45,
       streakDays: 1,
       dailyDate: TODAY_ISO,
       dailyProgress: { discover: 0, dialogue: 0, speak: 0 },
+      srsCards: {},
       mounted: null,
       discovered: new Set(),
       written: new Set(),
@@ -1187,6 +1241,7 @@
       restoredStories: new Set(),
       solvedSentences: new Set(),
       solvedVerbs: new Set(),
+      solvedConnector: new Set(),
       dictationSolved: new Set(),
       foundHotspots: new Set(),
       solvedMinigames: new Set(),
@@ -1195,6 +1250,7 @@
       dictationStreak: 0,
       player: { x: 0, y: 1.65, z: 10.2, yaw: 0 },
       cam: { panX: 0.25, panY: 0.5, zoom: 1.06, targetPanX: null, targetZoom: null, walkPhase: 0, moving: 0 },
+      falcon: { diveNx: null, diveNy: null, diveT: 0, beamNx: null, beamNy: null, beamT: 0 },
       gateAnims: {},
       particles: [],
       ambientOn: false,
@@ -1209,16 +1265,92 @@
     const SET_KEYS = [
       "discovered", "written", "solvedDialogs", "openGates",
       "cookedRecipes", "placedFurniture", "openedChests", "restoredStories",
-      "solvedSentences", "solvedVerbs", "dictationSolved",
+      "solvedSentences", "solvedVerbs", "solvedConnector", "dictationSolved",
       "foundHotspots", "solvedMinigames", "spokenWords", "dailyClaimed"
     ];
+
+    function isRegionCompleted(rid) {
+      const r = REGIONS[rid];
+      if (!r) return false;
+      const anyDlg = (r.npcs || []).some((id) => state.solvedDialogs.has(id));
+      const gateDone = r.gate ? state.openGates.has(r.gate.id) : false;
+      return anyDlg || gateDone;
+    }
+
+    function isRegionUnlocked(rid) {
+      if (!state.adventurePath) return true;
+      const idx = REGION_ORDER.indexOf(rid);
+      if (idx <= 0) return true;
+      return isRegionCompleted(REGION_ORDER[idx - 1]);
+    }
+
+    function addToSrsDeck(vocabId) {
+      if (!vocabId || !VOCAB_BY_ID[vocabId]) return;
+      if (!state.srsCards[vocabId]) {
+        state.srsCards[vocabId] = { interval: 0, ease: 2.5, reps: 0, dueDate: TODAY_ISO };
+      }
+    }
+
+    function sm2ComputeNext(card, grade) {
+      const c = card || { interval: 0, ease: 2.5, reps: 0, dueDate: TODAY_ISO };
+      let ease = Number.isFinite(c.ease) ? c.ease : 2.5;
+      let reps = Number.isFinite(c.reps) ? c.reps : 0;
+      let interval = Number.isFinite(c.interval) ? c.interval : 0;
+      if (grade < 3) {
+        reps = 0;
+        interval = 0;
+        ease = Math.max(1.3, ease - 0.2);
+      } else {
+        reps += 1;
+        if (reps === 1) interval = grade === 4 ? 2 : 1;
+        else if (reps === 2) interval = grade === 4 ? 8 : 6;
+        else interval = Math.max(1, Math.round(interval * ease * (grade === 4 ? 1.25 : 1.0)));
+        ease = Math.max(1.3, Number((ease + (grade === 4 ? 0.15 : 0.0)).toFixed(2)));
+      }
+      return { interval, ease, reps, dueDate: addDaysIso(TODAY_ISO, interval) };
+    }
+
+    function sm2Review(vocabId, grade) {
+      if (!VOCAB_BY_ID[vocabId]) return null;
+      const next = sm2ComputeNext(state.srsCards[vocabId], grade);
+      state.srsCards[vocabId] = next;
+      return next;
+    }
+
+    function getDueSrsIds() {
+      return Object.keys(state.srsCards).filter((vid) => {
+        const c = state.srsCards[vid];
+        return c && VOCAB_BY_ID[vid] && (!c.dueDate || c.dueDate <= TODAY_ISO);
+      });
+    }
+
+    function pickNextSrsId(excludeId = null) {
+      const due = getDueSrsIds().filter((id) => id !== excludeId);
+      if (due.length) return due[0];
+      const unseen = DATA.vocabulary.find((v) => !state.srsCards[v.id] && v.id !== excludeId);
+      if (unseen) return unseen.id;
+      const allKnown = Object.keys(state.srsCards).filter((id) => VOCAB_BY_ID[id] && id !== excludeId)
+        .sort((a, b) => String(state.srsCards[a].dueDate).localeCompare(String(state.srsCards[b].dueDate)));
+      return allKnown[0] || DATA.vocabulary[0].id;
+    }
+
+    function triggerFalconGuide(nx, ny) {
+      state.falcon.beamNx = nx; state.falcon.beamNy = ny; state.falcon.beamT = 3.4;
+      state.falcon.diveNx = nx; state.falcon.diveNy = ny; state.falcon.diveT = 1.6;
+    }
+
+    function triggerFalconCelebration(nx, ny) {
+      state.falcon.diveNx = nx; state.falcon.diveNy = ny; state.falcon.diveT = 1.7;
+    }
 
     function buildSavePayload() {
       const out = {
         format: "arabia-save-v1",
         saved_at_iso: new Date().toISOString(),
         xp: state.xp, coins: state.coins, mode: state.mode, harakat: state.harakat,
-        streakDays: state.streakDays, dailyDate: state.dailyDate, dailyProgress: state.dailyProgress
+        adventurePath: state.adventurePath, immersion: state.immersion,
+        streakDays: state.streakDays, dailyDate: state.dailyDate, dailyProgress: state.dailyProgress,
+        srsCards: state.srsCards
       };
       for (const k of SET_KEYS) out[k] = [...state[k]];
       return out;
@@ -1236,6 +1368,8 @@
       state.coins = Math.floor(coins);
       state.mode = s.mode === "scholar" ? "scholar" : "explorer";
       state.harakat = s.harakat === "off" ? "off" : "full";
+      state.adventurePath = Boolean(s.adventurePath);
+      state.immersion = Boolean(s.immersion);
       const savedStreak = (Number.isFinite(Number(s.streakDays)) && Number(s.streakDays) >= 1) ? Math.floor(Number(s.streakDays)) : 1;
       const deltaDays = daysBetweenIso(s.dailyDate, TODAY_ISO);
       let sameDay = false;
@@ -1252,6 +1386,19 @@
         state.streakDays = deltaDays === 1 ? savedStreak + 1 : 1;
         state.dailyDate = TODAY_ISO;
         state.dailyProgress = { discover: 0, dialogue: 0, speak: 0 };
+      }
+      state.srsCards = {};
+      if (s.srsCards && typeof s.srsCards === "object") {
+        for (const [vid, c] of Object.entries(s.srsCards)) {
+          if (VOCAB_BY_ID[vid] && c && typeof c === "object") {
+            state.srsCards[vid] = {
+              interval: Math.max(0, Number(c.interval) || 0),
+              ease: Math.max(1.3, Number(c.ease) || 2.5),
+              reps: Math.max(0, Number(c.reps) || 0),
+              dueDate: typeof c.dueDate === "string" ? c.dueDate : TODAY_ISO
+            };
+          }
+        }
       }
       SET_KEYS.forEach((k) => {
         state[k] = new Set(Array.isArray(s[k]) ? s[k].filter((x) => typeof x === "string") : []);
@@ -1308,12 +1455,36 @@
       } catch (_) {}
     }
 
+    let warnedNoArabicVoice = false;
+    function pickArabicVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return undefined; // Stimmen laden noch asynchron
+      return voices.find((v) => /^ar[-_]SA/i.test(v.lang))
+        || voices.find((v) => /^ar[-_]/i.test(v.lang))
+        || voices.find((v) => v.lang.toLowerCase() === "ar")
+        || null;
+    }
+
     function speakArabic(text, slow = false) {
-      if (!("speechSynthesis" in window)) return;
+      if (!("speechSynthesis" in window)) {
+        playChime([523.25, 659.25]);
+        return;
+      }
       try {
         window.speechSynthesis.cancel();
+        const voice = pickArabicVoice();
+        if (voice === null) {
+          playChime([493.88, 659.25]);
+          if (!warnedNoArabicVoice) {
+            warnedNoArabicVoice = true;
+            showToast("Hinweis: Keine arabische Systemstimme erkannt – nutze Lautschrift & Harakat.");
+          }
+          return;
+        }
         const u = new SpeechSynthesisUtterance(text);
-        u.lang = "ar-SA"; u.rate = slow ? 0.65 : 0.92;
+        if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = "ar-SA"; }
+        u.rate = slow ? 0.65 : 0.92;
         window.speechSynthesis.speak(u);
       } catch (_) {}
     }
@@ -1356,12 +1527,15 @@
 
       const spMap = anc.special || {};
       if (reg.special?.includes("bargain")) objs.push({ kind: "special", id: "sp_bargain", nx: spMap.sp_bargain[0], ny: spMap.sp_bargain[1], ar: "المُسَاوَمَةُ", de: "Basar-Feilschen" });
+      if (reg.special?.includes("apothecary")) objs.push({ kind: "special", id: "sp_apothecary", nx: spMap.sp_apothecary[0], ny: spMap.sp_apothecary[1], ar: "المِيزَانُ", de: "Rezept-Waage" });
       if (reg.special?.includes("cooking")) objs.push({ kind: "special", id: "sp_cooking", nx: spMap.sp_cooking[0], ny: spMap.sp_cooking[1], ar: "المَطْبَخُ", de: "Kueche" });
       if (reg.special?.includes("house")) objs.push({ kind: "special", id: "sp_house", nx: spMap.sp_house[0], ny: spMap.sp_house[1], ar: "بَيْتُكَ", de: "Oasenhaus" });
       if (reg.special?.includes("mount_horse")) objs.push({ kind: "special", id: "sp_horse", nx: spMap.sp_horse[0], ny: spMap.sp_horse[1], ar: "حِصَانٌ", de: "Pferd" });
       if (reg.special?.includes("mount_camel")) objs.push({ kind: "special", id: "sp_camel", nx: spMap.sp_camel[0], ny: spMap.sp_camel[1], ar: "جَمَلٌ", de: "Kamel" });
       if (reg.special?.includes("compass")) objs.push({ kind: "special", id: "sp_compass", nx: spMap.sp_compass[0], ny: spMap.sp_compass[1], ar: "البُوصَلَةُ", de: "Kompass-Stele" });
+      if (reg.special?.includes("pearls")) objs.push({ kind: "special", id: "sp_pearls", nx: spMap.sp_pearls[0], ny: spMap.sp_pearls[1], ar: "الغَوْصُ", de: "Perlentauchen" });
       if (reg.special?.includes("chest_desert_north")) objs.push({ kind: "special", id: "sp_chest", nx: spMap.sp_chest[0], ny: spMap.sp_chest[1], ar: "كَنْزٌ", de: "Schatztruhe" });
+      if (reg.special?.includes("engraving")) objs.push({ kind: "special", id: "sp_engraving", nx: spMap.sp_engraving[0], ny: spMap.sp_engraving[1], ar: "النَّقْشُ", de: "Kupfer-Gravur" });
       if (reg.special?.includes("library")) objs.push({ kind: "special", id: "sp_library", nx: spMap.sp_library[0], ny: spMap.sp_library[1], ar: "المَكْتَبَةُ", de: "Bibliothek" });
       if (reg.special?.includes("astrolabe")) objs.push({ kind: "special", id: "sp_astrolabe", nx: spMap.sp_astrolabe[0], ny: spMap.sp_astrolabe[1], ar: "الأَسْطُرْلَابُ", de: "Astrolabium" });
       if (reg.special?.includes("library_c1")) objs.push({ kind: "special", id: "sp_library_c1", nx: spMap.sp_library_c1[0], ny: spMap.sp_library_c1[1], ar: "مِيثَاقٌ", de: "C1-Urkunde" });
@@ -1381,7 +1555,10 @@
         if (o.kind === "npc" && !state.solvedDialogs.has(o.dlg.id)) return o;
         if (o.kind === "gate" && !state.openGates.has(o.gate.id)) return o;
         if (o.kind === "special" && o.id === "sp_chest" && !state.openedChests.has("chest_desert_north")) return o;
+        if (o.kind === "special" && o.id === "sp_apothecary" && !state.solvedMinigames.has("apothecary")) return o;
         if (o.kind === "special" && o.id === "sp_compass" && !state.solvedMinigames.has("compass")) return o;
+        if (o.kind === "special" && o.id === "sp_pearls" && !state.solvedMinigames.has("pearls")) return o;
+        if (o.kind === "special" && o.id === "sp_engraving" && !state.solvedMinigames.has("engraving")) return o;
         if (o.kind === "special" && o.id === "sp_astrolabe" && !state.solvedMinigames.has("astrolabe")) return o;
       }
       return objs.find((o) => o.kind !== "hotspot") || objs[0] || null;
@@ -1667,16 +1844,45 @@
         }
       }
 
-      // 5b. Begleiter-Falke "Shahin" (صَقْرٌ) gleitet dezent am Himmel (antippbar fuer Tipps!)
+      // 5b. Begleiter-Falke "Shahin" (صَقْرٌ) mit Sturzflug-Animation & goldenem Ziel-Lichtband
       {
-        const fx = W * (0.28 + 0.44 * (0.5 + 0.5 * Math.sin(t * 0.24)));
-        const fy = Math.max(96, H * 0.16) + Math.sin(t * 1.4) * 11;
-        const flap = Math.sin(t * 5.2) * 5;
+        let fx = W * (0.28 + 0.44 * (0.5 + 0.5 * Math.sin(t * 0.24)));
+        let fy = Math.max(96, H * 0.16) + Math.sin(t * 1.4) * 11;
+        if (state.falcon.diveT > 0 && state.falcon.diveNx !== null) {
+          const tx = Math.max(40, Math.min(W - 40, offX + state.falcon.diveNx * drawW));
+          const ty = Math.max(70, Math.min(H - 120, offY + state.falcon.diveNy * drawH));
+          const p = Math.sin(Math.min(1, state.falcon.diveT / 1.7) * Math.PI);
+          fx = fx + (tx - fx) * p * 0.85;
+          fy = fy + (ty - fy) * p * 0.85;
+          if (Math.random() < 0.35) {
+            state.particles.push({ x: fx, y: fy, vx: (Math.random() - 0.5) * 18, vy: -12, r: 2.0, life: 0.45, maxLife: 0.45, color: "#ffe58c" });
+          }
+        }
+        // Goldenes Ziel-Lichtband von Shahin zum Wegpunkt
+        if (state.falcon.beamT > 0 && state.falcon.beamNx !== null) {
+          const bx = offX + state.falcon.beamNx * drawW;
+          const by = offY + state.falcon.beamNy * drawH;
+          const alpha = Math.min(1, state.falcon.beamT / 0.8) * 0.72;
+          ctx.save();
+          const grad = ctx.createLinearGradient(fx, fy, bx, by);
+          grad.addColorStop(0, `rgba(255, 232, 146, ${alpha.toFixed(2)})`);
+          grad.addColorStop(1, `rgba(116, 238, 224, ${(alpha * 0.9).toFixed(2)})`);
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 3.2;
+          ctx.setLineDash([10, 7]);
+          ctx.lineDashOffset = -t * 48;
+          ctx.beginPath();
+          ctx.moveTo(fx, fy);
+          ctx.quadraticCurveTo((fx + bx) * 0.5, Math.min(fy, by) - 48, bx, by);
+          ctx.stroke();
+          ctx.restore();
+        }
+        const flap = Math.sin(t * (state.falcon.diveT > 0 ? 11.5 : 5.2)) * 5;
         ctx.save();
-        const fg = ctx.createRadialGradient(fx, fy, 2, fx, fy, 26);
-        fg.addColorStop(0, "rgba(255, 224, 130, 0.45)");
+        const fg = ctx.createRadialGradient(fx, fy, 2, fx, fy, 28);
+        fg.addColorStop(0, "rgba(255, 224, 130, 0.52)");
         fg.addColorStop(1, "rgba(255, 210, 90, 0)");
-        ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(fx, fy, 26, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(fx, fy, 28, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = "#fff1c2"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
         ctx.beginPath();
         ctx.moveTo(fx - 14, fy - flap * 0.7);
@@ -1774,6 +1980,10 @@
     const sceneLayer = document.getElementById("scene-task-layer");
     const sceneCard = document.getElementById("scene-card");
     let activeRecognition = null;
+    let pearlDiveTimer = null;
+    function stopPearlTimer() {
+      if (pearlDiveTimer) { clearInterval(pearlDiveTimer); pearlDiveTimer = null; }
+    }
     function stopSpeechRecognition() {
       if (activeRecognition) {
         try { activeRecognition.abort(); } catch (_) {}
@@ -1798,6 +2008,7 @@
 
     function openSceneTask(kind, html) {
       if (dialog.open) dialog.close();
+      stopPearlTimer();
       state.keys.clear(); resetJoystick();
       state.activeSceneTask = kind;
       sceneCard.innerHTML = html;
@@ -1806,6 +2017,7 @@
     }
 
     function closeSceneTask() {
+      stopPearlTimer();
       state.activeSceneTask = null;
       state.activeGateWord = [];
       sceneLayer.classList.add("hidden");
@@ -1850,6 +2062,8 @@
 
     function updateSimulation(dt) {
       for (const gid of state.openGates) state.gateAnims[gid] = Math.min(1, (state.gateAnims[gid] || 0) + dt * 0.9);
+      if (state.falcon.diveT > 0) state.falcon.diveT = Math.max(0, state.falcon.diveT - dt);
+      if (state.falcon.beamT > 0) state.falcon.beamT = Math.max(0, state.falcon.beamT - dt);
       // Partikel auch waehrend In-Scene-Overlays sanft weiterlaufen lassen
       if (state.particles.length) {
         for (let i = state.particles.length - 1; i >= 0; i--) {
@@ -1931,9 +2145,11 @@
       closeSceneTask();
       if (dialog.open) dialog.close();
       state.regionId = rid;
+      state.falcon.diveT = 0; state.falcon.beamT = 0;
       state.player = { x: 0, y: 1.65, z: 10.2, yaw: 0 };
       state.cam = { panX: REGIONS[rid].defaultPan ?? 0.5, panY: 0.5, zoom: 1.06, targetPanX: null, targetZoom: null, walkPhase: 0, moving: 0 };
       showToast(`${REGIONS[rid].name_de} (${REGIONS[rid].name_ar})`);
+      if (state.ambientOn && typeof restartAmbientForRegion === "function") restartAmbientForRegion();
       updateUI();
     }
 
@@ -1987,13 +2203,18 @@
         <div class="row-between">
           <button id="fl-daily" type="button" class="ghost-btn" style="font-size:12px">🔥 Tages-Quests</button>
           <button id="fl-speak" type="button" class="ghost-btn" style="font-size:12px">🎙️ Aussprache</button>
-          ${wp ? `<button id="fl-go" type="button" class="gold-btn" style="font-size:12px;flex:1">Zum Ziel fliegen</button>` : `<button id="fl-map" type="button" class="gold-btn" style="font-size:12px;flex:1">18 Welten</button>`}
+          ${wp ? `<button id="fl-go" type="button" class="gold-btn" style="font-size:12px;flex:1">✨ Lichtband & Ziel</button>` : `<button id="fl-map" type="button" class="gold-btn" style="font-size:12px;flex:1">18 Welten</button>`}
         </div>
       `);
       document.getElementById("sc-close").addEventListener("click", closeSceneTask);
       document.getElementById("fl-daily").addEventListener("click", openDailyModal);
       document.getElementById("fl-speak").addEventListener("click", () => openPronunciationModal(0, ""));
-      document.getElementById("fl-go")?.addEventListener("click", () => { closeSceneTask(); focusAnchor(wp.nx, 1.15); triggerAction(wp.id); });
+      document.getElementById("fl-go")?.addEventListener("click", () => {
+        closeSceneTask();
+        focusAnchor(wp.nx, 1.15);
+        triggerFalconGuide(wp.nx, wp.ny);
+        showToast(`🦅 Shahin weist den Weg zu ${wp.de}!`);
+      });
       document.getElementById("fl-map")?.addEventListener("click", () => openWorldMapModal("ALL"));
     }
 
@@ -2122,10 +2343,13 @@
         return;
       }
       if (id.startsWith("letter_")) openSceneLetter(id.replace("letter_", ""));
-      else if (id.startsWith("dlg_")) openSceneDialogue(id.replace("dlg_", ""), null, "");
+      else if (id.startsWith("dlg_")) openSceneDialogue(id.replace("dlg_", ""), null, "", false);
       else if (id.startsWith("gate_")) openSceneGate(REGIONS[state.regionId].gate, [], "");
       else if (id === "sp_bargain") openSceneBargain(0, "");
+      else if (id === "sp_apothecary") openSceneApothecary(0, "");
       else if (id === "sp_compass") openSceneCompass(0, "");
+      else if (id === "sp_pearls") openScenePearls(0, "");
+      else if (id === "sp_engraving") openSceneEngraving(0, [], "");
       else if (id === "sp_astrolabe") openSceneAstrolabe(0, "");
       else if (id === "sp_cooking") openSceneCooking(DATA.recipes[0].id, 0, "");
       else if (id === "sp_house") openSceneHouse();
@@ -2141,7 +2365,7 @@
           state.openedChests.add("chest_desert_north");
           state.coins += 85; state.xp += 80;
           playChime([392, 493.88, 587.33, 783.99]);
-          if (obj) spawnAnchorBurst(obj.nx, obj.ny, "+85 🪙 · +80 XP", "#ffe382");
+          if (obj) { spawnAnchorBurst(obj.nx, obj.ny, "+85 🪙 · +80 XP", "#ffe382"); triggerFalconCelebration(obj.nx, obj.ny); }
           showToast("Karawanenschatz! +85 Muenzen, +80 XP");
           persistSave(); updateUI();
         } else showToast("Schatz bereits geborgen");
@@ -2162,42 +2386,47 @@
       const amb = document.getElementById("btn-ambient");
       if (amb) {
         amb.classList.toggle("active-glow", state.ambientOn);
-        amb.title = state.ambientOn ? "Hijaz-Oud & Wuestenwind: An" : "Hijaz-Oud & Wuestenwind: Aus";
+        const prof = typeof getAmbientProfile === "function" ? getAmbientProfile(state.regionId) : { label: "Hijaz-Oud" };
+        amb.title = state.ambientOn ? `Klangkulisse (${prof.label}): An` : `Klangkulisse (${prof.label}): Aus`;
       }
     }
 
     // =========================================================================
     // IN-SCENE AUFGABEN (KOMPAKT DIREKT UEBER DER 3D-WELT – KEINE TEXTWAND!)
     // =========================================================================
-    function openSceneHotspot(hs) {
+    function openSceneHotspot(hs, revealDe = false) {
       const vocab = VOCAB_BY_ID[hs.vocabId];
       const firstTime = !state.foundHotspots.has(hs.id);
       if (firstTime) {
         state.foundHotspots.add(hs.id);
+        addToSrsDeck(hs.vocabId);
         state.xp += 15; state.coins += 5;
         playChime([659.25, 880, 1046.5]);
         spawnAnchorBurst(hs.nx, hs.ny, `✦ ${hs.de} +15 XP`, "#8cf5b8");
         recordDaily("discover", 1);
-      } else {
+      } else if (!revealDe) {
         playChime([587.33, 783.99]);
       }
-      speakArabic(vocab ? vocab.arabic_vocalized : hs.ar, false);
+      if (!revealDe) speakArabic(vocab ? vocab.arabic_vocalized : hs.ar, false);
+      const showGerman = !state.immersion || revealDe;
       openSceneTask("hotspot", `
         <div class="row-between">
           <div>
-            <div style="font-size:11px;color:#7de8a8;font-weight:700;letter-spacing:0.05em">✦ WELT-ENTDECKUNG (${state.foundHotspots.size}/${TOTAL_HOTSPOTS})</div>
+            <div style="font-size:11px;color:#7de8a8;font-weight:700;letter-spacing:0.05em">✦ WELT-ENTDECKUNG (${state.foundHotspots.size}/${TOTAL_HOTSPOTS}) · +SRS</div>
             <div style="display:flex;align-items:baseline;gap:10px;margin-top:2px">
               <span class="ar-text" style="font-size:28px;font-weight:700;color:#fff6dc" lang="ar" dir="rtl">${fmtAr(vocab ? vocab.arabic_vocalized : hs.ar)}</span>
-              <span style="font-size:15px;font-weight:700;color:#f3cf7a">${vocab ? vocab.german : hs.de}</span>
+              ${showGerman
+                ? `<span style="font-size:15px;font-weight:700;color:#f3cf7a">${vocab ? vocab.german : hs.de}</span>`
+                : `<button id="hs-rev" type="button" class="pill-chip" style="font-size:11px">👁️ Deutsch zeigen</button>`}
             </div>
-            ${vocab ? `<div style="font-size:12px;color:#c9bfa9;font-family:monospace">[${vocab.transliteration}]${vocab.root_ar ? ` · Wurzel: ${vocab.root_ar}` : ""}</div>` : ""}
+            ${vocab && showGerman ? `<div style="font-size:12px;color:#c9bfa9;font-family:monospace">[${vocab.transliteration}]${vocab.root_ar ? ` · Wurzel: ${vocab.root_ar}` : ""}</div>` : ""}
           </div>
           <button id="sc-close" type="button" class="ghost-btn" style="font-size:12px">✕</button>
         </div>
         ${vocab ? `
           <div style="padding:9px 12px;border-radius:12px;background:rgba(255,248,230,0.06);border:1px solid rgba(229,190,109,0.22)">
             <div class="ar-text" style="font-size:17px;color:#fff8e4" lang="ar" dir="rtl">${fmtAr(vocab.example_ar_vocalized)}</div>
-            <div style="font-size:12px;color:#d6ccb6;margin-top:2px">${vocab.example_de}</div>
+            ${showGerman ? `<div style="font-size:12px;color:#d6ccb6;margin-top:2px">${vocab.example_de}</div>` : ""}
           </div>` : ""}
         <div class="row-between">
           <button id="hs-spk" type="button" class="ghost-btn" style="font-size:12px">🔊 Langsam hoeren</button>
@@ -2206,6 +2435,7 @@
       `);
       document.getElementById("sc-close").addEventListener("click", closeSceneTask);
       document.getElementById("hs-ok").addEventListener("click", closeSceneTask);
+      document.getElementById("hs-rev")?.addEventListener("click", () => openSceneHotspot(hs, true));
       document.getElementById("hs-spk").addEventListener("click", () => speakArabic(vocab ? vocab.arabic_vocalized : hs.ar, true));
     }
 
@@ -2263,6 +2493,7 @@
             if (roundIdx + 1 >= BARGAIN_ROUNDS.length && !state.solvedMinigames.has("bargain")) {
               state.solvedMinigames.add("bargain"); state.xp += 60; state.coins += 40;
               spawnAnchorBurst(0.16, 0.67, "+60 XP · +40 🪙", "#ffe382");
+              triggerFalconCelebration(0.16, 0.67);
               persistSave(); updateUI();
             }
             openSceneBargain(roundIdx + 1, o.fb);
@@ -2272,6 +2503,227 @@
           }
         });
         bw.appendChild(b);
+      });
+    }
+
+    const APOTHECARY_ROUNDS = [
+      {
+        orderAr: "أُرِيدُ مِيزَانَ زَعْفَرَانٍ (اِثْنَانِ)!", orderDe: "Wiege genau 2 Gramm Safran ab!",
+        opts: [
+          { ar: "زَعْفَرَانٌ × ٢ (اِثْنَانِ)", de: "2× Safran", ok: true },
+          { ar: "مِلْحٌ × ٣ (ثَلَاثَةٌ)", de: "3× Salz", ok: false },
+          { ar: "عَسَلٌ × ١ (وَاحِدٌ)", de: "1× Honig", ok: false }
+        ]
+      },
+      {
+        orderAr: "أَضِفْ ثَلَاثَ أَوْرَاقِ نَعْنَاعٍ!", orderDe: "Gib 3 frische Minzblaetter in den Moerser!",
+        opts: [
+          { ar: "نَعْنَاعٌ × ٣ (ثَلَاثَةٌ)", de: "3× Minze", ok: true },
+          { ar: "زَعْفَرَانٌ × ١ (وَاحِدٌ)", de: "1× Safran", ok: false },
+          { ar: "قَهْوَةٌ × ٢ (اِثْنَانِ)", de: "2× Kaffee", ok: false }
+        ]
+      },
+      {
+        orderAr: "قَطْرَةٌ وَاحِدَةٌ مِنَ العَسَلِ لِلدَّوَاءِ!", orderDe: "Zum Schluss 1 Tropfen Honig fuer die Medizin!",
+        opts: [
+          { ar: "عَسَلٌ × ١ (وَاحِدٌ)", de: "1× Honig", ok: true },
+          { ar: "نَعْنَاعٌ × ٢ (اِثْنَانِ)", de: "2× Minze", ok: false },
+          { ar: "مَاءٌ × ٣ (ثَلَاثَةٌ)", de: "3× Wasser", ok: false }
+        ]
+      }
+    ];
+
+    function openSceneApothecary(roundIdx, fb) {
+      const done = roundIdx >= APOTHECARY_ROUNDS.length;
+      const r = done ? null : APOTHECARY_ROUNDS[roundIdx];
+      openSceneTask("apothecary", `
+        <div class="row-between">
+          <div style="font-weight:700;font-size:14px;color:#f6d482">⚗️ Rezept-Waage · <span class="ar-text" lang="ar" dir="rtl">المِيزَانُ</span></div>
+          <button id="sc-close" type="button" class="ghost-btn" style="font-size:12px">✕</button>
+        </div>
+        ${done ? `
+          <div class="card-ok">✦ دَوَاءٌ شَافٍ! Heiltrank perfekt abgewogen! (+70 XP, +30 🪙)</div>
+          <button id="ap-done" type="button" class="gold-btn" style="width:100%;font-size:13px">Zurueck in die Apotheke</button>
+        ` : `
+          <div class="card-box" style="text-align:center;padding:10px 12px">
+            <div style="font-size:11px;color:#c9bfa9">Mischung ${roundIdx + 1}/${APOTHECARY_ROUNDS.length}</div>
+            <div class="ar-text" style="font-size:19px;font-weight:700;color:#fff8e4" lang="ar" dir="rtl">${fmtAr(r.orderAr)}</div>
+            <div style="font-size:12px;color:#d6ccb6">${r.orderDe}</div>
+          </div>
+          ${fb ? `<div class="fb-pill">${fb}</div>` : ""}
+          <div id="ap-opts" class="stack-sm"></div>
+        `}
+      `);
+      document.getElementById("sc-close").addEventListener("click", closeSceneTask);
+      if (done) { document.getElementById("ap-done").addEventListener("click", closeSceneTask); return; }
+      const aw = document.getElementById("ap-opts");
+      r.opts.forEach((o) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "choice-btn";
+        b.innerHTML = `<span class="ar-text" style="font-size:17px;font-weight:700;color:#fff6dc" lang="ar" dir="rtl">${fmtAr(o.ar)}</span><span style="font-size:12px;color:#d6ccb6">${o.de}</span>`;
+        b.addEventListener("click", () => {
+          if (o.ok) {
+            playChime([523.25, 659.25, 880]);
+            if (roundIdx + 1 >= APOTHECARY_ROUNDS.length && !state.solvedMinigames.has("apothecary")) {
+              state.solvedMinigames.add("apothecary"); state.xp += 70; state.coins += 30;
+              spawnAnchorBurst(0.34, 0.64, "⚗️ +70 XP!", "#8cf5b8");
+              triggerFalconCelebration(0.34, 0.64);
+              persistSave(); updateUI();
+            }
+            openSceneApothecary(roundIdx + 1, "Perfekt abgewogen!");
+          } else {
+            playChime([440, 392]);
+            openSceneApothecary(roundIdx, "Achte genau auf Zutat & arabische Zahl (وَاحِد=1, اِثْنَان=2, ثَلَاثَة=3)!");
+          }
+        });
+        aw.appendChild(b);
+      });
+    }
+
+    const ENGRAVING_ROUNDS = [
+      { word: "نور", vow: "نُورٌ", de: "Licht", tiles: ["ن", "و", "ر", "م", "س"] },
+      { word: "فن", vow: "فَنٌّ", de: "Kunst", tiles: ["ف", "ن", "ح", "ك", "ب"] },
+      { word: "نحاس", vow: "نُحَاسٌ", de: "Kupfer", tiles: ["ن", "ح", "ا", "س", "ر", "د"] }
+    ];
+
+    function openSceneEngraving(roundIdx, built, fb) {
+      const done = roundIdx >= ENGRAVING_ROUNDS.length;
+      const r = done ? null : ENGRAVING_ROUNDS[roundIdx];
+      const word = (built || []).join("");
+      openSceneTask("engraving", `
+        <div class="row-between">
+          <div style="font-weight:700;font-size:14px;color:#f6d482">🔨 Kupfer-Gravur · <span class="ar-text" lang="ar" dir="rtl">النَّقْشُ</span></div>
+          <button id="sc-close" type="button" class="ghost-btn" style="font-size:12px">✕</button>
+        </div>
+        ${done ? `
+          <div class="card-ok">✦ نَقْشٌ رَائِعٌ! Das Kupfertablett glaenzt meisterhaft! (+75 XP, +35 🪙)</div>
+          <button id="en-done" type="button" class="gold-btn" style="width:100%;font-size:13px">Zurueck in die Schmiede</button>
+        ` : `
+          <div style="font-size:12px;color:#e8dfca">Gravur ${roundIdx + 1}/${ENGRAVING_ROUNDS.length}: Praege <strong>„${r.de}“</strong> (<span class="ar-text" lang="ar" dir="rtl">${fmtAr(r.vow)}</span>) in Kupfer!</div>
+          <div class="copper-plate">
+            <span class="ar-text" style="font-size:30px;font-weight:700;color:#ffe6b5;letter-spacing:4px" lang="ar" dir="rtl">${word || "· · ·"}</span>
+          </div>
+          <div id="en-tiles" class="row-center"></div>
+          ${fb ? `<div class="fb-pill">${fb}</div>` : ""}
+          <div class="row-between">
+            <button id="en-back" type="button" class="ghost-btn" style="font-size:12px">⌫</button>
+            <button id="en-clr" type="button" class="ghost-btn" style="font-size:12px">Leeren</button>
+            <button id="en-chk" type="button" class="gold-btn" style="font-size:12px;flex:1">🔨 Gravieren</button>
+          </div>
+        `}
+      `);
+      document.getElementById("sc-close").addEventListener("click", closeSceneTask);
+      if (done) { document.getElementById("en-done").addEventListener("click", closeSceneTask); return; }
+      const ew = document.getElementById("en-tiles");
+      r.tiles.forEach((ch) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "stone-medallion ar-text";
+        b.setAttribute("lang", "ar"); b.setAttribute("dir", "rtl"); b.textContent = ch;
+        b.addEventListener("click", () => {
+          if (built.length >= r.word.length + 2) return;
+          playChime([622.25]);
+          openSceneEngraving(roundIdx, [...built, ch], "");
+        });
+        ew.appendChild(b);
+      });
+      document.getElementById("en-back").addEventListener("click", () => openSceneEngraving(roundIdx, built.slice(0, -1), ""));
+      document.getElementById("en-clr").addEventListener("click", () => openSceneEngraving(roundIdx, [], ""));
+      document.getElementById("en-chk").addEventListener("click", () => {
+        if (word === r.word) {
+          playChime([311.13, 622.25, 933.33]);
+          if (roundIdx + 1 >= ENGRAVING_ROUNDS.length && !state.solvedMinigames.has("engraving")) {
+            state.solvedMinigames.add("engraving"); state.xp += 75; state.coins += 35;
+            spawnAnchorBurst(0.33, 0.66, "🔨 +75 XP!", "#ffbe7b");
+            triggerFalconCelebration(0.33, 0.66);
+            persistSave(); updateUI();
+          }
+          openSceneEngraving(roundIdx + 1, [], "Sauber in Kupfer graviert!");
+        } else {
+          playChime([440, 392]);
+          openSceneEngraving(roundIdx, built, `Gesucht: ${fmtAr(r.vow)} (${r.de})`);
+        }
+      });
+    }
+
+    const PEARL_ROUNDS = [
+      {
+        clueAr: "اِفْتَحْ صَدَفَةَ اللُّؤْلُؤِ الأَبْيَضِ!", clueDe: "Oeffne die Muschel der weissen Perle!",
+        target: "لُؤْلُؤٌ", opts: ["لُؤْلُؤٌ", "مِلْحٌ", "خَيْمَةٌ", "قَلَمٌ"]
+      },
+      {
+        clueAr: "أَيْنَ المَرْجَانُ الأَحْمَرُ فِي البَحْرِ؟", clueDe: "Wo ist die rote Koralle im Meer?",
+        target: "مَرْجَانٌ", opts: ["مَرْجَانٌ", "جَبَلٌ", "فَانُوسٌ", "زَعْفَرَانٌ"]
+      },
+      {
+        clueAr: "عُدْ إِلَى القَارِبِ قَبْلَ المَسَاءِ!", clueDe: "Kehre zum Holzboot zurueck!",
+        target: "قَارِبٌ", opts: ["قَارِبٌ", "هَاوُنٌ", "عَمُودٌ", "نَقْشٌ"]
+      }
+    ];
+
+    function openScenePearls(roundIdx, fb) {
+      const done = roundIdx >= PEARL_ROUNDS.length;
+      const r = done ? null : PEARL_ROUNDS[roundIdx];
+      openSceneTask("pearls", `
+        <div class="row-between">
+          <div style="font-weight:700;font-size:14px;color:#f6d482">🐚 Perlentauchen · <span class="ar-text" lang="ar" dir="rtl">الغَوْصُ</span></div>
+          <button id="sc-close" type="button" class="ghost-btn" style="font-size:12px">✕</button>
+        </div>
+        ${done ? `
+          <div class="card-ok">✦ لُؤْلُؤَةٌ ثَمِينَةٌ! Alle 3 Perlen-Muscheln geborgen! (+80 XP, +40 🪙)</div>
+          <button id="pe-done" type="button" class="gold-btn" style="width:100%;font-size:13px">Zurueck an den Strand</button>
+        ` : `
+          <div class="row-between" style="font-size:11px;color:#7de8f2">
+            <span>Tauchgang ${roundIdx + 1}/${PEARL_ROUNDS.length}</span>
+            <span id="pe-secs">🫧 15s Atem</span>
+          </div>
+          <div class="breath-bar"><div id="pe-bar" class="breath-fill" style="width:100%"></div></div>
+          <div class="card-box" style="text-align:center;padding:10px 12px">
+            <div class="ar-text" style="font-size:19px;font-weight:700;color:#fff8e4" lang="ar" dir="rtl">${fmtAr(r.clueAr)}</div>
+            <div style="font-size:12px;color:#d6ccb6;margin-top:2px">${r.clueDe}</div>
+            <button id="pe-spk" type="button" class="ghost-btn" style="font-size:11px;margin-top:6px">🔊 Hinweis hoeren</button>
+          </div>
+          ${fb ? `<div class="fb-pill">${fb}</div>` : ""}
+          <div id="pe-opts" class="grid-2"></div>
+        `}
+      `);
+      document.getElementById("sc-close").addEventListener("click", closeSceneTask);
+      if (done) { document.getElementById("pe-done").addEventListener("click", closeSceneTask); return; }
+      speakArabic(r.clueAr, false);
+      document.getElementById("pe-spk").addEventListener("click", () => speakArabic(r.clueAr, true));
+      let secsLeft = 15;
+      pearlDiveTimer = setInterval(() => {
+        if (state.activeSceneTask !== "pearls") { stopPearlTimer(); return; }
+        secsLeft -= 1;
+        const bar = document.getElementById("pe-bar"), lbl = document.getElementById("pe-secs");
+        if (bar) bar.style.width = `${Math.max(0, (secsLeft / 15) * 100)}%`;
+        if (lbl) lbl.textContent = `🫧 ${Math.max(0, secsLeft)}s Atem`;
+        if (secsLeft <= 0) {
+          stopPearlTimer();
+          openScenePearls(roundIdx, "🫧 Kurz Luft geholt – tauch direkt nochmal ab!");
+        }
+      }, 1000);
+      const pw = document.getElementById("pe-opts");
+      r.opts.forEach((ar) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "choice-btn"; b.style.justifyContent = "center";
+        b.innerHTML = `<span class="ar-text" style="font-size:20px;font-weight:700;color:#fff6dc" lang="ar" dir="rtl">🐚 ${fmtAr(ar)}</span>`;
+        b.addEventListener("click", () => {
+          stopPearlTimer();
+          if (ar === r.target) {
+            playChime([523.25, 659.25, 783.99, 1046.5]);
+            if (roundIdx + 1 >= PEARL_ROUNDS.length && !state.solvedMinigames.has("pearls")) {
+              state.solvedMinigames.add("pearls"); state.xp += 80; state.coins += 40;
+              spawnAnchorBurst(0.34, 0.65, "🐚 +80 XP!", "#7de8f2");
+              triggerFalconCelebration(0.34, 0.65);
+              persistSave(); updateUI();
+            }
+            openScenePearls(roundIdx + 1, "✦ Strahlende Perle gefunden!");
+          } else {
+            playChime([440, 392]);
+            openScenePearls(roundIdx, `Leere Muschel – gesucht ist ${fmtAr(r.target)}!`);
+          }
+        });
+        pw.appendChild(b);
       });
     }
 
@@ -2324,6 +2776,7 @@
             if (roundIdx + 1 >= COMPASS_ROUNDS.length && !state.solvedMinigames.has("compass")) {
               state.solvedMinigames.add("compass"); state.xp += 75; state.coins += 30;
               spawnAnchorBurst(0.29, 0.62, "🧭 +75 XP!", "#7de8f2");
+              triggerFalconCelebration(0.29, 0.62);
               persistSave(); updateUI();
             }
             openSceneCompass(roundIdx + 1, "Volle Fahrt voraus!");
@@ -2374,6 +2827,7 @@
             if (roundIdx + 1 >= ASTRO_ROUNDS.length && !state.solvedMinigames.has("astrolabe")) {
               state.solvedMinigames.add("astrolabe"); state.xp += 85; state.coins += 35;
               spawnAnchorBurst(0.295, 0.50, "✨ +85 XP!", "#c9b3ff");
+              triggerFalconCelebration(0.295, 0.50);
               persistSave(); updateUI();
             }
             openSceneAstrolabe(roundIdx + 1, "Praezise gemessen!");
@@ -2426,16 +2880,19 @@
       document.getElementById("m-wr").addEventListener("click", () => openWritingModal(lid));
     }
 
-    function openSceneDialogue(dlgId, nodeId, feedback) {
+    function openSceneDialogue(dlgId, nodeId, feedback, revealDe = false) {
       const dlg = DLG_BY_ID[dlgId]; if (!dlg) return;
       const nid = nodeId || dlg.entry_node_id;
       const node = dlg.nodes.find((n) => n.id === nid); if (!node) return;
+      const showGerman = !state.immersion || revealDe;
       openSceneTask("dialogue", `
         <div class="row-between" style="align-items:flex-start">
           <div>
-            <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#e5be6d;font-weight:700">${dlg.npc_name_de} · ${dlg.cefr}</div>
+            <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#e5be6d;font-weight:700">${dlg.npc_name_de} · ${dlg.cefr}${state.immersion ? " · IMMERSION" : ""}</div>
             <p class="ar-text" style="font-size:20px;font-weight:700;color:#fff8e4;margin:2px 0" lang="ar" dir="rtl">${fmtAr(node.arabic_vocalized)}</p>
-            <p style="font-size:12px;color:#d6ccb6;margin:0">${node.german_translation}</p>
+            ${showGerman
+              ? `<p style="font-size:12px;color:#d6ccb6;margin:0">${node.german_translation}</p>`
+              : `<button id="dlg-rev" type="button" class="pill-chip" style="font-size:11px;margin-top:4px">👁️ Deutsch zeigen</button>`}
           </div>
           <div class="row-wrap" style="flex-shrink:0">
             <button id="dlg-spk" type="button" class="ghost-btn" style="font-size:12px" aria-label="Vorlesen">🔊</button>
@@ -2447,6 +2904,7 @@
       `);
       document.getElementById("sc-close").addEventListener("click", closeSceneTask);
       document.getElementById("dlg-spk").addEventListener("click", () => speakArabic(node.arabic_vocalized, false));
+      document.getElementById("dlg-rev")?.addEventListener("click", () => openSceneDialogue(dlgId, nid, feedback, true));
       const ow = document.getElementById("dlg-opts");
       if (!node.options.length || node.is_end) {
         let justSolved = false;
@@ -2454,7 +2912,7 @@
           justSolved = true;
           state.solvedDialogs.add(dlgId); state.xp += 45; state.coins += 20;
           const obj = getRegionObjects().find((o) => o.id === "dlg_" + dlgId);
-          if (obj) spawnAnchorBurst(obj.nx, obj.ny, "+45 XP · +20 🪙", "#8cf5b8");
+          if (obj) { spawnAnchorBurst(obj.nx, obj.ny, "+45 XP · +20 🪙", "#8cf5b8"); triggerFalconCelebration(obj.nx, obj.ny); }
           recordDaily("dialogue", 1);
         }
         const b = document.createElement("button");
@@ -2466,7 +2924,7 @@
         node.options.forEach((opt) => {
           const b = document.createElement("button");
           b.type = "button"; b.className = "choice-btn";
-          b.innerHTML = `<span class="ar-text" style="font-size:18px;font-weight:700;color:#fff6dc" lang="ar" dir="rtl">${fmtAr(opt.arabic_vocalized)}</span><span style="font-size:12px;color:#d6ccb6">${opt.german_hint}</span>`;
+          b.innerHTML = `<span class="ar-text" style="font-size:18px;font-weight:700;color:#fff6dc" lang="ar" dir="rtl">${fmtAr(opt.arabic_vocalized)}</span>${showGerman ? `<span style="font-size:12px;color:#d6ccb6">${opt.german_hint}</span>` : ""}`;
           b.addEventListener("click", () => {
             if (opt.is_correct) {
               playChime([587.33, 880]);
@@ -2475,10 +2933,10 @@
                 state.answeredDlgNodes.add(nodeKey);
                 state.xp += 20; persistSave(); updateUI();
               }
-              openSceneDialogue(dlgId, opt.next_node_id, opt.feedback_de);
+              openSceneDialogue(dlgId, opt.next_node_id, opt.feedback_de, false);
             } else {
               playChime([440, 392]);
-              openSceneDialogue(dlgId, nid, opt.feedback_de);
+              openSceneDialogue(dlgId, nid, opt.feedback_de, revealDe);
             }
           });
           ow.appendChild(b);
@@ -2527,7 +2985,10 @@
           if (firstTime) { state.xp += 80; state.coins += 35; }
           playChime([261.63, 329.63, 392, 523.25]);
           const anc = REGIONS[state.regionId].anchors?.gate;
-          if (anc) spawnAnchorBurst(anc[0], anc[1], firstTime ? `✦ ${gate.vow} +80 XP!` : `✦ ${gate.vow}`, "#64e8e0");
+          if (anc) {
+            spawnAnchorBurst(anc[0], anc[1], firstTime ? `✦ ${gate.vow} +80 XP!` : `✦ ${gate.vow}`, "#64e8e0");
+            triggerFalconCelebration(anc[0], anc[1]);
+          }
           showToast(firstTime ? `Tor geoeffnet! ${gate.vow} = ${gate.de} (+80 XP)` : `Tor ${gate.vow} geoeffnet!`);
           persistSave(); updateUI(); closeSceneTask();
         } else {
@@ -2619,6 +3080,9 @@
       (r.letterIds || []).forEach((id) => { total++; if (state.discovered.has(id)) done++; });
       (r.npcs || []).forEach((id) => { total++; if (state.solvedDialogs.has(id)) done++; });
       (r.hotspots || []).forEach((hs) => { total++; if (state.foundHotspots.has(hs.id)) done++; });
+      ["bargain", "apothecary", "compass", "pearls", "engraving", "astrolabe"].forEach((mg) => {
+        if (r.special?.includes(mg)) { total++; if (state.solvedMinigames.has(mg)) done++; }
+      });
       if (r.gate) { total++; if (state.openGates.has(r.gate.id)) done++; }
       return { done, total, pct: Math.round((done / Math.max(1, total)) * 100) };
     }
@@ -2635,22 +3099,31 @@
         ["C1", "B2–C1"]
       ];
       dialogBody.innerHTML = `
-        <div class="row-wrap">
-          ${filters.map(([id, lb]) => `<button data-grp="${id}" type="button" class="map-flt ${id === grp ? "gold-btn" : "ghost-btn"}" style="font-size:11px;padding:5px 11px;border-radius:999px">${lb}</button>`).join("")}
+        <div class="row-between" style="flex-wrap:wrap">
+          <div class="row-wrap">
+            ${filters.map(([id, lb]) => `<button data-grp="${id}" type="button" class="map-flt ${id === grp ? "gold-btn" : "ghost-btn"}" style="font-size:11px;padding:5px 11px;border-radius:999px">${lb}</button>`).join("")}
+          </div>
+          <button id="btn-map-adv" type="button" class="pill-chip ${state.adventurePath ? "active" : ""}" style="font-size:11px">
+            ${state.adventurePath ? "🧭 Abenteuer-Route: An" : "🗺️ Freies Erkunden"}
+          </button>
         </div>
         <div class="map-grid">
           ${shown.map((r) => {
             const p = regionProgress(r);
+            const stepNum = REGION_ORDER.indexOf(r.id) + 1;
+            const unlocked = isRegionUnlocked(r.id);
+            const prevReg = stepNum > 1 ? REGIONS[REGION_ORDER[stepNum - 2]] : null;
             return `
-            <button data-rid="${r.id}" type="button" class="map-go map-card ${r.id === state.regionId ? "current" : ""}">
+            <button data-rid="${r.id}" data-locked="${unlocked ? "0" : "1"}" type="button" class="map-go map-card ${r.id === state.regionId ? "current" : ""} ${unlocked ? "" : "locked"}">
+              ${!unlocked ? `<span class="lock-badge">🔒 Etappe ${stepNum}</span>` : ""}
               <img src="${SCENE_URLS[r.id]}" alt="${r.name_de}" class="map-thumb" loading="lazy" />
               <div class="map-card-body">
                 <div class="row-between">
-                  <span style="font-size:11px;font-family:monospace;padding:2px 8px;border-radius:999px;background:rgba(229,190,109,0.2);color:#f5d589">${r.cefr}</span>
+                  <span style="font-size:11px;font-family:monospace;padding:2px 8px;border-radius:999px;background:rgba(229,190,109,0.2);color:#f5d589">${state.adventurePath ? `#${stepNum} · ` : ""}${r.cefr}</span>
                   <span class="ar-text" style="font-size:16px;font-weight:700;color:#f6d482" lang="ar" dir="rtl">${fmtAr(r.name_ar)}</span>
                 </div>
                 <div style="font-weight:700;font-size:13px">${r.name_de}</div>
-                <div style="font-size:11px;color:#c9bfa9">${r.desc}</div>
+                <div style="font-size:11px;color:#c9bfa9">${unlocked ? r.desc : `Schliesse erst „${prevReg?.name_de || ""}“ ab (Dialog oder Tor), um freizuschalten.`}</div>
                 <div class="row-between" style="font-size:10px;color:#e5be6d;margin-top:2px">
                   <span>Fortschritt: ${p.done}/${p.total}</span>
                   <span>${p.pct}%</span>
@@ -2665,7 +3138,22 @@
           <div id="map-local-objs" class="row-wrap"></div>
         </div>`;
       document.querySelectorAll(".map-flt").forEach((b) => b.addEventListener("click", () => openWorldMapModal(b.dataset.grp)));
-      document.querySelectorAll(".map-go").forEach((b) => b.addEventListener("click", () => { switchRegion(b.dataset.rid); }));
+      document.getElementById("btn-map-adv").addEventListener("click", () => {
+        state.adventurePath = !state.adventurePath;
+        persistSave();
+        showToast(state.adventurePath ? "🧭 Abenteuer-Route aktiviert: Schalte Region fuer Region frei!" : "🗺️ Freies Erkunden: Alle 18 Regionen offen!");
+        openWorldMapModal(grp);
+      });
+      document.querySelectorAll(".map-go").forEach((b) => b.addEventListener("click", () => {
+        if (b.dataset.locked === "1") {
+          playChime([440, 392]);
+          const idx = REGION_ORDER.indexOf(b.dataset.rid);
+          const prev = idx > 0 ? REGIONS[REGION_ORDER[idx - 1]] : null;
+          showToast(`🔒 Loese erst einen Dialog oder das Tor in „${prev?.name_de || "der Vorregion"}“!`);
+          return;
+        }
+        switchRegion(b.dataset.rid);
+      }));
       const lo = document.getElementById("map-local-objs");
       getRegionObjects().forEach((o) => {
         const b = document.createElement("button");
@@ -2882,6 +3370,7 @@
           if (ch.id === item.id) {
             const firstTime = !state.dictationSolved.has(item.id);
             state.dictationSolved.add(item.id); state.dictationStreak += 1;
+            addToSrsDeck(item.id);
             if (firstTime) { state.xp += 25; state.coins += 10; }
             playChime([587.33, 880]); persistSave(); updateUI();
             openDictationModal(idx + 1, false, `Richtig! ${item.arabic_vocalized} = ${item.german}${firstTime ? " (+25 XP)" : ""}`);
@@ -2944,6 +3433,81 @@
       openDialogSafe();
     }
 
+    const NON_CONNECTORS = new Set(["ا", "أ", "إ", "آ", "د", "ذ", "ر", "ز", "و", "ة"]);
+    const CONNECTOR_LAB = [
+      { id: "conn_kitab", word: "كِتَاب", de: "Buch", parts: ["ك", "ت", "ا", "ب"], askIdx: 2, tip: "Alif (ا) ist ein Rechtsverbinder: Es verbindet nach rechts zu ت, aber trennt nach links vor ب!" },
+      { id: "conn_bab", word: "بَاب", de: "Tor", parts: ["ب", "ا", "ب"], askIdx: 0, tip: "Ba (ب) ist ein normaler Verbinder: Es reicht seine Hand nach links zu Alif (بَا)." },
+      { id: "conn_nur", word: "نُور", de: "Licht", parts: ["ن", "و", "ر"], askIdx: 1, tip: "Waw (و) gehoert zu den 6 Trennbuchstaben (ا د ذ ر ز و) und verbindet nicht nach links zu ر." },
+      { id: "conn_madrasa", word: "مَدْرَسَة", de: "Schule", parts: ["م", "د", "ر", "س", "ة"], askIdx: 1, tip: "Dal (د) verbindet nach rechts zu م, trennt aber nach links vor ر!" },
+      { id: "conn_qamar", word: "قَمَر", de: "Mond", parts: ["ق", "م", "ر"], askIdx: 1, tip: "Mim (م) verbindet zu beiden Seiten: قَمَر entsteht in einem einzigen Zug!" },
+      { id: "conn_salam", word: "سَلَام", de: "Frieden", parts: ["س", "ل", "ا", "م"], askIdx: 0, tip: "Sin (س) verbindet nach links zu Lam (سَلَا) – danach trennt Alif vor م." }
+    ];
+
+    function openConnectorModal(idx = 0, solvedNow = false, fb = "") {
+      const item = CONNECTOR_LAB[idx % CONNECTOR_LAB.length];
+      const askChar = item.parts[item.askIdx];
+      const connectsLeft = !NON_CONNECTORS.has(askChar);
+      dialogTitle.textContent = `Verbindungs-Labor · تَوْصِيلُ الحُرُوفِ (${(idx % CONNECTOR_LAB.length) + 1}/${CONNECTOR_LAB.length})`;
+      dialogBody.innerHTML = `
+        <div class="card-box row-between" style="flex-wrap:wrap;padding:9px 12px;font-size:12px">
+          <span style="color:#ffd4c2;font-weight:600">6 Trennbuchstaben (verbinden NICHT nach links):</span>
+          <div class="row-wrap" dir="rtl" lang="ar">
+            ${["ا", "د", "ذ", "ر", "ز", "و"].map((c) => `<span class="non-conn-chip ar-text">${c}</span>`).join("")}
+          </div>
+        </div>
+        <div class="row-wrap">${CONNECTOR_LAB.map((x, i) => `<button data-cidx="${i}" type="button" class="conn-pick pill-chip ${i === (idx % CONNECTOR_LAB.length) ? "active" : ""}">${state.solvedConnector.has(x.id) ? "✓ " : ""}${x.de}</button>`).join("")}</div>
+        <div class="card-box stack-sm" style="text-align:center">
+          <div style="font-size:12px;color:#c9bfa9">Einzelne Buchstaben von rechts nach links (RTL):</div>
+          <div class="row-center" dir="rtl" lang="ar">
+            ${item.parts.map((ch, i) => `
+              <span class="ar-text" style="padding:6px 12px;border-radius:12px;font-size:26px;font-weight:700;background:${i === item.askIdx ? "rgba(229,190,109,0.28)" : "rgba(255,248,230,0.07)"};border:${i === item.askIdx ? "2px solid #ffe28c" : "1px solid rgba(229,190,109,0.28)"};color:#fff7dc">${ch}</span>
+              ${i < item.parts.length - 1 ? `<span style="color:${NON_CONNECTORS.has(ch) ? "#ff9e85" : "#7de8a8"};font-weight:700">${solvedNow ? (NON_CONNECTORS.has(ch) ? "✂️" : "↔") : "+"}</span>` : ""}
+            `).join("")}
+          </div>
+          ${solvedNow ? `
+            <div class="divider-top">
+              <div style="font-size:11px;color:#7de8a8;font-weight:700">VERBUNDENES WORT:</div>
+              <div class="ar-text" style="font-size:36px;font-weight:700;color:#f6d482" lang="ar" dir="rtl">${fmtAr(item.word)}</div>
+              <div style="font-size:12px;color:#d6ccb6">${item.de}</div>
+            </div>` : `
+            <div style="font-size:13px;color:#fff6dc;margin-top:4px">Verbindet der markierte Buchstabe <strong class="ar-text" style="font-size:20px;color:#f6d482" lang="ar" dir="rtl">${askChar}</strong> nach links zum naechsten Buchstaben?</div>
+          `}
+        </div>
+        ${fb ? `<div id="conn-fb" class="fb-pill">${fb}</div>` : ""}
+        <div class="row-between">
+          ${solvedNow ? `
+            <button id="conn-spk" type="button" class="ghost-btn" style="font-size:12px">🔊 Hoeren</button>
+            <button id="conn-next" type="button" class="gold-btn" style="font-size:12px;flex:1">Naechstes Wort →</button>
+          ` : `
+            <button id="conn-yes" type="button" class="gold-btn" style="font-size:12px;flex:1">✓ Verbindet nach links</button>
+            <button id="conn-no" type="button" class="ghost-btn" style="font-size:12px;flex:1">✂️ Trennt nach links</button>
+          `}
+        </div>`;
+      document.querySelectorAll(".conn-pick").forEach((b) => b.addEventListener("click", () => openConnectorModal(Number(b.dataset.cidx), false, "")));
+      if (solvedNow) {
+        document.getElementById("conn-spk").addEventListener("click", () => speakArabic(item.word, true));
+        document.getElementById("conn-next").addEventListener("click", () => openConnectorModal(idx + 1, false, ""));
+      } else {
+        const answer = (userSaysConnects) => {
+          if (userSaysConnects === connectsLeft) {
+            const first = !state.solvedConnector.has(item.id);
+            state.solvedConnector.add(item.id);
+            if (first) { state.xp += 35; state.coins += 15; }
+            playChime([523.25, 659.25, 783.99]);
+            speakArabic(item.word, false);
+            persistSave(); updateUI();
+            openConnectorModal(idx, true, `✦ Richtig! ${item.tip}${first ? " (+35 XP)" : ""}`);
+          } else {
+            playChime([440, 392]);
+            openConnectorModal(idx, false, `Tipp: Schau oben in die 6 Trennbuchstaben (ا د ذ ر ز و). Gehört ${askChar} dazu?`);
+          }
+        };
+        document.getElementById("conn-yes").addEventListener("click", () => answer(true));
+        document.getElementById("conn-no").addEventListener("click", () => answer(false));
+      }
+      openDialogSafe();
+    }
+
     function openContrastModal() {
       dialogTitle.textContent = "Kontrast-Hoeren (Minimalpaare)";
       dialogBody.innerHTML = DATA.contrast_pairs.map((p) => `
@@ -2964,35 +3528,65 @@
       openDialogSafe();
     }
 
-    function openSRSQuizModal(idx = 0, revealed = false) {
-      const pool = DATA.vocabulary.slice(0, 40), item = pool[idx % pool.length];
-      dialogTitle.textContent = `Offline-SRS (${(idx % pool.length) + 1}/${pool.length})`;
+    function openSRSQuizModal(cardOrIdx = null, revealed = false) {
+      let vid = typeof cardOrIdx === "string" && VOCAB_BY_ID[cardOrIdx] ? cardOrIdx : pickNextSrsId();
+      const item = VOCAB_BY_ID[vid] || DATA.vocabulary[0];
+      const card = state.srsCards[item.id] || null;
+      const dueCount = getDueSrsIds().length;
+      const learnedCount = Object.keys(state.srsCards).length;
+      const prevGood = sm2ComputeNext(card, 3).interval;
+      const prevEasy = sm2ComputeNext(card, 4).interval;
+      dialogTitle.textContent = `SM-2 Offline-SRS · Faellig: ${dueCount} · Gelernt: ${learnedCount}/${DATA.vocabulary.length}`;
       dialogBody.innerHTML = `
-        <div class="card-box stack-sm" style="text-align:center;padding:20px 14px">
+        <div class="row-between" style="font-size:11px;color:#c9bfa9">
+          <span>Stufe: <strong style="color:#f3cf7a">${item.cefr}</strong>${item.root_ar ? ` · Wurzel <span class="ar-text" lang="ar" dir="rtl">${item.root_ar}</span>` : ""}</span>
+          <span>${card ? `Wiederholungen: ${card.reps} · Intervall: ${card.interval}d` : "Neue Karte (558er Deck)"}</span>
+        </div>
+        <div class="card-box stack-sm" style="text-align:center;padding:18px 14px">
           <div class="ar-text" style="font-size:36px;font-weight:700;color:#f6d482" lang="ar" dir="rtl">${fmtAr(item.arabic_vocalized)}</div>
-          <div style="font-size:12px;color:#c9bfa9">${item.transliteration}</div>
-          ${revealed ? `<div class="divider-top"><div style="font-size:16px;font-weight:700">${item.german}</div></div>` : ""}
+          <div style="font-size:12px;color:#c9bfa9;font-family:monospace">[${item.transliteration}]</div>
+          <div class="row-center" style="margin-top:4px">
+            <button id="srs-spk" type="button" class="ghost-btn" style="font-size:11px;padding:5px 10px">🔊 Normal</button>
+            <button id="srs-slow" type="button" class="ghost-btn" style="font-size:11px;padding:5px 10px">🐢 Langsam</button>
+          </div>
+          ${revealed ? `
+            <div class="divider-top stack-sm">
+              <div style="font-size:17px;font-weight:700;color:#fff8e4">${item.german}</div>
+              ${item.example_ar_vocalized ? `<div class="ar-text" style="font-size:16px;color:#e5be6d" lang="ar" dir="rtl">${fmtAr(item.example_ar_vocalized)}</div><div style="font-size:11px;color:#c9bfa9">${item.example_de || ""}</div>` : ""}
+            </div>` : ""}
         </div>
         <div class="row-center">
           ${!revealed ? `<button id="srs-rev" type="button" class="gold-btn" style="font-size:12px">Aufdecken</button>` : `
-            <button data-g="1" type="button" class="srs-rate ghost-btn" style="font-size:12px">Nochmal</button>
-            <button data-g="3" type="button" class="srs-rate gold-btn" style="font-size:12px">Gut (+10 XP)</button>
-            <button data-g="4" type="button" class="srs-rate gold-btn" style="font-size:12px">Leicht (+15 XP)</button>`}
+            <button data-g="1" type="button" class="srs-rate ghost-btn" style="font-size:12px">Nochmal (Heute)</button>
+            <button data-g="3" type="button" class="srs-rate gold-btn" style="font-size:12px">Gut · ${prevGood}d (+10 XP)</button>
+            <button data-g="4" type="button" class="srs-rate gold-btn" style="font-size:12px">Leicht · ${prevEasy}d (+15 XP)</button>`}
         </div>`;
+      document.getElementById("srs-spk").addEventListener("click", () => speakArabic(item.arabic_vocalized, false));
+      document.getElementById("srs-slow").addEventListener("click", () => speakArabic(item.arabic_vocalized, true));
       if (!revealed) {
-        document.getElementById("srs-rev").addEventListener("click", () => { speakArabic(item.arabic_vocalized); openSRSQuizModal(idx, true); });
+        document.getElementById("srs-rev").addEventListener("click", () => { speakArabic(item.arabic_vocalized); openSRSQuizModal(item.id, true); });
       } else {
         document.querySelectorAll(".srs-rate").forEach((b) => b.addEventListener("click", () => {
           const g = Number(b.dataset.g);
-          if (g >= 3) { state.xp += g === 4 ? 15 : 10; playChime([587.33, 880]); persistSave(); updateUI(); }
-          openSRSQuizModal(idx + 1, false);
+          sm2Review(item.id, g);
+          if (g >= 3) { state.xp += g === 4 ? 15 : 10; playChime([587.33, 880]); }
+          else { playChime([440, 392]); }
+          persistSave(); updateUI();
+          openSRSQuizModal(pickNextSrsId(item.id), false);
         }));
       }
       openDialogSafe();
     }
 
-    function openCodexModal(tab = "train", cefrFilter = "ALL", confirmReset = false) {
+    let deferredInstallPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    function openCodexModal(tab = "train", cefrFilter = "ALL", confirmReset = false, openVocabId = null) {
       dialogTitle.textContent = "Reisekodex & Training";
+      const dueSrs = getDueSrsIds().length;
       const tabs = [
         ["train", "Training"],
         ["alphabet", "Alphabet (28)"],
@@ -3000,6 +3594,28 @@
         ["roots", `Wurzeln (${DATA.word_families.length})`],
         ["achievements", "Profil & Backup"]
       ];
+      const renderVocabRows = (items) => items.slice(0, 120).map((v) => {
+        const exp = openVocabId === v.id;
+        return `
+          <div class="vocab-item" data-vid="${v.id}" role="button" tabindex="0">
+            <div class="row-between">
+              <div><span style="font-family:monospace;font-size:11px;color:#f3cf7a;margin-right:6px">${v.cefr}</span><strong>${v.german}</strong></div>
+              <div class="row-wrap" style="gap:6px">
+                <span class="ar-text" style="font-size:18px;font-weight:700;color:#fff6dc" lang="ar" dir="rtl">${fmtAr(v.arabic_vocalized)}</span>
+                <span style="font-size:12px;color:#e5be6d">🔊</span>
+              </div>
+            </div>
+            ${exp ? `
+              <div class="divider-top stack-sm" style="margin-top:6px">
+                <div class="row-between" style="flex-wrap:wrap;font-size:11px;color:#c9bfa9">
+                  <span style="font-family:monospace">[${v.transliteration}]${v.root_ar ? ` · Wurzel: ${v.root_ar}` : ""}</span>
+                  <button type="button" data-slow="${v.arabic_vocalized}" class="v-slow-btn pill-chip" style="font-size:11px;padding:3px 9px">🐢 Langsam</button>
+                </div>
+                ${v.example_ar_vocalized ? `<div class="ar-text" style="font-size:16px;color:#f6d482" lang="ar" dir="rtl">${fmtAr(v.example_ar_vocalized)}</div><div style="font-size:11px;color:#d6ccb6">${v.example_de || ""}</div>` : ""}
+              </div>` : ""}
+          </div>`;
+      }).join("");
+
       let content = "";
       if (tab === "train") {
         content = `
@@ -3007,15 +3623,18 @@
             <button id="t-verbs" type="button" class="tile-btn"><div class="ar-text" style="font-size:18px;color:#f6d482" lang="ar" dir="rtl">تَصْرِيف</div><div style="font-weight:700">Verben (10)</div></button>
             <button id="t-dict" type="button" class="tile-btn"><div class="ar-text" style="font-size:18px;color:#f6d482" lang="ar" dir="rtl">إِمْلَاء</div><div style="font-weight:700">Hoer-Diktat</div></button>
             <button id="t-sent" type="button" class="tile-btn"><div class="ar-text" style="font-size:18px;color:#f6d482" lang="ar" dir="rtl">جُمْلَة</div><div style="font-weight:700">Satzbau</div></button>
+            <button id="t-conn" type="button" class="tile-btn"><div class="ar-text" style="font-size:18px;color:#f6d482" lang="ar" dir="rtl">تَوْصِيل</div><div style="font-weight:700">Verbindungs-Labor</div></button>
             <button id="t-contrast" type="button" class="tile-btn"><div class="ar-text" style="font-size:18px;color:#f6d482" lang="ar" dir="rtl">ق / ك</div><div style="font-weight:700">Kontrast-Hoeren</div></button>
             <button id="t-lib" type="button" class="tile-btn"><div class="ar-text" style="font-size:18px;color:#f6d482" lang="ar" dir="rtl">مَكْتَبَة</div><div style="font-weight:700">Bibliothek (10)</div></button>
-            <button id="t-srs" type="button" class="tile-btn"><div class="ar-text" style="font-size:18px;color:#f6d482" lang="ar" dir="rtl">تَكْرَار</div><div style="font-weight:700">Offline-SRS</div></button>
+            <button id="t-srs" type="button" class="tile-btn"><div class="ar-text" style="font-size:18px;color:#f6d482" lang="ar" dir="rtl">تَكْرَار</div><div style="font-weight:700">SM-2 SRS ${dueSrs ? `(${dueSrs})` : "(558)"}</div></button>
             <button id="t-pronounce" type="button" class="tile-btn"><div class="ar-text" style="font-size:18px;color:#f6d482" lang="ar" dir="rtl">نُطْق</div><div style="font-weight:700">Aussprache</div></button>
             <button id="t-daily" type="button" class="tile-btn"><div class="ar-text" style="font-size:18px;color:#f6d482" lang="ar" dir="rtl">مُهِمَّة</div><div style="font-weight:700">Tages-Quests 🔥</div></button>
           </div>
           <div class="row-wrap divider-top">
             <button id="btn-mode" type="button" class="ghost-btn" style="font-size:12px">Modus: ${state.mode === "explorer" ? "Entdecker (Kind)" : "Gelehrter (Erw.)"}</button>
             <button id="btn-harakat" type="button" class="ghost-btn" style="font-size:12px">Harakat: ${state.harakat === "full" ? "Voll" : "Aus"}</button>
+            <button id="btn-immersion" type="button" class="ghost-btn" style="font-size:12px">Immersion (B1+): ${state.immersion ? "An" : "Aus"}</button>
+            <button id="btn-adv-route" type="button" class="ghost-btn" style="font-size:12px">Route: ${state.adventurePath ? "Abenteuer" : "Frei"}</button>
           </div>`;
       } else if (tab === "alphabet") {
         content = `<div class="alpha-grid">${DATA.letters.map((L) => `
@@ -3030,16 +3649,16 @@
             <div class="row-wrap">${["ALL", "A0", "A1", "A2", "B1", "B2", "C1"].map((c) => `<button data-cefr="${c}" type="button" class="cefr-btn pill-chip ${c === cefrFilter ? "active" : ""}" style="padding:4px 9px;font-size:11px">${c}</button>`).join("")}</div>
             <input id="vocab-search" type="search" placeholder="Suchen (DE / AR)..." aria-label="Wortschatz durchsuchen" class="dark-input" />
           </div>
-          <div id="vocab-list-wrap" class="scroll-box">${list.slice(0, 120).map((v) => `
-            <div class="card-box row-between" style="padding:8px 10px;border-radius:12px;font-size:12px">
-              <div><span style="font-family:monospace;font-size:11px;color:#f3cf7a;margin-right:6px">${v.cefr}</span><strong>${v.german}</strong></div>
-              <div class="ar-text" style="font-size:18px;font-weight:700" lang="ar" dir="rtl">${fmtAr(v.arabic_vocalized)}</div>
-            </div>`).join("")}</div>`;
+          <div style="font-size:11px;color:#c9bfa9">Tippe ein Wort fuer 🔊 Aussprache, Lautschrift & Beispielsatz.</div>
+          <div id="vocab-list-wrap" class="scroll-box">${renderVocabRows(list)}</div>`;
       } else if (tab === "roots") {
-        content = `<div class="scroll-box" style="max-height:52dvh">${DATA.word_families.map((wf) => `
+        content = `
+          <div style="font-size:11px;color:#c9bfa9">Tippe ein Wort im Wurzelbaum fuer 🔊 Aussprache & Beispielsatz.</div>
+          <div id="root-preview-box"></div>
+          <div class="scroll-box" style="max-height:48dvh">${DATA.word_families.map((wf) => `
           <div class="card-box stack-sm" style="padding:10px 12px;border-radius:12px;font-size:12px">
             <div style="font-weight:600;color:#f3cf7a">Wurzel <span class="ar-text" style="font-size:16px;margin:0 4px" lang="ar" dir="rtl">${wf.root_ar}</span></div>
-            <div class="row-wrap">${wf.vocab_ids.map((vid) => { const v = VOCAB_BY_ID[vid]; return v ? `<span style="padding:3px 8px;border-radius:8px;background:rgba(229,190,109,0.14)"><span class="ar-text" style="font-weight:700" lang="ar" dir="rtl">${fmtAr(v.arabic_vocalized)}</span> (${v.german})</span>` : ""; }).join("")}</div>
+            <div class="row-wrap">${wf.vocab_ids.map((vid) => { const v = VOCAB_BY_ID[vid]; return v ? `<button type="button" data-vid="${v.id}" class="root-word-btn pill-chip" style="font-size:12px;padding:3px 9px"><span class="ar-text" style="font-weight:700;color:#fff6dc" lang="ar" dir="rtl">${fmtAr(v.arabic_vocalized)}</span> (${v.german}) 🔊</button>` : ""; }).join("")}</div>
           </div>`).join("")}</div>`;
       } else {
         const badges = [
@@ -3048,13 +3667,17 @@
           ["Sprachraetsel-Tor", state.openGates.size >= 1],
           ["Welt-Entdecker (✦)", state.foundHotspots.size >= 3],
           ["Basar-Haendler", state.solvedMinigames.has("bargain")],
+          ["Apotheker-Waage", state.solvedMinigames.has("apothecary")],
           ["Oasen-Koch", state.cookedRecipes.size >= 1],
           ["Oasenhaus", state.placedFurniture.size >= 1],
           ["Seefahrer (Kompass)", state.solvedMinigames.has("compass")],
+          ["Perlentaucher", state.solvedMinigames.has("pearls")],
           ["Wuestenschatz", state.openedChests.size >= 1],
+          ["Kupfer-Kalligraf", state.solvedMinigames.has("engraving")],
           ["Bibliothek", state.restoredStories.size >= 1],
           ["Sternenforscher", state.solvedMinigames.has("astrolabe")],
           ["Verb-Meister", state.solvedVerbs.size >= 1],
+          ["Verbindungs-Meister", state.solvedConnector.size >= 1],
           ["Hoer-Diktat", state.dictationSolved.size >= 1],
           ["Aussprache-Profi", state.spokenWords.size >= 2],
           ["Himmelsbruecke", state.solvedDialogs.has("dlg_sulayman_skybridge")],
@@ -3063,8 +3686,9 @@
         content = `
           <div class="grid-2">${badges.map(([n, ok]) => `<div class="badge-card ${ok ? "earned" : ""}">${ok ? "★ " : "○ "}${n}</div>`).join("")}</div>
           <div class="row-between divider-top" style="flex-wrap:wrap;font-size:12px">
-            <span id="save-status-note" style="color:#c9bfa9">100 % offline gespeichert</span>
+            <span id="save-status-note" style="color:#c9bfa9">100 % offline gespeichert · ${Object.keys(state.srsCards).length} SRS-Karten</span>
             <div class="row-wrap">
+              ${deferredInstallPrompt ? `<button id="btn-install-pwa" type="button" class="gold-btn" style="font-size:12px">📲 App installieren</button>` : ""}
               <button id="btn-export-save" type="button" class="gold-btn" style="font-size:12px">Backup (.arabia-save)</button>
               <button id="btn-import-save" type="button" class="ghost-btn" style="font-size:12px">Importieren</button>
               <input id="input-import-save" type="file" accept=".arabia-save,.json" class="hidden" />
@@ -3078,19 +3702,62 @@
         </div>
         ${content}`;
 
-      document.querySelectorAll(".codex-tab").forEach((b) => b.addEventListener("click", () => openCodexModal(b.dataset.tab, cefrFilter, false)));
-      document.querySelectorAll(".cefr-btn").forEach((b) => b.addEventListener("click", () => openCodexModal("vocab", b.dataset.cefr, false)));
+      document.querySelectorAll(".codex-tab").forEach((b) => b.addEventListener("click", () => openCodexModal(b.dataset.tab, cefrFilter, false, null)));
+      document.querySelectorAll(".cefr-btn").forEach((b) => b.addEventListener("click", () => openCodexModal("vocab", b.dataset.cefr, false, null)));
       document.querySelectorAll(".codex-wr").forEach((b) => b.addEventListener("click", () => openWritingModal(b.dataset.wr)));
       document.getElementById("t-verbs")?.addEventListener("click", () => openVerbModal(0, "present", "نَحْنُ", ""));
       document.getElementById("t-dict")?.addEventListener("click", () => openDictationModal(0, false, ""));
       document.getElementById("t-sent")?.addEventListener("click", () => openSentenceModal(0, [], ""));
+      document.getElementById("t-conn")?.addEventListener("click", () => openConnectorModal(0, false, ""));
       document.getElementById("t-contrast")?.addEventListener("click", () => openContrastModal());
       document.getElementById("t-lib")?.addEventListener("click", () => openLibraryModal(DATA.library_stories[0].id, null, false, ""));
-      document.getElementById("t-srs")?.addEventListener("click", () => openSRSQuizModal(0, false));
+      document.getElementById("t-srs")?.addEventListener("click", () => openSRSQuizModal(null, false));
       document.getElementById("t-pronounce")?.addEventListener("click", () => openPronunciationModal(0, ""));
       document.getElementById("t-daily")?.addEventListener("click", openDailyModal);
       document.getElementById("btn-mode")?.addEventListener("click", () => { state.mode = state.mode === "explorer" ? "scholar" : "explorer"; persistSave(); updateUI(); openCodexModal("train", cefrFilter, false); });
       document.getElementById("btn-harakat")?.addEventListener("click", () => { state.harakat = state.harakat === "full" ? "off" : "full"; persistSave(); updateUI(); openCodexModal("train", cefrFilter, false); });
+      document.getElementById("btn-immersion")?.addEventListener("click", () => { state.immersion = !state.immersion; persistSave(); showToast(state.immersion ? "👁️ Immersion (B1+) aktiv: Deutsch erst auf Antippen!" : "Immersion aus: Deutsch sofort sichtbar"); openCodexModal("train", cefrFilter, false); });
+      document.getElementById("btn-adv-route")?.addEventListener("click", () => { state.adventurePath = !state.adventurePath; persistSave(); showToast(state.adventurePath ? "🧭 Abenteuer-Route aktiviert!" : "🗺️ Freies Erkunden aktiviert!"); openCodexModal("train", cefrFilter, false); });
+
+      const bindVocabClicks = (container) => {
+        container.querySelectorAll(".vocab-item").forEach((el) => {
+          el.addEventListener("click", (ev) => {
+            if (ev.target.closest(".v-slow-btn")) return;
+            const v = VOCAB_BY_ID[el.dataset.vid];
+            if (!v) return;
+            speakArabic(v.arabic_vocalized, false);
+            const curQ = document.getElementById("vocab-search")?.value || "";
+            if (!curQ) openCodexModal("vocab", cefrFilter, false, openVocabId === v.id ? null : v.id);
+          });
+        });
+        container.querySelectorAll(".v-slow-btn").forEach((btn) => {
+          btn.addEventListener("click", (ev) => { ev.stopPropagation(); speakArabic(btn.dataset.slow, true); });
+        });
+      };
+
+      const vListWrap = document.getElementById("vocab-list-wrap");
+      if (vListWrap) bindVocabClicks(vListWrap);
+
+      document.querySelectorAll(".root-word-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const v = VOCAB_BY_ID[btn.dataset.vid];
+          if (!v) return;
+          speakArabic(v.arabic_vocalized, false);
+          const box = document.getElementById("root-preview-box");
+          if (box) {
+            box.innerHTML = `
+              <div class="fb-pill row-between" style="flex-wrap:wrap">
+                <div>
+                  <strong class="ar-text" style="font-size:18px;color:#fff6dc" lang="ar" dir="rtl">${fmtAr(v.arabic_vocalized)}</strong>
+                  <span> · ${v.german} </span><span style="font-family:monospace;color:#c9bfa9">[${v.transliteration}]</span>
+                  ${v.example_ar_vocalized ? `<div class="ar-text" style="font-size:15px;color:#f6d482;margin-top:2px" lang="ar" dir="rtl">${fmtAr(v.example_ar_vocalized)}</div><div style="font-size:11px">${v.example_de || ""}</div>` : ""}
+                </div>
+                <button id="rt-slow" type="button" class="pill-chip" style="font-size:11px">🐢 Langsam</button>
+              </div>`;
+            document.getElementById("rt-slow")?.addEventListener("click", () => speakArabic(v.arabic_vocalized, true));
+          }
+        });
+      });
 
       const vs = document.getElementById("vocab-search");
       if (vs) {
@@ -3103,11 +3770,8 @@
           );
           const wrapEl = document.getElementById("vocab-list-wrap");
           if (filtered.length) {
-            wrapEl.innerHTML = filtered.slice(0, 120).map((v) => `
-              <div class="card-box row-between" style="padding:8px 10px;border-radius:12px;font-size:12px">
-                <div><span style="font-family:monospace;font-size:11px;color:#f3cf7a;margin-right:6px">${v.cefr}</span><strong>${v.german}</strong></div>
-                <div class="ar-text" style="font-size:18px;font-weight:700" lang="ar" dir="rtl">${fmtAr(v.arabic_vocalized)}</div>
-              </div>`).join("");
+            wrapEl.innerHTML = renderVocabRows(filtered);
+            bindVocabClicks(wrapEl);
           } else {
             wrapEl.textContent = "";
             const p = document.createElement("p");
@@ -3117,6 +3781,14 @@
           }
         });
       }
+
+      document.getElementById("btn-install-pwa")?.addEventListener("click", async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        openCodexModal("achievements", cefrFilter, false);
+      });
 
       document.getElementById("btn-export-save")?.addEventListener("click", () => {
         const json = JSON.stringify(buildSavePayload(), null, 2);
@@ -3144,7 +3816,9 @@
         state.xp = 0; state.coins = 45; state.mounted = null; state.dictationStreak = 0;
         state.streakDays = 1; state.dailyDate = TODAY_ISO;
         state.dailyProgress = { discover: 0, dialogue: 0, speak: 0 };
-        state.mode = "explorer"; state.harakat = "full"; state.gateAnims = {};
+        state.srsCards = {};
+        state.mode = "explorer"; state.harakat = "full"; state.adventurePath = false; state.immersion = false;
+        state.gateAnims = {};
         state.answeredDlgNodes.clear();
         SET_KEYS.forEach((k) => state[k].clear());
         try { localStorage.removeItem(SAVE_KEY); } catch (_) {}
@@ -3224,9 +3898,26 @@
       }
     });
 
-    // Synthetisierte Offline-Hijaz-Oud-Atmosphaere (100 % WebAudio, 0 externe Dateien)
+    // Synthetisierte regions-spezifische Offline-Klangkulissen (100 % WebAudio, 0 externe Dateien)
     let ambientTimer = null;
     const HIJAZ_NOTES = [146.83, 155.56, 185.00, 196.00, 220.00, 233.08, 277.18, 293.66];
+    const NAHAWAND_NOTES = [146.83, 164.81, 174.61, 196.00, 220.00, 233.08, 277.18, 293.66];
+    const REGION_SOUND_PROFILES = {
+      hafen: { kind: "sea", label: "Meeresrauschen & Oud", scale: NAHAWAND_NOTES },
+      insel: { kind: "sea", label: "Lagunenwellen & Oud", scale: NAHAWAND_NOTES },
+      schmiede: { kind: "forge", label: "Kupfer-Amboss & Hijaz-Oud", scale: HIJAZ_NOTES },
+      wueste: { kind: "wind", label: "Wuestenwind & Hijaz-Oud", scale: HIJAZ_NOTES },
+      salzsee: { kind: "wind", label: "Salzsee-Brise & Oud", scale: HIJAZ_NOTES },
+      schlucht: { kind: "wind", label: "Schlucht-Echo & Hijaz-Oud", scale: HIJAZ_NOTES },
+      karawanserei: { kind: "wind", label: "Karawanen-Abend & Oud", scale: HIJAZ_NOTES },
+      oase: { kind: "garden", label: "Oasen-Quelle & Oud", scale: NAHAWAND_NOTES },
+      garten: { kind: "garden", label: "Garten-Brunnen & Oud", scale: NAHAWAND_NOTES },
+      bergdorf: { kind: "garden", label: "Wolkenwind & Oud", scale: NAHAWAND_NOTES },
+      himmelsbruecke: { kind: "garden", label: "Himmelswind & Oud", scale: NAHAWAND_NOTES }
+    };
+    function getAmbientProfile(rid) {
+      return REGION_SOUND_PROFILES[rid] || { kind: "city", label: "Hijaz-Oud", scale: HIJAZ_NOTES };
+    }
     function playOudPluck(freq) {
       try {
         const ctxA = ensureAudioCtx();
@@ -3234,25 +3925,83 @@
         const osc = ctxA.createOscillator(), g = ctxA.createGain();
         osc.type = "triangle"; osc.frequency.setValueAtTime(freq, now);
         g.gain.setValueAtTime(0.001, now);
-        g.gain.linearRampToValueAtTime(0.045, now + 0.04);
+        g.gain.linearRampToValueAtTime(0.042, now + 0.04);
         g.gain.exponentialRampToValueAtTime(0.0008, now + 1.9);
         osc.connect(g); g.connect(ctxA.destination);
         osc.start(now); osc.stop(now + 2.0);
       } catch (_) {}
     }
+    function playFilteredNoise(kind) {
+      try {
+        const ctxA = ensureAudioCtx();
+        const dur = kind === "sea" ? 2.6 : 2.1;
+        const bufLen = Math.floor(ctxA.sampleRate * dur);
+        const buf = ctxA.createBuffer(1, bufLen, ctxA.sampleRate);
+        const data = buf.getChannelData(0);
+        let last = 0;
+        for (let i = 0; i < bufLen; i++) {
+          last = (last + 0.04 * (Math.random() * 2 - 1)) / 1.04;
+          data[i] = last * 2.5;
+        }
+        const src = ctxA.createBufferSource();
+        src.buffer = buf;
+        const filt = ctxA.createBiquadFilter();
+        filt.type = "bandpass";
+        filt.frequency.value = kind === "sea" ? 360 : 540;
+        filt.Q.value = kind === "sea" ? 0.9 : 1.6;
+        const g = ctxA.createGain();
+        const now = ctxA.currentTime;
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(kind === "sea" ? 0.032 : 0.024, now + dur * 0.45);
+        g.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+        src.connect(filt); filt.connect(g); g.connect(ctxA.destination);
+        src.start(now);
+      } catch (_) {}
+    }
+    function playForgeRing() {
+      try {
+        const ctxA = ensureAudioCtx();
+        const now = ctxA.currentTime;
+        [622.25, 933.33].forEach((f) => {
+          const osc = ctxA.createOscillator(), g = ctxA.createGain();
+          osc.type = "sine"; osc.frequency.setValueAtTime(f, now);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.018, now + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0006, now + 1.1);
+          osc.connect(g); g.connect(ctxA.destination);
+          osc.start(now); osc.stop(now + 1.2);
+        });
+      } catch (_) {}
+    }
+    function startAmbientLoop() {
+      if (ambientTimer) { clearInterval(ambientTimer); ambientTimer = null; }
+      const prof = getAmbientProfile(state.regionId);
+      let step = 0;
+      const pattern = [0, 2, 4, 3, 2, 1, 0, 4, 7, 5, 4, 2];
+      playOudPluck(prof.scale[0]);
+      if (prof.kind === "sea" || prof.kind === "wind") playFilteredNoise(prof.kind);
+      ambientTimer = setInterval(() => {
+        if (!state.ambientOn) return;
+        const curProf = getAmbientProfile(state.regionId);
+        step = (step + 1) % pattern.length;
+        playOudPluck(curProf.scale[pattern[step]]);
+        if ((curProf.kind === "sea" || curProf.kind === "wind") && step % 2 === 0) playFilteredNoise(curProf.kind);
+        else if (curProf.kind === "forge" && step % 3 === 1) playForgeRing();
+        else if (curProf.kind === "garden" && step % 3 === 2) playOudPluck(curProf.scale[7] * 2);
+      }, 1650);
+    }
+    function restartAmbientForRegion() {
+      if (!state.ambientOn) return;
+      startAmbientLoop();
+      updateUI();
+    }
     function toggleAmbientAudio() {
       state.ambientOn = !state.ambientOn;
       if (ambientTimer) { clearInterval(ambientTimer); ambientTimer = null; }
       if (state.ambientOn) {
-        let step = 0;
-        const pattern = [0, 2, 4, 3, 2, 1, 0, 4, 7, 5, 4, 2];
-        playOudPluck(HIJAZ_NOTES[0]);
-        ambientTimer = setInterval(() => {
-          if (!state.ambientOn) return;
-          step = (step + 1) % pattern.length;
-          playOudPluck(HIJAZ_NOTES[pattern[step]]);
-        }, 1650);
-        showToast("🎵 Arabische Hijaz-Oud-Atmosphaere aktiviert");
+        const prof = getAmbientProfile(state.regionId);
+        startAmbientLoop();
+        showToast(`🎵 Klangkulisse aktiviert: ${prof.label}`);
       } else {
         showToast("🔇 Atmosphaere-Klaenge pausiert");
       }
@@ -3288,6 +4037,12 @@
       updateUI();
     });
     document.getElementById("btn-ambient").addEventListener("click", toggleAmbientAudio);
+
+    if ("serviceWorker" in navigator && (location.protocol === "http:" || location.protocol === "https:")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
 
     loadSave();
     resizeCanvas();
