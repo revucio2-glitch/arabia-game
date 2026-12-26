@@ -103,6 +103,7 @@
       showToast(`Tageszeit: ${DAY_PHASES[state.dayIdx].de}`);
       updateUI();
     });
+    document.getElementById("btn-autoread")?.addEventListener("click", toggleAutoRead);
     document.getElementById("btn-ambient").addEventListener("click", toggleAmbientAudio);
 
     if ("serviceWorker" in navigator && (location.protocol === "http:" || location.protocol === "https:")) {

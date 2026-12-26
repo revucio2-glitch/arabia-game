@@ -242,6 +242,13 @@
         const prof = typeof getAmbientProfile === "function" ? getAmbientProfile(state.regionId) : { label: "Hijaz-Oud" };
         amb.title = state.ambientOn ? `Klangkulisse (${prof.label}): An` : `Klangkulisse (${prof.label}): Aus`;
       }
+      const arBtn = document.getElementById("btn-autoread");
+      if (arBtn) {
+        arBtn.classList.toggle("active-glow", Boolean(state.autoRead));
+        arBtn.title = state.autoRead
+          ? `Auto-Vorlesen: An (${state.autoReadSpeed === "slow" ? "Langsam" : "Normal"})`
+          : "Auto-Vorlesen: Aus (klicken zum Aktivieren)";
+      }
     }
 
     // =========================================================================
@@ -710,7 +717,7 @@
             <span class="ar-text" style="font-size:32px;font-weight:700;color:#f6d482" lang="ar" dir="rtl">${L.form_isolated}</span>
             <div>
               <div style="font-weight:700;font-size:14px">${L.name_de} <span style="color:#e5be6d;font-family:monospace;font-size:12px">[${L.transliteration}]</span></div>
-              <div style="font-size:12px;color:#c9bfa9">${L.example_word_de} · <span class="ar-text" style="font-size:15px;color:#f9f3e3" lang="ar" dir="rtl">${fmtAr(L.example_word_ar)}</span></div>
+              <div style="font-size:12px;color:#c9bfa9">${L.example_word_de} · <span id="letter-word-ra" class="ar-text" style="font-size:16px;color:#f9f3e3" lang="ar" dir="rtl">${renderReadAlongHTML(fmtAr(L.example_word_ar), L.example_word_ar)}</span></div>
             </div>
           </div>
           <button id="sc-close" type="button" class="ghost-btn" style="font-size:12px">✕</button>
@@ -724,13 +731,16 @@
         </div>
         <p style="font-size:12px;color:#e8dfca;margin:0">${tip}</p>
         <div class="row-between">
-          <button id="m-spk" type="button" class="ghost-btn" style="font-size:12px">🔊 Hoeren</button>
+          <button id="m-spk" type="button" class="ghost-btn" style="font-size:12px">🔊 Vorlesen</button>
           <button id="m-wr" type="button" class="gold-btn" style="font-size:12px;flex:1">✍️ Nachzeichnen (RTL)</button>
         </div>
       `);
+      const letterRaEl = document.getElementById("letter-word-ra");
+      bindReadAlongClicks(letterRaEl);
       document.getElementById("sc-close").addEventListener("click", closeSceneTask);
-      document.getElementById("m-spk").addEventListener("click", () => speakArabic(L.example_word_ar, false));
+      document.getElementById("m-spk").addEventListener("click", () => readAloudWithHighlight(letterRaEl, L.example_word_ar));
       document.getElementById("m-wr").addEventListener("click", () => openWritingModal(lid));
+      if (state.autoRead) readAloudWithHighlight(letterRaEl, L.example_word_ar);
     }
 
     function openSceneDialogue(dlgId, nodeId, feedback, revealDe = false) {
@@ -741,24 +751,46 @@
       const showGerman = !state.immersion || revealDe;
       const isStoryArc = dlg.nodes.length >= 3;
       openSceneTask("dialogue", `
-        <div class="row-between" style="align-items:flex-start">
-          <div>
+        <div class="row-between" style="align-items:flex-start;gap:8px">
+          <div style="flex:1">
             <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#e5be6d;font-weight:700">${dlg.npc_name_de} · ${dlg.cefr}${isStoryArc ? ` · 📖 Zug ${nodeIdx + 1}/${dlg.nodes.length}` : ""}${state.immersion ? " · IMMERSION" : ""}</div>
-            <p class="ar-text" style="font-size:20px;font-weight:700;color:#fff8e4;margin:2px 0" lang="ar" dir="rtl">${fmtAr(node.arabic_vocalized)}</p>
+            <p id="dlg-ar-text" class="ar-text" style="font-size:20px;line-height:1.85;font-weight:700;color:#fff8e4;margin:3px 0" lang="ar" dir="rtl">${renderReadAlongHTML(fmtAr(node.arabic_vocalized), node.arabic_vocalized)}</p>
             ${showGerman
               ? `<p style="font-size:12px;color:#d6ccb6;margin:0">${node.german_translation}</p>`
               : `<button id="dlg-rev" type="button" class="pill-chip" style="font-size:11px;margin-top:4px">👁️ Deutsch zeigen</button>`}
           </div>
-          <div class="row-wrap" style="flex-shrink:0">
-            <button id="dlg-spk" type="button" class="ghost-btn" style="font-size:12px" aria-label="Vorlesen">🔊</button>
+          <div class="row-wrap" style="flex-shrink:0;gap:5px">
+            <button id="dlg-spk" type="button" class="ghost-btn" style="font-size:12px" aria-label="Vorlesen oder Stopp">🔊</button>
+            <button id="dlg-spd" type="button" class="ghost-btn" style="font-size:11px" title="Vorlese-Tempo umschalten">${state.autoReadSpeed === "slow" ? "🐢" : "▶"}</button>
             <button id="sc-close" type="button" class="ghost-btn" style="font-size:12px" aria-label="Schliessen">✕</button>
           </div>
         </div>
         ${feedback ? `<div class="fb-pill">${feedback}</div>` : ""}
         <div id="dlg-opts" class="stack-sm"></div>
       `);
+      const dlgArEl = document.getElementById("dlg-ar-text");
+      const dlgSpkBtn = document.getElementById("dlg-spk");
+      const dlgSpdBtn = document.getElementById("dlg-spd");
+      bindReadAlongClicks(dlgArEl);
+
+      function startDlgRead() {
+        readAloudWithHighlight(dlgArEl, node.arabic_vocalized, {
+          onStateChange(playing) {
+            if (dlgSpkBtn) dlgSpkBtn.textContent = playing ? "⏹" : "🔊";
+          }
+        });
+      }
+
       document.getElementById("sc-close").addEventListener("click", closeSceneTask);
-      document.getElementById("dlg-spk").addEventListener("click", () => speakArabic(node.arabic_vocalized, false));
+      dlgSpkBtn.addEventListener("click", () => {
+        if (isReadAlongActive()) stopReadAlong();
+        else startDlgRead();
+      });
+      dlgSpdBtn.addEventListener("click", () => {
+        toggleAutoReadSpeed();
+        dlgSpdBtn.textContent = state.autoReadSpeed === "slow" ? "🐢" : "▶";
+        if (isReadAlongActive()) startDlgRead();
+      });
       document.getElementById("dlg-rev")?.addEventListener("click", () => openSceneDialogue(dlgId, nid, feedback, true));
       const ow = document.getElementById("dlg-opts");
       if (!node.options.length || node.is_end) {
@@ -784,6 +816,7 @@
           b.type = "button"; b.className = "choice-btn";
           b.innerHTML = `<span class="ar-text" style="font-size:18px;font-weight:700;color:#fff6dc" lang="ar" dir="rtl">${fmtAr(opt.arabic_vocalized)}</span>${showGerman ? `<span style="font-size:12px;color:#d6ccb6">${opt.german_hint}</span>` : ""}`;
           b.addEventListener("click", () => {
+            stopReadAlong();
             if (opt.is_correct) {
               playChime([587.33, 880]);
               if (opt.reward_vocab_id) addToSrsDeck(opt.reward_vocab_id);
@@ -800,6 +833,9 @@
           });
           ow.appendChild(b);
         });
+      }
+      if (state.autoRead && !revealDe) {
+        startDlgRead();
       }
     }
 

@@ -506,7 +506,7 @@
       dialog.addEventListener("pointerdown", (e) => { pressedOutside = isOut(e); });
       dialog.addEventListener("pointerup", (e) => { if (pressedOutside && isOut(e)) dialog.close(); });
     }
-    dialog.addEventListener("close", () => { stopSpeechRecognition(); if (typeof stop3DViewer === "function") stop3DViewer(); dialog.returnValue = ""; state.keys.clear(); resetJoystick(); });
+    dialog.addEventListener("close", () => { stopSpeechRecognition(); if (typeof stopReadAlong === "function") stopReadAlong(); if (typeof stop3DViewer === "function") stop3DViewer(); dialog.returnValue = ""; state.keys.clear(); resetJoystick(); });
     window.addEventListener("blur", () => { state.keys.clear(); resetJoystick(); dragging = false; });
 
     function openDialogSafe() {
@@ -518,6 +518,7 @@
     function openSceneTask(kind, html) {
       if (dialog.open) dialog.close();
       stopPearlTimer();
+      if (typeof stopReadAlong === "function") stopReadAlong();
       state.keys.clear(); resetJoystick();
       state.activeSceneTask = kind;
       sceneCard.innerHTML = html;
@@ -527,6 +528,7 @@
 
     function closeSceneTask() {
       stopPearlTimer();
+      if (typeof stopReadAlong === "function") stopReadAlong();
       state.activeSceneTask = null;
       state.activeGateWord = [];
       sceneLayer.classList.add("hidden");

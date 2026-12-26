@@ -164,31 +164,59 @@
     function openLibraryModal(storyId, lensOn = null, showDe = false, fb = "") {
       const st = DATA.library_stories.find((s) => s.id === storyId) || DATA.library_stories[0];
       const vocal = lensOn === null ? (!(st.cefr === "B2" || st.cefr === "C1") || state.mode === "explorer") : Boolean(lensOn);
+      const dispText = vocal ? st.text_ar_vocalized : st.text_ar_unvocalized;
       dialogTitle.textContent = `Bibliothek [${st.cefr}]: ${st.title_de}`;
       dialogBody.innerHTML = `
         <div class="row-wrap">${DATA.library_stories.map((s) => `<button data-sid="${s.id}" type="button" class="st-pick pill-chip ${s.id === st.id ? "active" : ""}">${state.restoredStories.has(s.id) ? "✓ " : ""}[${s.cefr}] ${s.title_de}</button>`).join("")}</div>
         <div class="row-wrap">
+          <button id="lib-spk" type="button" class="gold-btn" style="font-size:12px">🔊 Vorlesen</button>
+          <button id="lib-spd" type="button" class="ghost-btn" style="font-size:12px">${state.autoReadSpeed === "slow" ? "🐢 Langsam" : "▶ Normal"}</button>
           <button id="lib-lens" type="button" class="ghost-btn" style="font-size:12px">Leselupe: ${vocal ? "An" : "Aus"}</button>
           <button id="lib-de" type="button" class="ghost-btn" style="font-size:12px">${showDe ? "Deutsch aus" : "Deutsch an"}</button>
-          <button id="lib-spk" type="button" class="ghost-btn" style="font-size:12px">🔊 Vorlesen</button>
         </div>
         <div class="card-box stack-sm">
-          <p class="ar-text" style="font-size:21px;color:#fff8e4;margin:0" lang="ar" dir="rtl">${vocal ? st.text_ar_vocalized : st.text_ar_unvocalized}</p>
+          <p id="lib-story-text" class="ar-text" style="font-size:21px;line-height:1.95;color:#fff8e4;margin:0" lang="ar" dir="rtl">${renderReadAlongHTML(dispText, st.text_ar_vocalized)}</p>
+          <div style="font-size:11px;color:#b8ae99">💡 Tippe auf ein einzelnes arabisches Wort zum Anhören – oder lass die Geschichte von selbst vorlesen.</div>
           ${showDe ? `<p class="divider-top" style="font-size:12px;color:#d6ccb6;margin:0">${st.translation_de}</p>` : ""}
         </div>
         <p style="font-size:12px;font-weight:600;color:#f3cf7a;margin:0">${st.restoration_question_de}</p>
         ${fb ? `<div class="fb-pill">${fb}</div>` : ""}
         <div id="lib-choices" class="stack-sm"></div>`;
+
+      const storyEl = document.getElementById("lib-story-text");
+      const spkBtn = document.getElementById("lib-spk");
+      const spdBtn = document.getElementById("lib-spd");
+      bindReadAlongClicks(storyEl);
+
+      function startStoryRead() {
+        readAloudWithHighlight(storyEl, st.text_ar_vocalized, {
+          onStateChange(playing) {
+            if (!spkBtn) return;
+            spkBtn.textContent = playing ? "⏹ Stopp" : "🔊 Vorlesen";
+          }
+        });
+      }
+
       document.querySelectorAll(".st-pick").forEach((b) => b.addEventListener("click", () => openLibraryModal(b.dataset.sid, null, false, "")));
       document.getElementById("lib-lens").addEventListener("click", () => openLibraryModal(st.id, !vocal, showDe, fb));
       document.getElementById("lib-de").addEventListener("click", () => openLibraryModal(st.id, vocal, !showDe, fb));
-      document.getElementById("lib-spk").addEventListener("click", () => speakArabic(st.text_ar_vocalized, false));
+      spkBtn.addEventListener("click", () => {
+        if (isReadAlongActive()) stopReadAlong();
+        else startStoryRead();
+      });
+      spdBtn.addEventListener("click", () => {
+        toggleAutoReadSpeed();
+        spdBtn.textContent = state.autoReadSpeed === "slow" ? "🐢 Langsam" : "▶ Normal";
+        if (isReadAlongActive()) startStoryRead();
+      });
+
       const lc = document.getElementById("lib-choices");
       st.choices.forEach((c) => {
         const b = document.createElement("button");
         b.type = "button"; b.className = "choice-btn";
         b.innerHTML = `<span class="ar-text" style="font-size:18px;font-weight:700;color:#fff6dc" lang="ar" dir="rtl">${c.ar}</span><span style="font-size:12px;color:#d6ccb6">${c.de}</span>`;
         b.addEventListener("click", () => {
+          stopReadAlong();
           if (c.is_correct) {
             playChime([523.25, 659.25, 783.99, 1046.5]);
             if (!state.restoredStories.has(st.id)) {
@@ -204,6 +232,9 @@
         lc.appendChild(b);
       });
       openDialogSafe();
+      if (state.autoRead && !fb) {
+        startStoryRead();
+      }
     }
 
     function openVerbModal(verbIdx = 0, tense = "present", quizPron = "نَحْنُ", fb = "", cefrFilter = "ALL") {
@@ -598,6 +629,8 @@
             <button id="btn-immersion" type="button" class="ghost-btn" style="font-size:12px">Immersion (B1+): ${state.immersion ? "An" : "Aus"}</button>
             <button id="btn-adv-route" type="button" class="ghost-btn" style="font-size:12px">Route: ${state.adventurePath ? "Abenteuer" : "Frei"}</button>
             <button id="btn-audio-mode" type="button" class="ghost-btn" style="font-size:12px">🔊 Stimme: ${audioModeLabels[state.audioMode] || "Auto"}</button>
+            <button id="btn-autoread-codex" type="button" class="ghost-btn" style="font-size:12px">🗣️ Auto-Lesen: ${state.autoRead ? "An" : "Aus"}</button>
+            <button id="btn-readspeed-codex" type="button" class="ghost-btn" style="font-size:12px">${state.autoReadSpeed === "slow" ? "🐢 Tempo: Langsam" : "▶ Tempo: Normal"}</button>
           </div>`;
       } else if (tab === "alphabet") {
         content = `<div class="alpha-grid">${DATA.letters.map((L) => `
@@ -690,6 +723,14 @@
         state.audioMode = order[(order.indexOf(state.audioMode || "auto") + 1) % order.length];
         persistSave();
         showToast(`🔊 Sprachausgabe: ${audioModeLabels[state.audioMode]}`);
+        openCodexModal("train", cefrFilter, false);
+      });
+      document.getElementById("btn-autoread-codex")?.addEventListener("click", () => {
+        toggleAutoRead();
+        openCodexModal("train", cefrFilter, false);
+      });
+      document.getElementById("btn-readspeed-codex")?.addEventListener("click", () => {
+        toggleAutoReadSpeed();
         openCodexModal("train", cefrFilter, false);
       });
 

@@ -27,6 +27,8 @@
       mode: "explorer",
       harakat: "full",
       audioMode: "auto",
+      autoRead: true,
+      autoReadSpeed: "normal",
       adventurePath: false,
       immersion: false,
       xp: 0,
@@ -155,6 +157,7 @@
         saved_at_iso: new Date().toISOString(),
         xp: state.xp, coins: state.coins, mode: state.mode, harakat: state.harakat,
         audioMode: state.audioMode,
+        autoRead: state.autoRead, autoReadSpeed: state.autoReadSpeed,
         adventurePath: state.adventurePath, immersion: state.immersion,
         streakDays: state.streakDays, dailyDate: state.dailyDate, dailyProgress: state.dailyProgress,
         srsCards: state.srsCards
@@ -176,6 +179,8 @@
       state.mode = s.mode === "scholar" ? "scholar" : "explorer";
       state.harakat = s.harakat === "off" ? "off" : "full";
       state.audioMode = (s.audioMode === "offline" || s.audioMode === "tts") ? s.audioMode : "auto";
+      state.autoRead = s.autoRead === undefined ? true : Boolean(s.autoRead);
+      state.autoReadSpeed = s.autoReadSpeed === "slow" ? "slow" : "normal";
       state.adventurePath = Boolean(s.adventurePath);
       state.immersion = Boolean(s.immersion);
       const savedStreak = (Number.isFinite(Number(s.streakDays)) && Number(s.streakDays) >= 1) ? Math.floor(Number(s.streakDays)) : 1;

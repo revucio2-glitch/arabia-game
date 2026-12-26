@@ -285,6 +285,7 @@
       if (!world3d) return;
       world3d.active = false;
       if (world3d.rafId) cancelAnimationFrame(world3d.rafId);
+      if (typeof stopReadAlong === "function") stopReadAlong();
       if (world3d.audio3d) world3d.audio3d.dispose();
       if (world3d.onResize) window.removeEventListener("resize", world3d.onResize);
       if (world3d.onKeyDown) window.removeEventListener("keydown", world3d.onKeyDown);
@@ -335,6 +336,7 @@
           </div>
           <button id="btn-walk3d-furnish" type="button" class="glass-pill walk3d-chip" style="color:#a7f3c8;border-color:rgba(130,235,175,0.5)">🏠 Möbel ${OASIS_HOME_FURN_3D.filter((f) => state.placedFurniture.has(f.id)).length}/${OASIS_HOME_FURN_3D.length}</button>
           <button id="btn-walk3d-quests" type="button" class="glass-pill walk3d-chip" style="color:#ffe48f;border-color:rgba(246,212,130,0.55)">📜 Quests ${count3DQuestsDone()}/4</button>
+          <button id="btn-walk3d-autoread" type="button" class="glass-pill walk3d-chip" style="${state.autoRead ? "color:#ffe48f;border-color:rgba(246,212,130,0.68)" : ""}">${state.autoRead ? "🗣️ Auto-Lesen" : "🔇 Auto-Lesen"}</button>
           <button id="btn-walk3d-audio" type="button" class="glass-pill walk3d-chip">🔇 3D-Ton</button>
           <button id="btn-walk3d-day" type="button" class="glass-pill walk3d-chip">☀️ Licht</button>
           <button id="btn-walk3d-ride" type="button" class="glass-pill walk3d-chip hidden" style="color:#ffe48f;border-color:#f6d482">🐎 Absteigen (R)</button>
@@ -343,6 +345,7 @@
         </div>
         <div id="walk3d-compass-clue" class="glass-pill walk3d-compass-clue hidden"></div>
         <canvas id="walk3d-radar" class="walk3d-radar" width="96" height="96" aria-label="Arabischer 3D-Kompass-Radar"></canvas>
+        <div id="walk3d-readbar" class="walk3d-readbar hidden" aria-live="polite"></div>
         <div id="walk3d-prompt" class="walk3d-prompt hidden">
           <button id="btn-walk3d-inspect" type="button" class="gold-btn" style="padding:8px 16px;font-size:13px;border-radius:999px"></button>
         </div>
@@ -355,15 +358,27 @@
       const countPill = layer.querySelector("#walk3d-count");
       const furnishBtn = layer.querySelector("#btn-walk3d-furnish");
       const questsBtn = layer.querySelector("#btn-walk3d-quests");
+      const autoReadBtn = layer.querySelector("#btn-walk3d-autoread");
       const audioBtn = layer.querySelector("#btn-walk3d-audio");
       const rideBtn = layer.querySelector("#btn-walk3d-ride");
       const clueEl = layer.querySelector("#walk3d-compass-clue");
+      const readBarEl = layer.querySelector("#walk3d-readbar");
       const radarCanvas = layer.querySelector("#walk3d-radar");
       const radarCtx = radarCanvas.getContext("2d");
       const zBtns = Array.from(layer.querySelectorAll(".walk3d-zbtn"));
       const promptWrap = layer.querySelector("#walk3d-prompt");
       const promptBtn = layer.querySelector("#btn-walk3d-inspect");
       const cardEl = layer.querySelector("#walk3d-card");
+
+      if (autoReadBtn) {
+        autoReadBtn.addEventListener("click", () => {
+          toggleAutoRead();
+          autoReadBtn.textContent = state.autoRead ? "🗣️ Auto-Lesen" : "🔇 Auto-Lesen";
+          autoReadBtn.style.borderColor = state.autoRead ? "rgba(246,212,130,0.68)" : "";
+          autoReadBtn.style.color = state.autoRead ? "#ffe48f" : "";
+          if (!state.autoRead && readBarEl) readBarEl.classList.add("hidden");
+        });
+      }
 
       const audio3d = createSpatialAudio3D();
       if (audioBtn) {
@@ -1067,8 +1082,45 @@
 
         rideBtn.addEventListener("click", () => toggleMount(null));
 
+        const lastAutoReadAt = new Map();
+        let readBarHideTimer = null;
+
+        function hide3DReadBar() {
+          if (readBarHideTimer) { clearTimeout(readBarHideTimer); readBarHideTimer = null; }
+          if (readBarEl) readBarEl.classList.add("hidden");
+        }
+
+        function triggerProximityAutoRead(meta) {
+          if (!meta || !state.autoRead || !readBarEl || !cardEl.classList.contains("hidden")) return;
+          const nowMs = performance.now();
+          const prevMs = lastAutoReadAt.get(meta.id) || 0;
+          if (nowMs - prevMs < 14000) return;
+          lastAutoReadAt.set(meta.id, nowMs);
+          if (readBarHideTimer) { clearTimeout(readBarHideTimer); readBarHideTimer = null; }
+          readBarEl.innerHTML = `
+            <span style="font-size:15px">🗣️</span>
+            <div>
+              <div id="w3d-rb-ar" class="ar-text" style="font-size:19px;font-weight:700;color:#ffe69b;line-height:1.5" lang="ar" dir="rtl">${renderReadAlongHTML(fmtAr(meta.ar), meta.ar)}</div>
+              <div style="font-size:11px;color:#d6ccb5">${meta.de} · <span style="color:#b8ae99">${meta.translit}</span></div>
+            </div>
+            <button id="btn-w3d-rb-close" type="button" class="ghost-btn" style="font-size:10px;padding:3px 7px;margin-left:auto">✕</button>
+          `;
+          readBarEl.classList.remove("hidden");
+          const rbAr = readBarEl.querySelector("#w3d-rb-ar");
+          readBarEl.querySelector("#btn-w3d-rb-close")?.addEventListener("click", () => {
+            stopReadAlong();
+            hide3DReadBar();
+          });
+          readAloudWithHighlight(rbAr, meta.ar, {
+            onDone() {
+              readBarHideTimer = setTimeout(hide3DReadBar, 1400);
+            }
+          });
+        }
+
         function open3DPropCard(meta) {
           if (!meta) return;
+          hide3DReadBar();
           const firstTime = !state.foundHotspots.has(meta.id);
           if (firstTime) {
             state.foundHotspots.add(meta.id);
@@ -1079,7 +1131,6 @@
             countPill.textContent = `✦ ${countWalk3DDiscoveries()}/${WORLD3D_PROPS.length}`;
             showToast(`+10 XP · +5 Münzen (${meta.de} entdeckt!)`);
           }
-          speakArabic(meta.ar);
           const homeBtnHtml = meta.isHomeStation
             ? `<button id="btn-w3d-openhome" type="button" class="gold-btn" style="font-size:12px;padding:6px 12px">🏠 Oasenhaus einrichten</button>`
             : "";
@@ -1093,7 +1144,7 @@
           cardEl.innerHTML = `
             <div class="row-between" style="gap:8px">
               <div>
-                <span class="ar-text" style="font-size:24px;color:#f6d482;font-weight:700" lang="ar" dir="rtl">${meta.ar}</span>
+                <span id="w3d-card-ar" class="ar-text" style="font-size:24px;color:#f6d482;font-weight:700" lang="ar" dir="rtl">${renderReadAlongHTML(fmtAr(meta.ar), meta.ar)}</span>
                 <span style="font-size:12px;color:#c9bfa9;margin-left:6px">${meta.translit}</span>
               </div>
               <button id="btn-w3d-card-close" type="button" class="ghost-btn" style="font-size:11px;padding:4px 9px">✕</button>
@@ -1109,8 +1160,16 @@
             </div>
           `;
           cardEl.classList.remove("hidden");
-          cardEl.querySelector("#btn-w3d-card-close").addEventListener("click", () => cardEl.classList.add("hidden"));
-          cardEl.querySelector("#btn-w3d-speak").addEventListener("click", () => speakArabic(meta.ar));
+          const cardArEl = cardEl.querySelector("#w3d-card-ar");
+          const spkBtn = cardEl.querySelector("#btn-w3d-speak");
+          bindReadAlongClicks(cardArEl);
+          function readCardAr() {
+            readAloudWithHighlight(cardArEl, meta.ar, {
+              onStateChange(playing) { if (spkBtn) spkBtn.textContent = playing ? "⏹ Stopp" : "🔊 Anhören"; }
+            });
+          }
+          cardEl.querySelector("#btn-w3d-card-close").addEventListener("click", () => { stopReadAlong(); cardEl.classList.add("hidden"); });
+          spkBtn.addEventListener("click", () => { if (isReadAlongActive()) stopReadAlong(); else readCardAr(); });
           const hBtn = cardEl.querySelector("#btn-w3d-openhome");
           if (hBtn) hBtn.addEventListener("click", open3DFurnishCard);
           const qBtn = cardEl.querySelector("#btn-w3d-startq");
@@ -1118,9 +1177,11 @@
           const mBtn = cardEl.querySelector("#btn-w3d-mount");
           if (mBtn) mBtn.addEventListener("click", () => toggleMount(meta.mountType));
           cardEl.querySelector("#btn-w3d-inspect360").addEventListener("click", () => {
+            stopReadAlong();
             const match = HQ_MODELS_3D.find((m) => m.file === meta.file);
             open3DAtelierModal(match ? match.key : null);
           });
+          if (state.autoRead) readCardAr();
         }
 
         promptBtn.addEventListener("click", () => { if (nearestMeta) open3DPropCard(nearestMeta); });
@@ -1416,6 +1477,7 @@
             const d = Math.hypot(it.pos.x - playerPos.x, it.pos.z - playerPos.z);
             if (d < bestD) { bestD = d; best = it.meta; }
           }
+          const prevNearest = nearestMeta;
           nearestMeta = best;
           if (best && cardEl.classList.contains("hidden")) {
             promptBtn.textContent = best.isHomeStation
@@ -1424,6 +1486,9 @@
                 ? `[E] ✦ ${best.ar} · ${best.de}`
                 : (best.mountType ? `[E/R] ${best.ar} · ${best.de}` : `[E] ${best.ar} · ${best.de}`));
             promptWrap.classList.remove("hidden");
+            if (!prevNearest || prevNearest.id !== best.id) {
+              triggerProximityAutoRead(best);
+            }
           } else {
             promptWrap.classList.add("hidden");
           }

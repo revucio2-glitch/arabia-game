@@ -816,6 +816,43 @@
       box-shadow: 0 0 16px rgba(246, 212, 130, 0.55);
     }
 
+    /* Automatisches Vorlesen & Live-Wort-Markierung (v2.4.0) */
+    .ra-word {
+      display: inline-block;
+      padding: 1px 4px;
+      margin: 0 1px;
+      border-radius: 7px;
+      cursor: pointer;
+      background-color: transparent;
+      transition: background-color 0.12s ease, transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .ra-word:hover { background-color: rgba(246, 212, 130, 0.22); }
+    .ra-word.ra-spoken { color: #ffe7a3; }
+    .ra-word.ra-active {
+      background-color: #f0c259;
+      color: #161006 !important;
+      box-shadow: 0 0 14px rgba(246, 212, 130, 0.72);
+      transform: scale(1.06);
+    }
+    .walk3d-readbar {
+      position: absolute;
+      bottom: max(164px, calc(env(safe-area-inset-bottom) + 150px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      padding: 7px 14px;
+      border-radius: 14px;
+      background: rgba(16, 21, 33, 0.86);
+      border: 1px solid rgba(246, 212, 130, 0.6);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: min(92vw, 460px);
+      pointer-events: auto;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    }
+
     .hidden { display: none !important; }
 
   </style>
@@ -865,6 +902,9 @@
           </button>
           <button id="btn-daynight" type="button" class="hud-icon-btn" aria-label="Tageszeit wechseln" title="Tageszeit: Morgen">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
+          </button>
+          <button id="btn-autoread" type="button" class="hud-icon-btn active-glow" aria-label="Automatisches Vorlesen mit Wort-Markierung umschalten" title="Auto-Vorlesen: An (Dialoge, Geschichten & 3D)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
           </button>
           <button id="btn-ambient" type="button" class="hud-icon-btn" aria-label="Arabische Atmosphaere-Klaenge umschalten" title="Hijaz-Oud & Wuestenwind: Aus">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
@@ -1377,6 +1417,8 @@
       mode: "explorer",
       harakat: "full",
       audioMode: "auto",
+      autoRead: true,
+      autoReadSpeed: "normal",
       adventurePath: false,
       immersion: false,
       xp: 0,
@@ -1505,6 +1547,7 @@
         saved_at_iso: new Date().toISOString(),
         xp: state.xp, coins: state.coins, mode: state.mode, harakat: state.harakat,
         audioMode: state.audioMode,
+        autoRead: state.autoRead, autoReadSpeed: state.autoReadSpeed,
         adventurePath: state.adventurePath, immersion: state.immersion,
         streakDays: state.streakDays, dailyDate: state.dailyDate, dailyProgress: state.dailyProgress,
         srsCards: state.srsCards
@@ -1526,6 +1569,8 @@
       state.mode = s.mode === "scholar" ? "scholar" : "explorer";
       state.harakat = s.harakat === "off" ? "off" : "full";
       state.audioMode = (s.audioMode === "offline" || s.audioMode === "tts") ? s.audioMode : "auto";
+      state.autoRead = s.autoRead === undefined ? true : Boolean(s.autoRead);
+      state.autoReadSpeed = s.autoReadSpeed === "slow" ? "slow" : "normal";
       state.adventurePath = Boolean(s.adventurePath);
       state.immersion = Boolean(s.immersion);
       const savedStreak = (Number.isFinite(Number(s.streakDays)) && Number(s.streakDays) >= 1) ? Math.floor(Number(s.streakDays)) : 1;
@@ -1710,6 +1755,302 @@
       let out = words.slice(0, 3);
       if (words.length > 3 && out[out.length - 1].replace(HARAKAT_RE, "").length <= 3) out.push(words[3]);
       return out.join(" ");
+    }
+
+    // =========================================================================
+    // AUTOMATISCHES VORLESEN ("VON SELBST") MIT LIVE-WORT-MARKIERUNG (v2.4.0)
+    // =========================================================================
+    let activeReadAlong = null;
+
+    function escapeHtmlRa(s) {
+      return String(s || "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]));
+    }
+
+    function renderReadAlongHTML(displayText, vocalizedText = null) {
+      const disp = String(displayText || "").trim();
+      const voc = String(vocalizedText || displayText || "").trim();
+      if (!disp) return "";
+      const dispTokens = disp.split(/(\s+)/);
+      const vocWords = voc.split(/\s+/).filter(Boolean);
+      let wIdx = 0;
+      return dispTokens.map((tok) => {
+        if (!tok || /^\s+$/.test(tok)) return tok;
+        const say = vocWords[wIdx] || tok;
+        const html = `<span class="ra-word" data-ra-idx="${wIdx}" data-ra-say="${escapeHtmlRa(say)}">${escapeHtmlRa(tok)}</span>`;
+        wIdx++;
+        return html;
+      }).join("");
+    }
+
+    function stopReadAlong() {
+      if (!activeReadAlong) return;
+      const prev = activeReadAlong;
+      activeReadAlong = null;
+      prev.cancelled = true;
+      prev.timers.forEach((t) => clearTimeout(t));
+      prev.timers = [];
+      try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (_) {}
+      if (activeAudioEl) {
+        try { activeAudioEl.pause(); activeAudioEl.currentTime = 0; } catch (_) {}
+      }
+      if (prev.container) {
+        prev.container.querySelectorAll(".ra-word.ra-active").forEach((el) => el.classList.remove("ra-active"));
+      }
+      if (typeof prev.onStateChange === "function") {
+        try { prev.onStateChange(false); } catch (_) {}
+      }
+    }
+
+    function isReadAlongActive() {
+      return Boolean(activeReadAlong && !activeReadAlong.cancelled);
+    }
+
+    function bindReadAlongClicks(containerEl) {
+      if (!containerEl) return;
+      containerEl.querySelectorAll(".ra-word").forEach((el) => {
+        if (el.dataset.raBound) return;
+        el.dataset.raBound = "1";
+        el.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          stopReadAlong();
+          const say = el.dataset.raSay || el.textContent || "";
+          el.classList.add("ra-active");
+          speakArabic(say, state.autoReadSpeed === "slow");
+          setTimeout(() => el.classList.remove("ra-active"), 650);
+        });
+      });
+    }
+
+    function readAloudWithHighlight(containerEl, vocalizedText, opts = {}) {
+      stopReadAlong();
+      if (!containerEl) return null;
+      bindReadAlongClicks(containerEl);
+
+      const wordEls = Array.from(containerEl.querySelectorAll(".ra-word"));
+      const rawText = String(vocalizedText || containerEl.textContent || "").trim();
+      if (!wordEls.length || !rawText) return null;
+
+      wordEls.forEach((el) => { el.classList.remove("ra-active", "ra-spoken"); });
+
+      const slow = opts.slow !== undefined ? Boolean(opts.slow) : (state.autoReadSpeed === "slow");
+      const session = {
+        cancelled: false,
+        container: containerEl,
+        timers: [],
+        onStateChange: opts.onStateChange || null,
+        onDone: opts.onDone || null
+      };
+      activeReadAlong = session;
+      if (typeof session.onStateChange === "function") session.onStateChange(true);
+
+      // Woerter anhand von arabischen/lateinischen Satzzeichen in Saetze gruppieren
+      const sentences = [];
+      let cur = [];
+      wordEls.forEach((el, idx) => {
+        const w = String(el.dataset.raSay || el.textContent || "").trim();
+        cur.push({ idx, el, word: w });
+        if (/[.!?؟،؛\n]$/.test(w)) {
+          sentences.push(cur);
+          cur = [];
+        }
+      });
+      if (cur.length) sentences.push(cur);
+
+      function setHighlight(wordIdx) {
+        if (session.cancelled) return;
+        wordEls.forEach((el, i) => {
+          el.classList.toggle("ra-active", i === wordIdx);
+          if (i < wordIdx) el.classList.add("ra-spoken");
+        });
+      }
+
+      function scheduleWordSweep(sentWords, totalMs, onSweepDone) {
+        const weights = sentWords.map((sw) => Math.max(2, sw.word.replace(HARAKAT_RE, "").length));
+        const sumW = weights.reduce((a, b) => a + b, 0) || 1;
+        let elapsed = 0;
+        sentWords.forEach((sw, k) => {
+          const tId = setTimeout(() => setHighlight(sw.idx), elapsed);
+          session.timers.push(tId);
+          elapsed += Math.max(180, Math.round((weights[k] / sumW) * totalMs));
+        });
+        if (typeof onSweepDone === "function") {
+          const endId = setTimeout(() => {
+            if (!session.cancelled) onSweepDone();
+          }, elapsed + 140);
+          session.timers.push(endId);
+        }
+      }
+
+      function estimateSentenceMs(sentWords) {
+        const perWord = slow ? 620 : 440;
+        const base = sentWords.reduce((acc, sw) => acc + Math.max(perWord, sw.word.replace(HARAKAT_RE, "").length * (slow ? 115 : 82)), 0);
+        return Math.max(550, base);
+      }
+
+      function finishAll() {
+        if (session.cancelled) return;
+        wordEls.forEach((el) => { el.classList.remove("ra-active"); el.classList.add("ra-spoken"); });
+        const cbDone = session.onDone;
+        const cbState = session.onStateChange;
+        if (activeReadAlong === session) activeReadAlong = null;
+        if (typeof cbState === "function") cbState(false);
+        if (typeof cbDone === "function") cbDone();
+      }
+
+      function speakSentenceAt(sIdx) {
+        if (session.cancelled) return;
+        if (sIdx >= sentences.length) { finishAll(); return; }
+        // Eventuelle Rest-Timer des vorigen Satzes sauber leeren
+        session.timers.forEach((t) => clearTimeout(t));
+        session.timers = [];
+
+        const sentWords = sentences[sIdx];
+        const sentText = sentWords.map((sw) => sw.word).join(" ");
+        const estMs = estimateSentenceMs(sentWords);
+        const clipUrl = resolveOfflineAudioClip(sentText, opts.clipKey || null);
+        const voice = pickArabicVoice();
+        const mode = state.audioMode || "auto";
+
+        const advanceNext = () => {
+          if (session.cancelled) return;
+          const pauseId = setTimeout(() => speakSentenceAt(sIdx + 1), slow ? 280 : 180);
+          session.timers.push(pauseId);
+        };
+
+        const runOfflineWordSweep = () => {
+          if (session.cancelled) return;
+          session.timers.forEach((t) => clearTimeout(t));
+          session.timers = [];
+          const weights = sentWords.map((sw) => Math.max(2, sw.word.replace(HARAKAT_RE, "").length));
+          const sumW = weights.reduce((a, b) => a + b, 0) || 1;
+          let elapsed = 0;
+          sentWords.forEach((sw, k) => {
+            const tId = setTimeout(() => {
+              if (session.cancelled) return;
+              setHighlight(sw.idx);
+              const wClip = resolveOfflineAudioClip(sw.word, null);
+              if (wClip) playOfflineAudioClip(wClip, slow);
+            }, elapsed);
+            session.timers.push(tId);
+            elapsed += Math.max(280, Math.round((weights[k] / sumW) * estMs));
+          });
+          const endId = setTimeout(advanceNext, elapsed + 160);
+          session.timers.push(endId);
+        };
+
+        // 1) Offline-MP3-Clip falls fuer diesen Satz / dieses Wort vorhanden
+        if (clipUrl && (mode === "offline" || (mode === "auto" && !voice))) {
+          try {
+            if (activeAudioEl) { activeAudioEl.pause(); activeAudioEl.currentTime = 0; }
+            const a = new Audio(clipUrl);
+            a.playbackRate = slow ? 0.74 : 1.0;
+            activeAudioEl = a;
+            let done = false;
+            const onceDone = () => { if (!done) { done = true; advanceNext(); } };
+            a.onended = onceDone;
+            a.onerror = () => { if (!done) { done = true; runOfflineWordSweep(); } };
+            a.onloadedmetadata = () => {
+              if (session.cancelled) return;
+              const durMs = (Number.isFinite(a.duration) && a.duration > 0.2) ? (a.duration * 1000) / a.playbackRate : estMs;
+              scheduleWordSweep(sentWords, durMs, null);
+            };
+            const playP = a.play();
+            if (playP && typeof playP.catch === "function") {
+              playP.catch(() => { if (!done) { done = true; runOfflineWordSweep(); } });
+            }
+            const guard = setTimeout(onceDone, Math.max(estMs + 1400, 4000));
+            session.timers.push(guard);
+            const sweepGuard = setTimeout(() => {
+              if (!session.cancelled && !sentWords.some((sw) => sw.el.classList.contains("ra-active"))) {
+                scheduleWordSweep(sentWords, estMs, null);
+              }
+            }, 180);
+            session.timers.push(sweepGuard);
+            return;
+          } catch (_) {}
+        }
+
+        // 2) Native Browser-TTS mit onboundary + sicherer Fallback wenn System keine arabische TTS-Stimme hat
+        if ("speechSynthesis" in window && mode !== "offline" && voice) {
+          try {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(sentText);
+            u.voice = voice;
+            u.lang = voice.lang || "ar-SA";
+            u.rate = slow ? 0.68 : 0.92;
+
+            const charStarts = [];
+            let cursor = 0;
+            sentWords.forEach((sw) => {
+              charStarts.push(cursor);
+              cursor += sw.word.length + 1;
+            });
+
+            const startedAt = performance.now();
+            let boundarySeen = false;
+            let finished = false;
+            const onSpeechDone = (isErr) => {
+              if (finished || session.cancelled) return;
+              finished = true;
+              const dtMs = performance.now() - startedAt;
+              if (isErr || dtMs < 240) {
+                runOfflineWordSweep();
+              } else {
+                advanceNext();
+              }
+            };
+
+            u.onboundary = (ev) => {
+              if (session.cancelled) return;
+              boundarySeen = true;
+              const ci = Number(ev.charIndex) || 0;
+              let best = 0;
+              for (let k = 0; k < charStarts.length; k++) {
+                if (charStarts[k] <= ci) best = k;
+              }
+              setHighlight(sentWords[best].idx);
+            };
+            u.onend = () => onSpeechDone(false);
+            u.onerror = () => onSpeechDone(true);
+
+            const fallbackStart = setTimeout(() => {
+              if (!session.cancelled && !boundarySeen) {
+                scheduleWordSweep(sentWords, estMs, null);
+              }
+            }, 140);
+            session.timers.push(fallbackStart);
+            const safetyEnd = setTimeout(() => onSpeechDone(false), estMs + 900);
+            session.timers.push(safetyEnd);
+
+            setHighlight(sentWords[0].idx);
+            window.speechSynthesis.speak(u);
+            return;
+          } catch (_) {}
+        }
+
+        // 3) Reiner Offline-Mitlese-Takt (spielt Einzelwort-MP3s ab falls vorhanden!)
+        runOfflineWordSweep();
+      }
+
+      speakSentenceAt(0);
+      return { stop: stopReadAlong };
+    }
+
+    function toggleAutoRead() {
+      state.autoRead = !state.autoRead;
+      if (!state.autoRead) stopReadAlong();
+      persistSave();
+      updateUI();
+      showToast(state.autoRead
+        ? "🗣️ Auto-Vorlesen AN: Dialoge, Geschichten & 3D-Objekte werden von selbst vorgelesen!"
+        : "🔇 Auto-Vorlesen AUS: Nur auf Klick vorlesen");
+    }
+
+    function toggleAutoReadSpeed() {
+      state.autoReadSpeed = state.autoReadSpeed === "slow" ? "normal" : "slow";
+      persistSave();
+      updateUI();
+      showToast(state.autoReadSpeed === "slow" ? "🐢 Vorlese-Tempo: Langsam (zum Mitlesen)" : "▶ Vorlese-Tempo: Normal");
     }
 
 
@@ -2331,7 +2672,7 @@
       dialog.addEventListener("pointerdown", (e) => { pressedOutside = isOut(e); });
       dialog.addEventListener("pointerup", (e) => { if (pressedOutside && isOut(e)) dialog.close(); });
     }
-    dialog.addEventListener("close", () => { stopSpeechRecognition(); if (typeof stop3DViewer === "function") stop3DViewer(); dialog.returnValue = ""; state.keys.clear(); resetJoystick(); });
+    dialog.addEventListener("close", () => { stopSpeechRecognition(); if (typeof stopReadAlong === "function") stopReadAlong(); if (typeof stop3DViewer === "function") stop3DViewer(); dialog.returnValue = ""; state.keys.clear(); resetJoystick(); });
     window.addEventListener("blur", () => { state.keys.clear(); resetJoystick(); dragging = false; });
 
     function openDialogSafe() {
@@ -2343,6 +2684,7 @@
     function openSceneTask(kind, html) {
       if (dialog.open) dialog.close();
       stopPearlTimer();
+      if (typeof stopReadAlong === "function") stopReadAlong();
       state.keys.clear(); resetJoystick();
       state.activeSceneTask = kind;
       sceneCard.innerHTML = html;
@@ -2352,6 +2694,7 @@
 
     function closeSceneTask() {
       stopPearlTimer();
+      if (typeof stopReadAlong === "function") stopReadAlong();
       state.activeSceneTask = null;
       state.activeGateWord = [];
       sceneLayer.classList.add("hidden");
@@ -2732,6 +3075,13 @@
         amb.classList.toggle("active-glow", state.ambientOn);
         const prof = typeof getAmbientProfile === "function" ? getAmbientProfile(state.regionId) : { label: "Hijaz-Oud" };
         amb.title = state.ambientOn ? `Klangkulisse (${prof.label}): An` : `Klangkulisse (${prof.label}): Aus`;
+      }
+      const arBtn = document.getElementById("btn-autoread");
+      if (arBtn) {
+        arBtn.classList.toggle("active-glow", Boolean(state.autoRead));
+        arBtn.title = state.autoRead
+          ? `Auto-Vorlesen: An (${state.autoReadSpeed === "slow" ? "Langsam" : "Normal"})`
+          : "Auto-Vorlesen: Aus (klicken zum Aktivieren)";
       }
     }
 
@@ -3201,7 +3551,7 @@
             <span class="ar-text" style="font-size:32px;font-weight:700;color:#f6d482" lang="ar" dir="rtl">${L.form_isolated}</span>
             <div>
               <div style="font-weight:700;font-size:14px">${L.name_de} <span style="color:#e5be6d;font-family:monospace;font-size:12px">[${L.transliteration}]</span></div>
-              <div style="font-size:12px;color:#c9bfa9">${L.example_word_de} · <span class="ar-text" style="font-size:15px;color:#f9f3e3" lang="ar" dir="rtl">${fmtAr(L.example_word_ar)}</span></div>
+              <div style="font-size:12px;color:#c9bfa9">${L.example_word_de} · <span id="letter-word-ra" class="ar-text" style="font-size:16px;color:#f9f3e3" lang="ar" dir="rtl">${renderReadAlongHTML(fmtAr(L.example_word_ar), L.example_word_ar)}</span></div>
             </div>
           </div>
           <button id="sc-close" type="button" class="ghost-btn" style="font-size:12px">✕</button>
@@ -3215,13 +3565,16 @@
         </div>
         <p style="font-size:12px;color:#e8dfca;margin:0">${tip}</p>
         <div class="row-between">
-          <button id="m-spk" type="button" class="ghost-btn" style="font-size:12px">🔊 Hoeren</button>
+          <button id="m-spk" type="button" class="ghost-btn" style="font-size:12px">🔊 Vorlesen</button>
           <button id="m-wr" type="button" class="gold-btn" style="font-size:12px;flex:1">✍️ Nachzeichnen (RTL)</button>
         </div>
       `);
+      const letterRaEl = document.getElementById("letter-word-ra");
+      bindReadAlongClicks(letterRaEl);
       document.getElementById("sc-close").addEventListener("click", closeSceneTask);
-      document.getElementById("m-spk").addEventListener("click", () => speakArabic(L.example_word_ar, false));
+      document.getElementById("m-spk").addEventListener("click", () => readAloudWithHighlight(letterRaEl, L.example_word_ar));
       document.getElementById("m-wr").addEventListener("click", () => openWritingModal(lid));
+      if (state.autoRead) readAloudWithHighlight(letterRaEl, L.example_word_ar);
     }
 
     function openSceneDialogue(dlgId, nodeId, feedback, revealDe = false) {
@@ -3232,24 +3585,46 @@
       const showGerman = !state.immersion || revealDe;
       const isStoryArc = dlg.nodes.length >= 3;
       openSceneTask("dialogue", `
-        <div class="row-between" style="align-items:flex-start">
-          <div>
+        <div class="row-between" style="align-items:flex-start;gap:8px">
+          <div style="flex:1">
             <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#e5be6d;font-weight:700">${dlg.npc_name_de} · ${dlg.cefr}${isStoryArc ? ` · 📖 Zug ${nodeIdx + 1}/${dlg.nodes.length}` : ""}${state.immersion ? " · IMMERSION" : ""}</div>
-            <p class="ar-text" style="font-size:20px;font-weight:700;color:#fff8e4;margin:2px 0" lang="ar" dir="rtl">${fmtAr(node.arabic_vocalized)}</p>
+            <p id="dlg-ar-text" class="ar-text" style="font-size:20px;line-height:1.85;font-weight:700;color:#fff8e4;margin:3px 0" lang="ar" dir="rtl">${renderReadAlongHTML(fmtAr(node.arabic_vocalized), node.arabic_vocalized)}</p>
             ${showGerman
               ? `<p style="font-size:12px;color:#d6ccb6;margin:0">${node.german_translation}</p>`
               : `<button id="dlg-rev" type="button" class="pill-chip" style="font-size:11px;margin-top:4px">👁️ Deutsch zeigen</button>`}
           </div>
-          <div class="row-wrap" style="flex-shrink:0">
-            <button id="dlg-spk" type="button" class="ghost-btn" style="font-size:12px" aria-label="Vorlesen">🔊</button>
+          <div class="row-wrap" style="flex-shrink:0;gap:5px">
+            <button id="dlg-spk" type="button" class="ghost-btn" style="font-size:12px" aria-label="Vorlesen oder Stopp">🔊</button>
+            <button id="dlg-spd" type="button" class="ghost-btn" style="font-size:11px" title="Vorlese-Tempo umschalten">${state.autoReadSpeed === "slow" ? "🐢" : "▶"}</button>
             <button id="sc-close" type="button" class="ghost-btn" style="font-size:12px" aria-label="Schliessen">✕</button>
           </div>
         </div>
         ${feedback ? `<div class="fb-pill">${feedback}</div>` : ""}
         <div id="dlg-opts" class="stack-sm"></div>
       `);
+      const dlgArEl = document.getElementById("dlg-ar-text");
+      const dlgSpkBtn = document.getElementById("dlg-spk");
+      const dlgSpdBtn = document.getElementById("dlg-spd");
+      bindReadAlongClicks(dlgArEl);
+
+      function startDlgRead() {
+        readAloudWithHighlight(dlgArEl, node.arabic_vocalized, {
+          onStateChange(playing) {
+            if (dlgSpkBtn) dlgSpkBtn.textContent = playing ? "⏹" : "🔊";
+          }
+        });
+      }
+
       document.getElementById("sc-close").addEventListener("click", closeSceneTask);
-      document.getElementById("dlg-spk").addEventListener("click", () => speakArabic(node.arabic_vocalized, false));
+      dlgSpkBtn.addEventListener("click", () => {
+        if (isReadAlongActive()) stopReadAlong();
+        else startDlgRead();
+      });
+      dlgSpdBtn.addEventListener("click", () => {
+        toggleAutoReadSpeed();
+        dlgSpdBtn.textContent = state.autoReadSpeed === "slow" ? "🐢" : "▶";
+        if (isReadAlongActive()) startDlgRead();
+      });
       document.getElementById("dlg-rev")?.addEventListener("click", () => openSceneDialogue(dlgId, nid, feedback, true));
       const ow = document.getElementById("dlg-opts");
       if (!node.options.length || node.is_end) {
@@ -3275,6 +3650,7 @@
           b.type = "button"; b.className = "choice-btn";
           b.innerHTML = `<span class="ar-text" style="font-size:18px;font-weight:700;color:#fff6dc" lang="ar" dir="rtl">${fmtAr(opt.arabic_vocalized)}</span>${showGerman ? `<span style="font-size:12px;color:#d6ccb6">${opt.german_hint}</span>` : ""}`;
           b.addEventListener("click", () => {
+            stopReadAlong();
             if (opt.is_correct) {
               playChime([587.33, 880]);
               if (opt.reward_vocab_id) addToSrsDeck(opt.reward_vocab_id);
@@ -3291,6 +3667,9 @@
           });
           ow.appendChild(b);
         });
+      }
+      if (state.autoRead && !revealDe) {
+        startDlgRead();
       }
     }
 
@@ -4003,31 +4382,59 @@
     function openLibraryModal(storyId, lensOn = null, showDe = false, fb = "") {
       const st = DATA.library_stories.find((s) => s.id === storyId) || DATA.library_stories[0];
       const vocal = lensOn === null ? (!(st.cefr === "B2" || st.cefr === "C1") || state.mode === "explorer") : Boolean(lensOn);
+      const dispText = vocal ? st.text_ar_vocalized : st.text_ar_unvocalized;
       dialogTitle.textContent = `Bibliothek [${st.cefr}]: ${st.title_de}`;
       dialogBody.innerHTML = `
         <div class="row-wrap">${DATA.library_stories.map((s) => `<button data-sid="${s.id}" type="button" class="st-pick pill-chip ${s.id === st.id ? "active" : ""}">${state.restoredStories.has(s.id) ? "✓ " : ""}[${s.cefr}] ${s.title_de}</button>`).join("")}</div>
         <div class="row-wrap">
+          <button id="lib-spk" type="button" class="gold-btn" style="font-size:12px">🔊 Vorlesen</button>
+          <button id="lib-spd" type="button" class="ghost-btn" style="font-size:12px">${state.autoReadSpeed === "slow" ? "🐢 Langsam" : "▶ Normal"}</button>
           <button id="lib-lens" type="button" class="ghost-btn" style="font-size:12px">Leselupe: ${vocal ? "An" : "Aus"}</button>
           <button id="lib-de" type="button" class="ghost-btn" style="font-size:12px">${showDe ? "Deutsch aus" : "Deutsch an"}</button>
-          <button id="lib-spk" type="button" class="ghost-btn" style="font-size:12px">🔊 Vorlesen</button>
         </div>
         <div class="card-box stack-sm">
-          <p class="ar-text" style="font-size:21px;color:#fff8e4;margin:0" lang="ar" dir="rtl">${vocal ? st.text_ar_vocalized : st.text_ar_unvocalized}</p>
+          <p id="lib-story-text" class="ar-text" style="font-size:21px;line-height:1.95;color:#fff8e4;margin:0" lang="ar" dir="rtl">${renderReadAlongHTML(dispText, st.text_ar_vocalized)}</p>
+          <div style="font-size:11px;color:#b8ae99">💡 Tippe auf ein einzelnes arabisches Wort zum Anhören – oder lass die Geschichte von selbst vorlesen.</div>
           ${showDe ? `<p class="divider-top" style="font-size:12px;color:#d6ccb6;margin:0">${st.translation_de}</p>` : ""}
         </div>
         <p style="font-size:12px;font-weight:600;color:#f3cf7a;margin:0">${st.restoration_question_de}</p>
         ${fb ? `<div class="fb-pill">${fb}</div>` : ""}
         <div id="lib-choices" class="stack-sm"></div>`;
+
+      const storyEl = document.getElementById("lib-story-text");
+      const spkBtn = document.getElementById("lib-spk");
+      const spdBtn = document.getElementById("lib-spd");
+      bindReadAlongClicks(storyEl);
+
+      function startStoryRead() {
+        readAloudWithHighlight(storyEl, st.text_ar_vocalized, {
+          onStateChange(playing) {
+            if (!spkBtn) return;
+            spkBtn.textContent = playing ? "⏹ Stopp" : "🔊 Vorlesen";
+          }
+        });
+      }
+
       document.querySelectorAll(".st-pick").forEach((b) => b.addEventListener("click", () => openLibraryModal(b.dataset.sid, null, false, "")));
       document.getElementById("lib-lens").addEventListener("click", () => openLibraryModal(st.id, !vocal, showDe, fb));
       document.getElementById("lib-de").addEventListener("click", () => openLibraryModal(st.id, vocal, !showDe, fb));
-      document.getElementById("lib-spk").addEventListener("click", () => speakArabic(st.text_ar_vocalized, false));
+      spkBtn.addEventListener("click", () => {
+        if (isReadAlongActive()) stopReadAlong();
+        else startStoryRead();
+      });
+      spdBtn.addEventListener("click", () => {
+        toggleAutoReadSpeed();
+        spdBtn.textContent = state.autoReadSpeed === "slow" ? "🐢 Langsam" : "▶ Normal";
+        if (isReadAlongActive()) startStoryRead();
+      });
+
       const lc = document.getElementById("lib-choices");
       st.choices.forEach((c) => {
         const b = document.createElement("button");
         b.type = "button"; b.className = "choice-btn";
         b.innerHTML = `<span class="ar-text" style="font-size:18px;font-weight:700;color:#fff6dc" lang="ar" dir="rtl">${c.ar}</span><span style="font-size:12px;color:#d6ccb6">${c.de}</span>`;
         b.addEventListener("click", () => {
+          stopReadAlong();
           if (c.is_correct) {
             playChime([523.25, 659.25, 783.99, 1046.5]);
             if (!state.restoredStories.has(st.id)) {
@@ -4043,6 +4450,9 @@
         lc.appendChild(b);
       });
       openDialogSafe();
+      if (state.autoRead && !fb) {
+        startStoryRead();
+      }
     }
 
     function openVerbModal(verbIdx = 0, tense = "present", quizPron = "نَحْنُ", fb = "", cefrFilter = "ALL") {
@@ -4437,6 +4847,8 @@
             <button id="btn-immersion" type="button" class="ghost-btn" style="font-size:12px">Immersion (B1+): ${state.immersion ? "An" : "Aus"}</button>
             <button id="btn-adv-route" type="button" class="ghost-btn" style="font-size:12px">Route: ${state.adventurePath ? "Abenteuer" : "Frei"}</button>
             <button id="btn-audio-mode" type="button" class="ghost-btn" style="font-size:12px">🔊 Stimme: ${audioModeLabels[state.audioMode] || "Auto"}</button>
+            <button id="btn-autoread-codex" type="button" class="ghost-btn" style="font-size:12px">🗣️ Auto-Lesen: ${state.autoRead ? "An" : "Aus"}</button>
+            <button id="btn-readspeed-codex" type="button" class="ghost-btn" style="font-size:12px">${state.autoReadSpeed === "slow" ? "🐢 Tempo: Langsam" : "▶ Tempo: Normal"}</button>
           </div>`;
       } else if (tab === "alphabet") {
         content = `<div class="alpha-grid">${DATA.letters.map((L) => `
@@ -4529,6 +4941,14 @@
         state.audioMode = order[(order.indexOf(state.audioMode || "auto") + 1) % order.length];
         persistSave();
         showToast(`🔊 Sprachausgabe: ${audioModeLabels[state.audioMode]}`);
+        openCodexModal("train", cefrFilter, false);
+      });
+      document.getElementById("btn-autoread-codex")?.addEventListener("click", () => {
+        toggleAutoRead();
+        openCodexModal("train", cefrFilter, false);
+      });
+      document.getElementById("btn-readspeed-codex")?.addEventListener("click", () => {
+        toggleAutoReadSpeed();
         openCodexModal("train", cefrFilter, false);
       });
 
@@ -5331,6 +5751,7 @@
       if (!world3d) return;
       world3d.active = false;
       if (world3d.rafId) cancelAnimationFrame(world3d.rafId);
+      if (typeof stopReadAlong === "function") stopReadAlong();
       if (world3d.audio3d) world3d.audio3d.dispose();
       if (world3d.onResize) window.removeEventListener("resize", world3d.onResize);
       if (world3d.onKeyDown) window.removeEventListener("keydown", world3d.onKeyDown);
@@ -5381,6 +5802,7 @@
           </div>
           <button id="btn-walk3d-furnish" type="button" class="glass-pill walk3d-chip" style="color:#a7f3c8;border-color:rgba(130,235,175,0.5)">🏠 Möbel ${OASIS_HOME_FURN_3D.filter((f) => state.placedFurniture.has(f.id)).length}/${OASIS_HOME_FURN_3D.length}</button>
           <button id="btn-walk3d-quests" type="button" class="glass-pill walk3d-chip" style="color:#ffe48f;border-color:rgba(246,212,130,0.55)">📜 Quests ${count3DQuestsDone()}/4</button>
+          <button id="btn-walk3d-autoread" type="button" class="glass-pill walk3d-chip" style="${state.autoRead ? "color:#ffe48f;border-color:rgba(246,212,130,0.68)" : ""}">${state.autoRead ? "🗣️ Auto-Lesen" : "🔇 Auto-Lesen"}</button>
           <button id="btn-walk3d-audio" type="button" class="glass-pill walk3d-chip">🔇 3D-Ton</button>
           <button id="btn-walk3d-day" type="button" class="glass-pill walk3d-chip">☀️ Licht</button>
           <button id="btn-walk3d-ride" type="button" class="glass-pill walk3d-chip hidden" style="color:#ffe48f;border-color:#f6d482">🐎 Absteigen (R)</button>
@@ -5389,6 +5811,7 @@
         </div>
         <div id="walk3d-compass-clue" class="glass-pill walk3d-compass-clue hidden"></div>
         <canvas id="walk3d-radar" class="walk3d-radar" width="96" height="96" aria-label="Arabischer 3D-Kompass-Radar"></canvas>
+        <div id="walk3d-readbar" class="walk3d-readbar hidden" aria-live="polite"></div>
         <div id="walk3d-prompt" class="walk3d-prompt hidden">
           <button id="btn-walk3d-inspect" type="button" class="gold-btn" style="padding:8px 16px;font-size:13px;border-radius:999px"></button>
         </div>
@@ -5401,15 +5824,27 @@
       const countPill = layer.querySelector("#walk3d-count");
       const furnishBtn = layer.querySelector("#btn-walk3d-furnish");
       const questsBtn = layer.querySelector("#btn-walk3d-quests");
+      const autoReadBtn = layer.querySelector("#btn-walk3d-autoread");
       const audioBtn = layer.querySelector("#btn-walk3d-audio");
       const rideBtn = layer.querySelector("#btn-walk3d-ride");
       const clueEl = layer.querySelector("#walk3d-compass-clue");
+      const readBarEl = layer.querySelector("#walk3d-readbar");
       const radarCanvas = layer.querySelector("#walk3d-radar");
       const radarCtx = radarCanvas.getContext("2d");
       const zBtns = Array.from(layer.querySelectorAll(".walk3d-zbtn"));
       const promptWrap = layer.querySelector("#walk3d-prompt");
       const promptBtn = layer.querySelector("#btn-walk3d-inspect");
       const cardEl = layer.querySelector("#walk3d-card");
+
+      if (autoReadBtn) {
+        autoReadBtn.addEventListener("click", () => {
+          toggleAutoRead();
+          autoReadBtn.textContent = state.autoRead ? "🗣️ Auto-Lesen" : "🔇 Auto-Lesen";
+          autoReadBtn.style.borderColor = state.autoRead ? "rgba(246,212,130,0.68)" : "";
+          autoReadBtn.style.color = state.autoRead ? "#ffe48f" : "";
+          if (!state.autoRead && readBarEl) readBarEl.classList.add("hidden");
+        });
+      }
 
       const audio3d = createSpatialAudio3D();
       if (audioBtn) {
@@ -6113,8 +6548,45 @@
 
         rideBtn.addEventListener("click", () => toggleMount(null));
 
+        const lastAutoReadAt = new Map();
+        let readBarHideTimer = null;
+
+        function hide3DReadBar() {
+          if (readBarHideTimer) { clearTimeout(readBarHideTimer); readBarHideTimer = null; }
+          if (readBarEl) readBarEl.classList.add("hidden");
+        }
+
+        function triggerProximityAutoRead(meta) {
+          if (!meta || !state.autoRead || !readBarEl || !cardEl.classList.contains("hidden")) return;
+          const nowMs = performance.now();
+          const prevMs = lastAutoReadAt.get(meta.id) || 0;
+          if (nowMs - prevMs < 14000) return;
+          lastAutoReadAt.set(meta.id, nowMs);
+          if (readBarHideTimer) { clearTimeout(readBarHideTimer); readBarHideTimer = null; }
+          readBarEl.innerHTML = `
+            <span style="font-size:15px">🗣️</span>
+            <div>
+              <div id="w3d-rb-ar" class="ar-text" style="font-size:19px;font-weight:700;color:#ffe69b;line-height:1.5" lang="ar" dir="rtl">${renderReadAlongHTML(fmtAr(meta.ar), meta.ar)}</div>
+              <div style="font-size:11px;color:#d6ccb5">${meta.de} · <span style="color:#b8ae99">${meta.translit}</span></div>
+            </div>
+            <button id="btn-w3d-rb-close" type="button" class="ghost-btn" style="font-size:10px;padding:3px 7px;margin-left:auto">✕</button>
+          `;
+          readBarEl.classList.remove("hidden");
+          const rbAr = readBarEl.querySelector("#w3d-rb-ar");
+          readBarEl.querySelector("#btn-w3d-rb-close")?.addEventListener("click", () => {
+            stopReadAlong();
+            hide3DReadBar();
+          });
+          readAloudWithHighlight(rbAr, meta.ar, {
+            onDone() {
+              readBarHideTimer = setTimeout(hide3DReadBar, 1400);
+            }
+          });
+        }
+
         function open3DPropCard(meta) {
           if (!meta) return;
+          hide3DReadBar();
           const firstTime = !state.foundHotspots.has(meta.id);
           if (firstTime) {
             state.foundHotspots.add(meta.id);
@@ -6125,7 +6597,6 @@
             countPill.textContent = `✦ ${countWalk3DDiscoveries()}/${WORLD3D_PROPS.length}`;
             showToast(`+10 XP · +5 Münzen (${meta.de} entdeckt!)`);
           }
-          speakArabic(meta.ar);
           const homeBtnHtml = meta.isHomeStation
             ? `<button id="btn-w3d-openhome" type="button" class="gold-btn" style="font-size:12px;padding:6px 12px">🏠 Oasenhaus einrichten</button>`
             : "";
@@ -6139,7 +6610,7 @@
           cardEl.innerHTML = `
             <div class="row-between" style="gap:8px">
               <div>
-                <span class="ar-text" style="font-size:24px;color:#f6d482;font-weight:700" lang="ar" dir="rtl">${meta.ar}</span>
+                <span id="w3d-card-ar" class="ar-text" style="font-size:24px;color:#f6d482;font-weight:700" lang="ar" dir="rtl">${renderReadAlongHTML(fmtAr(meta.ar), meta.ar)}</span>
                 <span style="font-size:12px;color:#c9bfa9;margin-left:6px">${meta.translit}</span>
               </div>
               <button id="btn-w3d-card-close" type="button" class="ghost-btn" style="font-size:11px;padding:4px 9px">✕</button>
@@ -6155,8 +6626,16 @@
             </div>
           `;
           cardEl.classList.remove("hidden");
-          cardEl.querySelector("#btn-w3d-card-close").addEventListener("click", () => cardEl.classList.add("hidden"));
-          cardEl.querySelector("#btn-w3d-speak").addEventListener("click", () => speakArabic(meta.ar));
+          const cardArEl = cardEl.querySelector("#w3d-card-ar");
+          const spkBtn = cardEl.querySelector("#btn-w3d-speak");
+          bindReadAlongClicks(cardArEl);
+          function readCardAr() {
+            readAloudWithHighlight(cardArEl, meta.ar, {
+              onStateChange(playing) { if (spkBtn) spkBtn.textContent = playing ? "⏹ Stopp" : "🔊 Anhören"; }
+            });
+          }
+          cardEl.querySelector("#btn-w3d-card-close").addEventListener("click", () => { stopReadAlong(); cardEl.classList.add("hidden"); });
+          spkBtn.addEventListener("click", () => { if (isReadAlongActive()) stopReadAlong(); else readCardAr(); });
           const hBtn = cardEl.querySelector("#btn-w3d-openhome");
           if (hBtn) hBtn.addEventListener("click", open3DFurnishCard);
           const qBtn = cardEl.querySelector("#btn-w3d-startq");
@@ -6164,9 +6643,11 @@
           const mBtn = cardEl.querySelector("#btn-w3d-mount");
           if (mBtn) mBtn.addEventListener("click", () => toggleMount(meta.mountType));
           cardEl.querySelector("#btn-w3d-inspect360").addEventListener("click", () => {
+            stopReadAlong();
             const match = HQ_MODELS_3D.find((m) => m.file === meta.file);
             open3DAtelierModal(match ? match.key : null);
           });
+          if (state.autoRead) readCardAr();
         }
 
         promptBtn.addEventListener("click", () => { if (nearestMeta) open3DPropCard(nearestMeta); });
@@ -6462,6 +6943,7 @@
             const d = Math.hypot(it.pos.x - playerPos.x, it.pos.z - playerPos.z);
             if (d < bestD) { bestD = d; best = it.meta; }
           }
+          const prevNearest = nearestMeta;
           nearestMeta = best;
           if (best && cardEl.classList.contains("hidden")) {
             promptBtn.textContent = best.isHomeStation
@@ -6470,6 +6952,9 @@
                 ? `[E] ✦ ${best.ar} · ${best.de}`
                 : (best.mountType ? `[E/R] ${best.ar} · ${best.de}` : `[E] ${best.ar} · ${best.de}`));
             promptWrap.classList.remove("hidden");
+            if (!prevNearest || prevNearest.id !== best.id) {
+              triggerProximityAutoRead(best);
+            }
           } else {
             promptWrap.classList.add("hidden");
           }
@@ -6589,6 +7074,7 @@
       showToast(`Tageszeit: ${DAY_PHASES[state.dayIdx].de}`);
       updateUI();
     });
+    document.getElementById("btn-autoread")?.addEventListener("click", toggleAutoRead);
     document.getElementById("btn-ambient").addEventListener("click", toggleAmbientAudio);
 
     if ("serviceWorker" in navigator && (location.protocol === "http:" || location.protocol === "https:")) {
