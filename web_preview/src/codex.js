@@ -609,7 +609,7 @@
           </div>`;
       }).join("");
 
-      const audioModeLabels = { auto: "Auto (MP3+TTS)", offline: "Offline-MP3", tts: "System-TTS" };
+      const audioModeLabels = { auto: "Studio-Stimmen (Neural)", offline: "Nur Studio-MP3", tts: "Geräte-TTS" };
       let content = "";
       if (tab === "train") {
         content = `

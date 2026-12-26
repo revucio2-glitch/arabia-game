@@ -1,5 +1,5 @@
-// ARABIA - Die verlorene Sprache (Offline-First PWA Service Worker v3.0.0)
-const CACHE_NAME = "arabia-3d-offline-v3.0.0";
+// ARABIA - Die verlorene Sprache (Offline-First PWA Service Worker v3.1.0 – Studio Neural Voices)
+const CACHE_NAME = "arabia-3d-offline-v3.1.0";
 const CORE_ASSETS = [
   "./",
   "./index.html",

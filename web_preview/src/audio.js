@@ -23,12 +23,22 @@
 
     let warnedNoArabicVoice = false;
     let activeAudioEl = null;
+
+    function normalizeAudioKey(text) {
+      return String(text || "")
+        .replace(HARAKAT_RE, "")
+        .replace(/[\u0640]/g, "")
+        .replace(/[.!?؟،؛:«»"()\[\]]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
     const AUDIO_CLIPS_PLAIN = (() => {
       const m = {};
       if (typeof AUDIO_CLIPS === "object" && AUDIO_CLIPS) {
         for (const [k, v] of Object.entries(AUDIO_CLIPS)) {
-          const stripped = String(k).replace(HARAKAT_RE, "").trim();
-          if (stripped && !m[stripped]) m[stripped] = v;
+          const norm = normalizeAudioKey(k);
+          if (norm && !m[norm]) m[norm] = v;
         }
       }
       return m;
@@ -37,11 +47,11 @@
     function resolveOfflineAudioClip(text, clipKey = null) {
       if (typeof AUDIO_CLIPS !== "object" || !AUDIO_CLIPS) return null;
       if (clipKey && AUDIO_CLIPS[clipKey]) return AUDIO_CLIPS[clipKey];
-      const raw = String(text || "").trim();
+      const raw = String(text || "").replace(/\s+/g, " ").trim();
       if (!raw) return null;
       if (AUDIO_CLIPS[raw]) return AUDIO_CLIPS[raw];
-      const stripped = raw.replace(HARAKAT_RE, "").trim();
-      if (AUDIO_CLIPS_PLAIN[stripped]) return AUDIO_CLIPS_PLAIN[stripped];
+      const norm = normalizeAudioKey(raw);
+      if (norm && AUDIO_CLIPS_PLAIN[norm]) return AUDIO_CLIPS_PLAIN[norm];
       return null;
     }
 
@@ -52,7 +62,11 @@
           activeAudioEl.currentTime = 0;
         }
         const a = new Audio(url);
-        a.playbackRate = slow ? 0.74 : 1.0;
+        a.preload = "auto";
+        a.preservesPitch = true;
+        a.mozPreservesPitch = true;
+        a.webkitPreservesPitch = true;
+        a.playbackRate = slow ? 0.78 : 1.0;
         activeAudioEl = a;
         const p = a.play();
         if (p && typeof p.catch === "function") p.catch(() => {});
@@ -62,49 +76,62 @@
       }
     }
 
+    function scoreArabicVoice(v) {
+      const name = String(v && v.name || "").toLowerCase();
+      const lang = String(v && v.lang || "").toLowerCase();
+      let score = 0;
+      if (/^ar[-_]sa\b/.test(lang)) score += 35;
+      else if (/^ar[-_](ae|jo|kw|qa|bh|om|eg)\b/.test(lang)) score += 20;
+      else if (/^ar\b/.test(lang)) score += 10;
+      if (/(natural|neural|online|wavenet|studio)/.test(name)) score += 100;
+      if (/(enhanced|premium|siri|google|hamed|zariyah|majed|maged|tarik|laila|salma)/.test(name)) score += 55;
+      if (/(espeak|compact|robot|default)/.test(name)) score -= 60;
+      return score;
+    }
+
     function pickArabicVoice() {
       if (!("speechSynthesis" in window)) return null;
       const voices = window.speechSynthesis.getVoices() || [];
       if (!voices.length) return undefined; // Stimmen laden noch asynchron
-      return voices.find((v) => /^ar[-_]SA/i.test(v.lang))
-        || voices.find((v) => /^ar[-_]/i.test(v.lang))
-        || voices.find((v) => v.lang.toLowerCase() === "ar")
-        || null;
+      const arVoices = voices.filter((v) => /^ar([-_]|$)/i.test(v.lang || ""));
+      if (!arVoices.length) return null;
+      arVoices.sort((a, b) => scoreArabicVoice(b) - scoreArabicVoice(a));
+      return arVoices[0];
     }
 
     function speakArabic(text, slow = false, clipKey = null) {
       if (typeof activeReadAlong !== "undefined" && activeReadAlong) stopReadAlong();
       const clipUrl = resolveOfflineAudioClip(text, clipKey);
-      const voice = pickArabicVoice();
       const mode = state.audioMode || "auto";
 
-      // 1) Offline-MP3 bevorzugen wenn Modus "offline", oder fuer Echo-Hoerspiel, oder wenn keine ar-Systemstimme vorhanden
-      if (clipUrl && (mode === "offline" || (clipKey && String(clipKey).startsWith("echo_")) || (mode === "auto" && !voice))) {
+      // 1) Hochwertige neuronale Studio-MP3-Stimmen (Hamed & Zariyah) IMMER bevorzugen, ausser Nutzer waehlt explizit "tts"
+      if (clipUrl && mode !== "tts") {
         if (playOfflineAudioClip(clipUrl, slow)) return;
       }
 
-      // 2) Native Browser-TTS mit arabischer Stimme (oder wenn Nutzer "tts" erzwingt)
+      // 2) Fallback: Beste verfuegbare Browser-TTS-Stimme (nach Qualitaet sortiert)
+      const voice = pickArabicVoice();
       if ("speechSynthesis" in window && mode !== "offline") {
         try {
           window.speechSynthesis.cancel();
           if (voice !== null) {
             const u = new SpeechSynthesisUtterance(text);
             if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = "ar-SA"; }
-            u.rate = slow ? 0.65 : 0.92;
+            u.rate = slow ? 0.72 : 0.94;
             window.speechSynthesis.speak(u);
             return;
           }
         } catch (_) {}
       }
 
-      // 3) Zweiter Offline-Clip-Versuch falls verfuegbar
+      // 3) Zweiter Studio-MP3-Versuch falls verfuegbar
       if (clipUrl && playOfflineAudioClip(clipUrl, slow)) return;
 
       // 4) Sanfter Klang-Fallback + einmaliger Hinweis
       playChime([493.88, 659.25]);
       if (!warnedNoArabicVoice) {
         warnedNoArabicVoice = true;
-        showToast("Hinweis: Offline-Audio fuer Basiswoerter aktiv; fuer lange Saetze ggf. Arabisch-Stimme aktivieren.");
+        showToast("Hinweis: Studio-Stimmen sind aktiv; fuer freie Texte ggf. Arabisch-Systemstimme aktivieren.");
       }
     }
 
@@ -204,13 +231,13 @@
       activeReadAlong = session;
       if (typeof session.onStateChange === "function") session.onStateChange(true);
 
-      // Woerter anhand von arabischen/lateinischen Satzzeichen in Saetze gruppieren
+      // Woerter nur an echten Satzenden (. ! ? ؟ Zeilenvorschub) gruppieren -> natuerlicher Sprachfluss!
       const sentences = [];
       let cur = [];
       wordEls.forEach((el, idx) => {
         const w = String(el.dataset.raSay || el.textContent || "").trim();
         cur.push({ idx, el, word: w });
-        if (/[.!?؟،؛\n]$/.test(w)) {
+        if (/[.!?؟\n]$/.test(w)) {
           sentences.push(cur);
           cur = [];
         }
@@ -268,8 +295,7 @@
         const sentWords = sentences[sIdx];
         const sentText = sentWords.map((sw) => sw.word).join(" ");
         const estMs = estimateSentenceMs(sentWords);
-        const clipUrl = resolveOfflineAudioClip(sentText, opts.clipKey || null);
-        const voice = pickArabicVoice();
+        const clipUrl = resolveOfflineAudioClip(sentText, (sentences.length === 1 && opts.clipKey) ? opts.clipKey : null);
         const mode = state.audioMode || "auto";
 
         const advanceNext = () => {
@@ -299,39 +325,50 @@
           session.timers.push(endId);
         };
 
-        // 1) Offline-MP3-Clip falls fuer diesen Satz / dieses Wort vorhanden
-        if (clipUrl && (mode === "offline" || (mode === "auto" && !voice))) {
+        // 1) Hochwertigen neuronalen Studio-MP3-Clip IMMER bevorzugen (ausser Nutzer erzwingt "tts")
+        if (clipUrl && mode !== "tts") {
           try {
             if (activeAudioEl) { activeAudioEl.pause(); activeAudioEl.currentTime = 0; }
             const a = new Audio(clipUrl);
-            a.playbackRate = slow ? 0.74 : 1.0;
+            a.preload = "auto";
+            a.preservesPitch = true;
+            a.mozPreservesPitch = true;
+            a.webkitPreservesPitch = true;
+            a.playbackRate = slow ? 0.78 : 1.0;
             activeAudioEl = a;
             let done = false;
+            let sweepStarted = false;
             const onceDone = () => { if (!done) { done = true; advanceNext(); } };
+            const startSweep = (durMs) => {
+              if (sweepStarted || session.cancelled) return;
+              sweepStarted = true;
+              scheduleWordSweep(sentWords, durMs, null);
+            };
             a.onended = onceDone;
             a.onerror = () => { if (!done) { done = true; runOfflineWordSweep(); } };
             a.onloadedmetadata = () => {
               if (session.cancelled) return;
               const durMs = (Number.isFinite(a.duration) && a.duration > 0.2) ? (a.duration * 1000) / a.playbackRate : estMs;
-              scheduleWordSweep(sentWords, durMs, null);
+              startSweep(durMs);
             };
             const playP = a.play();
             if (playP && typeof playP.catch === "function") {
               playP.catch(() => { if (!done) { done = true; runOfflineWordSweep(); } });
             }
-            const guard = setTimeout(onceDone, Math.max(estMs + 1400, 4000));
+            const guard = setTimeout(onceDone, Math.max(estMs + 2800, 9000));
             session.timers.push(guard);
             const sweepGuard = setTimeout(() => {
-              if (!session.cancelled && !sentWords.some((sw) => sw.el.classList.contains("ra-active"))) {
-                scheduleWordSweep(sentWords, estMs, null);
+              if (!session.cancelled && !sweepStarted) {
+                startSweep(estMs);
               }
-            }, 180);
+            }, 220);
             session.timers.push(sweepGuard);
             return;
           } catch (_) {}
         }
 
-        // 2) Native Browser-TTS mit onboundary + sicherer Fallback wenn System keine arabische TTS-Stimme hat
+        // 2) Fallback: Beste verfuegbare Browser-TTS-Stimme
+        const voice = pickArabicVoice();
         if ("speechSynthesis" in window && mode !== "offline" && voice) {
           try {
             window.speechSynthesis.cancel();

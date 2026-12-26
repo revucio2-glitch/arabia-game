@@ -206,66 +206,237 @@ def batch_convert_raw_recordings(raw_dir: Path, project_root: Path) -> int:
     return converted
 
 
-def generate_offline_arabic_voice_pack(project_root: Path, max_words: int = 160) -> tuple[Path, int]:
-    """Erzeugt kompakte Offline-Arabisch-Sprachclips (28 Buchstaben + Top-Basiswoerter + Echo-Phrasen) als MP3."""
-    if shutil.which("espeak-ng") is None or shutil.which("ffmpeg") is None:
-        raise RuntimeError("espeak-ng und ffmpeg werden fuer --generate-voice benoetigt.")
+FEMALE_NPC_MARKERS = (
+    "samira", "yasmin", "salma", "hakima", "layla", "amira", "nadia",
+    "mariam", "amina", "zainab", "ulya", "farida", "fatima", "soraya",
+    "haendlerin", "gaertnerin", "gelehrte ", "grossmeisterin", "hirtin",
+    "kalligrafin", "karawanenfuehrerin", "koechin", "kraeuterkundige",
+    "meisterin", "navigatorin", "oberbibliothekarin", "professorin",
+    "sternenkartografin", "astronomin",
+)
+VOICE_MALE_AR = "ar-SA-HamedNeural"
+VOICE_FEMALE_AR = "ar-SA-ZariyahNeural"
+
+
+def _is_female_speaker(name_de: str) -> bool:
+    low = (name_de or "").lower()
+    return any(m in low for m in FEMALE_NPC_MARKERS)
+
+
+def _split_arabic_sentences(text: str) -> list[str]:
+    """Teilt arabischen Text exakt an Satzzeichen (. ! ? ؟ Zeilenvorschub), passend zu audio.js."""
+    import re
+    raw = (text or "").strip()
+    if not raw:
+        return []
+    words = raw.split()
+    sentences: list[str] = []
+    cur: list[str] = []
+    for w in words:
+        cur.append(w)
+        if re.search(r"[.!?؟\n]$", w):
+            sentences.append(" ".join(cur))
+            cur = []
+    if cur:
+        sentences.append(" ".join(cur))
+    return sentences
+
+
+def _extract_js_arabic_phrases(project_root: Path) -> list[str]:
+    """Liest alle statischen arabischen Spiel- & 3D-Objekt-Texte aus world3d.js & minigames.js aus."""
+    import re
+    found: list[str] = []
+    seen: set[str] = set()
+    for rel in ("web_preview/src/world3d.js", "web_preview/src/minigames.js"):
+        p = project_root / rel
+        if not p.is_file():
+            continue
+        txt = p.read_text(encoding="utf-8")
+        candidates = re.findall(r'speakArabic\(\s*"([^"]+)"', txt) + re.findall(r'\bar:\s*"([^"]+)"', txt)
+        for s in candidates:
+            s = s.strip()
+            if s and s not in seen and any("\u0600" <= c <= "\u06FF" for c in s):
+                seen.add(s)
+                found.append(s)
+    return found
+
+
+def generate_offline_arabic_voice_pack(
+    project_root: Path,
+    max_words: int = 1000,
+    force: bool = False,
+) -> tuple[Path, int]:
+    """Erzeugt hochwertige neuronale Offline-Arabisch-Sprachclips (ar-SA-HamedNeural & ar-SA-ZariyahNeural) als MP3."""
+    import asyncio
+    import hashlib
+
+    try:
+        import edge_tts  # type: ignore
+        has_edge_tts = True
+    except Exception:
+        has_edge_tts = False
+
+    if not has_edge_tts and (shutil.which("espeak-ng") is None or shutil.which("ffmpeg") is None):
+        raise RuntimeError("edge-tts (empfohlen) oder espeak-ng+ffmpeg wird fuer --generate-voice benoetigt.")
 
     bundle_path = project_root / "data" / "generated" / "content_bundle.json"
     bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
     out_dir = project_root / "web_preview" / "audio"
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    targets: list[tuple[str, str, str]] = []  # (clip_id, speak_text, key_ar)
+    # Deduplizierung nach (voice, speak_text) -> dieselbe MP3-Datei wiederverwenden
+    targets: list[tuple[str, str, str]] = []  # (clip_id, speak_text, voice_name)
+    text_voice_to_clip: dict[tuple[str, str], str] = {}
+    key_to_clip: dict[str, str] = {}
     seen_clip_ids: set[str] = set()
 
-    def add_target(clip_id: str, speak_text: str, key_ar: str) -> None:
-        if not clip_id or clip_id in seen_clip_ids or not speak_text.strip():
+    def register(clip_id: str, speak_text: str, keys: list[str], voice: str = VOICE_MALE_AR) -> None:
+        clean_speak = " ".join((speak_text or "").strip().split())
+        if not clean_speak:
             return
-        seen_clip_ids.add(clip_id)
-        targets.append((clip_id, speak_text.strip(), key_ar.strip()))
+        dedup_key = (voice, clean_speak)
+        if dedup_key in text_voice_to_clip:
+            actual_id = text_voice_to_clip[dedup_key]
+        else:
+            actual_id = clip_id
+            if actual_id in seen_clip_ids:
+                h = hashlib.md5(f"{voice}:{clean_speak}".encode("utf-8")).hexdigest()[:8]
+                actual_id = f"{clip_id}_{h}"
+            seen_clip_ids.add(actual_id)
+            text_voice_to_clip[dedup_key] = actual_id
+            targets.append((actual_id, clean_speak, voice))
+        key_to_clip[clip_id] = actual_id
+        for k in keys:
+            kk = " ".join((k or "").strip().split())
+            if kk and kk not in key_to_clip:
+                key_to_clip[kk] = actual_id
 
-    # 1) Alle 28 arabischen Buchstaben
+    # 1) Alle 28 arabischen Buchstaben + Beispielwoerter
     for l in bundle.get("letters", []):
-        add_target(f"let_{l['id']}", l["name_ar"], l["name_ar"])
+        register(
+            f"let_{l['id']}",
+            l["name_ar"],
+            [l["name_ar"], l.get("form_isolated", "")],
+            VOICE_MALE_AR,
+        )
         if l.get("example_word_ar"):
-            add_target(f"letex_{l['id']}", l["example_word_ar"], l["example_word_ar"])
+            register(f"letex_{l['id']}", l["example_word_ar"], [l["example_word_ar"]], VOICE_MALE_AR)
 
-    # 2) Top-Basiswoerter priorisiert nach CEFR A0 -> A1 -> A2 -> B1 -> B2 -> C1
+    # 2) Alle Vokabeln (priorisiert A0 -> C1)
     cefr_rank = {"A0": 0, "A1": 1, "A2": 2, "B1": 3, "B2": 4, "C1": 5}
     vocab_sorted = sorted(
         bundle.get("vocabulary", []),
         key=lambda v: (cefr_rank.get(v.get("cefr", "C1"), 9), v.get("id", "")),
     )
     for v in vocab_sorted[:max_words]:
-        add_target(v["id"], v["arabic_vocalized"], v["arabic_vocalized"])
+        register(v["id"], v["arabic_vocalized"], [v["arabic_vocalized"]], VOICE_MALE_AR)
 
-    # 3) Echo-Hoerspiel-Phrasen fuer die Rote Felsschlucht
+    # 3) Alle NPC-Dialoge (Maennlich -> HamedNeural, Weiblich -> ZariyahNeural) + Einzelsaetze & Antworten
+    opt_idx = 0
+    for dlg in bundle.get("dialogues", []):
+        npc_voice = VOICE_FEMALE_AR if _is_female_speaker(dlg.get("npc_name_de", "")) else VOICE_MALE_AR
+        for node in dlg.get("nodes", []):
+            ar = (node.get("arabic_vocalized") or "").strip()
+            nid = node.get("id", "node")
+            if ar:
+                register(f"dlg_{nid}", ar, [ar], npc_voice)
+                sents = _split_arabic_sentences(ar)
+                if len(sents) > 1:
+                    for si, sent in enumerate(sents):
+                        register(f"dlg_{nid}_s{si}", sent, [sent], npc_voice)
+            for opt in node.get("options", []):
+                oar = (opt.get("arabic_vocalized") or "").strip()
+                if oar:
+                    opt_idx += 1
+                    register(f"opt_{opt_idx:03d}", oar, [oar], VOICE_MALE_AR)
+
+    # 4) Alle Bibliotheks-Geschichten (Satz fuer Satz fuer perfektes Auto-Vorlesen!)
+    for idx_st, st in enumerate(bundle.get("library_stories", [])):
+        st_voice = VOICE_FEMALE_AR if (idx_st % 2 == 1) else VOICE_MALE_AR
+        st_id = st.get("id", f"story_{idx_st}")
+        sents = _split_arabic_sentences(st.get("text_ar_vocalized", ""))
+        for si, sent in enumerate(sents):
+            register(f"{st_id}_s{si}", sent, [sent], st_voice)
+
+    # 5) Alle Rezepte (Koechin Amina -> ZariyahNeural)
+    for rec in bundle.get("recipes", []):
+        for step in rec.get("steps", []):
+            iar = (step.get("instruction_ar") or "").strip()
+            if iar:
+                register(f"{rec['id']}_s{step['step_order']}", iar, [iar], VOICE_FEMALE_AR)
+
+    # 6) Echo-Hoerspiel-Phrasen fuer die Rote Felsschlucht
     echo_phrases = [
-        ("echo_1", "السَّلَامُ عَلَيْكُمْ، أَنَا مُسَافِرٌ فِي أَرَابِيَا"),
-        ("echo_2", "أُرِيدُ مَاءً بَارِدًا وَشَايًا بِالنَّعْنَاعِ مِنْ فَضْلِكَ"),
-        ("echo_3", "أَيْنَ الطَّرِيقُ إِلَى الجَامِعَةِ القَدِيمَةِ؟"),
-        ("echo_4", "تُشْرِقُ الشَّمْسُ فَوْقَ الصُّخُورِ الحَمْرَاءِ فِي الصَّبَاحِ"),
-        ("echo_5", "لَا تُسَافِرْ وَحْدَكَ فِي الصَّحْرَاءِ بِلَا مَاءٍ"),
-        ("echo_6", "اللُّغَةُ العَرَبِيَّةُ جِسْرٌ بَيْنَ الثَّقَافَاتِ"),
+        ("echo_1", "السَّلَامُ عَلَيْكُمْ، أَنَا مُسَافِرٌ فِي أَرَابِيَا", VOICE_MALE_AR),
+        ("echo_2", "أُرِيدُ مَاءً بَارِدًا وَشَايًا بِالنَّعْنَاعِ مِنْ فَضْلِكَ", VOICE_FEMALE_AR),
+        ("echo_3", "أَيْنَ الطَّرِيقُ إِلَى الجَامِعَةِ القَدِيمَةِ؟", VOICE_MALE_AR),
+        ("echo_4", "تُشْرِقُ الشَّمْسُ فَوْقَ الصُّخُورِ الحَمْرَاءِ فِي الصَّبَاحِ", VOICE_FEMALE_AR),
+        ("echo_5", "لَا تُسَافِرْ وَحْدَكَ فِي الصَّحْرَاءِ بِلَا مَاءٍ", VOICE_MALE_AR),
+        ("echo_6", "اللُّغَةُ العَرَبِيَّةُ جِسْرٌ بَيْنَ الثَّقَافَاتِ", VOICE_FEMALE_AR),
     ]
-    for cid, txt in echo_phrases:
-        add_target(cid, txt, txt)
+    for cid, txt, vname in echo_phrases:
+        register(cid, txt, [txt], vname)
 
-    manifest: dict[str, str] = {}
-    generated = 0
-    for clip_id, speak_text, key_ar in targets:
-        mp3_path = out_dir / f"{clip_id}.mp3"
-        if not mp3_path.is_file() or mp3_path.stat().st_size < 256:
+    # 7) Alle 3D-Welt- & Minispiel-Phrasen
+    for idx_js, phrase in enumerate(_extract_js_arabic_phrases(project_root), start=1):
+        register(f"game_{idx_js:03d}", phrase, [phrase], VOICE_MALE_AR)
+
+    # Alte, nicht mehr referenzierte MP3-Dateien aufraeumen wenn --force gesetzt ist
+    active_files = {f"{cid}.mp3" for cid, _, _ in targets}
+    if force:
+        for old_mp3 in out_dir.glob("*.mp3"):
+            if old_mp3.name not in active_files:
+                old_mp3.unlink(missing_ok=True)
+
+    pending = [
+        (cid, txt, vname)
+        for cid, txt, vname in targets
+        if force or not (out_dir / f"{cid}.mp3").is_file() or (out_dir / f"{cid}.mp3").stat().st_size < 512
+    ]
+
+    if pending and has_edge_tts:
+        async def _synth_all(items: list[tuple[str, str, str]]) -> int:
+            sem = asyncio.Semaphore(12)
+            done_count = 0
+
+            async def _one(cid: str, txt: str, vname: str) -> None:
+                nonlocal done_count
+                mp3_path = out_dir / f"{cid}.mp3"
+                tmp_path = out_dir / f"{cid}.tmp.mp3"
+                async with sem:
+                    last_err: Exception | None = None
+                    for attempt in range(4):
+                        try:
+                            comm = edge_tts.Communicate(txt, voice=vname, rate="-4%")
+                            await comm.save(str(tmp_path))
+                            if tmp_path.is_file() and tmp_path.stat().st_size >= 512:
+                                tmp_path.replace(mp3_path)
+                                done_count += 1
+                                if done_count % 100 == 0 or done_count == len(items):
+                                    print(f"  Neural-Audio: {done_count}/{len(items)} Clips erzeugt ...", flush=True)
+                                return
+                        except Exception as exc:
+                            last_err = exc
+                            await asyncio.sleep(0.5 * (attempt + 1))
+                    tmp_path.unlink(missing_ok=True)
+                    raise RuntimeError(f"Neural-TTS fehlgeschlagen fuer {cid} ({txt}): {last_err}")
+
+            await asyncio.gather(*(_one(c, t, v) for c, t, v in items))
+            return done_count
+
+        asyncio.run(_synth_all(pending))
+    elif pending:
+        for cid, txt, _ in pending:
+            mp3_path = out_dir / f"{cid}.mp3"
             p1 = subprocess.Popen(
-                ["espeak-ng", "-v", "ar", "-s", "130", "-p", "48", speak_text, "--stdout"],
+                ["espeak-ng", "-v", "ar", "-s", "130", "-p", "48", txt, "--stdout"],
                 stdout=subprocess.PIPE,
                 stderr=subprocess.DEVNULL,
             )
             subprocess.run(
                 [
                     "ffmpeg", "-y", "-i", "pipe:0",
-                    "-ac", "1", "-ar", "22050", "-b:a", "20k",
+                    "-ac", "1", "-ar", "22050", "-b:a", "24k",
                     "-af", "highpass=f=90,lowpass=f=5500,volume=1.35",
                     str(mp3_path),
                 ],
@@ -275,10 +446,11 @@ def generate_offline_arabic_voice_pack(project_root: Path, max_words: int = 160)
                 check=True,
             )
             p1.wait(timeout=15)
-            generated += 1
-        rel = f"audio/{clip_id}.mp3"
-        manifest[clip_id] = rel
-        manifest[key_ar] = rel
+
+    manifest: dict[str, str] = {}
+    for k, cid in key_to_clip.items():
+        if (out_dir / f"{cid}.mp3").is_file():
+            manifest[k] = f"audio/{cid}.mp3"
 
     manifest_path = out_dir / "manifest.json"
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -288,8 +460,9 @@ def generate_offline_arabic_voice_pack(project_root: Path, max_words: int = 160)
 def main() -> None:
     parser = argparse.ArgumentParser(description="ARABIA Offline Audio-Pipeline")
     parser.add_argument("--convert-raw", type=Path, default=None, help="Ordner mit WAV/FLAC-Rohaufnahmen")
-    parser.add_argument("--generate-voice", action="store_true", help="Erzeugt Offline-Arabisch-MP3-Clips fuer Web-PWA")
-    parser.add_argument("--max-words", type=int, default=160, help="Anzahl Basiswoerter fuer --generate-voice")
+    parser.add_argument("--generate-voice", action="store_true", help="Erzeugt neuronale Offline-Arabisch-MP3-Clips fuer Web-PWA")
+    parser.add_argument("--force", action="store_true", help="Ersetzt vorhandene MP3-Clips neu (z. B. Upgrade auf Neural-Stimmen)")
+    parser.add_argument("--max-words", type=int, default=1000, help="Anzahl Basiswoerter fuer --generate-voice")
     args = parser.parse_args()
 
     root = Path(__file__).resolve().parent.parent
@@ -299,8 +472,8 @@ def main() -> None:
     print(f"Aufnahmeskript erzeugt: {csv_path.relative_to(root)} ({row_count} Sprach-Eintraege)")
 
     if args.generate_voice:
-        mpath, total = generate_offline_arabic_voice_pack(root, max_words=args.max_words)
-        print(f"Offline-Arabisch-Audio bereit: {total} Clips -> {mpath.relative_to(root)}")
+        mpath, total = generate_offline_arabic_voice_pack(root, max_words=args.max_words, force=args.force)
+        print(f"Neuronales Offline-Arabisch-Audio bereit: {total} Clips -> {mpath.relative_to(root)}")
     else:
         audio_dir = root / "web_preview" / "audio"
         if (audio_dir / "manifest.json").is_file():
@@ -314,4 +487,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
