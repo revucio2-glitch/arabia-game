@@ -179,7 +179,11 @@
 
       openDialogSafe();
       const btnWalk = document.getElementById("btn-3d-walk");
-      if (btnWalk) btnWalk.addEventListener("click", () => { dialog.close(); openWalk3DWorld(); });
+      if (btnWalk) btnWalk.addEventListener("click", () => {
+        dialog.close();
+        if (typeof isWalk3DActive === "function" && isWalk3DActive()) return;
+        openWalk3DWorld();
+      });
 
       const stageEl = document.getElementById("viewer3d-stage");
       const statusEl = document.getElementById("viewer3d-status");
@@ -215,6 +219,7 @@
         const trv = document.getElementById("btn-3d-travel");
         if (trv && reg) {
           trv.addEventListener("click", () => {
+            if (typeof isWalk3DActive === "function" && isWalk3DActive()) closeWalk3DWorld();
             switchRegion(reg.id);
           });
         }

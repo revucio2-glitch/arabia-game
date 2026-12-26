@@ -1,9 +1,9 @@
-// ARABIA v2.3.0 – 5-Zone 3D Open World + Furnish Oasis Home + Townhouse Skyline + Living Animations + Spatial WebAudio (100% Offline)
+// ARABIA v3.0.0 – Sunlit 5-Zone 3D Open World + Gradient Sky, Fluffy Clouds, Oasis Home, Wall Collisions & Spatial WebAudio (100% Offline)
     const WORLD3D_ZONES = [
       { id: "courtyard", short: "Hof", de: "Hof der Buchstaben", ar: "سَاحَةُ الحُرُوفِ", spawn: [0, 1.72, 11.4], yaw: 0.0 },
       { id: "bazaar", short: "Basar", de: "Der Große Basar", ar: "السُّوقُ الكَبِيرُ", spawn: [0, 1.72, -17.5], yaw: 0.0 },
       { id: "oasis", short: "Oase", de: "Oasental & Reitstall", ar: "وَاحَةُ البَيْتِ", spawn: [-22.5, 1.72, 3.5], yaw: 0.65 },
-      { id: "oasis_home", short: "Haus", de: "Dein Oasenhaus", ar: "بَيْتُكَ فِي الوَاحَةِ", spawn: [-31.5, 1.72, 12.2], yaw: Math.PI },
+      { id: "oasis_home", short: "Haus", de: "Dein Oasenhaus", ar: "بَيْتُكَ فِي الوَاحَةِ", spawn: [-31.5, 1.72, 10.6], yaw: Math.PI },
       { id: "harbor", short: "Hafen", de: "Hafen der Seefahrer", ar: "مِينَاءُ البَحَّارَةِ", spawn: [22.0, 1.72, 2.5], yaw: -1.15 }
     ];
 
@@ -164,19 +164,31 @@
       return tex;
     }
 
+    function paintSkyDomeCanvas(canvas, topHex, midHex, horHex, gndHex) {
+      const g = canvas.getContext("2d");
+      const grad = g.createLinearGradient(0, 0, 0, canvas.height);
+      grad.addColorStop(0.0, topHex);
+      grad.addColorStop(0.36, midHex);
+      grad.addColorStop(0.56, horHex);
+      grad.addColorStop(0.75, gndHex);
+      grad.addColorStop(1.0, gndHex);
+      g.fillStyle = grad;
+      g.fillRect(0, 0, canvas.width, canvas.height);
+    }
+
     function syncWalk3DLighting() {
       if (!world3d || !window.ARABIA_THREE) return;
       const { THREE } = window.ARABIA_THREE;
       const idx = state.dayIdx % 4;
       const moods = [
-        { bg: 0x89b7df, fog: 0xd9c29c, sunCol: 0xfff1d2, sunE: 2.75, hemiSky: 0xffeacc, hemiGnd: 0x765c40, hemiE: 1.05, lanternE: 0.45, stars: false },
-        { bg: 0x62a4e2, fog: 0xe6d4b5, sunCol: 0xfff8e6, sunE: 3.15, hemiSky: 0xdff0ff, hemiGnd: 0x886d4c, hemiE: 1.15, lanternE: 0.15, stars: false },
-        { bg: 0xd67c46, fog: 0xd18a58, sunCol: 0xffa652, sunE: 2.35, hemiSky: 0xffb97a, hemiGnd: 0x4b2f21, hemiE: 0.85, lanternE: 2.8, stars: false },
-        { bg: 0x0b1326, fog: 0x0e182e, sunCol: 0x8fb2ff, sunE: 0.85, hemiSky: 0x496ba8, hemiGnd: 0x1b1510, hemiE: 0.52, lanternE: 4.6, stars: true }
+        { bg: 0x56b8e6, fog: 0xf0d7ab, skyTop: "#1a78cc", skyMid: "#59c0eb", skyHor: "#ffe2a8", skyGnd: "#e6c997", sunCol: 0xfff3d4, sunOrb: 0xffe88a, cloudCol: 0xfffaf0, sunE: 2.95, hemiSky: 0xfff0d4, hemiGnd: 0x8b6c48, hemiE: 1.15, lanternE: 0.45, stars: false },
+        { bg: 0x45a8e6, fog: 0xf4e4c1, skyTop: "#1269c9", skyMid: "#62c5f2", skyHor: "#fff1c7", skyGnd: "#ebd2a2", sunCol: 0xfffaf0, sunOrb: 0xfff4b8, cloudCol: 0xffffff, sunE: 3.25, hemiSky: 0xe6f5ff, hemiGnd: 0x997c56, hemiE: 1.22, lanternE: 0.15, stars: false },
+        { bg: 0xe07a4c, fog: 0xe89c68, skyTop: "#2c2459", skyMid: "#e3694f", skyHor: "#ffc26b", skyGnd: "#b87449", sunCol: 0xffa652, sunOrb: 0xff9a3c, cloudCol: 0xffd7b0, sunE: 2.55, hemiSky: 0xffc082, hemiGnd: 0x5c3726, hemiE: 0.92, lanternE: 2.9, stars: false },
+        { bg: 0x0b1530, fog: 0x101d3b, skyTop: "#060b1f", skyMid: "#13234a", skyHor: "#223b6b", skyGnd: "#121b2e", sunCol: 0x9ec0ff, sunOrb: 0xe8f1ff, cloudCol: 0x2d436e, sunE: 0.95, hemiSky: 0x5a7ec2, hemiGnd: 0x221a14, hemiE: 0.58, lanternE: 4.8, stars: true }
       ];
       const m = moods[idx] || moods[0];
       world3d.scene.background = new THREE.Color(m.bg);
-      world3d.scene.fog = new THREE.FogExp2(m.fog, 0.0115);
+      world3d.scene.fog = new THREE.FogExp2(m.fog, 0.0082);
       world3d.sun.color.setHex(m.sunCol);
       world3d.sun.intensity = m.sunE;
       world3d.hemi.color.setHex(m.hemiSky);
@@ -184,6 +196,12 @@
       world3d.hemi.intensity = m.hemiE;
       world3d.lanternLights.forEach((l) => { l.intensity = m.lanternE; });
       if (world3d.stars) world3d.stars.visible = m.stars;
+      if (world3d.skyCanvas && world3d.skyTex) {
+        paintSkyDomeCanvas(world3d.skyCanvas, m.skyTop, m.skyMid, m.skyHor, m.skyGnd);
+        world3d.skyTex.needsUpdate = true;
+      }
+      if (world3d.sunOrbMat) world3d.sunOrbMat.color.setHex(m.sunOrb);
+      if (world3d.cloudMat) world3d.cloudMat.color.setHex(m.cloudCol);
     }
 
     // 100% Offline Spatial WebAudio 3D Soundscape (Brunnen, Meer, Schritte/Galopp, Hijaz-Oud)
@@ -290,6 +308,7 @@
       if (world3d.onResize) window.removeEventListener("resize", world3d.onResize);
       if (world3d.onKeyDown) window.removeEventListener("keydown", world3d.onKeyDown);
       if (world3d.onKeyUp) window.removeEventListener("keyup", world3d.onKeyUp);
+      if (world3d.onBlur) window.removeEventListener("blur", world3d.onBlur);
       if (world3d.scene) {
         world3d.scene.traverse((obj) => {
           if (obj.geometry) obj.geometry.dispose();
@@ -328,18 +347,18 @@
         </div>
         <div class="walk3d-topbar">
           <button id="btn-walk3d-exit" type="button" class="glass-pill walk3d-chip">← 2D</button>
-          <span id="walk3d-zone-pill" class="glass-pill walk3d-chip" style="pointer-events:none;color:#f6d482">
+          <span id="walk3d-zone-pill" class="glass-pill walk3d-chip" style="pointer-events:none;color:#9e5700">
             ${startZone.de} · <span class="ar-text" lang="ar" dir="rtl">${startZone.ar}</span>
           </span>
           <div class="row-wrap" style="gap:4px">
             ${WORLD3D_ZONES.map((z) => `<button type="button" class="glass-pill walk3d-chip walk3d-zbtn ${z.id === startZone.id ? "active" : ""}" data-zid="${z.id}">${z.short}</button>`).join("")}
           </div>
-          <button id="btn-walk3d-furnish" type="button" class="glass-pill walk3d-chip" style="color:#a7f3c8;border-color:rgba(130,235,175,0.5)">🏠 Möbel ${OASIS_HOME_FURN_3D.filter((f) => state.placedFurniture.has(f.id)).length}/${OASIS_HOME_FURN_3D.length}</button>
-          <button id="btn-walk3d-quests" type="button" class="glass-pill walk3d-chip" style="color:#ffe48f;border-color:rgba(246,212,130,0.55)">📜 Quests ${count3DQuestsDone()}/4</button>
-          <button id="btn-walk3d-autoread" type="button" class="glass-pill walk3d-chip" style="${state.autoRead ? "color:#ffe48f;border-color:rgba(246,212,130,0.68)" : ""}">${state.autoRead ? "🗣️ Auto-Lesen" : "🔇 Auto-Lesen"}</button>
+          <button id="btn-walk3d-furnish" type="button" class="glass-pill walk3d-chip" style="color:#097c55;border-color:#7ce0ba">🏠 Möbel ${OASIS_HOME_FURN_3D.filter((f) => state.placedFurniture.has(f.id)).length}/${OASIS_HOME_FURN_3D.length}</button>
+          <button id="btn-walk3d-quests" type="button" class="glass-pill walk3d-chip" style="color:#9e5700;border-color:#f0c45d">📜 Quests ${count3DQuestsDone()}/4</button>
+          <button id="btn-walk3d-autoread" type="button" class="glass-pill walk3d-chip" style="${state.autoRead ? "color:#087281;border-color:#6ed8e6" : ""}">${state.autoRead ? "🗣️ Auto-Lesen" : "🔇 Auto-Lesen"}</button>
           <button id="btn-walk3d-audio" type="button" class="glass-pill walk3d-chip">🔇 3D-Ton</button>
           <button id="btn-walk3d-day" type="button" class="glass-pill walk3d-chip">☀️ Licht</button>
-          <button id="btn-walk3d-ride" type="button" class="glass-pill walk3d-chip hidden" style="color:#ffe48f;border-color:#f6d482">🐎 Absteigen (R)</button>
+          <button id="btn-walk3d-ride" type="button" class="glass-pill walk3d-chip hidden" style="color:#9e5700;border-color:#f5ab1e">🐎 Absteigen (R)</button>
           <span id="walk3d-count" class="glass-pill walk3d-chip" style="pointer-events:none">✦ ${countWalk3DDiscoveries()}/${WORLD3D_PROPS.length}</span>
           <button id="btn-walk3d-atelier" type="button" class="glass-pill walk3d-chip">🧊 23</button>
         </div>
@@ -374,8 +393,8 @@
         autoReadBtn.addEventListener("click", () => {
           toggleAutoRead();
           autoReadBtn.textContent = state.autoRead ? "🗣️ Auto-Lesen" : "🔇 Auto-Lesen";
-          autoReadBtn.style.borderColor = state.autoRead ? "rgba(246,212,130,0.68)" : "";
-          autoReadBtn.style.color = state.autoRead ? "#ffe48f" : "";
+          autoReadBtn.style.borderColor = state.autoRead ? "#6ed8e6" : "";
+          autoReadBtn.style.color = state.autoRead ? "#087281" : "";
           if (!state.autoRead && readBarEl) readBarEl.classList.add("hidden");
         });
       }
@@ -386,8 +405,8 @@
           if (!audio3d) return;
           const on = audio3d.toggle();
           audioBtn.textContent = on ? "🔊 3D-Ton" : "🔇 3D-Ton";
-          audioBtn.style.borderColor = on ? "rgba(130,235,175,0.75)" : "";
-          audioBtn.style.color = on ? "#a7f3c8" : "";
+          audioBtn.style.borderColor = on ? "#7ce0ba" : "";
+          audioBtn.style.color = on ? "#097c55" : "";
           showToast(on ? "🔊 Spatial 3D-Ton aktiv (Brunnen, Wellen & Hufschlag)" : "🔇 3D-Ton stummgeschaltet");
         });
       }
@@ -412,17 +431,18 @@
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.08;
+        renderer.toneMappingExposure = 1.12;
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         layer.insertBefore(renderer.domElement, layer.firstChild);
 
         const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.15, 220);
+        const initAspect = window.innerWidth / Math.max(1, window.innerHeight);
+        const camera = new THREE.PerspectiveCamera(initAspect < 0.85 ? 78 : 60, initAspect, 0.15, 260);
 
-        const hemi = new THREE.HemisphereLight(0xffeacc, 0x765c40, 1.05);
+        const hemi = new THREE.HemisphereLight(0xfff0d4, 0x8b6c48, 1.15);
         scene.add(hemi);
-        const sun = new THREE.DirectionalLight(0xfff1d2, 2.75);
+        const sun = new THREE.DirectionalLight(0xfff3d4, 2.95);
         sun.position.set(22, 32, 18);
         sun.castShadow = true;
         sun.shadow.mapSize.set(1024, 1024);
@@ -431,19 +451,82 @@
         sun.shadow.bias = -0.0006;
         scene.add(sun);
 
+        // Gemalte Monument-Valley/Genshin Himmelskuppel (Gradient Sky Dome)
+        const skyCanvas = document.createElement("canvas");
+        skyCanvas.width = 128; skyCanvas.height = 256;
+        paintSkyDomeCanvas(skyCanvas, "#1a78cc", "#59c0eb", "#ffe2a8", "#e6c997");
+        const skyTex = new THREE.CanvasTexture(skyCanvas);
+        skyTex.colorSpace = THREE.SRGBColorSpace;
+        const skyDome = new THREE.Mesh(
+          new THREE.SphereGeometry(180, 24, 18),
+          new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false, depthWrite: false })
+        );
+        scene.add(skyDome);
+
+        // Strahlende Wuestensonne + Halo am Himmel
+        const sunOrbMat = new THREE.MeshBasicMaterial({ color: 0xffe88a, fog: false });
+        const sunOrb = new THREE.Mesh(new THREE.SphereGeometry(5.8, 20, 16), sunOrbMat);
+        sunOrb.position.set(52, 62, -78);
+        scene.add(sunOrb);
+        const sunHalo = new THREE.Mesh(
+          new THREE.SphereGeometry(10.5, 20, 16),
+          new THREE.MeshBasicMaterial({ color: 0xfff3b8, transparent: true, opacity: 0.28, fog: false, depthWrite: false })
+        );
+        sunHalo.position.copy(sunOrb.position);
+        scene.add(sunHalo);
+
+        // 14 sanft ziehende stilisierte Wolken (hell & sonnig wie Monument Valley)
+        const cloudMat = new THREE.MeshStandardMaterial({ color: 0xfffcf5, emissive: 0xffeeda, emissiveIntensity: 0.45, roughness: 1.0, metalness: 0.0, fog: false });
+        const clouds = [];
+        for (let i = 0; i < 14; i++) {
+          const cg = new THREE.Group();
+          const puffs = [[-2.4, 0, 0, 2.2], [0, 0.7, 0.2, 3.0], [2.6, 0.1, -0.2, 2.3], [0.6, -0.2, 1.3, 1.9]];
+          puffs.forEach(([px, py, pz, pr]) => {
+            const pm = new THREE.Mesh(new THREE.SphereGeometry(pr, 10, 8), cloudMat);
+            pm.position.set(px, py, pz);
+            pm.scale.set(1.25, 0.62, 0.9);
+            cg.add(pm);
+          });
+          const sc = 0.85 + (i % 4) * 0.35;
+          cg.scale.setScalar(sc);
+          const ang = (i / 14) * Math.PI * 2;
+          const rad = 42 + (i % 3) * 26;
+          cg.position.set(Math.cos(ang) * rad, 28 + (i % 4) * 4.5, Math.sin(ang) * rad - 12);
+          scene.add(cg);
+          clouds.push({ group: cg, speed: 0.55 + (i % 3) * 0.28 });
+        }
+
+        // 180 schwebende goldene Sonnenstaub-Partikel in der 3D-Welt
+        const DUST_COUNT = 180;
+        const dustArr = new Float32Array(DUST_COUNT * 3);
+        const dustPhases = [];
+        for (let i = 0; i < DUST_COUNT; i++) {
+          dustArr[i * 3] = (Math.random() - 0.5) * 86;
+          dustArr[i * 3 + 1] = 0.8 + Math.random() * 6.5;
+          dustArr[i * 3 + 2] = -42 + Math.random() * 68;
+          dustPhases.push(Math.random() * Math.PI * 2);
+        }
+        const dustGeo = new THREE.BufferGeometry();
+        dustGeo.setAttribute("position", new THREE.BufferAttribute(dustArr, 3));
+        const sunDust = new THREE.Points(
+          dustGeo,
+          new THREE.PointsMaterial({ color: 0xffe48a, size: 0.16, transparent: true, opacity: 0.78 })
+        );
+        scene.add(sunDust);
+
         // 400 funkelnde Sterne fuer Sternennacht
         const starPositions = new Float32Array(400 * 3);
         for (let i = 0; i < 400; i++) {
           const theta = Math.random() * Math.PI * 2;
           const phi = Math.random() * Math.PI * 0.42;
-          const r = 115;
+          const r = 135;
           starPositions[i * 3] = Math.cos(theta) * Math.cos(phi) * r;
-          starPositions[i * 3 + 1] = Math.sin(phi) * r + 14;
+          starPositions[i * 3 + 1] = Math.sin(phi) * r + 16;
           starPositions[i * 3 + 2] = Math.sin(theta) * Math.cos(phi) * r;
         }
         const starGeo = new THREE.BufferGeometry();
         starGeo.setAttribute("position", new THREE.BufferAttribute(starPositions, 3));
-        const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xfff2cc, size: 0.9, sizeAttenuation: true }));
+        const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xfff2cc, size: 1.1, sizeAttenuation: true, fog: false }));
         stars.visible = false;
         scene.add(stars);
 
@@ -807,6 +890,7 @@
               state.xp += 35;
               spawnOasisFurniture3D(f);
               if (audio3d) audio3d.playOudChime();
+              if (typeof spawnConfettiBurst === "function") spawnConfettiBurst(28);
               speakArabic(f.ar);
               persistSave();
               updateUI();
@@ -834,6 +918,7 @@
           }
           state.solvedMinigames.add(qid);
           if (audio3d) audio3d.playOudChime();
+          if (typeof spawnConfettiBurst === "function") spawnConfettiBurst(34);
           if (!already) {
             state.xp += q.rewardXp;
             state.coins += q.rewardCoins;
@@ -855,6 +940,10 @@
         function teleportToZone(zid) {
           const z = WORLD3D_ZONES.find((item) => item.id === zid);
           if (!z) return;
+          if (typeof stopReadAlong === "function") stopReadAlong();
+          if (typeof hide3DReadBar === "function") hide3DReadBar();
+          nearestMeta = null;
+          lastAutoReadAt.clear();
           playerPos.set(z.spawn[0], activeMount ? (activeMount === "camel" ? 2.95 : 2.65) : z.spawn[1], z.spawn[2]);
           yaw = z.yaw;
           pitch = -0.05;
@@ -1093,15 +1182,15 @@
         function triggerProximityAutoRead(meta) {
           if (!meta || !state.autoRead || !readBarEl || !cardEl.classList.contains("hidden")) return;
           const nowMs = performance.now();
-          const prevMs = lastAutoReadAt.get(meta.id) || 0;
-          if (nowMs - prevMs < 14000) return;
+          const prevMs = lastAutoReadAt.get(meta.id);
+          if (prevMs !== undefined && nowMs - prevMs < 14000) return;
           lastAutoReadAt.set(meta.id, nowMs);
           if (readBarHideTimer) { clearTimeout(readBarHideTimer); readBarHideTimer = null; }
           readBarEl.innerHTML = `
-            <span style="font-size:15px">🗣️</span>
+            <span style="font-size:17px">🗣️</span>
             <div>
-              <div id="w3d-rb-ar" class="ar-text" style="font-size:19px;font-weight:700;color:#ffe69b;line-height:1.5" lang="ar" dir="rtl">${renderReadAlongHTML(fmtAr(meta.ar), meta.ar)}</div>
-              <div style="font-size:11px;color:#d6ccb5">${meta.de} · <span style="color:#b8ae99">${meta.translit}</span></div>
+              <div id="w3d-rb-ar" class="ar-text" style="font-size:20px;font-weight:700;color:#211408;line-height:1.5" lang="ar" dir="rtl">${renderReadAlongHTML(fmtAr(meta.ar), meta.ar)}</div>
+              <div style="font-size:11px;font-weight:700;color:#634f3a">${meta.de} · <span style="color:#9e5700">${meta.translit}</span></div>
             </div>
             <button id="btn-w3d-rb-close" type="button" class="ghost-btn" style="font-size:10px;padding:3px 7px;margin-left:auto">✕</button>
           `;
@@ -1292,7 +1381,16 @@
         const onKeyDown = (e) => {
           if (!world3d || !world3d.active || dialog.open) return;
           if (e.code === "Escape") {
-            if (!cardEl.classList.contains("hidden")) { cardEl.classList.add("hidden"); return; }
+            if (!cardEl.classList.contains("hidden")) {
+              if (typeof stopReadAlong === "function") stopReadAlong();
+              cardEl.classList.add("hidden");
+              return;
+            }
+            if (readBarEl && !readBarEl.classList.contains("hidden")) {
+              if (typeof stopReadAlong === "function") stopReadAlong();
+              hide3DReadBar();
+              return;
+            }
             closeWalk3DWorld();
             return;
           }
@@ -1305,20 +1403,49 @@
           wKeys.add(e.code);
         };
         const onKeyUp = (e) => wKeys.delete(e.code);
+        const onBlur = () => { wKeys.clear(); lookDrag = false; };
         window.addEventListener("keydown", onKeyDown);
         window.addEventListener("keyup", onKeyUp);
+        window.addEventListener("blur", onBlur);
 
         const onResize = () => {
           if (!world3d || !world3d.active) return;
-          camera.aspect = window.innerWidth / window.innerHeight;
+          const asp = window.innerWidth / Math.max(1, window.innerHeight);
+          camera.aspect = asp;
+          camera.fov = asp < 0.85 ? 78 : 60;
           camera.updateProjectionMatrix();
           renderer.setSize(window.innerWidth, window.innerHeight);
         };
         window.addEventListener("resize", onResize);
 
+        // Solide AABB-Wandkollisionen fuer Hofmauern & Oasenvilla (Durchgaenge bleiben frei!)
+        const WALL_COLLIDERS = [
+          [-15.5, -3.5, -13.5, -12.5], // Nordmauer West
+          [3.5, 15.5, -13.5, -12.5],   // Nordmauer Ost
+          [-16.5, -15.5, -13.0, -3.4], // Westmauer Nord
+          [-16.5, -15.5, 3.4, 15.5],   // Westmauer Sued
+          [15.5, 16.5, -13.0, -3.4],   // Ostmauer Nord
+          [15.5, 16.5, 3.4, 15.5],     // Ostmauer Sued
+          [-38.0, -37.2, 13.7, 23.6],  // Oasenvilla Westwand
+          [-25.8, -25.0, 13.7, 23.6],  // Oasenvilla Ostwand
+          [-38.0, -25.0, 22.9, 23.7]   // Oasenvilla Rueckwand
+        ];
+
+        function canStandAt(x, z) {
+          if (Math.hypot(x, z) <= 2.65) return false;
+          if (Math.hypot(x + 35.5, z - 0.2) <= 6.6) return false;
+          if (gateOpenAmount < 0.7 && Math.abs(x) < 2.25 && playerPos.z > -12.4 && z <= -12.2) return false;
+          const pad = 0.62;
+          for (const [x0, x1, z0, z1] of WALL_COLLIDERS) {
+            if (x > x0 - pad && x < x1 + pad && z > z0 - pad && z < z1 + pad) return false;
+          }
+          return true;
+        }
+
         world3d = {
           active: true, layer, renderer, scene, camera, hemi, sun, lanternLights, stars, audio3d,
-          rafId: 0, onResize, onKeyDown, onKeyUp, teleportToZone, toggleMount, start3DQuest, open3DFurnishCard
+          skyCanvas, skyTex, sunOrbMat, cloudMat,
+          rafId: 0, onResize, onKeyDown, onKeyUp, onBlur, teleportToZone, toggleMount, start3DQuest, open3DFurnishCard
         };
         syncWalk3DLighting();
 
@@ -1329,6 +1456,20 @@
           const dt = Math.min(0.05, (now - lastT) / 1000);
           lastT = now;
 
+          // Ziehende Wolken + schwebender goldener Sonnenstaub
+          for (const c of clouds) {
+            c.group.position.x += c.speed * dt;
+            if (c.group.position.x > 88) c.group.position.x = -88;
+          }
+          const mArr = dustGeo.attributes.position.array;
+          for (let i = 0; i < DUST_COUNT; i++) {
+            mArr[i * 3 + 1] += dt * 0.22;
+            mArr[i * 3] += Math.sin(now * 0.0007 + dustPhases[i]) * dt * 0.14;
+            if (mArr[i * 3 + 1] > 7.4) mArr[i * 3 + 1] = 0.8;
+          }
+          dustGeo.attributes.position.needsUpdate = true;
+
+          if (dialog.open) wKeys.clear();
           let fwd = 0, strafe = 0;
           if (wKeys.has("KeyW") || wKeys.has("ArrowUp")) fwd += 1;
           if (wKeys.has("KeyS") || wKeys.has("ArrowDown")) fwd -= 1;
@@ -1347,13 +1488,13 @@
             const nx = Math.max(-42.5, Math.min(31.8, playerPos.x + dx));
             const maxZ = (nx < -25.8 && nx > -37.2) ? 22.0 : 13.8;
             const nz = Math.max(-44.0, Math.min(maxZ, playerPos.z + dz));
-            const clearFountain = Math.hypot(nx, nz) > 2.65;
-            const clearLagoon = Math.hypot(nx + 35.5, nz - 0.2) > 6.6;
-            // Geschlossenes Nord-Tor blockiert sanft, bis بَاب geloest wurde!
-            const blockedByGate = gateOpenAmount < 0.7 && Math.abs(nx) < 2.2 && playerPos.z > -12.4 && nz <= -12.2;
-            if (clearFountain && clearLagoon && !blockedByGate) {
+            if (canStandAt(nx, nz)) {
               playerPos.x = nx;
               playerPos.z = nz;
+            } else {
+              // Sanftes Entlanggleiten an Waenden (X und Z getrennt pruefen)
+              if (canStandAt(nx, playerPos.z)) playerPos.x = nx;
+              if (canStandAt(playerPos.x, nz)) playerPos.z = nz;
             }
             rideBob += dt * (activeMount ? 9.5 : 7.0);
             const stepPhase = Math.floor(rideBob / Math.PI);

@@ -73,6 +73,7 @@
     }
 
     function speakArabic(text, slow = false, clipKey = null) {
+      if (typeof activeReadAlong !== "undefined" && activeReadAlong) stopReadAlong();
       const clipUrl = resolveOfflineAudioClip(text, clipKey);
       const voice = pickArabicVoice();
       const mode = state.audioMode || "auto";

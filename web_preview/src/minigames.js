@@ -226,8 +226,40 @@
       else if (id === "sp_library_c1") openLibraryModal("story_c1_charter_citadel", null, false, "");
     }
 
+    function spawnConfettiBurst(count = 26) {
+      const colors = ["#ffcf4a", "#10b27c", "#0ea2b6", "#ed573b", "#ff9f43", "#7c5cff"];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("div");
+        el.className = "confetti-piece";
+        const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const dist = 75 + Math.random() * 145;
+        el.style.background = colors[i % colors.length];
+        el.style.setProperty("--cx", `${Math.round(Math.cos(ang) * dist)}px`);
+        el.style.setProperty("--cy", `${Math.round(Math.sin(ang) * dist - 45)}px`);
+        el.style.setProperty("--cr", `${Math.round((Math.random() - 0.5) * 520)}deg`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 980);
+      }
+    }
+
+    function getNpcAvatarEmoji(nameDe) {
+      const s = String(nameDe || "").toLowerCase();
+      if (s.includes("karim") || s.includes("gelehr") || s.includes("meister")) return "🧙‍♂️";
+      if (s.includes("layla") || s.includes("salma") || s.includes("haendler")) return "🧕";
+      if (s.includes("kapitaen") || s.includes("tariq") || s.includes("seefahr")) return "⚓";
+      if (s.includes("amina") || s.includes("koech")) return "👩‍🍳";
+      if (s.includes("zayd") || s.includes("stall") || s.includes("reiter")) return "🐎";
+      if (s.includes("astron") || s.includes("stern")) return "🔭";
+      return "🏜️";
+    }
+
     function updateUI() {
       const reg = REGIONS[state.regionId];
+      const lvl = Math.floor(state.xp / 100) + 1;
+      const lvlEl = document.getElementById("hud-level");
+      if (lvlEl) lvlEl.textContent = String(lvl);
+      const xpFill = document.getElementById("hud-xp-fill");
+      if (xpFill) xpFill.style.width = `${Math.max(8, state.xp % 100)}%`;
       document.getElementById("hud-coins").textContent = String(state.coins);
       document.getElementById("hud-xp").textContent = String(state.xp);
       document.getElementById("hud-letters").textContent = `${state.discovered.size}/${DATA.letters.length}`;
@@ -750,19 +782,27 @@
       const node = nodeIdx >= 0 ? dlg.nodes[nodeIdx] : dlg.nodes[0]; if (!node) return;
       const showGerman = !state.immersion || revealDe;
       const isStoryArc = dlg.nodes.length >= 3;
+      const dotsHtml = isStoryArc
+        ? `<span class="step-dots">${dlg.nodes.map((_, i) => `<span class="step-dot ${i < nodeIdx ? "done" : (i === nodeIdx ? "now" : "")}"></span>`).join("")}</span>`
+        : "";
       openSceneTask("dialogue", `
-        <div class="row-between" style="align-items:flex-start;gap:8px">
-          <div style="flex:1">
-            <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#e5be6d;font-weight:700">${dlg.npc_name_de} · ${dlg.cefr}${isStoryArc ? ` · 📖 Zug ${nodeIdx + 1}/${dlg.nodes.length}` : ""}${state.immersion ? " · IMMERSION" : ""}</div>
-            <p id="dlg-ar-text" class="ar-text" style="font-size:20px;line-height:1.85;font-weight:700;color:#fff8e4;margin:3px 0" lang="ar" dir="rtl">${renderReadAlongHTML(fmtAr(node.arabic_vocalized), node.arabic_vocalized)}</p>
-            ${showGerman
-              ? `<p style="font-size:12px;color:#d6ccb6;margin:0">${node.german_translation}</p>`
-              : `<button id="dlg-rev" type="button" class="pill-chip" style="font-size:11px;margin-top:4px">👁️ Deutsch zeigen</button>`}
-          </div>
-          <div class="row-wrap" style="flex-shrink:0;gap:5px">
-            <button id="dlg-spk" type="button" class="ghost-btn" style="font-size:12px" aria-label="Vorlesen oder Stopp">🔊</button>
-            <button id="dlg-spd" type="button" class="ghost-btn" style="font-size:11px" title="Vorlese-Tempo umschalten">${state.autoReadSpeed === "slow" ? "🐢" : "▶"}</button>
-            <button id="sc-close" type="button" class="ghost-btn" style="font-size:12px" aria-label="Schliessen">✕</button>
+        <div class="row-between" style="align-items:flex-start;gap:10px">
+          <div class="npc-avatar-ring" aria-hidden="true">${getNpcAvatarEmoji(dlg.npc_name_de)}</div>
+          <div style="flex:1;min-width:0">
+            <div class="row-between" style="margin-bottom:5px">
+              <div style="font-size:12px;font-weight:900;color:#9e5700">${dlg.npc_name_de} · ${dlg.cefr}${dotsHtml}</div>
+              <div class="row-wrap" style="flex-shrink:0;gap:5px">
+                <button id="dlg-spk" type="button" class="gold-btn" style="font-size:12px;padding:5px 10px" aria-label="Vorlesen oder Stopp">🔊</button>
+                <button id="dlg-spd" type="button" class="ghost-btn" style="font-size:11px;padding:5px 9px" title="Vorlese-Tempo umschalten">${state.autoReadSpeed === "slow" ? "🐢" : "▶"}</button>
+                <button id="sc-close" type="button" class="ghost-btn" style="font-size:12px;padding:5px 9px" aria-label="Schliessen">✕</button>
+              </div>
+            </div>
+            <div class="npc-speech-bubble">
+              <p id="dlg-ar-text" class="ar-text" style="font-size:23px;line-height:1.85;font-weight:700;color:#211408;margin:0" lang="ar" dir="rtl">${renderReadAlongHTML(fmtAr(node.arabic_vocalized), node.arabic_vocalized)}</p>
+              ${showGerman
+                ? `<p style="font-size:13px;font-weight:600;color:#634f3a;margin:4px 0 0">${node.german_translation}</p>`
+                : `<button id="dlg-rev" type="button" class="pill-chip" style="font-size:11px;margin-top:6px">👁️ Deutsch zeigen</button>`}
+            </div>
           </div>
         </div>
         ${feedback ? `<div class="fb-pill">${feedback}</div>` : ""}
@@ -801,20 +841,21 @@
           const coinWin = isStoryArc ? 40 : 20;
           state.solvedDialogs.add(dlgId); state.xp += xpWin; state.coins += coinWin;
           const obj = getRegionObjects().find((o) => o.id === "dlg_" + dlgId);
-          if (obj) { spawnAnchorBurst(obj.nx, obj.ny, `+${xpWin} XP · +${coinWin} 🪙`, "#8cf5b8"); triggerFalconCelebration(obj.nx, obj.ny); }
+          if (obj) { spawnAnchorBurst(obj.nx, obj.ny, `+${xpWin} XP · +${coinWin} 🪙`, "#10b27c"); triggerFalconCelebration(obj.nx, obj.ny); }
+          spawnConfettiBurst(30);
           recordDaily("dialogue", 1);
           persistSave(); updateUI();
         }
         const b = document.createElement("button");
-        b.type = "button"; b.className = "gold-btn"; b.style.width = "100%"; b.style.fontSize = "13px";
-        b.textContent = justSolved ? `Weiter erkunden (+${isStoryArc ? 85 : 45} XP)` : "Weiter erkunden";
+        b.type = "button"; b.className = "emerald-btn"; b.style.width = "100%"; b.style.fontSize = "14px";
+        b.textContent = justSolved ? `✨ Weiter erkunden (+${isStoryArc ? 85 : 45} XP)` : "✨ Weiter erkunden";
         b.addEventListener("click", closeSceneTask);
         ow.appendChild(b);
       } else {
         node.options.forEach((opt) => {
           const b = document.createElement("button");
           b.type = "button"; b.className = "choice-btn";
-          b.innerHTML = `<span class="ar-text" style="font-size:18px;font-weight:700;color:#fff6dc" lang="ar" dir="rtl">${fmtAr(opt.arabic_vocalized)}</span>${showGerman ? `<span style="font-size:12px;color:#d6ccb6">${opt.german_hint}</span>` : ""}`;
+          b.innerHTML = `<span class="ar-text" style="font-size:20px;font-weight:700;color:#211408" lang="ar" dir="rtl">${fmtAr(opt.arabic_vocalized)}</span>${showGerman ? `<span style="font-size:12px;font-weight:600;color:#634f3a">${opt.german_hint}</span>` : ""}`;
           b.addEventListener("click", () => {
             stopReadAlong();
             if (opt.is_correct) {

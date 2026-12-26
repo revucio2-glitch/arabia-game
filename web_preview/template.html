@@ -29,14 +29,16 @@ __ARABIA_CSS__
     <header id="hud-top">
       <div id="hud-stats-cluster">
         <div class="glass-pill stats-pill">
-          <span title="Muenzen">🪙 <span id="hud-coins">45</span></span>
-          <span title="Erfahrungspunkte" style="color:#f3cf7a">★ <span id="hud-xp">0</span> XP</span>
-          <span title="Entdeckte Buchstaben" style="color:#b8f0cb"><span class="ar-text" lang="ar" dir="rtl">أ</span> <span id="hud-letters">0/28</span></span>
-          <button id="btn-streak" type="button" title="Taegliche Quests & Lern-Streak" style="background:none;border:0;color:#ffb86b;font-weight:700;font-size:12px;cursor:pointer;padding:0">🔥 <span id="hud-streak">1</span></button>
+          <span class="lvl-badge" title="Abenteurer-Level">⭐ Lv.<span id="hud-level">1</span></span>
+          <span class="xp-mini-track" aria-hidden="true"><span id="hud-xp-fill" class="xp-mini-fill"></span></span>
+          <span class="stat-coin" title="Muenzen">🪙 <span id="hud-coins">45</span></span>
+          <span class="stat-xp" title="Erfahrungspunkte">★ <span id="hud-xp">0</span></span>
+          <span class="stat-let" title="Entdeckte Buchstaben"><span class="ar-text" lang="ar" dir="rtl">أ</span> <span id="hud-letters">0/28</span></span>
+          <button id="btn-streak" type="button" class="stat-streak" title="Taegliche Quests & Lern-Streak">🔥 <span id="hud-streak">1</span></button>
         </div>
         <button id="btn-region-pill" type="button" class="glass-pill region-pill" title="Region wechseln (Weltkarte)">
-          <span id="header-region-de" style="color:#f9f3e3">Stadt der Buchstaben</span>
-          <span id="header-region-ar" class="ar-text" style="color:#e5be6d;font-size:14px" lang="ar" dir="rtl">مَدِينَةُ الحُرُوفِ</span>
+          <span id="header-region-de">Stadt der Buchstaben</span>
+          <span id="header-region-ar" class="ar-text" style="font-size:15px" lang="ar" dir="rtl">مَدِينَةُ الحُرُوفِ</span>
         </button>
       </div>
 

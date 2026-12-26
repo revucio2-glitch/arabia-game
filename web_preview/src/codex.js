@@ -219,6 +219,7 @@
           stopReadAlong();
           if (c.is_correct) {
             playChime([523.25, 659.25, 783.99, 1046.5]);
+            if (typeof spawnConfettiBurst === "function") spawnConfettiBurst(28);
             if (!state.restoredStories.has(st.id)) {
               state.restoredStories.add(st.id); state.xp += st.reward_xp; state.coins += 30;
               persistSave(); updateUI();
@@ -828,11 +829,14 @@
       });
       document.getElementById("btn-reset-save")?.addEventListener("click", () => {
         if (!confirmReset) { openCodexModal("achievements", cefrFilter, true); return; }
+        if (typeof stopReadAlong === "function") stopReadAlong();
         state.xp = 0; state.coins = 45; state.mounted = null; state.dictationStreak = 0;
         state.streakDays = 1; state.dailyDate = TODAY_ISO;
         state.dailyProgress = { discover: 0, dialogue: 0, speak: 0 };
         state.srsCards = {};
-        state.mode = "explorer"; state.harakat = "full"; state.audioMode = "auto"; state.adventurePath = false; state.immersion = false;
+        state.mode = "explorer"; state.harakat = "full"; state.audioMode = "auto";
+        state.autoRead = true; state.autoReadSpeed = "normal";
+        state.adventurePath = false; state.immersion = false;
         state.gateAnims = {};
         state.answeredDlgNodes.clear();
         SET_KEYS.forEach((k) => state[k].clear());
