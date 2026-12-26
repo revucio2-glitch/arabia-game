@@ -79,12 +79,18 @@
     }
 
     window.addEventListener("keydown", (e) => {
+      if (typeof isWalk3DActive === "function" && isWalk3DActive()) return;
       if (e.code === "Escape" && state.activeSceneTask) { closeSceneTask(); return; }
       if (dialog.open || state.activeSceneTask) return;
       state.keys.add(e.code);
       if (e.code === "KeyE") { e.preventDefault(); triggerNearestOrWaypoint(); }
     });
     window.addEventListener("keyup", (e) => state.keys.delete(e.code));
+    window.addEventListener("blur", () => {
+      state.keys.clear();
+      dragging = false;
+      resetJoystick();
+    });
 
     document.getElementById("btn-world-interact").addEventListener("click", triggerNearestOrWaypoint);
     document.getElementById("btn-action-orb").addEventListener("click", triggerNearestOrWaypoint);
@@ -119,8 +125,10 @@
     function tick(now) {
       const dt = Math.min(0.05, (now - lastTs) / 1000);
       lastTs = now;
-      updateSimulation(dt);
-      render3D();
+      if (!(typeof isWalk3DActive === "function" && isWalk3DActive())) {
+        updateSimulation(dt);
+        render3D();
+      }
       requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);

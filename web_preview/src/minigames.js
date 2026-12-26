@@ -425,7 +425,7 @@
       }
     ];
 
-    function openSceneApothecary(roundIdx, fb) {
+    function openSceneApothecary(roundIdx = 0, fb = "") {
       const done = roundIdx >= APOTHECARY_ROUNDS.length;
       const r = done ? null : APOTHECARY_ROUNDS[roundIdx];
       openSceneTask("apothecary", `
@@ -552,7 +552,8 @@
       }
     ];
 
-    function openScenePearls(roundIdx, fb) {
+    function openScenePearls(roundIdx = 0, fb = "") {
+      stopPearlTimer();
       const done = roundIdx >= PEARL_ROUNDS.length;
       const r = done ? null : PEARL_ROUNDS[roundIdx];
       openSceneTask("pearls", `
@@ -880,7 +881,11 @@
       }
     }
 
-    function openSceneGate(gate, assembled, fb) {
+    function openSceneGate(gate, assembled = [], fb = "") {
+      const g = (gate && gate.word) ? gate : (gate && gate.gate ? gate.gate : null);
+      if (!g) return;
+      gate = g;
+      if (!Array.isArray(assembled)) assembled = [];
       state.activeGateWord = assembled;
       const word = assembled.join("");
       const maxLen = Array.from(gate.word).length + 3;
@@ -1078,7 +1083,7 @@
         b.innerHTML = `<span class="ar-text" style="font-size:19px;font-weight:700;color:#fff6dc" lang="ar" dir="rtl">${fmtAr(c.ar)}</span>${state.immersion ? "" : `<span style="font-size:12px;color:#d6ccb6">${c.de}</span>`}`;
         b.addEventListener("click", () => {
           if (c.ok) {
-            playChime([587.33, 880]); speakArabic(c.ar, false, r.vocabId); addToSrsDeck(r.vocabId);
+            playChime([587.33, 880]); speakArabic(c.ar, false); addToSrsDeck(r.vocabId);
             openSceneCargo(roundIdx + 1, "✓ Korrekt verladen!");
           } else {
             playChime([440, 392]);
@@ -1234,7 +1239,7 @@
         b.innerHTML = `<div class="ar-text" style="font-size:21px;font-weight:700;color:#fff6dc" lang="ar" dir="rtl">${fmtAr(o.ar)}</div>${state.immersion ? "" : `<div style="font-size:11px;color:#d6ccb6">${o.de}</div>`}`;
         b.addEventListener("click", () => {
           if (o.ar === r.expected) {
-            playChime([587.33, 880]); speakArabic(o.ar, false, r.vocabId); addToSrsDeck(r.vocabId);
+            playChime([587.33, 880]); speakArabic(o.ar, false); addToSrsDeck(r.vocabId);
             openSceneAntonyms(roundIdx + 1, `✓ Spiegelbild perfekt: ${fmtAr(r.word)} ↔ ${fmtAr(o.ar)}`);
           } else {
             playChime([440, 392]);

@@ -243,21 +243,44 @@ def _split_arabic_sentences(text: str) -> list[str]:
 
 
 def _extract_js_arabic_phrases(project_root: Path) -> list[str]:
-    """Liest alle statischen arabischen Spiel- & 3D-Objekt-Texte aus world3d.js & minigames.js aus."""
+    """Liest alle statischen arabischen Spiel-, 3D-, Regions- & Minispiel-Texte aus den JS-Modulen aus."""
     import re
     found: list[str] = []
     seen: set[str] = set()
-    for rel in ("web_preview/src/world3d.js", "web_preview/src/minigames.js"):
+
+    def add(s: str) -> None:
+        s = " ".join((s or "").strip().split())
+        if s and s not in seen and any("\u0600" <= c <= "\u06FF" for c in s):
+            seen.add(s)
+            found.append(s)
+
+    for rel in (
+        "web_preview/src/world3d.js",
+        "web_preview/src/minigames.js",
+        "web_preview/src/viewer3d.js",
+        "web_preview/src/regions.js",
+        "web_preview/src/codex.js",
+    ):
         p = project_root / rel
         if not p.is_file():
             continue
         txt = p.read_text(encoding="utf-8")
-        candidates = re.findall(r'speakArabic\(\s*"([^"]+)"', txt) + re.findall(r'\bar:\s*"([^"]+)"', txt)
-        for s in candidates:
-            s = s.strip()
-            if s and s not in seen and any("\u0600" <= c <= "\u06FF" for c in s):
-                seen.add(s)
-                found.append(s)
+        for pat in (
+            r'speakArabic\(\s*"([^"]+)"',
+            r'\b(?:ar|word|sg|pl|clueAr|cmdAr|name_ar|arHint):\s*"([^"]+)"',
+        ):
+            for s in re.findall(pat, txt):
+                add(s)
+        # Aufgeloeste Lueckentext-Saetze aus WEATHER_ROUNDS & DEBATE_ROUNDS
+        for clue, exp in re.findall(r'arClue:\s*"([^"]+)"\s*,\s*expected:\s*"([^"]+)"', txt):
+            add(clue.replace("___", exp))
+        # Satzbau-Zielsaetze (expected: [...])
+        for arr in re.findall(r'expected:\s*\[([^\]]+)\]', txt):
+            words = re.findall(r'"([^"]+)"', arr)
+            if words:
+                add(" ".join(words))
+                for w in words:
+                    add(w)
     return found
 
 
@@ -377,9 +400,35 @@ def generate_offline_arabic_voice_pack(
     for cid, txt, vname in echo_phrases:
         register(cid, txt, [txt], vname)
 
-    # 7) Alle 3D-Welt- & Minispiel-Phrasen
+    # 7) Alle 3D-Welt-, Atelier-, Regions- & Minispiel-Phrasen
     for idx_js, phrase in enumerate(_extract_js_arabic_phrases(project_root), start=1):
         register(f"game_{idx_js:03d}", phrase, [phrase], VOICE_MALE_AR)
+
+    # 8) Alle Verb-Konjugationen (Praesens, Vergangenheit, Imperativ, Infinitiv, Masdar)
+    v_idx = 0
+    for vc in bundle.get("verb_conjugations", []):
+        for fld in ("infinitive_ar", "imperative_ar", "masdar_ar"):
+            raw_v = (vc.get(fld) or "").strip()
+            for part in raw_v.split("/"):
+                p_clean = part.strip()
+                if p_clean:
+                    v_idx += 1
+                    register(f"vform_{v_idx:03d}", p_clean, [p_clean], VOICE_MALE_AR)
+        for tense in ("present", "past"):
+            forms = vc.get(tense) or {}
+            if isinstance(forms, dict):
+                for form_ar in forms.values():
+                    f_clean = str(form_ar or "").strip()
+                    if f_clean:
+                        v_idx += 1
+                        register(f"vform_{v_idx:03d}", f_clean, [f_clean], VOICE_MALE_AR)
+
+    # 9) Alle Satzbau-Aufgaben aus content_bundle.json
+    for idx_sp, sp in enumerate(bundle.get("sentences", []), start=1):
+        toks = sp.get("tokens_ar") or []
+        if toks:
+            sent_full = " ".join(str(t).strip() for t in toks if str(t).strip())
+            register(f"sent_{idx_sp:03d}", sent_full, [sent_full], VOICE_MALE_AR)
 
     # Alte, nicht mehr referenzierte MP3-Dateien aufraeumen wenn --force gesetzt ist
     active_files = {f"{cid}.mp3" for cid, _, _ in targets}
